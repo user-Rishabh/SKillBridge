@@ -2244,10 +2244,25 @@ input:focus, textarea:focus, select:focus, .form-input:focus {
 
 /* Placement Preparation Round 2 & Round 3 */
 #r2-code-editor {
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  border: 1.5px solid var(--border-strong);
-  font-family: var(--font-mono);
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border: 1.5px solid var(--border-strong) !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  font-size: 13.5px !important;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace !important;
+  line-height: 1.6 !important;
+  tab-size: 4;
+  -moz-tab-size: 4;
+  resize: vertical;
+  outline: none;
+  scroll-padding-top: 14px;
+  box-sizing: border-box;
+}
+
+#r2-code-editor:focus {
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15) !important;
 }
 
 #r2-console-panel,
@@ -2292,3 +2307,61 @@ select:focus,
   color: var(--text-primary) !important;
   box-shadow: var(--shadow-elevated) !important;
 }
+
+/* Print Styles for Resume Export / Printing */
+@media print {
+  /* Hide all app chrome, sidebars, navigation, forms */
+  .sidebar,
+  .topbar,
+  .navbar,
+  .viewer-nav,
+  .resume-section-nav,
+  .resume-editor-panel,
+  .resume-preview-panel > div:first-child,
+  header,
+  nav,
+  button,
+  .toast,
+  #notif-dropdown,
+  #chat-widget-container {
+    display: none !important;
+  }
+
+  body,
+  .app-container,
+  .main-content,
+  .content-area,
+  #tab-resume,
+  .resume-layout,
+  .resume-preview-panel {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #1A1512 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  #resume-page {
+    width: 100% !important;
+    max-width: 800px !important;
+    margin: 0 auto !important;
+    padding: 24px 32px !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #FFFFFF !important;
+    color: #1A1512 !important;
+    --text-primary: #1A1512 !important;
+    --text-secondary: #5C4D42 !important;
+    --text-muted: #8C7C6F !important;
+    --accent-hover: #D67D52 !important;
+    --border: #E8DDD1 !important;
+    --border-strong: #D9C9B8 !important;
+    --bg-tertiary: #F5EDE4 !important;
+    --bg-secondary: #FFFFFF !important;
+  }
+}
+

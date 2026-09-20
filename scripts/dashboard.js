@@ -2130,10 +2130,43 @@ window.retryQuizNotes = async function (taskTitle) {
 
 // ── Core dashboard features loaded via scripts/dashboard_features.js ──
 
+function parseAIJson(rawStr) {
+  if (!rawStr || typeof rawStr !== 'string') return null;
+  let cleaned = rawStr.trim();
+  cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '');
+  const match = cleaned.match(/\{[\s\S]*\}/);
+  if (!match) return null;
+  const jsonCandidate = match[0];
+  try {
+    return JSON.parse(jsonCandidate);
+  } catch (e1) {
+    try {
+      const sanitized = jsonCandidate.replace(/:\s*"([^"]*)"/g, (m, p1) => {
+        const escaped = p1.replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\t/g, '\\t');
+        return `: "${escaped}"`;
+      });
+      return JSON.parse(sanitized);
+    } catch (e2) {
+      console.warn("[parseAIJson] JSON repair fallback triggered:", e2);
+      const passedMatch = jsonCandidate.match(/"testCasesPassed"\s*:\s*(\d+)/i);
+      const totalMatch = jsonCandidate.match(/"totalTestCases"\s*:\s*(\d+)/i);
+      const outputMatch = jsonCandidate.match(/"executionOutput"\s*:\s*"([\s\S]*?)"(?=\s*[,}])/i);
+      if (passedMatch && totalMatch) {
+        return {
+          testCasesPassed: parseInt(passedMatch[1], 10),
+          totalTestCases: parseInt(totalMatch[1], 10),
+          executionOutput: outputMatch ? outputMatch[1].replace(/\\n/g, '\n') : 'Execution simulated successfully.'
+        };
+      }
+      return null;
+    }
+  }
+}
+
 async function callAI(prompt, maxTokens = 800) {
   // 1. Try Groq (Ultra-fast)
   if (GROQ_API_KEY) {
-    const groqModels = ['llama3-8b-8192', 'llama3-70b-8192', 'llama-3.1-8b-instant', 'gemma2-9b-it'];
+    const groqModels = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'mixtral-8x7b-32768', 'gemma2-9b-it'];
     for (const model of groqModels) {
       try {
         console.log(`[callAI] Attempting prompt with Groq model: ${model}...`);
@@ -2147,7 +2180,7 @@ async function callAI(prompt, maxTokens = 800) {
             model: model,
             messages: [{ role: 'user', content: prompt }],
             max_tokens: maxTokens,
-            temperature: 0.7
+            temperature: 0.2
           })
         });
 
@@ -2162,7 +2195,7 @@ async function callAI(prompt, maxTokens = 800) {
           const errBody = await res.json().catch(() => ({}));
           console.warn(`[callAI] Groq (${model}) returned status:`, res.status, errBody);
           if (res.status === 401 || res.status === 403) break;
-          if (res.status === 404) continue; // try next model
+          continue;
         }
       } catch (e) {
         console.error(`[callAI] Groq (${model}) call failed:`, e);
@@ -2172,7 +2205,7 @@ async function callAI(prompt, maxTokens = 800) {
 
   // 2. Try Gemini API
   if (GEMINI_KEY) {
-    const geminiModels = ['gemini-2.0-flash', 'gemini-1.5-flash-latest', 'gemini-1.5-pro', 'gemini-2.0-flash-exp'];
+    const geminiModels = ['gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-pro'];
     for (const model of geminiModels) {
       try {
         console.log(`[callAI] Attempting prompt with Gemini model: ${model}...`);
@@ -2183,7 +2216,7 @@ async function callAI(prompt, maxTokens = 800) {
             contents: [{ parts: [{ text: prompt }] }],
             generationConfig: {
               maxOutputTokens: maxTokens,
-              temperature: 0.7
+              temperature: 0.2
             }
           })
         });
@@ -2198,7 +2231,8 @@ async function callAI(prompt, maxTokens = 800) {
         } else {
           const errBody = await res.json().catch(() => ({}));
           console.warn(`[callAI] Gemini (${model}) returned status:`, res.status, errBody);
-          if (res.status === 400 || res.status === 403) break;
+          if (res.status === 401 || res.status === 403) break;
+          continue;
         }
       } catch (e) {
         console.error(`[callAI] Gemini (${model}) call failed:`, e);
@@ -2210,8 +2244,9 @@ async function callAI(prompt, maxTokens = 800) {
   if (OPENROUTER_KEY) {
     const models = [
       'meta-llama/llama-3.3-70b-instruct:free',
-      'deepseek/deepseek-v4-flash:free',
-      'openrouter/free'
+      'google/gemini-2.0-flash-exp:free',
+      'mistralai/mistral-7b-instruct:free',
+      'qwen/qwen-2.5-coder-32b-instruct:free'
     ];
     for (const model of models) {
       try {
@@ -2228,7 +2263,7 @@ async function callAI(prompt, maxTokens = 800) {
             model: model,
             messages: [{ role: 'user', content: prompt }],
             max_tokens: maxTokens,
-            temperature: 0.7
+            temperature: 0.2
           })
         });
 
@@ -2341,14 +2376,14 @@ function updateResumePreview() {
     </div>
     
     ${summary ? `
-      <div style="margin-bottom:16px;">
+      <div style="margin-bottom:16px;page-break-inside:avoid;">
         <h3 style="font-size:12.5px;font-weight:800;color:var(--accent-hover, #D67D52);text-transform:uppercase;letter-spacing:0.05em;border-bottom:1.5px solid var(--border, #E8DDD1);padding-bottom:4px;margin:0 0 6px 0;">Professional Summary</h3>
         <p style="font-size:12px;line-height:1.5;color:var(--text-primary, #1A1512);margin:0;text-align:justify;">${summary}</p>
       </div>
     ` : ''}
 
     ${skills.length > 0 ? `
-      <div style="margin-bottom:16px;">
+      <div style="margin-bottom:16px;page-break-inside:avoid;">
         <h3 style="font-size:12.5px;font-weight:800;color:var(--accent-hover, #D67D52);text-transform:uppercase;letter-spacing:0.05em;border-bottom:1.5px solid var(--border, #E8DDD1);padding-bottom:4px;margin:0 0 6px 0;">Technical Skills</h3>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
           ${skills.map(s => `<span style="background:var(--bg-tertiary, #F5EDE4);color:var(--text-primary, #1A1512);padding:3px 9px;border-radius:6px;font-size:11.5px;font-weight:700;border:1px solid var(--border-strong, #D9C9B8);">${s}</span>`).join('')}
@@ -2357,7 +2392,7 @@ function updateResumePreview() {
     ` : ''}
 
     ${expCards.length > 0 ? `
-      <div style="margin-bottom:16px;">
+      <div style="margin-bottom:16px;page-break-inside:avoid;">
         <h3 style="font-size:12.5px;font-weight:800;color:var(--accent-hover, #D67D52);text-transform:uppercase;letter-spacing:0.05em;border-bottom:1.5px solid var(--border, #E8DDD1);padding-bottom:4px;margin:0 0 8px 0;">Work Experience</h3>
         ${expCards.map(card => {
     const inputs = card.querySelectorAll('input, textarea');
@@ -2366,7 +2401,7 @@ function updateResumePreview() {
     const years = inputs[2]?.value || '2023 - Present';
     const desc = inputs[3]?.value || '';
     return `
-            <div style="margin-bottom:10px;">
+            <div style="margin-bottom:10px;page-break-inside:avoid;">
               <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--text-primary, #1A1512);">
                 <span>${role} — <span style="font-weight:600;color:var(--text-secondary, #5C4D42);">${company}</span></span>
                 <span style="color:var(--text-muted, #8C7C6F);font-size:11px;">${years}</span>
@@ -2379,14 +2414,14 @@ function updateResumePreview() {
     ` : ''}
 
     ${projCards.length > 0 ? `
-      <div style="margin-bottom:16px;">
+      <div style="margin-bottom:16px;page-break-inside:avoid;">
         <h3 style="font-size:12.5px;font-weight:800;color:var(--accent-hover, #D67D52);text-transform:uppercase;letter-spacing:0.05em;border-bottom:1.5px solid var(--border, #E8DDD1);padding-bottom:4px;margin:0 0 8px 0;">Key Projects</h3>
         ${projCards.map(card => {
     const inputs = card.querySelectorAll('input, textarea');
     const title = inputs[0]?.value || 'Project Title';
     const desc = inputs[1]?.value || '';
     return `
-            <div style="margin-bottom:10px;">
+            <div style="margin-bottom:10px;page-break-inside:avoid;">
               <div style="font-size:12px;font-weight:700;color:var(--text-primary, #1A1512);">🚀 ${title}</div>
               ${desc ? `<p style="font-size:11.5px;color:var(--text-secondary, #5C4D42);margin:3px 0 0 0;line-height:1.4;">${desc}</p>` : ''}
             </div>
@@ -2396,7 +2431,7 @@ function updateResumePreview() {
     ` : ''}
 
     ${eduCards.length > 0 ? `
-      <div style="margin-bottom:12px;">
+      <div style="margin-bottom:12px;page-break-inside:avoid;">
         <h3 style="font-size:12.5px;font-weight:800;color:var(--accent-hover, #D67D52);text-transform:uppercase;letter-spacing:0.05em;border-bottom:1.5px solid var(--border, #E8DDD1);padding-bottom:4px;margin:0 0 8px 0;">Education</h3>
         ${eduCards.map(card => {
     const inputs = card.querySelectorAll('input');
@@ -2404,7 +2439,7 @@ function updateResumePreview() {
     const degree = inputs[1]?.value || 'Degree / Stream';
     const year = inputs[2]?.value || 'Graduation Year';
     return `
-            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;page-break-inside:avoid;">
               <div>
                 <strong style="color:var(--text-primary, #1A1512);">${degree}</strong>
                 <div style="color:var(--text-secondary, #5C4D42);font-size:11.5px;">${school}</div>
@@ -2480,20 +2515,95 @@ async function loadResumeTab() {
   updateResumePreview();
 }
 
-function downloadResumePDF() {
+async function downloadResumePDF() {
   const page = document.getElementById('resume-page');
   if (!page) return;
+
+  const btn = document.getElementById('btn-download-resume-pdf') || document.querySelector('button[onclick="downloadResumePDF()"]');
+  const originalText = btn ? btn.innerHTML : '📄 PDF';
+  if (btn) {
+    btn.innerHTML = '⏳ Generating...';
+    btn.disabled = true;
+  }
+
   try {
-    const { jsPDF } = window.jspdf || {};
-    if (!jsPDF) { window.print(); return; }
-    const doc = new jsPDF('p', 'pt', 'a4');
-    doc.setFont('times', 'normal');
-    doc.setFontSize(11);
-    const name = document.getElementById('res-name')?.value || 'RESUME';
-    const lines = doc.splitTextToSize(page.innerText, 500);
-    doc.text(lines, 40, 50);
-    doc.save(`${name.replace(/\s+/g, '_')}_Resume.pdf`);
-  } catch (err) { window.print(); }
+    const rawName = document.getElementById('res-name')?.value?.trim() || currentUserName || 'Resume';
+    const cleanName = rawName.replace(/[^a-zA-Z0-9_\-\s]/g, '').trim().replace(/\s+/g, '_') || 'Resume';
+    const fileName = `${cleanName}_Resume.pdf`;
+
+    // Ensure html2pdf is available
+    if (typeof html2pdf === 'undefined') {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+        script.onload = resolve;
+        script.onerror = () => reject(new Error('Failed to load html2pdf script'));
+        document.head.appendChild(script);
+      });
+    }
+
+    // Create a dedicated A4 styled export container so the PDF matches the exact preview
+    const exportContainer = document.createElement('div');
+    exportContainer.style.position = 'fixed';
+    exportContainer.style.left = '-9999px';
+    exportContainer.style.top = '0';
+    exportContainer.style.width = '794px'; // Standard A4 pixel width (210mm @ 96 DPI)
+    exportContainer.style.backgroundColor = '#FFFFFF';
+    exportContainer.style.color = '#1A1512';
+    exportContainer.style.padding = '36px 44px';
+    exportContainer.style.boxSizing = 'border-box';
+    exportContainer.style.fontFamily = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Segoe UI Emoji', sans-serif";
+    exportContainer.style.lineHeight = '1.5';
+
+    // Override custom CSS variables so colors strictly match the light theme live preview
+    exportContainer.style.setProperty('--text-primary', '#1A1512');
+    exportContainer.style.setProperty('--text-secondary', '#5C4D42');
+    exportContainer.style.setProperty('--text-muted', '#8C7C6F');
+    exportContainer.style.setProperty('--accent-hover', '#D67D52');
+    exportContainer.style.setProperty('--border', '#E8DDD1');
+    exportContainer.style.setProperty('--border-strong', '#D9C9B8');
+    exportContainer.style.setProperty('--bg-tertiary', '#F5EDE4');
+    exportContainer.style.setProperty('--bg-secondary', '#FFFFFF');
+
+    exportContainer.innerHTML = page.innerHTML;
+    document.body.appendChild(exportContainer);
+
+    const opt = {
+      margin: [0, 0, 0, 0],
+      filename: fileName,
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        letterRendering: true,
+        logging: false,
+        scrollY: 0,
+        backgroundColor: '#FFFFFF',
+        windowWidth: 794
+      },
+      jsPDF: {
+        unit: 'mm',
+        format: 'a4',
+        orientation: 'portrait'
+      },
+      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+    };
+
+    await html2pdf().set(opt).from(exportContainer).save();
+    document.body.removeChild(exportContainer);
+
+    if (typeof showToast === 'function') {
+      showToast('Resume PDF downloaded successfully!');
+    }
+  } catch (err) {
+    console.error('Error generating resume PDF:', err);
+    window.print();
+  } finally {
+    if (btn) {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }
+  }
 }
 
 async function generateAIResume() {
@@ -4550,7 +4660,6 @@ function startRound2Coding() {
   document.getElementById('start-r2-btn').style.display = 'none';
   document.getElementById('r2-coding-area').style.display = 'grid';
 
-  // Set default problem
   const probSelect = document.getElementById('r2-problem-select');
   if (probSelect) {
     changeCodingProblem(probSelect.value);
@@ -4568,11 +4677,9 @@ function changeCodingProblem(probId) {
   document.getElementById('r2-problem-examples').textContent = problem.examples;
   document.getElementById('r2-problem-constraints').textContent = problem.constraints;
 
-  // Reset console output
   document.getElementById('r2-console-panel').style.display = 'none';
   document.getElementById('r2-console-output').textContent = '';
 
-  // Load starter code
   changeCodingLanguage(currentR2Lang);
 }
 
@@ -4584,38 +4691,238 @@ function changeCodingLanguage(lang) {
   document.getElementById('r2-code-editor').value = starter;
 }
 
-// Local JS code executor
-function runJavaScriptLocally(code, problem) {
+// ── Polyglot Code Transpilers & Local Runner ───────────────
+function transpileJavaToJs(javaCode) {
+  let js = javaCode;
+  js = js.replace(/^\s*(?:import|package)\s+[^;]+;\s*$/gm, '');
+  js = js.replace(/\b(?:public|private|protected|static|final)\s+/g, '');
+
+  js = js.replace(/new\s+[a-zA-Z0-9_<>]+\[\]\s*\{([^}]*)\}/g, '[$1]');
+  js = js.replace(/new\s+[a-zA-Z0-9_<>]+\[\]\s*\{\}/g, '[]');
+  js = js.replace(/new\s+[a-zA-Z0-9_<>]+\[[^\]]*\]/g, '[]');
+
+  js = js.replace(/new\s+HashMap<[^>]*>\s*\(\)/g, 'new Map()');
+  js = js.replace(/new\s+HashSet<[^>]*>\s*\(\)/g, 'new Set()');
+  js = js.replace(/new\s+ArrayList<[^>]*>\s*\(\)/g, '[]');
+
+  js = js.replace(/\.put\(/g, '.set(');
+  js = js.replace(/\.containsKey\(/g, '.has(');
+  js = js.replace(/\.contains\(/g, '.has(');
+  js = js.replace(/\.add\(/g, '.push(');
+  js = js.replace(/String\.valueOf\(/g, 'String(');
+  js = js.replace(/Integer\.toString\(/g, 'String(');
+  js = js.replace(/Integer\.valueOf\(/g, 'Number(');
+  js = js.replace(/Integer\.parseInt\(/g, 'parseInt(');
+
+  const jTypes = 'int(?:\\[\\])?|long(?:\\[\\])?|double(?:\\[\\])?|float(?:\\[\\])?|char(?:\\[\\])?|boolean(?:\\[\\])?|String(?:\\[\\])?|void|List<[^>]+>|Map<[^>]+>|Set<[^>]+>';
+  const methodRegex = new RegExp(`(?:${jTypes})\\s+([a-zA-Z0-9_]+)\\s*\\(([^)]*)\\)\\s*\\{`, 'g');
+  js = js.replace(methodRegex, (match, fnName, params) => {
+    const cleanedParams = params.replace(new RegExp(`\\b(?:${jTypes})\\s+`, 'g'), '').trim();
+    return `${fnName}(${cleanedParams}) {`;
+  });
+
+  js = js.replace(new RegExp(`\\b(?:${jTypes})\\s+([a-zA-Z0-9_]+)`, 'g'), 'let $1');
+  js = js.replace(/\blet\s+let\b/g, 'let');
+  return js;
+}
+
+function transpileCppToJs(cppCode) {
+  let js = cppCode;
+  js = js.replace(/^\s*#include\s+.*$/gm, '');
+  js = js.replace(/^\s*using\s+namespace\s+.*$/gm, '');
+  js = js.replace(/\b(?:public|private|protected)\s*:/g, '');
+
+  const cTypes = 'int|long|double|float|char|bool|string|void|vector<[^>]+>|unordered_map<[^>]+>|map<[^>]+>|unordered_set<[^>]+>|set<[^>]+>';
+  const methodRegex = new RegExp(`(?:${cTypes})\\s+([a-zA-Z0-9_]+)\\s*\\(([^)]*)\\)\\s*\\{`, 'g');
+  js = js.replace(methodRegex, (match, fnName, params) => {
+    const cleanedParams = params.replace(new RegExp(`(?:${cTypes})\\s*&?\\s*`, 'g'), '').trim();
+    return `${fnName}(${cleanedParams}) {`;
+  });
+
+  js = js.replace(new RegExp(`\\b(?:${cTypes})\\s+([a-zA-Z0-9_]+)`, 'g'), 'let $1');
+  js = js.replace(/return\s*\{([^}]*)\}\s*;/g, 'return [$1];');
+  js = js.replace(/\.size\(\)/g, '.length');
+  js = js.replace(/\.push_back\(/g, '.push(');
+  js = js.replace(/to_string\(/g, 'String(');
+  js = js.replace(/\};\s*$/g, '}');
+  return js;
+}
+
+function translatePyExpr(expr) {
+  return expr
+    .replace(/\bTrue\b/g, 'true')
+    .replace(/\bFalse\b/g, 'false')
+    .replace(/\bNone\b/g, 'null')
+    .replace(/\band\b/g, '&&')
+    .replace(/\bor\b/g, '||')
+    .replace(/\bnot\b/g, '!')
+    .replace(/len\((.*?)\)/g, '$1.length')
+    .replace(/\.append\(/g, '.push(')
+    .replace(/\bstr\(/g, 'String(')
+    .replace(/\bint\(/g, 'parseInt(');
+}
+
+function transpilePythonToJs(pyCode) {
+  const lines = pyCode.split('\n');
+  const jsLines = [];
+  const indentLevels = [0];
+
+  for (let rawLine of lines) {
+    const line = rawLine.replace(/\r$/, '');
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+
+    const currentIndent = line.search(/\S/);
+    const trimmed = line.trim();
+
+    while (indentLevels.length > 1 && currentIndent < indentLevels[indentLevels.length - 1]) {
+      indentLevels.pop();
+      jsLines.push(' '.repeat(indentLevels[indentLevels.length - 1]) + '}');
+    }
+
+    let converted = trimmed;
+
+    if (/^class\s+Solution(\s*\(.*\))?:/.test(converted)) {
+      jsLines.push(' '.repeat(currentIndent) + 'class Solution {');
+      indentLevels.push(currentIndent + 4);
+      continue;
+    }
+
+    const defMatch = converted.match(/^def\s+([a-zA-Z0-9_]+)\s*\((.*?)\)(?:\s*->.*)?:/);
+    if (defMatch) {
+      const fnName = defMatch[1];
+      const params = defMatch[2]
+        .split(',')
+        .map(p => p.trim().replace(/^self\s*/, '').replace(/:.*$/, '').trim())
+        .filter(Boolean)
+        .join(', ');
+      const isInsideClass = indentLevels.length > 1;
+      const fnHeader = isInsideClass ? `${fnName}(${params}) {` : `function ${fnName}(${params}) {`;
+      jsLines.push(' '.repeat(currentIndent) + fnHeader);
+      indentLevels.push(currentIndent + 4);
+      continue;
+    }
+
+    const enumMatch = converted.match(/^for\s+([a-zA-Z0-9_]+)\s*,\s*([a-zA-Z0-9_]+)\s+in\s+enumerate\((.*?)\):/);
+    if (enumMatch) {
+      jsLines.push(' '.repeat(currentIndent) + `for (let [${enumMatch[1]}, ${enumMatch[2]}] of ${enumMatch[3]}.entries()) {`);
+      indentLevels.push(currentIndent + 4);
+      continue;
+    }
+
+    const range2Match = converted.match(/^for\s+([a-zA-Z0-9_]+)\s+in\s+range\((.*?),\s*(.*?)\):/);
+    if (range2Match) {
+      const start = range2Match[2].replace(/len\((.*?)\)/g, '$1.length');
+      const end = range2Match[3].replace(/len\((.*?)\)/g, '$1.length');
+      jsLines.push(' '.repeat(currentIndent) + `for (let ${range2Match[1]} = ${start}; ${range2Match[1]} < ${end}; ${range2Match[1]}++) {`);
+      indentLevels.push(currentIndent + 4);
+      continue;
+    }
+
+    const range1Match = converted.match(/^for\s+([a-zA-Z0-9_]+)\s+in\s+range\((.*?)\):/);
+    if (range1Match) {
+      const end = range1Match[2].replace(/len\((.*?)\)/g, '$1.length');
+      jsLines.push(' '.repeat(currentIndent) + `for (let ${range1Match[1]} = 0; ${range1Match[1]} < ${end}; ${range1Match[1]}++) {`);
+      indentLevels.push(currentIndent + 4);
+      continue;
+    }
+
+    if (/^if\s+(.*?):$/.test(converted)) {
+      const cond = converted.match(/^if\s+(.*?):$/)[1];
+      jsLines.push(' '.repeat(currentIndent) + `if (${translatePyExpr(cond)}) {`);
+      indentLevels.push(currentIndent + 4);
+      continue;
+    }
+    if (/^elif\s+(.*?):$/.test(converted)) {
+      const cond = converted.match(/^elif\s+(.*?):$/)[1];
+      if (indentLevels.length > 1) indentLevels.pop();
+      jsLines.push(' '.repeat(currentIndent) + `} else if (${translatePyExpr(cond)}) {`);
+      indentLevels.push(currentIndent + 4);
+      continue;
+    }
+    if (/^else:$/.test(converted)) {
+      if (indentLevels.length > 1) indentLevels.pop();
+      jsLines.push(' '.repeat(currentIndent) + '} else {');
+      indentLevels.push(currentIndent + 4);
+      continue;
+    }
+    if (/^while\s+(.*?):$/.test(converted)) {
+      const cond = converted.match(/^while\s+(.*?):$/)[1];
+      jsLines.push(' '.repeat(currentIndent) + `while (${translatePyExpr(cond)}) {`);
+      indentLevels.push(currentIndent + 4);
+      continue;
+    }
+
+    converted = translatePyExpr(converted);
+    if (!converted.endsWith(';') && !converted.endsWith('{') && !converted.endsWith('}')) {
+      converted += ';';
+    }
+    jsLines.push(' '.repeat(currentIndent) + converted);
+  }
+
+  while (indentLevels.length > 1) {
+    indentLevels.pop();
+    jsLines.push('}');
+  }
+
+  return jsLines.join('\n');
+}
+
+function runPolyglotLocally(code, lang, problem) {
+  let executableJs = code;
+
+  if (lang === 'java') {
+    executableJs = transpileJavaToJs(code);
+  } else if (lang === 'cpp') {
+    executableJs = transpileCppToJs(code);
+  } else if (lang === 'python') {
+    executableJs = transpilePythonToJs(code);
+  }
+
   let passedCount = 0;
   let outputLog = "";
 
-  try {
-    let wrapperBody = "";
-    if (problem.id === "two_sum") {
-      wrapperBody = `${code}\nreturn twoSum(nums, target);`;
-    } else if (problem.id === "reverse_string") {
-      wrapperBody = `${code}\nreverseString(s);\nreturn s;`;
-    } else if (problem.id === "fizz_buzz") {
-      wrapperBody = `${code}\nreturn fizzBuzz(n);`;
+  const wrapperBody = `
+    ${executableJs}
+
+    let fn = null;
+    if (typeof Solution !== 'undefined') {
+      try {
+        const sol = new Solution();
+        if (typeof sol.twoSum === 'function') fn = (nums, target) => sol.twoSum(nums, target);
+        else if (typeof sol.two_sum === 'function') fn = (nums, target) => sol.two_sum(nums, target);
+        else if (typeof sol.reverseString === 'function') fn = (s) => { const r = sol.reverseString(s); return r !== undefined ? r : s; };
+        else if (typeof sol.reverse_string === 'function') fn = (s) => { const r = sol.reverse_string(s); return r !== undefined ? r : s; };
+        else if (typeof sol.fizzBuzz === 'function') fn = (n) => sol.fizzBuzz(n);
+        else if (typeof sol.fizz_buzz === 'function') fn = (n) => sol.fizz_buzz(n);
+      } catch (err) {}
+    }
+    if (!fn) {
+      if (typeof twoSum === 'function') fn = twoSum;
+      else if (typeof two_sum === 'function') fn = two_sum;
+      else if (typeof reverseString === 'function') fn = (s) => { const r = reverseString(s); return r !== undefined ? r : s; };
+      else if (typeof reverse_string === 'function') fn = (s) => { const r = reverse_string(s); return r !== undefined ? r : s; };
+      else if (typeof fizzBuzz === 'function') fn = fizzBuzz;
+      else if (typeof fizz_buzz === 'function') fn = fizz_buzz;
     }
 
+    if (!fn) {
+      throw new Error("Could not find standard entry point function (e.g. twoSum, reverseString, or fizzBuzz).");
+    }
+
+    return fn(...args);
+  `;
+
+  try {
+    const testRunner = new Function("args", wrapperBody);
+
     problem.testCases.forEach((tc, idx) => {
-      let testFn;
-      if (problem.id === "two_sum") {
-        testFn = new Function("nums", "target", wrapperBody);
-      } else if (problem.id === "reverse_string") {
-        testFn = new Function("s", wrapperBody);
-      } else if (problem.id === "fizz_buzz") {
-        testFn = new Function("n", wrapperBody);
-      }
-
       const inputArgs = eval(`[${tc.input}]`);
+      const startTime = performance.now();
+      const userResult = testRunner(inputArgs);
+      const duration = (performance.now() - startTime).toFixed(2);
 
-      let startTime = performance.now();
-      const userResult = testFn(...inputArgs);
-      let duration = (performance.now() - startTime).toFixed(2);
-
-      const expectedJSON = JSON.stringify(eval(tc.output));
+      const expectedVal = eval(tc.output);
+      const expectedJSON = JSON.stringify(expectedVal);
       const userJSON = JSON.stringify(userResult);
 
       if (expectedJSON === userJSON) {
@@ -4625,15 +4932,26 @@ function runJavaScriptLocally(code, problem) {
         outputLog += `❌ Test Case ${idx + 1}: Failed (${duration}ms)\n   Input: ${tc.input}\n   Expected: ${expectedJSON}\n   Got: ${userJSON}\n\n`;
       }
     });
-  } catch (e) {
-    outputLog = `🚨 Execution/Syntax Error:\n${e.stack || e.message}`;
-  }
 
-  return {
-    testCasesPassed: passedCount,
-    totalTestCases: problem.testCases.length,
-    executionOutput: outputLog
-  };
+    return {
+      success: true,
+      testCasesPassed: passedCount,
+      totalTestCases: problem.testCases.length,
+      executionOutput: outputLog
+    };
+  } catch (err) {
+    return {
+      success: false,
+      testCasesPassed: 0,
+      totalTestCases: problem.testCases.length,
+      executionOutput: `🚨 Syntax / Execution Error:\n${err.message || err}`
+    };
+  }
+}
+
+// Local JS code executor (backward-compatibility alias)
+function runJavaScriptLocally(code, problem) {
+  return runPolyglotLocally(code, 'javascript', problem);
 }
 
 async function runCodingTestCases() {
@@ -4648,40 +4966,59 @@ async function runCodingTestCases() {
 
   const code = document.getElementById('r2-code-editor').value;
 
-  if (currentR2Lang === 'javascript') {
-    const res = runJavaScriptLocally(code, currentR2Problem);
-    consoleStatus.textContent = res.testCasesPassed === res.totalTestCases ? 'SUCCESS' : 'FAILED';
-    consoleStatus.style.color = res.testCasesPassed === res.totalTestCases ? 'var(--emerald)' : 'var(--rose)';
-    consoleOutput.textContent = res.executionOutput;
-  } else {
-    const prompt = `You are a sandboxed code compiler.
+  // 1. Try instant polyglot execution in browser first
+  let localRes = null;
+  try {
+    localRes = runPolyglotLocally(code, currentR2Lang, currentR2Problem);
+  } catch (e) {
+    console.warn("[runCodingTestCases] Local execution exception:", e);
+  }
+
+  if (localRes && localRes.success) {
+    consoleStatus.textContent = localRes.testCasesPassed === localRes.totalTestCases ? 'SUCCESS' : 'FAILED';
+    consoleStatus.style.color = localRes.testCasesPassed === localRes.totalTestCases ? 'var(--emerald)' : 'var(--rose)';
+    consoleOutput.textContent = localRes.executionOutput;
+    return;
+  }
+
+  // 2. If non-JS and local transpile hit advanced syntax, query AI compiler simulation
+  if (currentR2Lang !== 'javascript') {
+    const prompt = `You are a sandboxed code compiler for algorithmic challenges.
 Challenge: ${currentR2Problem.title}
 Language: ${currentR2Lang}
 Code to execute:
 ${code}
-Test cases to check:
+
+Test cases to evaluate:
 ${currentR2Problem.testCases.map((tc, idx) => `Case ${idx + 1}: Input: ${tc.input}, Expected Output: ${tc.output}`).join('\n')}
 
-Simulate execution of this code against the test cases exactly. Make sure to check for logical bugs, syntax/compilation issues, or runtime exceptions.
-Return ONLY valid JSON format:
+Simulate execution of this code against the test cases exactly.
+Check for logical bugs, syntax/compilation issues, or runtime exceptions.
+Respond ONLY with a valid JSON object matching this structure:
 {
-  "testCasesPassed": <number>,
+  "testCasesPassed": <number of passed test cases>,
   "totalTestCases": ${currentR2Problem.testCases.length},
-  "executionOutput": "<detailed trace of each test case and any print outputs/errors>"
+  "executionOutput": "<detailed trace of each test case with ✅ or ❌>"
 }`;
 
     try {
       const res = await callAI(prompt);
-      const parsed = JSON.parse(res.match(/\{[\s\S]*\}/)[0]);
-      consoleStatus.textContent = parsed.testCasesPassed === parsed.totalTestCases ? 'SUCCESS' : 'FAILED';
-      consoleStatus.style.color = parsed.testCasesPassed === parsed.totalTestCases ? 'var(--emerald)' : 'var(--rose)';
-      consoleOutput.textContent = parsed.executionOutput;
+      const parsed = parseAIJson(res);
+      if (parsed && typeof parsed.testCasesPassed === 'number') {
+        consoleStatus.textContent = parsed.testCasesPassed === parsed.totalTestCases ? 'SUCCESS' : 'FAILED';
+        consoleStatus.style.color = parsed.testCasesPassed === parsed.totalTestCases ? 'var(--emerald)' : 'var(--rose)';
+        consoleOutput.textContent = parsed.executionOutput || 'Execution completed.';
+        return;
+      }
     } catch (e) {
-      consoleStatus.textContent = 'ERROR';
-      consoleStatus.style.color = 'var(--rose)';
-      consoleOutput.textContent = 'Compilation simulation failed. Please check your syntax and try again.';
+      console.warn("[runCodingTestCases] AI simulation failed:", e);
     }
   }
+
+  // 3. Fallback: show local execution diagnostic trace
+  consoleStatus.textContent = localRes && localRes.testCasesPassed > 0 ? 'PARTIAL' : 'ERROR';
+  consoleStatus.style.color = 'var(--rose)';
+  consoleOutput.textContent = localRes ? localRes.executionOutput : 'Compilation simulation failed. Please check your syntax and logic.';
 }
 
 async function submitCodingChallenge() {
@@ -4699,36 +5036,52 @@ async function submitCodingChallenge() {
   let totalTestCases = currentR2Problem.testCases.length;
   let traceOutput = "";
 
-  if (currentR2Lang === 'javascript') {
-    const localRes = runJavaScriptLocally(code, currentR2Problem);
+  // 1. Try local polyglot executor first
+  let localRes = null;
+  try {
+    localRes = runPolyglotLocally(code, currentR2Lang, currentR2Problem);
+  } catch (e) {
+    console.warn("[submitCodingChallenge] Local execution exception:", e);
+  }
+
+  if (localRes && localRes.success) {
     testCasesPassed = localRes.testCasesPassed;
     traceOutput = localRes.executionOutput;
-  } else {
-    const promptRun = `You are a sandboxed code compiler.
+  } else if (currentR2Lang !== 'javascript') {
+    const promptRun = `You are a sandboxed code compiler for algorithmic challenges.
 Challenge: ${currentR2Problem.title}
 Language: ${currentR2Lang}
 Code to execute:
 ${code}
-Test cases to check:
+
+Test cases to evaluate:
 ${currentR2Problem.testCases.map((tc, idx) => `Case ${idx + 1}: Input: ${tc.input}, Expected Output: ${tc.output}`).join('\n')}
 
-Simulate execution of this code against the test cases exactly. Make sure to check for logical bugs, syntax/compilation issues, or runtime exceptions.
-Return ONLY valid JSON format:
+Simulate execution of this code against the test cases exactly.
+Respond ONLY with a valid JSON object:
 {
-  "testCasesPassed": <number>,
+  "testCasesPassed": <number of passed test cases>,
   "totalTestCases": ${currentR2Problem.testCases.length},
-  "executionOutput": "<detailed trace of each test case and any print outputs/errors>"
+  "executionOutput": "<detailed trace of each test case with ✅ or ❌>"
 }`;
 
     try {
       const resRun = await callAI(promptRun);
-      const parsedRun = JSON.parse(resRun.match(/\{[\s\S]*\}/)[0]);
-      testCasesPassed = parsedRun.testCasesPassed || 0;
-      traceOutput = parsedRun.executionOutput || "";
+      const parsedRun = parseAIJson(resRun);
+      if (parsedRun && typeof parsedRun.testCasesPassed === 'number') {
+        testCasesPassed = parsedRun.testCasesPassed;
+        traceOutput = parsedRun.executionOutput || "";
+      } else {
+        testCasesPassed = localRes ? localRes.testCasesPassed : 0;
+        traceOutput = localRes ? localRes.executionOutput : "Compilation/Execution simulation error.";
+      }
     } catch (e) {
-      testCasesPassed = 0;
-      traceOutput = "Compilation/Execution simulation error.";
+      testCasesPassed = localRes ? localRes.testCasesPassed : 0;
+      traceOutput = localRes ? localRes.executionOutput : "Compilation/Execution simulation error.";
     }
+  } else {
+    testCasesPassed = localRes ? localRes.testCasesPassed : 0;
+    traceOutput = localRes ? localRes.executionOutput : "Compilation/Execution simulation error.";
   }
 
   const score = Math.round((testCasesPassed / totalTestCases) * 100);
@@ -4773,8 +5126,10 @@ Return ONLY valid JSON:
 
   try {
     const resReview = await callAI(promptReview);
-    const parsedReview = JSON.parse(resReview.match(/\{[\s\S]*\}/)[0]);
-    review = { ...review, ...parsedReview };
+    const parsedReview = parseAIJson(resReview);
+    if (parsedReview) {
+      review = { ...review, ...parsedReview };
+    }
   } catch (e) {
     console.log("Qualitative review fallback");
   }
