@@ -82,8 +82,8 @@ function resolveStaticFile(urlPathname) {
     return path.join(ROOT_DIR, 'index.html');
   }
 
-  // Rewrite /notes and /notes/:topicId to dashboard.html
-  if (cleanPath === '/notes' || cleanPath.startsWith('/notes/')) {
+  // Rewrite /notes, /notes/:topicId, /tests, /tests/:topicId to dashboard.html
+  if (cleanPath === '/notes' || cleanPath.startsWith('/notes/') || cleanPath === '/tests' || cleanPath.startsWith('/tests/')) {
     return path.join(ROOT_DIR, 'dashboard.html');
   }
 

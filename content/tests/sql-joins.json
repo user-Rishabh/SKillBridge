@@ -1,0 +1,126 @@
+{
+  "topic_id": "sql-joins",
+  "title": "INNER, LEFT, RIGHT & SELF Joins",
+  "questions": [
+    {
+      "id": "sql-joins-q1",
+      "question": "Table `A` has `id` values `[1, 1, NULL]`. Table `B` has `id` values `[1, NULL]`. How many rows does `SELECT * FROM A INNER JOIN B ON A.id = B.id;` return?",
+      "options": ["1", "2", "3", "4"],
+      "correct": 1,
+      "explanation": "The two `1`s in `A` each match the `1` in `B` (2 rows). `NULL = NULL` evaluates to `UNKNOWN`, so the `NULL` rows never match in an `INNER JOIN`.",
+      "concept": "inner vs left join",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sql-joins-q2",
+      "question": "Using the same tables `A [1, 1, NULL]` and `B [1, NULL]`, how many rows does `SELECT * FROM A LEFT JOIN B ON A.id = B.id;` return?",
+      "options": ["2", "3", "4", "1"],
+      "correct": 1,
+      "explanation": "`LEFT JOIN` returns the 2 matched `1` rows plus the 1 unmatched `NULL` row from `A` (with `NULL`s for `B`), totaling 3 rows.",
+      "concept": "inner vs left join",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sql-joins-q3",
+      "question": "A `users` table has `(1, 'Asha')`, `(2, 'Ravi')`. An `orders` table has `(10, 1, 'paid')`. What does this query return?\n\n```sql\nSELECT u.name\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id\nWHERE o.status = 'paid';\n```",
+      "options": [
+        "Asha and Ravi",
+        "Asha only",
+        "Ravi only",
+        "0 rows"
+      ],
+      "correct": 1,
+      "explanation": "Filtering `o.status = 'paid'` in `WHERE` removes Ravi's unmatched row (where `o.status` is `NULL`), turning the `LEFT JOIN` into an `INNER JOIN`.",
+      "concept": "left join where trap",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-joins-q4",
+      "question": "How do you keep Ravi in the result above while still joining only `'paid'` orders?",
+      "options": [
+        "Move `o.status = 'paid'` into the `ON` clause: `ON u.id = o.user_id AND o.status = 'paid'`",
+        "Change `LEFT JOIN` to `INNER JOIN`",
+        "Put `o.status = 'paid'` in `HAVING`",
+        "Use `CROSS JOIN`"
+      ],
+      "correct": 0,
+      "explanation": "Conditions in `ON` filter the right table *before* preserving unmatched left rows, so Ravi stays with `NULL` order columns.",
+      "concept": "left join where trap",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-joins-q5",
+      "question": "Which query finds all customers in `users` who have never placed an order in `orders`?",
+      "options": [
+        "SELECT u.id FROM users u INNER JOIN orders o ON u.id = o.user_id WHERE o.id IS NULL;",
+        "SELECT u.id FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE o.id IS NULL;",
+        "SELECT u.id FROM users u RIGHT JOIN orders o ON u.id = o.user_id;",
+        "SELECT u.id FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE u.id IS NULL;"
+      ],
+      "correct": 1,
+      "explanation": "A `LEFT JOIN` keeps every user; checking `WHERE o.id IS NULL` isolates rows that had no match in `orders` (anti-join).",
+      "concept": "anti-join",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-joins-q6",
+      "question": "When is a `SELF JOIN` used?",
+      "options": [
+        "When joining two identical databases across servers",
+        "When rows in the same table relate to each other, such as employees and their managers",
+        "When you want to duplicate every row in a table",
+        "When a table has no primary key"
+      ],
+      "correct": 1,
+      "explanation": "A self-join aliases the same table twice (e.g., `employees e LEFT JOIN employees m ON e.manager_id = m.id`) to traverse hierarchies or compare rows.",
+      "concept": "self join",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-joins-q7",
+      "question": "Table `X` has 4 rows and Table `Y` has 5 rows. How many rows does `SELECT * FROM X CROSS JOIN Y;` return?",
+      "options": ["9", "5", "20", "4"],
+      "correct": 2,
+      "explanation": "`CROSS JOIN` computes the Cartesian product (`4 * 5 = 20` rows), pairing every row of `X` with every row of `Y`.",
+      "concept": "cross join",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-joins-q8",
+      "question": "What does `FULL OUTER JOIN` return?",
+      "options": [
+        "Only rows that match in both tables",
+        "All rows from the left table only",
+        "All rows from both tables, with NULLs where a side has no match",
+        "Only unmatched rows from both tables"
+      ],
+      "correct": 2,
+      "explanation": "`FULL OUTER JOIN` combines `LEFT JOIN` and `RIGHT JOIN`, keeping every row from both tables.",
+      "concept": "inner vs left join",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-joins-q9",
+      "question": "`dept` has `(1, 'Eng', 100000)`. `emp` has `(10, 1, 'A')` and `(11, 1, 'B')`. What does `SUM(d.budget)` return here?\n\n```sql\nSELECT SUM(d.budget) FROM dept d JOIN emp e ON d.id = e.dept_id;\n```",
+      "options": ["100000", "200000", "50000", "NULL"],
+      "correct": 1,
+      "explanation": "Because department `1` has 2 employees, the join produces 2 rows for `'Eng'`, duplicating `d.budget` (`100000 + 100000 = 200000`).",
+      "concept": "join multiplication",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-joins-q10",
+      "question": "In a self-join of `employees(id, name, manager_id)` to list every employee and their manager, why use `LEFT JOIN` instead of `INNER JOIN`?",
+      "options": [
+        "LEFT JOIN runs faster than INNER JOIN",
+        "So top-level executives with manager_id = NULL are not dropped",
+        "INNER JOIN cannot join a table to itself",
+        "LEFT JOIN removes duplicate names"
+      ],
+      "correct": 1,
+      "explanation": "An `INNER JOIN` drops employees whose `manager_id` is `NULL` (like the CEO). `LEFT JOIN` keeps them with `NULL` as manager name.",
+      "concept": "self join",
+      "difficulty": "medium"
+    }
+  ]
+}

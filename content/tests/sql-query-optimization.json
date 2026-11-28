@@ -1,0 +1,146 @@
+{
+  "topic_id": "sql-query-optimization",
+  "title": "Query Optimization Basics (EXPLAIN)",
+  "questions": [
+    {
+      "id": "sql-query-optimization-q1",
+      "question": "What is the key difference between `EXPLAIN` and `EXPLAIN ANALYZE` in PostgreSQL?",
+      "options": [
+        "EXPLAIN runs the query; EXPLAIN ANALYZE does not",
+        "EXPLAIN estimates the plan without executing; EXPLAIN ANALYZE executes the query and reports actual timings and rows",
+        "EXPLAIN ANALYZE only works on SELECT *",
+        "EXPLAIN creates missing indexes automatically"
+      ],
+      "correct": 1,
+      "explanation": "`EXPLAIN` only invokes the planner; `EXPLAIN ANALYZE` actually executes the statement to measure real execution time and row counts.",
+      "concept": "explain vs explain analyze",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-query-optimization-q2",
+      "question": "Why should you wrap `EXPLAIN ANALYZE DELETE FROM orders WHERE ...;` inside `BEGIN; ... ROLLBACK;`?",
+      "options": [
+        "EXPLAIN ANALYZE requires an explicit transaction",
+        "Because EXPLAIN ANALYZE actually executes the DELETE on your data",
+        "ROLLBACK makes the query run faster",
+        "DELETE cannot be explained without ROLLBACK"
+      ],
+      "correct": 1,
+      "explanation": "Since `EXPLAIN ANALYZE` executes the statement, running it on `INSERT`, `UPDATE`, or `DELETE` mutates data unless rolled back.",
+      "concept": "explain vs explain analyze",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-query-optimization-q3",
+      "question": "Which `WHERE` predicate is SARGable (index-friendly) when `created_at` is an indexed `TIMESTAMPTZ`?",
+      "options": [
+        "WHERE DATE(created_at) = '2026-05-10'",
+        "WHERE EXTRACT(YEAR FROM created_at) = 2026",
+        "WHERE created_at >= '2026-05-10 00:00:00' AND created_at < '2026-05-11 00:00:00'",
+        "WHERE CAST(created_at AS TEXT) LIKE '2026-05-10%'"
+      ],
+      "correct": 2,
+      "explanation": "Keeping `created_at` unwrapped on the left side of `>=` and `<` allows the planner to perform an efficient B-Tree range scan.",
+      "concept": "sargable predicates",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-query-optimization-q4",
+      "question": "Why can `WHERE name LIKE '%son'` not use a standard B-Tree index on `name`?",
+      "options": [
+        "LIKE never uses indexes",
+        "A B-Tree is sorted from the start of the string, so a leading `%` prevents narrowing a prefix range",
+        "Strings ending in 'son' are stored as NULL",
+        "B-Trees only work with `=`"
+      ],
+      "correct": 1,
+      "explanation": "Prefix patterns like `'Joh%'` can use a B-Tree range scan, whereas leading wildcards `'%son'` force scanning all entries.",
+      "concept": "sargable predicates",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-query-optimization-q5",
+      "question": "What is the N+1 query problem in backend applications?",
+      "options": [
+        "Writing a query with N+1 columns in SELECT",
+        "Running 1 query to fetch N parent records and then N separate queries in a loop for child records",
+        "Adding 1 extra index beyond N indexes",
+        "Using LIMIT N+1 with OFFSET"
+      ],
+      "correct": 1,
+      "explanation": "N+1 queries add huge round-trip latency; fix it by fetching with a `JOIN` or a single batched `WHERE parent_id IN (...)` query.",
+      "concept": "n+1 queries",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-query-optimization-q6",
+      "question": "In an `EXPLAIN ANALYZE` output on a 10-million-row table, you filter by a unique `email` and see `Seq Scan on users`. What is the most likely cause?",
+      "options": [
+        "The table has too many indexes",
+        "There is no usable index on `email` (or the filter wrapped `email` in a function)",
+        "The query used `SELECT email` instead of `SELECT *`",
+        "PostgreSQL ran out of disk space"
+      ],
+      "correct": 1,
+      "explanation": "Looking up a single unique row via `Seq Scan` on a 10M-row table usually signals a missing or non-SARGable index.",
+      "concept": "scan types",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-query-optimization-q7",
+      "question": "Why is `UNION ALL` often faster than `UNION`?",
+      "options": [
+        "UNION ALL skips checking column types",
+        "UNION ALL simply appends results without a sort/hash step to deduplicate rows",
+        "UNION cannot combine more than 2 SELECTs",
+        "UNION ALL automatically creates a temporary index"
+      ],
+      "correct": 1,
+      "explanation": "`UNION` removes duplicates across both sets (costing extra sort/hash work), while `UNION ALL` skips deduplication when duplicates don't matter or can't occur.",
+      "concept": "union vs union all",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-query-optimization-q8",
+      "question": "When `EXPLAIN ANALYZE` shows `rows=10` estimated by the planner vs `actual rows=500000`, what command refreshes PostgreSQL's table statistics?",
+      "options": [
+        "VACUUM ONLY",
+        "ANALYZE table_name;",
+        "TRUNCATE table_name;",
+        "COMMIT;"
+      ],
+      "correct": 1,
+      "explanation": "`ANALYZE` collects fresh column value distributions so the query planner estimates row counts and chooses better join/scan plans.",
+      "concept": "planner statistics",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sql-query-optimization-q9",
+      "question": "How does keyset pagination (`WHERE id > 500 ORDER BY id LIMIT 20`) improve over `LIMIT 20 OFFSET 500`?",
+      "options": [
+        "It returns 520 rows at once",
+        "An index jumps directly to `id > 500` without scanning and discarding the first 500 rows",
+        "It avoids needing an ORDER BY",
+        "It works without a primary key"
+      ],
+      "correct": 1,
+      "explanation": "Keyset (cursor) pagination stays `O(log N + page_size)` even at page 10,000, whereas `OFFSET` degrades linearly.",
+      "concept": "keyset pagination",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-query-optimization-q10",
+      "question": "Why can `SELECT id, email` outperform `SELECT *` when an index exists on `(email) INCLUDE (id)`?",
+      "options": [
+        "SELECT * cannot use WHERE",
+        "It allows an Index-Only Scan without fetching full row pages from the table heap",
+        "SELECT * disables transactions",
+        "It reduces the number of rows in the table"
+      ],
+      "correct": 1,
+      "explanation": "Requesting only columns present in the covering index lets PostgreSQL answer the query from the index alone.",
+      "concept": "scan types",
+      "difficulty": "medium"
+    }
+  ]
+}

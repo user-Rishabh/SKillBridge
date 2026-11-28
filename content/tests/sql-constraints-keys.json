@@ -1,0 +1,146 @@
+{
+  "topic_id": "sql-constraints-keys",
+  "title": "Primary Keys, Foreign Keys & Constraints",
+  "questions": [
+    {
+      "id": "sql-constraints-keys-q1",
+      "question": "Which statement accurately compares `PRIMARY KEY` and `UNIQUE` constraints?",
+      "options": [
+        "Both allow NULL values",
+        "A table can have one PRIMARY KEY (no NULLs allowed) and multiple UNIQUE constraints (NULLs allowed)",
+        "A table can have multiple PRIMARY KEYs",
+        "UNIQUE does not create an index, whereas PRIMARY KEY does"
+      ],
+      "correct": 1,
+      "explanation": "A table has at most one `PRIMARY KEY` (implicitly `UNIQUE` + `NOT NULL`), while it may have several `UNIQUE` constraints that generally permit `NULL`s.",
+      "concept": "primary vs unique key",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-constraints-keys-q2",
+      "question": "If `orders.user_id` references `users(id) ON DELETE CASCADE`, what happens when a user row is deleted?",
+      "options": [
+        "The delete fails with a foreign key error",
+        "All orders belonging to that user are automatically deleted",
+        "orders.user_id is set to NULL",
+        "Only the user row is deleted; orders stay with an invalid user_id"
+      ],
+      "correct": 1,
+      "explanation": "`ON DELETE CASCADE` propagates the parent deletion to all referencing child rows.",
+      "concept": "referential actions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-constraints-keys-q3",
+      "question": "What does `ON DELETE SET NULL` do when a parent row is deleted?",
+      "options": [
+        "Deletes the child rows too",
+        "Keeps child rows and sets their foreign key column to NULL",
+        "Prevents the parent from being deleted",
+        "Deletes the entire table"
+      ],
+      "correct": 1,
+      "explanation": "`SET NULL` preserves child history (e.g., keeping audit logs if a user account is removed) while clearing the dangling foreign key.",
+      "concept": "referential actions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-constraints-keys-q4",
+      "question": "In PostgreSQL, if `enrollments` has `PRIMARY KEY (student_id, course_id)`, which insert will fail?",
+      "options": [
+        "(student 1, course 10) followed by (student 1, course 20)",
+        "(student 1, course 10) followed by (student 2, course 10)",
+        "(student 1, course 10) followed by (student 1, course 10)",
+        "(student 1, course 10) followed by (student 2, course 20)"
+      ],
+      "correct": 2,
+      "explanation": "A composite primary key enforces uniqueness on the combined `(student_id, course_id)` pair; repeating `(1, 10)` violates the primary key.",
+      "concept": "composite key",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-constraints-keys-q5",
+      "question": "Given `CREATE TABLE items (id INT PRIMARY KEY, qty INT NOT NULL CHECK (qty >= 0));`, what happens on `INSERT INTO items VALUES (1, -5);`?",
+      "options": [
+        "Inserts -5 as 0",
+        "Inserts -5 normally",
+        "Fails with a CHECK constraint violation",
+        "Inserts NULL for qty"
+      ],
+      "correct": 2,
+      "explanation": "`CHECK (qty >= 0)` rejects any insert or update where `qty` is negative.",
+      "concept": "check and not null",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-constraints-keys-q6",
+      "question": "In PostgreSQL, does declaring a `FOREIGN KEY` automatically create an index on the child table's foreign key column?",
+      "options": [
+        "Yes, always",
+        "No; primary keys and UNIQUE constraints create indexes, but foreign keys do not",
+        "Only when ON DELETE CASCADE is set",
+        "Only for integer columns"
+      ],
+      "correct": 1,
+      "explanation": "PostgreSQL creates indexes automatically for `PRIMARY KEY` and `UNIQUE`, not for `FOREIGN KEY` columns on the child table. Adding one manually speeds up joins and parent deletes.",
+      "concept": "foreign key indexing",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sql-constraints-keys-q7",
+      "question": "Why are surrogate keys (like `id SERIAL` or `UUID`) preferred over natural keys (like `email`) as foreign keys across many tables?",
+      "options": [
+        "Natural keys cannot be indexed",
+        "If a user changes their email, you don't have to update foreign keys in 10 child tables",
+        "Surrogate keys use zero bytes",
+        "Natural keys cannot be UNIQUE"
+      ],
+      "correct": 1,
+      "explanation": "Surrogate IDs are immutable, keeping foreign-key references stable even when business attributes like email or phone change.",
+      "concept": "surrogate vs natural key",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-constraints-keys-q8",
+      "question": "In SQL, if `users.phone` has a `UNIQUE` constraint (without `NOT NULL`), can two rows both have `phone = NULL`?",
+      "options": [
+        "No, only one NULL is allowed",
+        "Yes, because NULL represents unknown and two NULLs are not treated as equal",
+        "Only if phone is an integer",
+        "Throws a syntax error"
+      ],
+      "correct": 1,
+      "explanation": "Standard SQL `UNIQUE` permits multiple `NULL` values because `NULL = NULL` is `UNKNOWN` (unless `NULLS NOT DISTINCT` is explicitly added in Postgres 15+).",
+      "concept": "primary vs unique key",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-constraints-keys-q9",
+      "question": "What happens if you try to `DELETE FROM users WHERE id = 1` when `orders.user_id` uses the default `ON DELETE RESTRICT` (or `NO ACTION`) and orders exist for user 1?",
+      "options": [
+        "The delete is blocked with a foreign key constraint error",
+        "The orders are deleted automatically",
+        "The orders' user_id becomes 0",
+        "Only the user's name is cleared"
+      ],
+      "correct": 0,
+      "explanation": "`RESTRICT` / `NO ACTION` prevents deleting a parent row while child rows still reference it, protecting referential integrity.",
+      "concept": "referential actions",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-constraints-keys-q10",
+      "question": "Which constraint ensures a `created_at` column automatically receives `NOW()` when omitted from an `INSERT`?",
+      "options": [
+        "CHECK (created_at = NOW())",
+        "DEFAULT NOW()",
+        "UNIQUE (created_at)",
+        "REFERENCES NOW()"
+      ],
+      "correct": 1,
+      "explanation": "`DEFAULT NOW()` supplies the current timestamp whenever `created_at` is not explicitly provided in an `INSERT`.",
+      "concept": "check and not null",
+      "difficulty": "easy"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "topic_id": "sql-subqueries",
+  "title": "Subqueries & Correlated Subqueries",
+  "questions": [
+    {
+      "id": "sql-subqueries-q1",
+      "question": "What characterizes a correlated subquery?",
+      "options": [
+        "It always uses a CROSS JOIN",
+        "It references a column from the outer query and depends on each outer row",
+        "It can only appear in the SELECT list",
+        "It runs once before the outer query starts"
+      ],
+      "correct": 1,
+      "explanation": "A correlated subquery refers to an alias from the outer query (e.g., `e2.dept = e.dept`), so it logically evaluates per outer row.",
+      "concept": "correlated subquery",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-subqueries-q2",
+      "question": "Table `emp` has: `(1, 'Eng', 100)`, `(2, 'Eng', 60)`, `(3, 'HR', 50)`. What does this query return?\n\n```sql\nSELECT e.id FROM emp e\nWHERE e.salary > (SELECT AVG(e2.salary) FROM emp e2 WHERE e2.dept = e.dept);\n```",
+      "options": ["1 only", "1 and 3", "1 and 2", "0 rows"],
+      "correct": 0,
+      "explanation": "`Eng` average is `80` (row 1 with `100` > `80`). `HR` average is `50` (row 3 with `50` is not strictly `>` `50`). Only row 1 returns.",
+      "concept": "correlated subquery",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-subqueries-q3",
+      "question": "When does `WHERE salary = (SELECT salary FROM employees WHERE dept = 'Eng')` throw a runtime error?",
+      "options": [
+        "When Eng has 0 employees",
+        "When Eng has more than 1 employee with different or multiple rows returned",
+        "When salary is an integer",
+        "Never; SQL picks the first row automatically"
+      ],
+      "correct": 1,
+      "explanation": "A scalar subquery after `=` expects at most 1 row; returning 2 or more rows raises a cardinality error. Use `IN` for multiple rows.",
+      "concept": "scalar subquery",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-subqueries-q4",
+      "question": "Why is `NOT EXISTS` generally safer than `NOT IN` when checking missing records across tables?",
+      "options": [
+        "NOT IN cannot be used with subqueries",
+        "NOT EXISTS handles NULL values safely, while NOT IN returns 0 rows if any NULL appears in the subquery",
+        "NOT EXISTS automatically sorts the output",
+        "NOT IN only works on numbers"
+      ],
+      "correct": 1,
+      "explanation": "A single `NULL` in a `NOT IN` subquery turns every comparison into `UNKNOWN`, emptying the result. `NOT EXISTS` tests row existence directly.",
+      "concept": "exists vs in",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-subqueries-q5",
+      "question": "What is wrong with this query in PostgreSQL?\n\n```sql\nSELECT MAX(avg_sal) FROM (SELECT dept, AVG(salary) AS avg_sal FROM emp GROUP BY dept);\n```",
+      "options": [
+        "AVG cannot be aliased",
+        "Subquery in FROM (derived table) is missing an alias",
+        "MAX cannot wrap avg_sal",
+        "GROUP BY is invalid inside a subquery"
+      ],
+      "correct": 1,
+      "explanation": "PostgreSQL and MySQL require an alias on derived tables in `FROM`, such as `) AS dept_avgs;`.",
+      "concept": "derived tables",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-subqueries-q6",
+      "question": "Inside `WHERE EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id)`, why is `SELECT 1` commonly written?",
+      "options": [
+        "It returns only the first order's amount",
+        "EXISTS only checks whether at least one row is returned, ignoring column values",
+        "SELECT * is forbidden inside EXISTS",
+        "It limits the inner query to 1 total row across the table"
+      ],
+      "correct": 1,
+      "explanation": "`EXISTS` evaluates to `TRUE` as soon as the inner query produces any row, regardless of what is in its `SELECT` list.",
+      "concept": "exists vs in",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-subqueries-q7",
+      "question": "What does `WHERE salary > ALL (SELECT salary FROM emp WHERE dept = 'HR')` mean (assuming no NULLs)?",
+      "options": [
+        "salary is greater than at least one HR salary",
+        "salary is greater than every HR salary (i.e., > MAX(HR salary))",
+        "salary equals the sum of all HR salaries",
+        "salary is greater than the average HR salary"
+      ],
+      "correct": 1,
+      "explanation": "`> ALL (...)` is `TRUE` only when the value exceeds every value returned by the subquery.",
+      "concept": "any and all",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-subqueries-q8",
+      "question": "What does `WHERE salary > ANY (SELECT salary FROM emp WHERE dept = 'HR')` mean?",
+      "options": [
+        "salary is greater than at least one HR salary (i.e., > MIN(HR salary))",
+        "salary is greater than all HR salaries",
+        "salary is NULL",
+        "salary equals every HR salary"
+      ],
+      "correct": 0,
+      "explanation": "`> ANY (...)` succeeds as soon as `salary` is greater than at least one element in the subquery result.",
+      "concept": "any and all",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-subqueries-q9",
+      "question": "Table `emp` has `(1, 100), (2, 200)`. What does `SELECT id, (SELECT MAX(salary) FROM emp) AS top_sal FROM emp;` return?",
+      "options": [
+        "(1, 100), (2, 200)",
+        "(1, 200), (2, 200)",
+        "Error: scalar subquery in SELECT",
+        "(2, 200) only"
+      ],
+      "correct": 1,
+      "explanation": "A non-correlated scalar subquery in `SELECT` returns the single value `200` alongside every row.",
+      "concept": "scalar subquery",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-subqueries-q10",
+      "question": "If a subquery in `WHERE id IN (SELECT user_id FROM orders)` returns `(1, 1, 2, NULL)`, does it match a user with `id = 2`?",
+      "options": [
+        "No, because NULL breaks IN just like NOT IN",
+        "Yes, because `2 = 1 OR 2 = 2 OR 2 = NULL` evaluates to `TRUE`",
+        "Only if DISTINCT is added",
+        "It throws a NULL error"
+      ],
+      "correct": 1,
+      "explanation": "Unlike `NOT IN`, `IN` uses `OR` logic: `TRUE OR UNKNOWN` is still `TRUE`, so `id = 2` matches.",
+      "concept": "exists vs in",
+      "difficulty": "hard"
+    }
+  ]
+}

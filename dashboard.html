@@ -20,6 +20,7 @@
   <script src="/scripts/notes_loader.js"></script>
   <script src="/scripts/notes_chat.js" defer></script>
   <script src="/scripts/notes_tab.js" defer></script>
+  <script src="/scripts/tests_tab.js" defer></script>
   <script src="/scripts/skills_to_master.js" defer></script>
   <script src="/scripts/dashboard.js" defer></script>
 </head>
@@ -253,7 +254,12 @@
           </aside>
         </section>
 
-        <!-- PLACEHOLDER VIEW (Tests, Videos, Placement) -->
+        <!-- TESTS VIEW -->
+        <section id="view-tests" class="sb-view" style="display: none;">
+          <div id="tests-root" class="ts-root"></div>
+        </section>
+
+        <!-- PLACEHOLDER VIEW (Videos, Placement) -->
         <section id="view-placeholder" class="sb-view" style="display: none;">
           <article class="sb-card sb-placeholder-card">
             <span class="sb-pill sb-pill-peach" id="placeholder-badge">Coming soon</span>

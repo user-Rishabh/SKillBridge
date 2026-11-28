@@ -13,6 +13,14 @@
       "destination": "/dashboard.html"
     },
     {
+      "source": "/tests",
+      "destination": "/dashboard.html"
+    },
+    {
+      "source": "/tests/:topicId*",
+      "destination": "/dashboard.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

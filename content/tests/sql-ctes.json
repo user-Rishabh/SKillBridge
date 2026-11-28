@@ -1,0 +1,136 @@
+{
+  "topic_id": "sql-ctes",
+  "title": "Common Table Expressions (CTEs)",
+  "questions": [
+    {
+      "id": "sql-ctes-q1",
+      "question": "How long does a Common Table Expression (`WITH ...`) exist?",
+      "options": [
+        "Until the user drops it with DROP CTE",
+        "Only for the duration of that single SQL statement",
+        "Until the database server restarts",
+        "Across the entire user session like a temp table"
+      ],
+      "correct": 1,
+      "explanation": "A CTE is a temporary named result set scoped strictly to the single query immediately following the `WITH` clause.",
+      "concept": "cte scope",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-ctes-q2",
+      "question": "What is the syntax error in this chained CTE?\n\n```sql\nWITH step1 AS (SELECT id, dept FROM emp),\nWITH step2 AS (SELECT dept, COUNT(*) AS cnt FROM step1 GROUP BY dept)\nSELECT * FROM step2;\n```",
+      "options": [
+        "step2 cannot reference step1",
+        "The second WITH keyword should be omitted; write `WITH step1 AS (...), step2 AS (...)`",
+        "GROUP BY is not allowed inside a CTE",
+        "CTEs must end with a semicolon after step1"
+      ],
+      "correct": 1,
+      "explanation": "You write `WITH` only once at the top and separate multiple CTE definitions with commas.",
+      "concept": "chaining ctes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-ctes-q3",
+      "question": "What does this recursive CTE output?\n\n```sql\nWITH RECURSIVE nums AS (\n  SELECT 1 AS n\n  UNION ALL\n  SELECT n + 1 FROM nums WHERE n < 4\n)\nSELECT n FROM nums;\n```",
+      "options": ["1, 2, 3", "1, 2, 3, 4", "1, 2, 3, 4, 5", "Infinite loop"],
+      "correct": 1,
+      "explanation": "Anchor gives `1`. Recursive step runs for `n=1` (`2`), `n=2` (`3`), `n=3` (`4`), and stops when `n=4` because `4 < 4` is false.",
+      "concept": "recursive cte",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-ctes-q4",
+      "question": "What are the two mandatory parts of a recursive CTE?",
+      "options": [
+        "A PRIMARY KEY and a FOREIGN KEY",
+        "An anchor (base) query and a recursive member referencing the CTE with a stop condition",
+        "A window function and a GROUP BY",
+        "A temporary table and an index"
+      ],
+      "correct": 1,
+      "explanation": "A recursive CTE combines an initial anchor `SELECT` via `UNION`/`UNION ALL` with a recursive `SELECT` referencing itself until the `WHERE` condition terminates.",
+      "concept": "recursive cte",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-ctes-q5",
+      "question": "What is the key difference between a CTE and a SQL `VIEW`?",
+      "options": [
+        "A View cannot contain JOINs",
+        "A View is a saved catalog object reusable across queries, whereas a CTE exists only inside one query",
+        "A CTE stores data permanently on disk",
+        "Views only work in MySQL"
+      ],
+      "correct": 1,
+      "explanation": "A `CREATE VIEW` persists the query definition in the database metadata for future queries; a CTE is inline and ephemeral.",
+      "concept": "cte vs view",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-ctes-q6",
+      "question": "Can a later CTE in a `WITH a AS (...), b AS (...)` chain reference an earlier CTE `a`?",
+      "options": [
+        "Yes, later CTEs can query any earlier CTE in the same WITH block",
+        "No, CTEs can only query base tables",
+        "Only if RECURSIVE is specified",
+        "Only in the SELECT list, not in FROM"
+      ],
+      "correct": 0,
+      "explanation": "Chained CTEs are evaluated in order, so `b` can freely `SELECT ... FROM a`.",
+      "concept": "chaining ctes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-ctes-q7",
+      "question": "When is a temporary table (`CREATE TEMP TABLE`) preferred over a CTE?",
+      "options": [
+        "When you need to reuse and index intermediate results across multiple separate SQL statements",
+        "When writing a simple 1-step filter",
+        "When you want to traverse an org chart recursively",
+        "CTEs are always faster than temp tables"
+      ],
+      "correct": 0,
+      "explanation": "Temp tables persist across statements in a session and can have indexes created on them, unlike single-query CTEs.",
+      "concept": "cte vs temp table",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-ctes-q8",
+      "question": "What does `WITH RECURSIVE` commonly solve in placement interviews?",
+      "options": [
+        "Sorting strings alphabetically",
+        "Traversing hierarchical trees (like employee-manager org charts) of unknown depth",
+        "Creating B-Tree indexes",
+        "Encrypting user passwords"
+      ],
+      "correct": 1,
+      "explanation": "Recursive CTEs walk arbitrary-depth parent-child relationships without knowing the tree depth ahead of time.",
+      "concept": "recursive cte",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-ctes-q9",
+      "question": "What does this query return if `orders` has `(1, 'A', 50)`, `(2, 'A', 50)`, `(3, 'B', 30)`?\n\n```sql\nWITH totals AS (\n  SELECT cust, SUM(amt) AS s FROM orders GROUP BY cust\n)\nSELECT COUNT(*) FROM totals WHERE s >= 50;\n```",
+      "options": ["3", "2", "1", "100"],
+      "correct": 2,
+      "explanation": "`totals` has `('A', 100)` and `('B', 30)`. Only `'A'` satisfies `s >= 50`, so `COUNT(*)` is `1`.",
+      "concept": "chaining ctes",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-ctes-q10",
+      "question": "In PostgreSQL, can you force a CTE to be evaluated once and materialized rather than inlined into the main query?",
+      "options": [
+        "Yes, using `WITH cte_name AS MATERIALIZED (...)`",
+        "No, PostgreSQL always forbids materializing CTEs",
+        "Only by adding `LIMIT 1000`",
+        "Only if you use `RIGHT JOIN`"
+      ],
+      "correct": 0,
+      "explanation": "PostgreSQL 12+ allows `AS MATERIALIZED (...)` or `AS NOT MATERIALIZED (...)` to control whether a non-recursive CTE is computed once or inlined.",
+      "concept": "cte materialization",
+      "difficulty": "hard"
+    }
+  ]
+}

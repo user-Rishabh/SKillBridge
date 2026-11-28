@@ -1,0 +1,146 @@
+{
+  "topic_id": "sql-window-functions",
+  "title": "Window Functions (ROW_NUMBER, RANK, LAG)",
+  "questions": [
+    {
+      "id": "sql-window-functions-q1",
+      "question": "Given scores `[95, 95, 80]` sorted descending, what values do `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()` assign?",
+      "options": [
+        "ROW_NUMBER: 1,2,3 | RANK: 1,1,3 | DENSE_RANK: 1,1,2",
+        "ROW_NUMBER: 1,1,2 | RANK: 1,1,3 | DENSE_RANK: 1,2,3",
+        "ROW_NUMBER: 1,2,3 | RANK: 1,1,2 | DENSE_RANK: 1,1,3",
+        "All three return 1,1,2"
+      ],
+      "correct": 0,
+      "explanation": "`ROW_NUMBER` gives unique numbers `1,2,3`. `RANK` ties at `1` and skips `2` (`1,1,3`). `DENSE_RANK` ties at `1` without gaps (`1,1,2`).",
+      "concept": "ranking functions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-window-functions-q2",
+      "question": "Why does this query fail?\n\n```sql\nSELECT emp_id, salary\nFROM employees\nWHERE ROW_NUMBER() OVER (ORDER BY salary DESC) <= 3;\n```",
+      "options": [
+        "ROW_NUMBER() requires PARTITION BY",
+        "Window functions are not allowed in WHERE because WHERE runs before SELECT",
+        "salary must be grouped first",
+        "<= 3 is invalid with window functions"
+      ],
+      "correct": 1,
+      "explanation": "Window functions execute during `SELECT`, after `WHERE`. Wrap the window function in a CTE or subquery and filter on the alias outside.",
+      "concept": "filtering window functions",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-window-functions-q3",
+      "question": "How is a window function different from `GROUP BY`?",
+      "options": [
+        "Window functions cannot use SUM or AVG",
+        "Window functions keep every input row intact instead of collapsing groups into one row",
+        "GROUP BY does not support partitioning",
+        "Window functions modify the underlying table"
+      ],
+      "correct": 1,
+      "explanation": "`GROUP BY` collapses rows per group, whereas `OVER (PARTITION BY ...)` computes group metrics while preserving every original row.",
+      "concept": "window vs group by",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-window-functions-q4",
+      "question": "Table `sales` has `(day 1, 100)`, `(day 2, 150)`, `(day 3, 120)`. What does `LAG(rev, 1, 0) OVER (ORDER BY day)` return for day 1 and day 2?",
+      "options": [
+        "NULL and 100",
+        "0 and 100",
+        "100 and 150",
+        "0 and 150"
+      ],
+      "correct": 1,
+      "explanation": "The third argument to `LAG(col, offset, default)` sets the fallback when no prior row exists, so day 1 gets `0` and day 2 gets day 1's `100`.",
+      "concept": "lag and lead",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-window-functions-q5",
+      "question": "What does `LEAD(price, 1) OVER (PARTITION BY product_id ORDER BY date)` return on the latest date for each product?",
+      "options": [
+        "0",
+        "The first date's price",
+        "NULL",
+        "Throws an error"
+      ],
+      "correct": 2,
+      "explanation": "Without a 3rd default argument, `LEAD` returns `NULL` when there is no following row in the partition.",
+      "concept": "lag and lead",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-window-functions-q6",
+      "question": "To find the top 2 highest-paid employees *in each department* (including ties), which `OVER` clause is right?",
+      "options": [
+        "DENSE_RANK() OVER (ORDER BY salary DESC)",
+        "DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC)",
+        "ROW_NUMBER() OVER (PARTITION BY salary ORDER BY dept_id DESC)",
+        "RANK() OVER (ORDER BY dept_id, salary DESC)"
+      ],
+      "correct": 1,
+      "explanation": "`PARTITION BY dept_id` restarts the ranking for each department, `ORDER BY salary DESC` ranks highest first, and `DENSE_RANK()` handles ties without skipping ranks.",
+      "concept": "partition by",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-window-functions-q7",
+      "question": "Table `tx` has `(day 1, 10)`, `(day 2, 20)`, `(day 2, 30)`. What does `SUM(amt) OVER (ORDER BY day)` return on the two `day 2` rows by default?",
+      "options": [
+        "30 and 60",
+        "60 and 60",
+        "10 and 30",
+        "20 and 30"
+      ],
+      "correct": 1,
+      "explanation": "With `ORDER BY` and no explicit frame, SQL defaults to `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`, which includes all peer rows with the same `day 2` value (`10+20+30 = 60` for both).",
+      "concept": "window frames",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sql-window-functions-q8",
+      "question": "Which frame clause computes a strict 7-day rolling average (current row plus 6 preceding rows)?",
+      "options": [
+        "ROWS BETWEEN 6 PRECEDING AND CURRENT ROW",
+        "ROWS BETWEEN 7 PRECEDING AND 1 FOLLOWING",
+        "PARTITION BY 7 DAYS",
+        "RANGE BETWEEN CURRENT ROW AND 6 FOLLOWING"
+      ],
+      "correct": 0,
+      "explanation": "`ROWS BETWEEN 6 PRECEDING AND CURRENT ROW` includes 6 rows before plus the current row, totaling a 7-row window.",
+      "concept": "window frames",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-window-functions-q9",
+      "question": "What does `SUM(sales) OVER ()` (with empty parentheses) compute?",
+      "options": [
+        "Syntax error because OVER cannot be empty",
+        "Running total ordered by primary key",
+        "The grand total of sales across the entire result set on every row",
+        "Only the first row's sales"
+      ],
+      "correct": 2,
+      "explanation": "An empty `OVER ()` places all rows into a single partition with no ordering, returning the overall aggregate on every row (handy for percentage-of-total).",
+      "concept": "partition by",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-window-functions-q10",
+      "question": "If you want a strict row-by-row running total even when dates repeat, what should you add to `SUM(amt) OVER (ORDER BY day ...)`?",
+      "options": [
+        "ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
+        "GROUP BY day",
+        "HAVING day IS NOT NULL",
+        "DISTINCT day"
+      ],
+      "correct": 0,
+      "explanation": "Specifying `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` sums strictly by physical row position rather than grouping tied `ORDER BY` values.",
+      "concept": "window frames",
+      "difficulty": "hard"
+    }
+  ]
+}

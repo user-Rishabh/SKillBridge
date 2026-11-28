@@ -1,0 +1,136 @@
+{
+  "topic_id": "sql-sorting-pagination",
+  "title": "ORDER BY, DISTINCT & LIMIT",
+  "questions": [
+    {
+      "id": "sql-sorting-pagination-q1",
+      "question": "In SQL logical execution order, when does `ORDER BY` run relative to `SELECT`?",
+      "options": [
+        "Before FROM",
+        "Before WHERE",
+        "After SELECT",
+        "Before GROUP BY"
+      ],
+      "correct": 2,
+      "explanation": "Logical order is `FROM` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `DISTINCT` -> `ORDER BY` -> `LIMIT`. Because `ORDER BY` runs after `SELECT`, it can use `SELECT` aliases.",
+      "concept": "execution order",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-sorting-pagination-q2",
+      "question": "An `employees` table has salaries: `100, 100, 80, 60`. What does this query return?\n\n```sql\nSELECT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1;\n```",
+      "options": ["80", "100", "60", "NULL"],
+      "correct": 1,
+      "explanation": "Without `DISTINCT`, sorting descending gives `[100, 100, 80, 60]`. `OFFSET 1` skips the first `100` and returns the second `100` instead of `80`.",
+      "concept": "second highest trap",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-sorting-pagination-q3",
+      "question": "A `pairs` table has rows: `(1, 'A')`, `(1, 'B')`, `(1, 'A')`. How many rows does this query return?\n\n```sql\nSELECT DISTINCT x, y FROM pairs;\n```",
+      "options": ["1", "2", "3", "4"],
+      "correct": 1,
+      "explanation": "`DISTINCT` applies to the full `(x, y)` tuple. `(1, 'A')` and `(1, 'B')` are distinct combinations, so 2 rows are returned.",
+      "concept": "distinct scope",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-sorting-pagination-q4",
+      "question": "What does `ORDER BY rating DESC NULLS LAST, name ASC` do?",
+      "options": [
+        "Drops rows where rating is NULL",
+        "Puts highest ratings first, places NULL ratings at the bottom, and breaks ties by name A-Z",
+        "Places NULL ratings at the top",
+        "Sorts name descending then rating ascending"
+      ],
+      "correct": 1,
+      "explanation": "`NULLS LAST` overrides PostgreSQL's default of putting `NULL`s first on `DESC`, and `name ASC` deterministically breaks ties.",
+      "concept": "null ordering & tie-breaking",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-sorting-pagination-q5",
+      "question": "Why does `SELECT DISTINCT city FROM users ORDER BY created_at DESC;` fail in SQL?",
+      "options": [
+        "DISTINCT cannot be combined with ORDER BY",
+        "ORDER BY references a column not in the SELECT DISTINCT output list",
+        "created_at cannot be sorted descending",
+        "city must be an integer"
+      ],
+      "correct": 1,
+      "explanation": "When `DISTINCT` collapses multiple rows with different `created_at` values into one `city` row, sorting by `created_at` is ambiguous unless `created_at` is in `SELECT`.",
+      "concept": "distinct with order by",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sql-sorting-pagination-q6",
+      "question": "Which query reliably returns the 2nd highest distinct salary (or empty if fewer than 2 distinct salaries exist)?",
+      "options": [
+        "SELECT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1;",
+        "SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1;",
+        "SELECT MAX(salary) FROM employees OFFSET 1;",
+        "SELECT DISTINCT salary FROM employees ORDER BY salary ASC LIMIT 1;"
+      ],
+      "correct": 1,
+      "explanation": "`DISTINCT` removes duplicate top salaries before `ORDER BY salary DESC LIMIT 1 OFFSET 1` picks the second unique value.",
+      "concept": "second highest trap",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-sorting-pagination-q7",
+      "question": "Why does `LIMIT 20 OFFSET 100000` get slow on large tables?",
+      "options": [
+        "OFFSET disables WHERE filters",
+        "The database still scans and sorts 100,020 rows before discarding the first 100,000",
+        "LIMIT 20 forces a CROSS JOIN",
+        "OFFSET locks the entire table"
+      ],
+      "correct": 1,
+      "explanation": "The engine must walk past all skipped rows before returning the requested page. Keyset pagination (`WHERE id > last_id ORDER BY id LIMIT 20`) avoids scanning skipped rows.",
+      "concept": "pagination performance",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-sorting-pagination-q8",
+      "question": "What does this query return if `items` has `(1, 'Pen', 10)`, `(2, 'Book', 50)`, `(3, 'Bag', 50)`?\n\n```sql\nSELECT name FROM items ORDER BY price DESC, id ASC LIMIT 2;\n```",
+      "options": [
+        "Pen, Book",
+        "Book, Bag",
+        "Bag, Book",
+        "Book, Pen"
+      ],
+      "correct": 1,
+      "explanation": "Sorting by `price DESC` puts `Book` (50) and `Bag` (50) first; breaking ties by `id ASC` puts `Book` (`id=2`) before `Bag` (`id=3`).",
+      "concept": "null ordering & tie-breaking",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-sorting-pagination-q9",
+      "question": "Is `SELECT name, price * 1.18 AS total FROM items ORDER BY total DESC;` valid SQL?",
+      "options": [
+        "Yes, because ORDER BY runs after SELECT and recognizes aliases",
+        "No, aliases are only allowed in WHERE",
+        "No, expressions cannot be aliased",
+        "Only if GROUP BY is also present"
+      ],
+      "correct": 0,
+      "explanation": "Since `SELECT` executes before `ORDER BY`, column aliases like `total` are in scope for `ORDER BY`.",
+      "concept": "execution order",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-sorting-pagination-q10",
+      "question": "If you omit `ORDER BY` on a query with `LIMIT 5`, what is guaranteed about the 5 returned rows?",
+      "options": [
+        "They are always sorted by primary key ascending",
+        "They are always the 5 most recently inserted rows",
+        "Order is not guaranteed and may change across executions",
+        "It returns a syntax error"
+      ],
+      "correct": 2,
+      "explanation": "Without `ORDER BY`, a relational database may return rows in any physical or parallel-scan order.",
+      "concept": "null ordering & tie-breaking",
+      "difficulty": "easy"
+    }
+  ]
+}

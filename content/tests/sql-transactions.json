@@ -1,0 +1,136 @@
+{
+  "topic_id": "sql-transactions",
+  "title": "Transactions & ACID Properties",
+  "questions": [
+    {
+      "id": "sql-transactions-q1",
+      "question": "Which ACID property guarantees that a two-step bank transfer either completes fully or leaves both balances untouched if a crash happens mid-way?",
+      "options": ["Atomicity", "Consistency", "Isolation", "Durability"],
+      "correct": 0,
+      "explanation": "Atomicity ensures a transaction is all-or-nothing: any failure rolls back prior statements in the transaction.",
+      "concept": "acid properties",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-transactions-q2",
+      "question": "Which ACID property ensures that once `COMMIT` succeeds, the data survives a sudden power failure?",
+      "options": ["Atomicity", "Consistency", "Isolation", "Durability"],
+      "correct": 3,
+      "explanation": "Durability guarantees committed changes are persisted to non-volatile storage (typically via a write-ahead log).",
+      "concept": "acid properties",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-transactions-q3",
+      "question": "What is a **dirty read**?",
+      "options": [
+        "Reading a row that has NULL values",
+        "Reading uncommitted data written by another transaction that might later roll back",
+        "Reading the same row twice and seeing committed updates",
+        "Running SELECT without WHERE"
+      ],
+      "correct": 1,
+      "explanation": "A dirty read exposes intermediate uncommitted changes from another concurrent transaction.",
+      "concept": "concurrency anomalies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-transactions-q4",
+      "question": "Transaction A reads `stock = 1`. Before A updates, Transaction B also reads `stock = 1`. Both subtract 1 and commit, leaving `stock = -1` or `0` for 2 orders. How do you prevent this lost update?",
+      "options": [
+        "Remove the primary key",
+        "Use `SELECT stock FROM products WHERE id = 1 FOR UPDATE` inside a transaction or an atomic `UPDATE ... WHERE stock >= 1`",
+        "Use READ UNCOMMITTED",
+        "Add a LIKE filter"
+      ],
+      "correct": 1,
+      "explanation": "`SELECT ... FOR UPDATE` locks the row until commit, and an atomic `WHERE stock >= 1` check prevents overselling concurrently.",
+      "concept": "locking & lost updates",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-transactions-q5",
+      "question": "What is the default transaction isolation level in PostgreSQL?",
+      "options": [
+        "READ UNCOMMITTED",
+        "READ COMMITTED",
+        "REPEATABLE READ",
+        "SERIALIZABLE"
+      ],
+      "correct": 1,
+      "explanation": "PostgreSQL defaults to `READ COMMITTED` (preventing dirty reads), whereas MySQL InnoDB defaults to `REPEATABLE READ`.",
+      "concept": "isolation levels",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-transactions-q6",
+      "question": "Inside Transaction A, you run `SELECT COUNT(*) FROM orders WHERE status = 'open';` twice, and a newly committed row from Transaction B appears on the second run. Which anomaly is this?",
+      "options": [
+        "Dirty read",
+        "Phantom read",
+        "Deadlock",
+        "Update anomaly"
+      ],
+      "correct": 1,
+      "explanation": "A phantom read occurs when new rows matching a `WHERE` range/predicate are inserted and committed by another transaction between two reads.",
+      "concept": "concurrency anomalies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-transactions-q7",
+      "question": "What happens in PostgreSQL if you run:\n\n```sql\nBEGIN;\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nROLLBACK;\n```",
+      "options": [
+        "The balance stays reduced by 100",
+        "The update is undone and the balance returns to its original value",
+        "The accounts row is deleted",
+        "Throws an error because COMMIT was missing"
+      ],
+      "correct": 1,
+      "explanation": "`ROLLBACK` discards all uncommitted changes made since `BEGIN`.",
+      "concept": "acid properties",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-transactions-q8",
+      "question": "What happens when two transactions deadlock (A waits for B's lock while B waits for A's lock)?",
+      "options": [
+        "Both wait forever until the server is rebooted",
+        "The database detects the cycle and aborts one transaction so the other can proceed",
+        "Both transactions automatically commit",
+        "Locks are silently disabled"
+      ],
+      "correct": 1,
+      "explanation": "Relational databases run deadlock detection and roll back one victim transaction with a deadlock error so the other completes.",
+      "concept": "deadlocks",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-transactions-q9",
+      "question": "Why shouldn't your backend code call an external slow payment API *while* holding a database transaction open with `FOR UPDATE`?",
+      "options": [
+        "HTTP requests cannot run inside async functions",
+        "Row locks stay held during the network call, blocking other users and exhausting DB connections",
+        "PostgreSQL automatically commits after 100ms",
+        "External APIs reset isolation levels"
+      ],
+      "correct": 1,
+      "explanation": "Keep database transactions short—perform slow external I/O outside locks whenever possible.",
+      "concept": "locking & lost updates",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sql-transactions-q10",
+      "question": "Which isolation level guarantees behavior equivalent to running transactions one after another sequentially (preventing all read anomalies)?",
+      "options": [
+        "READ UNCOMMITTED",
+        "READ COMMITTED",
+        "REPEATABLE READ",
+        "SERIALIZABLE"
+      ],
+      "correct": 3,
+      "explanation": "`SERIALIZABLE` is the strictest SQL isolation level, guaranteeing serializable execution equivalence.",
+      "concept": "isolation levels",
+      "difficulty": "easy"
+    }
+  ]
+}

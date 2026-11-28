@@ -325,16 +325,20 @@
               }
             });
 
-            const testBtn = document.createElement('button');
-            testBtn.type = 'button';
-            testBtn.className = 'stm-action-btn';
-            testBtn.disabled = true;
-            testBtn.title = 'Coming soon';
-            testBtn.textContent = 'Test';
+            const testLink = document.createElement('a');
+            testLink.href = `/tests/${encodeURIComponent(topic.id)}`;
+            testLink.className = 'stm-action-btn stm-action-btn-active';
+            testLink.textContent = 'Test';
+            testLink.addEventListener('click', (e) => {
+              if (typeof window.openTestTopic === 'function') {
+                e.preventDefault();
+                window.openTestTopic(topic.id);
+              }
+            });
 
             controls.appendChild(select);
             controls.appendChild(notesLink);
-            controls.appendChild(testBtn);
+            controls.appendChild(testLink);
 
             row.appendChild(info);
             row.appendChild(controls);

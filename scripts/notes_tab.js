@@ -194,6 +194,9 @@
     const prevTopic = idx > 0 ? state.flatTopics[idx - 1] : null;
     const nextTopic = idx >= 0 && idx < state.flatTopics.length - 1 ? state.flatTopics[idx + 1] : null;
     const currentStatus = state.progressMap[topic.id] || 'Not started';
+    const hasTest = window.TestsTab && typeof window.TestsTab.hasTestFile === 'function'
+      ? window.TestsTab.hasTestFile(topic.id)
+      : false;
 
     return `
       <div class="nt-reader-footer">
@@ -207,6 +210,11 @@
         </div>
 
         <div class="nt-footer-nav">
+          ${
+            hasTest
+              ? `<a href="/tests/${encodeURIComponent(topic.id)}" class="sb-btn nt-take-test-link" id="nt-take-test-btn" style="padding: 9px 14px; font-size: 13px;">Take test →</a>`
+              : `<button type="button" class="nt-nav-btn" disabled title="Test coming soon">Test coming soon</button>`
+          }
           <button type="button" class="nt-nav-btn" id="nt-prev-btn" ${prevTopic ? '' : 'disabled'}>
             ← Previous
           </button>
@@ -222,6 +230,13 @@
     const idx = state.flatTopics.findIndex(t => t.id === topic.id);
     const prevTopic = idx > 0 ? state.flatTopics[idx - 1] : null;
     const nextTopic = idx >= 0 && idx < state.flatTopics.length - 1 ? state.flatTopics[idx + 1] : null;
+
+    document.getElementById('nt-take-test-btn')?.addEventListener('click', (e) => {
+      if (typeof window.openTestTopic === 'function') {
+        e.preventDefault();
+        window.openTestTopic(topic.id);
+      }
+    });
 
     document.getElementById('nt-prev-btn')?.addEventListener('click', () => {
       if (prevTopic) selectTopic(prevTopic.id, true);

@@ -65,12 +65,16 @@
       const topicId = path.startsWith('/notes/') ? decodeURIComponent(path.slice('/notes/'.length)) : '';
       return { tab: 'notes', topicId };
     }
+    if (path === '/tests' || path.startsWith('/tests/')) {
+      const topicId = path.startsWith('/tests/') ? decodeURIComponent(path.slice('/tests/'.length)) : '';
+      return { tab: 'tests', topicId };
+    }
     const hashTab = window.location.hash.replace('#', '').trim();
     return { tab: TABS[hashTab] ? hashTab : 'dashboard', topicId: '' };
   }
 
   // ── Tab Routing ─────────────────────────────────────────────
-  function switchTab(tabKey, updateUrl = true, noteTopicId = '') {
+  function switchTab(tabKey, updateUrl = true, subTopicId = '') {
     const key = TABS[tabKey] ? tabKey : 'dashboard';
     activeTab = key;
 
@@ -84,13 +88,15 @@
     const dashView = document.getElementById('view-dashboard');
     const skillsView = document.getElementById('view-skills');
     const notesView = document.getElementById('view-notes');
+    const testsView = document.getElementById('view-tests');
     const placeholderView = document.getElementById('view-placeholder');
 
     if (dashView) dashView.style.display = key === 'dashboard' ? 'block' : 'none';
     if (skillsView) skillsView.style.display = key === 'skills' ? 'block' : 'none';
     if (notesView) notesView.style.display = key === 'notes' ? 'block' : 'none';
+    if (testsView) testsView.style.display = key === 'tests' ? 'block' : 'none';
 
-    if (key !== 'dashboard' && key !== 'skills' && key !== 'notes') {
+    if (key !== 'dashboard' && key !== 'skills' && key !== 'notes' && key !== 'tests') {
       if (placeholderView) placeholderView.style.display = 'block';
       const titleEl = document.getElementById('placeholder-title');
       const textEl = document.getElementById('placeholder-text');
@@ -102,7 +108,12 @@
 
     if (updateUrl) {
       if (key === 'notes') {
-        const targetPath = noteTopicId ? `/notes/${encodeURIComponent(noteTopicId)}` : '/notes';
+        const targetPath = subTopicId ? `/notes/${encodeURIComponent(subTopicId)}` : '/notes';
+        if (window.location.pathname !== targetPath) {
+          history.pushState(null, '', targetPath);
+        }
+      } else if (key === 'tests') {
+        const targetPath = subTopicId ? `/tests/${encodeURIComponent(subTopicId)}` : '/tests';
         if (window.location.pathname !== targetPath) {
           history.pushState(null, '', targetPath);
         }
@@ -124,6 +135,9 @@
         if (tab === 'notes') {
           switchTab('notes', true);
           if (window.NotesTab) window.NotesTab.selectTopic(window.location.pathname.startsWith('/notes/') ? decodeURIComponent(window.location.pathname.slice('/notes/'.length)) : '', false);
+        } else if (tab === 'tests') {
+          switchTab('tests', true);
+          if (window.TestsTab) window.TestsTab.openTopic('', false);
         } else {
           switchTab(tab, true);
         }
@@ -148,6 +162,9 @@
       switchTab(route.tab, false);
       if (route.tab === 'notes' && route.topicId && window.NotesTab) {
         window.NotesTab.selectTopic(route.topicId, false);
+      }
+      if (route.tab === 'tests' && window.TestsTab) {
+        window.TestsTab.openTopic(route.topicId || '', false);
       }
     };
 
@@ -423,6 +440,32 @@
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
+
+    window.openTestTopic = (topicId) => {
+      switchTab('tests', true, topicId);
+      if (window.TestsTab) {
+        window.TestsTab.openTopic(topicId, false);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    if (window.TestsTab && typeof window.TestsTab.init === 'function') {
+      await window.TestsTab.init({
+        sb,
+        user,
+        profile,
+        assessments: assessments || [],
+        initialTopicId: initialRoute.tab === 'tests' ? initialRoute.topicId : '',
+        onNavigateUrl: (topicId) => {
+          if (activeTab === 'tests') {
+            const targetPath = topicId ? `/tests/${encodeURIComponent(topicId)}` : '/tests';
+            if (window.location.pathname !== targetPath) {
+              history.pushState(null, '', targetPath);
+            }
+          }
+        }
+      });
+    }
 
     if (window.NotesChat && typeof window.NotesChat.init === 'function') {
       window.NotesChat.init({ sb });

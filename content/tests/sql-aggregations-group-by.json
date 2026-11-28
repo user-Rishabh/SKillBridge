@@ -1,0 +1,141 @@
+{
+  "topic_id": "sql-aggregations-group-by",
+  "title": "Aggregations, GROUP BY & HAVING",
+  "questions": [
+    {
+      "id": "sql-aggregations-group-by-q1",
+      "question": "A `reviews` table has 4 rows with `rating` values: `4, 5, NULL, NULL`. What does this query return?\n\n```sql\nSELECT COUNT(*), COUNT(rating), AVG(rating) FROM reviews;\n```",
+      "options": [
+        "4, 4, 2.25",
+        "4, 2, 4.5",
+        "2, 2, 4.5",
+        "4, 2, 2.25"
+      ],
+      "correct": 1,
+      "explanation": "`COUNT(*)` counts all 4 rows. `COUNT(rating)` counts only the 2 non-null ratings, and `AVG(rating)` averages `(4 + 5) / 2 = 4.5`, ignoring `NULL`s.",
+      "concept": "null in aggregates",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-aggregations-group-by-q2",
+      "question": "Which clause filters groups *after* `GROUP BY` has aggregated rows?",
+      "options": ["WHERE", "HAVING", "ORDER BY", "DISTINCT"],
+      "correct": 1,
+      "explanation": "`WHERE` filters individual rows before grouping, whereas `HAVING` filters aggregated groups after `GROUP BY`.",
+      "concept": "where vs having",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-aggregations-group-by-q3",
+      "question": "Why does this query fail in standard SQL?\n\n```sql\nSELECT dept, name, COUNT(*) FROM employees GROUP BY dept;\n```",
+      "options": [
+        "COUNT(*) cannot be used with GROUP BY",
+        "name is neither aggregated nor included in GROUP BY",
+        "dept cannot be in both SELECT and GROUP BY",
+        "employees needs an ORDER BY clause"
+      ],
+      "correct": 1,
+      "explanation": "Every non-aggregated column in `SELECT` must appear in `GROUP BY`; otherwise the database cannot determine which employee `name` to pick for each `dept`.",
+      "concept": "group by rule",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-aggregations-group-by-q4",
+      "question": "Which query finds all `email` values that appear more than once in `users`?",
+      "options": [
+        "SELECT email FROM users WHERE COUNT(*) > 1;",
+        "SELECT email FROM users GROUP BY email HAVING COUNT(*) > 1;",
+        "SELECT DISTINCT email FROM users HAVING COUNT(*) > 1;",
+        "SELECT email FROM users GROUP BY email WHERE COUNT(*) > 1;"
+      ],
+      "correct": 1,
+      "explanation": "You group by `email` and filter groups whose row count exceeds 1 using `HAVING COUNT(*) > 1`.",
+      "concept": "where vs having",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-aggregations-group-by-q5",
+      "question": "An `orders` table has rows: `('IN', 'paid', 100)`, `('IN', 'cancelled', 200)`, `('US', 'paid', 300)`. What does this query return?\n\n```sql\nSELECT country, SUM(amount) AS total\nFROM orders\nWHERE status = 'paid'\nGROUP BY country\nHAVING SUM(amount) >= 200;\n```",
+      "options": [
+        "IN: 300, US: 300",
+        "IN: 100, US: 300",
+        "US: 300",
+        "0 rows"
+      ],
+      "correct": 2,
+      "explanation": "`WHERE status = 'paid'` removes the cancelled row first, leaving `IN: 100` and `US: 300`. Then `HAVING SUM(amount) >= 200` keeps only `US: 300`.",
+      "concept": "where vs having",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-aggregations-group-by-q6",
+      "question": "What does `SUM(CASE WHEN active THEN 1 ELSE 0 END)` compute inside a `GROUP BY` query?",
+      "options": [
+        "Total rows in the table",
+        "Count of rows per group where active is true",
+        "Average of active values",
+        "Maximum id of active rows"
+      ],
+      "correct": 1,
+      "explanation": "Conditional aggregation adds `1` for matching rows and `0` otherwise, letting you count filtered subsets in a single table scan.",
+      "concept": "conditional aggregation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-aggregations-group-by-q7",
+      "question": "If you want `NULL` scores in an `exams` table to count as `0` when calculating the average score, what should you write?",
+      "options": [
+        "AVG(score)",
+        "AVG(COALESCE(score, 0))",
+        "SUM(score) / COUNT(score)",
+        "COUNT(COALESCE(score, 0))"
+      ],
+      "correct": 1,
+      "explanation": "`COALESCE(score, 0)` replaces `NULL` with `0` before `AVG` runs, so those rows are included in the denominator.",
+      "concept": "null in aggregates",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-aggregations-group-by-q8",
+      "question": "How many groups does `GROUP BY` create if a `category` column has values `('A', 'A', NULL, NULL)`?",
+      "options": [
+        "1 group ('A' only; NULLs are dropped)",
+        "2 groups ('A' and NULL)",
+        "3 groups ('A', NULL, NULL)",
+        "Raises a NULL grouping error"
+      ],
+      "correct": 1,
+      "explanation": "Unlike `WHERE` comparisons, `GROUP BY` treats all `NULL` values as equal and places them together into one `NULL` group.",
+      "concept": "null in aggregates",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sql-aggregations-group-by-q9",
+      "question": "What does `SELECT COUNT(DISTINCT user_id) FROM orders;` return?",
+      "options": [
+        "Total number of orders",
+        "Number of unique users who placed at least one order",
+        "List of all unique user_id values",
+        "Number of users with more than 1 order"
+      ],
+      "correct": 1,
+      "explanation": "`COUNT(DISTINCT user_id)` counts each non-null `user_id` only once, giving the count of unique ordering customers.",
+      "concept": "distinct aggregates",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-aggregations-group-by-q10",
+      "question": "For performance, why should row-level filters like `country = 'IN'` be placed in `WHERE` instead of `HAVING`?",
+      "options": [
+        "HAVING cannot compare strings",
+        "WHERE drops non-matching rows before sorting/hashing for GROUP BY",
+        "WHERE automatically creates a B-Tree index",
+        "HAVING always returns NULL for strings"
+      ],
+      "correct": 1,
+      "explanation": "Filtering early in `WHERE` reduces the number of rows that need to be grouped and aggregated.",
+      "concept": "where vs having",
+      "difficulty": "medium"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "topic_id": "sql-normalization",
+  "title": "Normalization (1NF, 2NF, 3NF)",
+  "questions": [
+    {
+      "id": "sql-normalization-q1",
+      "question": "A `students` table stores `skills = 'SQL,Python,Git'` in a single text column. Which normal form does this violate first?",
+      "options": ["1NF", "2NF", "3NF", "BCNF"],
+      "correct": 0,
+      "explanation": "First Normal Form (1NF) requires atomic (single) values per cell—no comma-separated lists or repeating groups.",
+      "concept": "1nf",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-normalization-q2",
+      "question": "In `enrollments(student_id, course_id, student_name, grade)` with composite PK `(student_id, course_id)`, `student_name` depends only on `student_id`. Which normal form is violated?",
+      "options": ["1NF", "2NF", "3NF", "None"],
+      "correct": 1,
+      "explanation": "Second Normal Form (2NF) forbids partial dependencies—every non-key column must depend on the *entire* composite primary key, not just `student_id`.",
+      "concept": "2nf",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-normalization-q3",
+      "question": "In `employees(emp_id, dept_id, dept_head)` with PK `emp_id`, `emp_id -> dept_id -> dept_head`. Which normal form is violated?",
+      "options": ["1NF", "2NF", "3NF", "None"],
+      "correct": 2,
+      "explanation": "Third Normal Form (3NF) forbids transitive dependencies where a non-key column (`dept_head`) depends on another non-key column (`dept_id`).",
+      "concept": "3nf",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-normalization-q4",
+      "question": "Can a table with a single-column primary key violate 2NF (assuming it is already in 1NF)?",
+      "options": [
+        "Yes, if it has NULL values",
+        "No, because partial dependency on a 1-column key is impossible",
+        "Yes, if it has foreign keys",
+        "Only when it has more than 5 columns"
+      ],
+      "correct": 1,
+      "explanation": "Partial dependency requires a composite key (2+ columns) where an attribute depends on only a proper subset of the key.",
+      "concept": "2nf",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-normalization-q5",
+      "question": "What is an update anomaly in an unnormalized table?",
+      "options": [
+        "Not being able to insert a record without dummy data",
+        "Having to update the same fact (like a department head's name) in hundreds of rows, risking inconsistency",
+        "Deleting one row deletes unrelated facts",
+        "A syntax error during UPDATE"
+      ],
+      "correct": 1,
+      "explanation": "When data is duplicated across many rows, updating one copy and missing others leaves contradictory data.",
+      "concept": "anomalies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-normalization-q6",
+      "question": "If the only copy of a product's price is stored inside `orders`, and you delete the last order for that product, the price is lost forever. What anomaly is this?",
+      "options": [
+        "Insertion anomaly",
+        "Update anomaly",
+        "Deletion anomaly",
+        "Concurrency anomaly"
+      ],
+      "correct": 2,
+      "explanation": "A deletion anomaly occurs when deleting one entity accidentally destroys unrelated information that should live in its own table (`products`).",
+      "concept": "anomalies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-normalization-q7",
+      "question": "Why do e-commerce `order_items` tables intentionally store `unit_price_at_purchase` even though `products.price` already exists?",
+      "options": [
+        "To violate 1NF",
+        "To preserve a historical snapshot so future product price changes don't rewrite past invoices",
+        "Because foreign keys cannot reference decimals",
+        "To prevent indexes on products"
+      ],
+      "correct": 1,
+      "explanation": "Capturing point-in-time prices on `order_items` is an intentional, practical snapshot rather than an accidental redundancy.",
+      "concept": "denormalization",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-normalization-q8",
+      "question": "When is intentional denormalization commonly used?",
+      "options": [
+        "In read-heavy analytics/BI star schemas to reduce expensive multi-table joins",
+        "Whenever you forget how JOINs work",
+        "To remove primary keys from all tables",
+        "To eliminate all indexes"
+      ],
+      "correct": 0,
+      "explanation": "Analytical warehouses often denormalize dimension attributes into wider tables for fast dashboard scans.",
+      "concept": "denormalization",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-normalization-q9",
+      "question": "How does Boyce-Codd Normal Form (BCNF) tighten 3NF?",
+      "options": [
+        "It bans foreign keys",
+        "For every non-trivial functional dependency X -> Y, X must be a superkey",
+        "It requires every table to have 1 column",
+        "It allows comma-separated values"
+      ],
+      "correct": 1,
+      "explanation": "BCNF closes edge cases where a non-key attribute determines part of a candidate key, requiring every determinant `X` to be a superkey.",
+      "concept": "bcnf",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sql-normalization-q10",
+      "question": "To normalize `orders(order_id, customer_id, customer_email, item1, item2)` into 3NF, which table split is cleanest?",
+      "options": [
+        "Keep one table and allow item3, item4 columns",
+        "Separate `customers(customer_id, email)`, `orders(order_id, customer_id)`, and `order_items(order_id, item_id, qty)`",
+        "Combine everything into a JSON string",
+        "Store items comma-separated in one column"
+      ],
+      "correct": 1,
+      "explanation": "Removing repeating `item1, item2` columns satisfies 1NF, and moving `customer_email` to `customers` removes the transitive dependency for 3NF.",
+      "concept": "3nf",
+      "difficulty": "medium"
+    }
+  ]
+}

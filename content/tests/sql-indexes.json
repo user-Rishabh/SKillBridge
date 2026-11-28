@@ -1,0 +1,146 @@
+{
+  "topic_id": "sql-indexes",
+  "title": "Indexes & B-Tree Tradeoffs",
+  "questions": [
+    {
+      "id": "sql-indexes-q1",
+      "question": "What lookup time complexity does a B-Tree index provide compared to a sequential table scan?",
+      "options": [
+        "O(N) vs O(N^2)",
+        "O(log N) vs O(N)",
+        "O(1) vs O(log N)",
+        "O(N log N) vs O(N)"
+      ],
+      "correct": 1,
+      "explanation": "A balanced B-Tree finds matching keys in `O(log N)` comparisons rather than scanning all `N` rows (`O(N)`).",
+      "concept": "b-tree lookup",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-indexes-q2",
+      "question": "You create `CREATE INDEX idx_u_c ON orders (user_id, created_at);`. Which query can best use this composite index?",
+      "options": [
+        "WHERE created_at >= '2026-01-01'",
+        "WHERE user_id = 42 AND created_at >= '2026-01-01'",
+        "WHERE status = 'paid'",
+        "WHERE MONTH(created_at) = 5"
+      ],
+      "correct": 1,
+      "explanation": "By the leftmost prefix rule, `(user_id, created_at)` accelerates queries filtering on `user_id` or `(user_id, created_at)`, not `created_at` alone.",
+      "concept": "composite index",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-indexes-q3",
+      "question": "What is the main tradeoff of adding many indexes to a write-heavy table?",
+      "options": [
+        "SELECT queries become slower",
+        "INSERT, UPDATE, and DELETE operations slow down because every index must also be updated",
+        "Primary keys stop working",
+        "Transactions lose durability"
+      ],
+      "correct": 1,
+      "explanation": "Each write to an indexed column has to update the corresponding index trees and consumes additional disk/memory.",
+      "concept": "write tradeoff",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-indexes-q4",
+      "question": "Why does `WHERE LOWER(email) = 'a@b.com'` fail to use a plain index `CREATE INDEX idx_email ON users(email);`?",
+      "options": [
+        "LOWER() disables WHERE",
+        "The index stores raw email strings, not LOWER(email) values",
+        "Strings cannot be indexed with B-Trees",
+        "email must be the primary key"
+      ],
+      "correct": 1,
+      "explanation": "Wrapping the indexed column in a function prevents a direct B-Tree lookup unless you create an expression index `ON users (LOWER(email))`.",
+      "concept": "index usability",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-indexes-q5",
+      "question": "What is the difference between a clustered and a non-clustered index?",
+      "options": [
+        "A table can have multiple clustered indexes",
+        "A clustered index orders the physical table rows themselves (at most 1 per table); non-clustered indexes store pointers to rows",
+        "Non-clustered indexes cannot use B-Trees",
+        "Clustered indexes only work on text columns"
+      ],
+      "correct": 1,
+      "explanation": "Data rows can only be physically sorted in one order (1 clustered index), while you can have many secondary non-clustered indexes pointing to them.",
+      "concept": "clustered vs non-clustered",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-indexes-q6",
+      "question": "What is a covering index (enabling an Index-Only Scan)?",
+      "options": [
+        "An index that includes every column in the table",
+        "An index that contains all columns needed by the query so the database avoids reading the table heap",
+        "An index that automatically compresses JSON",
+        "An index placed on a foreign key only"
+      ],
+      "correct": 1,
+      "explanation": "When `SELECT` and `WHERE` columns are all present in the index (or `INCLUDE`), the engine satisfies the query straight from the index.",
+      "concept": "covering index",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sql-indexes-q7",
+      "question": "Why is an index on a boolean column `is_active` (with 50% true, 50% false) usually unhelpful on its own?",
+      "options": [
+        "Booleans cannot be indexed",
+        "Low cardinality/selectivity means half the table matches anyway, so a sequential scan is often cheaper",
+        "B-Trees only index integers",
+        "It causes deadlocks"
+      ],
+      "correct": 1,
+      "explanation": "When a filter matches a huge fraction of rows, jumping back and forth between index and heap pages costs more than a sequential scan.",
+      "concept": "selectivity",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-indexes-q8",
+      "question": "What does a partial index like `CREATE INDEX idx_pending ON jobs(created_at) WHERE status = 'pending';` achieve?",
+      "options": [
+        "Indexes only half of each string",
+        "Keeps the index small and fast by indexing only rows matching the WHERE predicate",
+        "Prevents status from ever being updated",
+        "Deletes completed jobs automatically"
+      ],
+      "correct": 1,
+      "explanation": "If 99% of jobs are `'done'` and you only query `'pending'` jobs, a partial index stays tiny and fast to maintain.",
+      "concept": "partial index",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sql-indexes-q9",
+      "question": "Can an index on `(created_at DESC)` help speed up `ORDER BY created_at DESC LIMIT 10`?",
+      "options": [
+        "No, indexes only help WHERE clauses",
+        "Yes, the database can read the first 10 entries in index order without sorting the whole table",
+        "Only if OFFSET is also > 0",
+        "Only when combined with GROUP BY"
+      ],
+      "correct": 1,
+      "explanation": "Because a B-Tree stores keys in sorted order, the planner can walk the first 10 entries directly and skip an expensive sort.",
+      "concept": "b-tree lookup",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-indexes-q10",
+      "question": "Which column is generally the better candidate for a standalone B-Tree index?",
+      "options": [
+        "gender (3 distinct values across 1M rows)",
+        "email (1M distinct values across 1M rows)",
+        "is_verified (2 distinct values)",
+        "A 10-row countries lookup table"
+      ],
+      "correct": 1,
+      "explanation": "High-cardinality columns like `email` narrow lookups down to 1 row, making a B-Tree index highly effective.",
+      "concept": "selectivity",
+      "difficulty": "easy"
+    }
+  ]
+}

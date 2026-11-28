@@ -1,0 +1,131 @@
+{
+  "topic_id": "sql-select-filtering",
+  "title": "SELECT, WHERE & Filtering",
+  "questions": [
+    {
+      "id": "sql-select-filtering-q1",
+      "question": "A `users` table has 4 rows with `deleted_at` values: `NULL`, `NULL`, `'2026-01-01'`, `'2026-02-01'`. What does this query return?\n\n```sql\nSELECT COUNT(*) FROM users WHERE deleted_at != '2026-01-01';\n```",
+      "options": ["3", "2", "1", "0"],
+      "correct": 2,
+      "explanation": "In SQL three-valued logic, comparing `NULL != '2026-01-01'` evaluates to `UNKNOWN`, not `TRUE`. Only the `'2026-02-01'` row matches `WHERE`, so `COUNT(*)` returns `1`.",
+      "concept": "null comparison",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-select-filtering-q2",
+      "question": "Which `WHERE` condition correctly finds rows where `bonus` is missing?",
+      "options": [
+        "WHERE bonus = NULL",
+        "WHERE bonus IS NULL",
+        "WHERE bonus == NULL",
+        "WHERE NOT bonus"
+      ],
+      "correct": 1,
+      "explanation": "`NULL` represents an unknown value, so `=` and `!=` never match `NULL`. You must use `IS NULL` or `IS NOT NULL`.",
+      "concept": "null comparison",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-select-filtering-q3",
+      "question": "What does this query return if `scores` has rows `(10), (20), (30), (NULL)`?\n\n```sql\nSELECT score FROM scores WHERE score NOT IN (10, NULL);\n```",
+      "options": [
+        "20 and 30",
+        "20, 30, and NULL",
+        "Only 30",
+        "0 rows (empty result)"
+      ],
+      "correct": 3,
+      "explanation": "`score NOT IN (10, NULL)` expands to `score != 10 AND score != NULL`. Because `score != NULL` is always `UNKNOWN`, the `AND` expression never evaluates to `TRUE`, returning 0 rows.",
+      "concept": "not in with null",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sql-select-filtering-q4",
+      "question": "A `students` table has: `(1, 'CSE', 60)`, `(2, 'ECE', 85)`, `(3, 'CSE', 90)`. What does this query return?\n\n```sql\nSELECT id FROM students WHERE dept = 'CSE' OR dept = 'ECE' AND score >= 80;\n```",
+      "options": ["1, 2, 3", "2, 3", "1, 3", "3 only"],
+      "correct": 0,
+      "explanation": "`AND` has higher precedence than `OR`, so SQL evaluates `dept = 'CSE' OR (dept = 'ECE' AND score >= 80)`. Student 1 matches `dept = 'CSE'` even though `score` is 60.",
+      "concept": "operator precedence",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sql-select-filtering-q5",
+      "question": "Which `LIKE` pattern matches any 4-letter word starting with `'A'` (for example `'Anil'` or `'Apex'`)?",
+      "options": [
+        "LIKE 'A%'",
+        "LIKE 'A___'",
+        "LIKE 'A*'",
+        "LIKE 'A____'"
+      ],
+      "correct": 1,
+      "explanation": "In SQL `LIKE`, `_` matches exactly one character and `%` matches zero or more characters. `'A___'` has `'A'` followed by three underscores, matching 4-character strings.",
+      "concept": "pattern matching",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-select-filtering-q6",
+      "question": "Which values are included by `WHERE price BETWEEN 100 AND 500`?",
+      "options": [
+        "Only values strictly between 101 and 499",
+        "100 through 500, inclusive of both endpoints",
+        "100 through 499",
+        "101 through 500"
+      ],
+      "correct": 1,
+      "explanation": "SQL `BETWEEN a AND b` is equivalent to `col >= a AND col <= b`, so both `100` and `500` are included.",
+      "concept": "between inclusivity",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-select-filtering-q7",
+      "question": "An `orders` table has a `TIMESTAMP` column `created_at` with `(1, '2026-03-31 14:30:00')`. Does `WHERE created_at BETWEEN '2026-03-01' AND '2026-03-31'` include order 1?",
+      "options": [
+        "Yes, because it is on March 31",
+        "No, because '2026-03-31' defaults to midnight 00:00:00",
+        "Only in PostgreSQL, not MySQL",
+        "It throws a syntax error"
+      ],
+      "correct": 1,
+      "explanation": "A date-only literal `'2026-03-31'` casts to `'2026-03-31 00:00:00'`, so `'14:30:00'` falls after the upper bound. Use `>= '2026-03-01' AND < '2026-04-01'` instead.",
+      "concept": "timestamp range filtering",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sql-select-filtering-q8",
+      "question": "Why do production style guides discourage `SELECT *` in application queries?",
+      "options": [
+        "SELECT * cannot be used with WHERE",
+        "It transfers unnecessary columns and can break code if table columns change",
+        "SELECT * skips all indexes automatically",
+        "SELECT * only returns the first 100 rows"
+      ],
+      "correct": 1,
+      "explanation": "Fetching all columns increases network and memory overhead and makes positional or schema assumptions fragile when columns are added or reordered.",
+      "concept": "column projection",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-select-filtering-q9",
+      "question": "What does `WHERE LOWER(email) = 'asha@skillbridge.in'` achieve in standard SQL?",
+      "options": [
+        "Converts stored emails permanently to lowercase",
+        "Performs a case-insensitive match against email",
+        "Rejects emails containing uppercase letters with an error",
+        "Sorts results alphabetically by email"
+      ],
+      "correct": 1,
+      "explanation": "`LOWER(email)` transforms the value only during evaluation so `'Asha@SkillBridge.in'` matches `'asha@skillbridge.in'` without modifying the table.",
+      "concept": "case-insensitive filtering",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sql-select-filtering-q10",
+      "question": "A `tasks` table has rows: `(1, 'open', 10)`, `(2, 'done', 20)`, `(3, 'open', NULL)`. What does this query return?\n\n```sql\nSELECT id FROM tasks WHERE status = 'open' AND (points >= 10 OR points IS NULL);\n```",
+      "options": ["1 only", "1 and 3", "1, 2, and 3", "3 only"],
+      "correct": 1,
+      "explanation": "Row 1 has `status = 'open'` and `points = 10`. Row 3 has `status = 'open'` and `points IS NULL`. Row 2 is `'done'`, so it is excluded.",
+      "concept": "operator precedence",
+      "difficulty": "medium"
+    }
+  ]
+}
