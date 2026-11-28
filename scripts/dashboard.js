@@ -134,6 +134,7 @@
         const tab = btn.dataset.tab;
         if (tab === 'notes') {
           switchTab('notes', true);
+          if (window.NotesTab) window.NotesTab.showSkillPicker(false);
         } else if (tab === 'tests') {
           switchTab('tests', true);
           if (window.TestsTab) window.TestsTab.openTopic('', false);
@@ -159,8 +160,9 @@
     const handleRouteSync = () => {
       const route = parseRouteFromLocation();
       switchTab(route.tab, false);
-      if (route.tab === 'notes' && route.topicId && window.NotesTab) {
-        window.NotesTab.selectTopic(route.topicId, false);
+      if (route.tab === 'notes' && window.NotesTab) {
+        if (route.topicId) window.NotesTab.selectTopic(route.topicId, false);
+        else window.NotesTab.showSkillPicker(false);
       }
       if (route.tab === 'tests' && window.TestsTab) {
         window.TestsTab.openTopic(route.topicId || '', false);
@@ -507,7 +509,7 @@
         initialTopicId: initialRoute.tab === 'notes' ? initialRoute.topicId : '',
         onSelectTopicUrl: (topicId) => {
           if (activeTab === 'notes') {
-            const targetPath = `/notes/${encodeURIComponent(topicId)}`;
+            const targetPath = topicId ? `/notes/${encodeURIComponent(topicId)}` : '/notes';
             if (window.location.pathname !== targetPath) {
               history.pushState(null, '', targetPath);
             }

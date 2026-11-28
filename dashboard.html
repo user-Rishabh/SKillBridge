@@ -201,23 +201,31 @@
 
         <!-- NOTES VIEW -->
         <section id="view-notes" class="sb-view" style="display: none;">
-          <div class="nt-mobile-bar">
-            <button type="button" id="notes-open-drawer-btn" class="sb-btn" style="padding: 8px 14px;">
-              ☰ Topics
-            </button>
-            <span class="nt-mobile-hint">Browse skills &amp; notes</span>
-          </div>
+          <div id="notes-skill-picker" class="ts-root"></div>
 
-          <div id="notes-drawer-backdrop" class="nt-drawer-backdrop" aria-hidden="true"></div>
+          <div id="notes-workspace" style="display: none;">
+            <div class="nt-mobile-bar">
+              <button type="button" id="notes-open-drawer-btn" class="sb-btn" style="padding: 8px 14px;">
+                ☰ Topics
+              </button>
+              <button type="button" id="notes-mobile-all-skills-btn" class="nt-nav-btn">
+                ← All skills
+              </button>
+            </div>
 
-          <div class="nt-layout">
-            <!-- Left Panel: Search + Collapsible Skill Groups -->
-            <aside class="sb-card nt-left-panel" id="notes-left-panel" aria-label="Notes topics">
-              <div class="nt-left-header">
-                <span class="nt-left-title">Topics</span>
-                <button type="button" id="notes-close-drawer-btn" class="sb-close-drawer" aria-label="Close topic list">✕</button>
-              </div>
-              <div class="nt-search-wrap">
+            <div id="notes-drawer-backdrop" class="nt-drawer-backdrop" aria-hidden="true"></div>
+
+            <div class="nt-layout">
+              <!-- Left Panel: Search + Collapsible Skill Groups -->
+              <aside class="sb-card nt-left-panel" id="notes-left-panel" aria-label="Notes topics">
+                <div class="nt-left-header">
+                  <span class="nt-left-title">Topics</span>
+                  <button type="button" id="notes-close-drawer-btn" class="sb-close-drawer" aria-label="Close topic list">✕</button>
+                </div>
+                <button type="button" id="notes-all-skills-btn" class="nt-nav-btn" style="width: 100%; text-align: left;">
+                  ← All skills
+                </button>
+                <div class="nt-search-wrap">
                 <input
                   type="search"
                   id="notes-search-input"
@@ -232,12 +240,13 @@
               <div id="notes-topic-groups" class="nt-topic-groups"></div>
             </aside>
 
-            <!-- Right Panel: Notebook Reader -->
-            <article class="sb-card nt-reader-card" id="notes-reader-card">
-              <div class="sb-skeleton sb-skel-title"></div>
-              <div class="sb-skeleton sb-skel-line" style="width: 45%;"></div>
-              <div class="sb-skeleton sb-skel-box" style="height: 220px; margin-top: 16px;"></div>
-            </article>
+              <!-- Right Panel: Notebook Reader -->
+              <article class="sb-card nt-reader-card" id="notes-reader-card">
+                <div class="sb-skeleton sb-skel-title"></div>
+                <div class="sb-skeleton sb-skel-line" style="width: 45%;"></div>
+                <div class="sb-skeleton sb-skel-box" style="height: 220px; margin-top: 16px;"></div>
+              </article>
+            </div>
           </div>
 
           <!-- Notes AI Chat Panel (Desktop side panel / Mobile bottom sheet) -->

@@ -14,6 +14,7 @@
     flatTopics: [],      // ordered flat list of all topics for Prev/Next
     progressMap: {},     // { [topicId]: 'Not started' | 'Learning' | 'Done' }
     expandedGroups: {},  // { [skillName]: boolean }
+    selectedSkillName: '',
     searchQuery: '',
     selectedTopicId: '',
     onProgressChange: null,
@@ -68,6 +69,102 @@
     return 'sb-pill-amber';
   }
 
+  function setWorkspaceVisible(showWorkspace) {
+    const picker = document.getElementById('notes-skill-picker');
+    const workspace = document.getElementById('notes-workspace');
+    if (picker) picker.style.display = showWorkspace ? 'none' : 'flex';
+    if (workspace) workspace.style.display = showWorkspace ? 'block' : 'none';
+  }
+
+  function showSkillPicker(pushUrl = false) {
+    state.selectedSkillName = '';
+    state.selectedTopicId = '';
+    state.searchQuery = '';
+    const searchInput = document.getElementById('notes-search-input');
+    if (searchInput) searchInput.value = '';
+    setWorkspaceVisible(false);
+
+    if (pushUrl && typeof state.onSelectTopicUrl === 'function') {
+      state.onSelectTopicUrl('');
+    }
+
+    const picker = document.getElementById('notes-skill-picker');
+    if (!picker) return;
+
+    if (state.skills.length === 0) {
+      picker.innerHTML = `
+        <article class="sb-card">
+          <div class="sb-empty-state">
+            <div class="sb-empty-icon">📝</div>
+            <h2 class="sb-empty-title">No notes topics available yet</h2>
+            <p class="sb-empty-text">Notes are currently available for Software Developer and Data Analyst.</p>
+          </div>
+        </article>
+      `;
+      return;
+    }
+
+    const skillCardsHtml = state.skills.map(skill => {
+      const totalTopics = skill.topics.length;
+      const readyNotes = skill.topics.filter(t => window.NotesLoader?.hasNoteFile(t.id)).length;
+      const doneCount = skill.topics.filter(t => state.progressMap[t.id] === 'Done').length;
+
+      return `
+        <button type="button" class="sb-card ts-skill-pick-card" data-skill-name="${escapeHtml(skill.name)}">
+          <div class="ts-skill-pick-top">
+            <span class="sb-pill ${readyNotes > 0 ? 'sb-pill-lime' : 'sb-pill-amber'}">
+              ${readyNotes > 0 ? `${readyNotes} ${readyNotes === 1 ? 'note' : 'notes'} ready` : 'Notes coming soon'}
+            </span>
+            <span class="ts-pick-arrow" aria-hidden="true">→</span>
+          </div>
+          <h2 class="ts-skill-pick-title">${escapeHtml(skill.name)}</h2>
+          <div class="ts-topic-meta">
+            <span>${totalTopics} topics</span>
+            <span>·</span>
+            <span>${doneCount} of ${totalTopics} done</span>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    picker.innerHTML = `
+      <article class="sb-card sb-header-card">
+        <div class="ts-list-header">
+          <div>
+            <h1 class="sb-greeting" style="margin-bottom: 4px;">Study Notes</h1>
+            <p class="sb-greeting-sub" style="margin-bottom: 0;">
+              Choose a skill first, then read topic notes or ask SkillBridge AI.
+            </p>
+          </div>
+          <button type="button" class="sb-btn" id="notes-picker-ask-ai-btn">
+            ✨ Ask AI across all notes
+          </button>
+        </div>
+      </article>
+      <div class="ts-skill-grid">${skillCardsHtml}</div>
+    `;
+
+    document.getElementById('notes-picker-ask-ai-btn')?.addEventListener('click', () => {
+      if (window.NotesChat && typeof window.NotesChat.open === 'function') {
+        window.NotesChat.open({ scope: 'all' });
+      }
+    });
+
+    picker.querySelectorAll('.ts-skill-pick-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const skillName = btn.dataset.skillName || '';
+        const skillObj = state.skills.find(s => s.name === skillName);
+        if (!skillObj) return;
+        state.selectedSkillName = skillName;
+        state.expandedGroups[skillName] = true;
+        const firstTopic = skillObj.topics.find(t => window.NotesLoader?.hasNoteFile(t.id)) || skillObj.topics[0];
+        if (firstTopic) {
+          selectTopic(firstTopic.id, true);
+        }
+      });
+    });
+  }
+
   function renderLeftPanel() {
     const container = document.getElementById('notes-topic-groups');
     if (!container) return;
@@ -86,7 +183,11 @@
     let matchCount = 0;
     container.innerHTML = '';
 
-    state.skills.forEach(skill => {
+    const skillsToShow = state.selectedSkillName
+      ? state.skills.filter(s => s.name === state.selectedSkillName)
+      : state.skills;
+
+    skillsToShow.forEach(skill => {
       const filteredTopics = q
         ? skill.topics.filter(t => t.title.toLowerCase().includes(q))
         : skill.topics;
@@ -307,6 +408,7 @@
 
     const topic = findTopicById(topicId);
     if (!topic) {
+      setWorkspaceVisible(true);
       state.selectedTopicId = '';
       renderLeftPanel();
       reader.innerHTML = `
@@ -324,6 +426,8 @@
       return;
     }
 
+    setWorkspaceVisible(true);
+    state.selectedSkillName = topic.skillName;
     state.selectedTopicId = topic.id;
     state.expandedGroups[topic.skillName] = true;
     renderLeftPanel();
@@ -446,6 +550,23 @@
       backdrop.dataset.wired = '1';
       backdrop.addEventListener('click', () => setNotesDrawerOpen(false));
     }
+
+    const backSkillsBtn = document.getElementById('notes-all-skills-btn');
+    if (backSkillsBtn && !backSkillsBtn.dataset.wired) {
+      backSkillsBtn.dataset.wired = '1';
+      backSkillsBtn.addEventListener('click', () => {
+        setNotesDrawerOpen(false);
+        showSkillPicker(true);
+      });
+    }
+
+    const mobileBackSkillsBtn = document.getElementById('notes-mobile-all-skills-btn');
+    if (mobileBackSkillsBtn && !mobileBackSkillsBtn.dataset.wired) {
+      mobileBackSkillsBtn.dataset.wired = '1';
+      mobileBackSkillsBtn.addEventListener('click', () => {
+        showSkillPicker(true);
+      });
+    }
   }
 
   async function init({ sb, user, profile, assessments, initialTopicId, onProgressChange, onSelectTopicUrl }) {
@@ -481,11 +602,11 @@
       console.warn('Could not load topic progress in Notes:', err);
     }
 
-    const defaultTopic = initialTopicId
-      || (flatTopics.find(t => window.NotesLoader?.hasNoteFile(t.id)) || flatTopics[0])?.id
-      || '';
-
-    await selectTopic(defaultTopic, false);
+    if (initialTopicId) {
+      await selectTopic(initialTopicId, false);
+    } else {
+      showSkillPicker(false);
+    }
   }
 
   function setStatusLocally(topicId, status) {
@@ -500,6 +621,7 @@
   window.NotesTab = {
     init,
     selectTopic,
+    showSkillPicker,
     setStatusLocally
   };
 })();
