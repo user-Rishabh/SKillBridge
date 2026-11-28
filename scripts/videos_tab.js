@@ -132,18 +132,17 @@
       const preview = skill.topics.slice(0, 3).map(t => t.title).join(', ') + (total > 3 ? ' and more...' : '');
 
       return `
-        <button type="button" class="np-skill-card" data-skill="${escapeHtml(skill.name)}">
-          <div class="np-skill-icon-box">${getSkillIconSvg(skill.name)}</div>
+        <button type="button" class="sb-card np-skill-card" data-skill="${escapeHtml(skill.name)}">
+          <div class="np-skill-icon">${getSkillIconSvg(skill.name)}</div>
           <div class="np-skill-body">
-            <div class="np-skill-title-row">
-              <span class="np-skill-title">${escapeHtml(skill.name)}</span>
+            <div class="np-skill-top">
+              <h3 class="np-skill-title">${escapeHtml(skill.name)}</h3>
               <span class="np-skill-arrow">→</span>
             </div>
             <p class="np-skill-preview">${escapeHtml(preview)}</p>
             <div class="np-skill-meta">
-              <span>🎬 ${total} ${total === 1 ? 'topic' : 'topics'}</span>
-              <span class="np-meta-sep">|</span>
-              <span>${videoCount} ${videoCount === 1 ? 'video' : 'videos'}</span>
+              <span class="sb-pill sb-pill-peach">🎬 ${total} ${total === 1 ? 'topic' : 'topics'}</span>
+              <span class="sb-pill ${videoCount > 0 ? 'sb-pill-blue' : 'sb-pill-amber'}">${videoCount} ${videoCount === 1 ? 'video' : 'videos'}</span>
             </div>
           </div>
         </button>
@@ -174,32 +173,29 @@
     if (!picker) return;
 
     picker.innerHTML = `
-      <div class="np-hero-banner">
+      <div class="sb-card np-hero-banner">
         <div class="np-hero-left">
-          <div class="np-hero-icon" aria-hidden="true">🎬</div>
+          <div class="np-hero-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          </div>
           <div>
             <h1 class="np-hero-title">Video Library</h1>
             <p class="np-hero-sub">Pick a skill, watch curated lessons, and take timestamped notes.</p>
           </div>
         </div>
         <div class="np-hero-actions">
-          <div class="np-hero-search">
-            <span class="np-search-ico">🔍</span>
-            <input type="search" id="videos-picker-search" placeholder="Search skills or topics..." value="${escapeHtml(state.pickerQuery)}" aria-label="Search video skills">
-          </div>
-          <button type="button" id="videos-picker-mynotes-btn" class="np-ask-ai-hero-btn">
+          <input type="search" id="videos-picker-search" class="np-hero-search" placeholder="Search skills or topics..." value="${escapeHtml(state.pickerQuery)}" aria-label="Search video skills">
+          <button type="button" id="videos-picker-mynotes-btn" class="np-ask-ai-cta">
             📒 My notes (${state.allNotes.length})
           </button>
         </div>
       </div>
 
       <div class="np-filter-bar">
-        <div class="np-filter-pills">
-          <button type="button" class="np-filter-pill ${state.pickerFilter === 'all' ? 'active' : ''}" data-filter="all">All Skills</button>
-          <button type="button" class="np-filter-pill ${state.pickerFilter === 'core' ? 'active' : ''}" data-filter="core">Core Subjects</button>
-          <button type="button" class="np-filter-pill ${state.pickerFilter === 'good' ? 'active' : ''}" data-filter="good">Good to Have</button>
-          <button type="button" class="np-filter-pill ${state.pickerFilter === 'ready' ? 'active' : ''}" data-filter="ready">With Videos</button>
-        </div>
+        <button type="button" class="np-filter-chip ${state.pickerFilter === 'all' ? 'active' : ''}" data-filter="all">All Skills</button>
+        <button type="button" class="np-filter-chip ${state.pickerFilter === 'core' ? 'active' : ''}" data-filter="core">Core Subjects</button>
+        <button type="button" class="np-filter-chip ${state.pickerFilter === 'good' ? 'active' : ''}" data-filter="good">Good to Have</button>
+        <button type="button" class="np-filter-chip ${state.pickerFilter === 'ready' ? 'active' : ''}" data-filter="ready">With Videos</button>
       </div>
 
       <div id="videos-picker-grid" class="ts-skill-grid"></div>
@@ -214,10 +210,10 @@
       openMyNotes(true);
     });
 
-    picker.querySelectorAll('.np-filter-pill').forEach(btn => {
+    picker.querySelectorAll('.np-filter-chip').forEach(btn => {
       btn.addEventListener('click', () => {
         state.pickerFilter = btn.dataset.filter || 'all';
-        picker.querySelectorAll('.np-filter-pill').forEach(p => p.classList.remove('active'));
+        picker.querySelectorAll('.np-filter-chip').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
         renderVideosPickerCards();
       });
