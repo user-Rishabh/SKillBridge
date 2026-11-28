@@ -21,58 +21,9 @@ try {
 var supabase;
 const SUPABASE_URL = ENV_CONFIG.SUPABASE_URL || '';
 const SUPABASE_ANON_KEY = ENV_CONFIG.SUPABASE_ANON_KEY || '';
-const OPENROUTER_KEY = ENV_CONFIG.OPENROUTER_KEY || '';
-const GEMINI_KEY = ENV_CONFIG.GEMINI_KEY || '';
-const YOUTUBE_API_KEY = ENV_CONFIG.YOUTUBE_API_KEY || '';
-const GROQ_API_KEY = ENV_CONFIG.GROQ_API_KEY || '';
 
 let currentUserId;
 let currentUserName;
-
-// Onboarding State
-let currentStep = 0;
-let onboardingData = {
-  name: '',
-  goal: '',
-  currentLevel: '',
-  skills: '',
-  timeline: '',
-  learningStyle: '',
-  educationLevel: ''
-};
-
-const conversation = [
-  {
-    key: 'goal',
-    question: (d) => `Nice to meet you, ${d.name}! What is your target career role? (e.g. Frontend Developer, Data Scientist)`,
-    quickReplies: ['Frontend Developer', 'Backend Developer', 'Data Scientist', 'UI/UX Designer']
-  },
-  {
-    key: 'currentLevel',
-    question: () => `What is your current skill level in this field?`,
-    quickReplies: ['Beginner', 'Intermediate', 'Advanced']
-  },
-  {
-    key: 'skills',
-    question: () => `What existing skills do you already have? (e.g. HTML, Python, None)`,
-    quickReplies: ['HTML/CSS', 'JavaScript', 'Python', 'None']
-  },
-  {
-    key: 'timeline',
-    question: () => `How many hours can you commit to learning every day?`,
-    quickReplies: ['1-2 Hours', '3-4 Hours', '5+ Hours']
-  },
-  {
-    key: 'learningStyle',
-    question: () => `What is your preferred learning style?`,
-    quickReplies: ['Video tutorials', 'Reading docs', 'Hands-on projects', 'Mixed']
-  },
-  {
-    key: 'educationLevel',
-    question: () => `What is your current education level?`,
-    quickReplies: ['School (10th/12th)', 'College 1st/2nd year', 'College 3rd/4th year', 'Graduate']
-  }
-];
 
 console.log('🚀 SkillBridge Dashboard JS Loading...');
 
@@ -119,19 +70,15 @@ async function initializeSkillBridgeApp() {
     initInteractions();
     initTabs();
 
-    if (profile?.onboarding_completed) {
-      // Hide onboarding, show dashboard
-      const overlay = document.getElementById('onboarding-overlay');
-      if (overlay) overlay.style.display = 'none';
-      if (typeof initDashboard === 'function') {
-        await initDashboard(profile);
-      }
-      if (typeof loadDashboardStats === 'function') {
-        await loadDashboardStats();
-      }
-    } else {
-      // Show onboarding
-      showOnboarding(profile);
+    if (!profile || profile.onboarding_completed !== true) {
+      window.location.href = '/onboarding';
+      return;
+    }
+    if (typeof initDashboard === 'function') {
+      await initDashboard(profile);
+    }
+    if (typeof loadDashboardStats === 'function') {
+      await loadDashboardStats();
     }
   } catch (err) {
     console.error('Init error:', err);
@@ -167,299 +114,6 @@ function initSupabase() {
     console.log('✅ Supabase client initialized and bound to window');
   } catch (err) {
     console.error('Supabase init error:', err);
-  }
-}
-
-// ── Onboarding Check ─────────────────────────────────────────
-async function checkOnboarding() {
-  if (!supabase) {
-    console.log('⚠️ supabase not initialized yet, trying to initialize now...');
-    initSupabase();
-    if (!supabase) {
-      console.error('❌ supabase could not be initialized! Delaying checkOnboarding...');
-      setTimeout(checkOnboarding, 500);
-      return;
-    }
-  }
-
-  const { data: { session } } = await supabase.auth.getSession();
-
-  if (!session) {
-    window.location.href = 'auth.html';
-    return;
-  }
-
-  currentUserId = session.user.id;
-
-  const { data: profile, error } = await supabase
-    .from('profiles')
-    .select('onboarding_completed, full_name, goal, roadmap_data, xp, level, notifications, session_history')
-    .eq('id', session.user.id)
-    .single();
-
-  console.log('Profile check result:', { profile, error });
-
-  if (profile && profile.onboarding_completed === true) {
-    console.log('✅ Onboarding already completed');
-    const overlay = document.getElementById('onboarding-overlay');
-    if (overlay) overlay.style.display = 'none';
-    initDashboard(profile);
-  } else {
-    console.log('🚀 Starting onboarding flow...');
-    showOnboarding(profile);
-  }
-}
-
-
-async function showOnboarding(profile) {
-  const { data: { session } } = await supabase.auth.getSession();
-  const meta = session?.user?.user_metadata;
-  onboardingData.name = profile?.full_name?.split(' ')[0] || meta?.full_name?.split(' ')[0] || meta?.name?.split(' ')[0] || 'there';
-  currentUserName = onboardingData.name;
-
-  const overlay = document.getElementById('onboarding-overlay');
-  if (overlay) {
-    overlay.style.display = 'flex';
-    overlay.style.opacity = '0';
-    requestAnimationFrame(() => {
-      overlay.style.transition = 'opacity 400ms ease';
-      overlay.style.opacity = '1';
-    });
-  }
-
-  addMessage('Hey ' + onboardingData.name + '! 👋 Welcome to SkillBridge AI.<br><br>I\'ll build your personalized career roadmap in just 2 minutes.<br><br>Ready? Let\'s go! 🚀');
-
-  setTimeout(() => {
-    addMessage(conversation[0].question(onboardingData));
-    showQuickReplies(conversation[0].quickReplies);
-  }, 800);
-}
-
-function addMessage(text, isUser = false) {
-  const chat = document.getElementById('chat-messages');
-  if (!chat) return;
-  const d = document.createElement('div');
-  d.style.cssText = `padding: 12px 16px; border-radius: 16px; max-width: 85%; font-size: 14px; line-height: 1.5; margin-bottom: 8px; align-self: ${isUser ? 'flex-end' : 'flex-start'}; background: ${isUser ? '#059669' : 'rgba(255,255,255,0.06)'}; color: ${isUser ? 'white' : '#E2E8F0'}; ${isUser ? '' : 'border: 1px solid rgba(255,255,255,0.1);'} animation: fadeUp 300ms ease-out both;`;
-  d.innerHTML = text;
-  chat.appendChild(d);
-  chat.scrollTop = chat.scrollHeight;
-}
-
-function showQuickReplies(replies) {
-  const area = document.getElementById('quick-replies');
-  if (!area) return;
-  area.innerHTML = '';
-  replies.forEach((reply, i) => {
-    const btn = document.createElement('button');
-    btn.textContent = reply;
-    btn.style.cssText = `background: rgba(5,150,105,0.08); border: 1px solid rgba(5,150,105,0.25); color: #34D399; padding: 7px 14px; border-radius: 20px; font-size: 12px; cursor: pointer; transition: all 200ms; animation: fadeUp 300ms ease-out; animation-delay: ${i * 60}ms; animation-fill-mode: both; white-space: nowrap;`;
-    btn.onmouseover = () => { btn.style.background = 'rgba(5,150,105,0.2)'; btn.style.borderColor = 'rgba(5,150,105,0.5)'; btn.style.transform = 'scale(1.03)'; };
-    btn.onmouseout = () => { btn.style.background = 'rgba(5,150,105,0.08)'; btn.style.borderColor = 'rgba(5,150,105,0.25)'; btn.style.transform = 'scale(1)'; };
-    btn.onclick = () => { document.getElementById('chat-input').value = reply; sendChatAnswer(); };
-    area.appendChild(btn);
-  });
-}
-
-function updateOnboardingProgress() {
-  const pct = Math.round((currentStep / conversation.length) * 100);
-  const bar = document.getElementById('onboarding-progress');
-  if (bar) bar.style.width = pct + '%';
-  const indicator = document.getElementById('step-indicator');
-  if (indicator) indicator.textContent = `Step ${Math.min(currentStep + 1, conversation.length)} of ${conversation.length}`;
-}
-
-async function sendChatAnswer() {
-  const input = document.getElementById('chat-input');
-  const val = input.value.trim();
-  if (!val) return;
-  input.value = '';
-  addMessage(val, true);
-  onboardingData[conversation[currentStep].key] = val;
-  currentStep++;
-  updateOnboardingProgress();
-  const area = document.getElementById('quick-replies');
-  if (area) area.innerHTML = '';
-  if (currentStep < conversation.length) {
-    setTimeout(() => {
-      const nextQ = conversation[currentStep];
-      addMessage(nextQ.question(onboardingData));
-      showQuickReplies(nextQ.quickReplies);
-    }, 600);
-  } else {
-    await finishOnboarding();
-  }
-}
-
-async function finishOnboarding() {
-  // Use upsert instead of update to handle new users
-  let { error } = await supabase.from('profiles').upsert({
-    id: currentUserId,
-    goal: onboardingData.goal,
-    current_level: onboardingData.currentLevel,
-    skills: onboardingData.skills,
-    timeline: onboardingData.timeline,
-    learning_style: onboardingData.learningStyle,
-    education_level: onboardingData.educationLevel,
-    onboarding_completed: true
-  });
-
-  if (error) {
-    console.warn('❌ Full profile upsert failed (likely missing columns), trying defensive fallback update...', error);
-
-    // Fallback: only update core columns we are confident exist in any version of profiles
-    const fallbackResult = await supabase.from('profiles').update({
-      goal: onboardingData.goal,
-      current_level: onboardingData.currentLevel,
-      timeline: onboardingData.timeline,
-      onboarding_completed: true
-    }).eq('id', currentUserId);
-
-    if (fallbackResult.error) {
-      console.error('❌ Onboarding fallback update also failed:', fallbackResult.error);
-      showToast('Profile sync failed, but proceeding locally to generate roadmap...', 'warning');
-    }
-  }
-
-  await generateRoadmapWithAI();
-}
-
-// ── FIX 5: ROADMAP GENERATION DEBUG ──────────────────────────
-async function generateRoadmapWithAI() {
-  console.log('Starting roadmap generation...');
-  console.log('Goal:', onboardingData.goal);
-  console.log('Level:', onboardingData.currentLevel);
-
-  hideTyping();
-  addMessage('🧠 Perfect! I have everything I need.<br><br>Building your personalized technical roadmap...<br>⏳ This takes about 15 seconds');
-  showTyping();
-
-  const inputArea = document.getElementById('chat-input-area');
-  if (inputArea) inputArea.style.display = 'none';
-
-  const userGoal = onboardingData.goal || 'Data Scientist';
-  const prompt = `You are a Principal Software Engineer and Data Science Director.
-Create a strictly sequential, technical learning roadmap for a student.
-Goal: ${userGoal}
-Level: ${onboardingData.currentLevel || 'Beginner'}
-Skills: ${onboardingData.skills || 'None'}
-Time: ${onboardingData.timeline || '1-2 Hours'}
-
-CRITICAL RULES:
-1. ONLY technical, domain-specific programming, algorithmic, mathematical, and engineering milestones.
-2. ABSOLUTELY NO generic orientation, soft-skill, SWOT analysis, or generic goal-setting tasks.
-3. If the goal is Data Scientist / AI / ML, tasks MUST focus on Python, Statistics & Probability, NumPy/Pandas, SQL for Analytics, Exploratory Data Analysis, Scikit-Learn Machine Learning, PyTorch Deep Learning, and MLOps deployment.
-4. Each phase must contain exactly 4 technical tasks with real documentation URLs and 1 practical capstone project.
-
-Return ONLY this exact JSON structure:
-{"title":"${userGoal} Roadmap","totalWeeks":16,"jobReadinessTarget":"4 months","phases":[{"phase":"Phase 1 • Topic","name":"Phase 1 • Topic","description":"Phase description","weeks":"Week 1-4","skills":["Skill1","Skill2","Skill3","Skill4"],"project":"Project Name","status":"current","tasks":[{"title":"Task Title","difficulty":"Easy","resource":"https://developer.mozilla.org"}]}]}
-
-Return ONLY the JSON. No explanation.`;
-
-  try {
-    console.log('Calling OpenRouter API...');
-    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${OPENROUTER_KEY}`,
-        'HTTP-Referer': window.location.origin,
-        'X-Title': 'SkillBridge'
-      },
-      body: JSON.stringify({
-        model: 'openrouter/free',
-        messages: [{ role: 'user', content: prompt }],
-        max_tokens: 1500,
-        temperature: 0.3
-      })
-    });
-
-    if (!response.ok) {
-      const errData = await response.json();
-      console.error('API Error:', errData);
-      throw new Error('API failed: ' + response.status);
-    }
-
-    const data = await response.json();
-    const text = data.choices?.[0]?.message?.content;
-    if (!text) throw new Error('Empty response');
-
-    const jsonMatch = text.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) throw new Error('No JSON in response');
-
-    const roadmap = JSON.parse(jsonMatch[0]);
-    hideTyping();
-    await saveAndShowRoadmap(roadmap);
-
-  } catch (error) {
-    console.error('Roadmap error:', error);
-    hideTyping();
-    addMessage('⚠️ I had some trouble with the AI, but I\'ve created a standard technical roadmap for you to get started! You can customize it later.');
-    const fallback = getDomainRoadmapTemplate(userGoal);
-    await saveAndShowRoadmap(fallback);
-  }
-}
-
-function showTyping() {
-  const chat = document.getElementById('chat-messages');
-  if (!chat || document.getElementById('typing-indicator')) return;
-  const d = document.createElement('div');
-  d.id = 'typing-indicator';
-  d.style.cssText = `padding: 12px 16px; border-radius: 16px; max-width: 80px; margin-bottom: 8px; align-self: flex-start; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); display: flex; gap: 4px; align-items: center; justify-content: center; animation: fadeUp 300ms ease-out both;`;
-  d.innerHTML = `<div class="dot"></div><div class="dot"></div><div class="dot"></div>`;
-  chat.appendChild(d);
-  chat.scrollTop = chat.scrollHeight;
-}
-
-function hideTyping() {
-  const el = document.getElementById('typing-indicator');
-  if (el) el.remove();
-}
-
-async function saveAndShowRoadmap(roadmap) {
-  const { data: { session } } = await supabase.auth.getSession();
-  if (!session) return;
-
-  const { error } = await supabase.from('profiles').update({
-    goal: onboardingData.goal,
-    current_level: onboardingData.currentLevel,
-    timeline: onboardingData.timeline,
-    roadmap_data: roadmap,
-    onboarding_completed: true
-  }).eq('id', session.user.id);
-
-  if (error) console.error('Save error:', error);
-
-  // Save tasks from roadmap phases
-  await saveTasksFromRoadmap(roadmap, session.user.id);
-
-  // Save Projects
-  if (roadmap.phases) {
-    const projects = roadmap.phases.map(p => ({
-      user_id: session.user.id,
-      name: p.project || 'Phase Project',
-      description: `Final project for ${p.phase}`,
-      status: 'Upcoming',
-      progress: 0,
-      roadmap_phase: p.phase || p.name,
-      tags: p.skills
-    }));
-    await supabase.from('projects').delete().eq('user_id', session.user.id);
-    await supabase.from('projects').insert(projects);
-  }
-
-  // Final success message
-  addMessage('✅ Your roadmap is ready! Redirecting to your personalized dashboard...');
-
-  const overlay = document.getElementById('onboarding-overlay');
-  if (overlay) {
-    setTimeout(() => {
-      overlay.style.opacity = '0';
-      overlay.style.transition = 'opacity 500ms';
-      setTimeout(() => {
-        overlay.style.display = 'none';
-        window.location.reload();
-      }, 500);
-    }, 1500); // Give user time to see the success message
   }
 }
 
@@ -536,14 +190,28 @@ async function loadQuickTestTab() {
   if (!supabase || !currentUserId) return;
 
   // 1. Fetch user profile data
-  const { data: profile } = await supabase.from('profiles').select('goal, session_history').eq('id', currentUserId).single();
+  const { data: profile } = await supabase.from('profiles').select('goal, session_history, roadmap_data').eq('id', currentUserId).single();
   const goal = profile?.goal || "Frontend Developer";
   const history = profile?.session_history || [];
+  const latestAttemptByTask = new Map();
+  history.filter(attempt => attempt.type === 'assessment').forEach(attempt => {
+    if (attempt.topicId && !latestAttemptByTask.has(attempt.topicId)) latestAttemptByTask.set(attempt.topicId, attempt);
+  });
 
   // 2. Identify career track
   const trackInfo = getCareerTrackFromGoal(goal);
-  document.getElementById('qt-current-path').textContent = trackInfo.spec;
-  document.getElementById('qt-test-path').textContent = trackInfo.spec;
+  document.getElementById('qt-current-path').textContent = getGoalText(goal) || trackInfo.spec;
+  document.getElementById('qt-test-path').textContent = getGoalText(goal) || trackInfo.spec;
+
+  const { data: roadmapTasks } = await supabase.from('tasks').select('id, title, status, roadmap_phase').eq('user_id', currentUserId);
+  const taskByTopic = new Map((roadmapTasks || []).map(task => [`${task.roadmap_phase}::${task.title}`, task]));
+  const topicGroups = (profile?.roadmap_data?.phases || []).map(phase => ({
+    phase,
+    topics: (phase.tasks || []).map(topic => ({ topic, task: taskByTopic.get(`${phase.name || phase.phase}::${topic.title}`) })).filter(item => item.task)
+  })).filter(group => group.topics.length);
+  const topicList = document.getElementById('qt-topic-assessments');
+  if (topicList) topicList.innerHTML = `<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16845b">Assessments by learning stage and topic</div><label style="font-size:12px;color:var(--text-secondary)">Difficulty <select id="qt-assessment-difficulty" style="padding:7px;border:1px solid var(--border);border-radius:8px"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></label></div>${topicGroups.length ? topicGroups.map(group => `<div style="margin-top:14px"><strong style="font-size:14px">${escapeRoadmapText(group.phase.name || group.phase.phase)}</strong><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin-top:8px">${group.topics.map(({ topic, task }) => { const attempt = latestAttemptByTask.get(task.id); return `<button type="button" data-assessment-task="${escapeRoadmapText(task.id)}" data-assessment-title="${escapeRoadmapText(topic.title)}" data-assessment-phase="${escapeRoadmapText(group.phase.name || group.phase.phase)}" style="text-align:left;padding:10px 12px;border:1px solid var(--border);background:var(--bg-primary);border-radius:9px;cursor:pointer;color:var(--text-primary);font-size:12px"><strong>${escapeRoadmapText(topic.title)}</strong><span style="display:block;margin-top:4px;color:var(--text-secondary)">${attempt ? `Attempted · ${attempt.score}%` : 'Not attempted'} · ${escapeRoadmapText(attempt?.difficulty || topic.difficulty || 'Beginner')}</span></button>`; }).join('')}</div></div>`).join('') : '<p style="font-size:13px;color:var(--text-secondary)">Your roadmap topics will appear here when the personalized path is ready.</p>'}`;
+  topicList?.querySelectorAll('[data-assessment-task]').forEach(button => button.addEventListener('click', () => startQuiz(button.dataset.assessmentTask, button.dataset.assessmentTitle, button.dataset.assessmentPhase, document.getElementById('qt-assessment-difficulty')?.value || 'Intermediate')));
 
   // 3. Filter assessment history
   const assessments = history.filter(h => h.type === 'assessment');
@@ -562,10 +230,11 @@ async function loadQuickTestTab() {
       </div>
     `;
 
-    document.getElementById('qt-last-tested').textContent = `Last tested: ${latest.date}`;
+    document.getElementById('qt-last-tested').textContent = `Last tested: ${latest.date || new Date(latest.attemptedAt).toLocaleDateString()}`;
 
     // Render skill breakdowns
-    const breakdownHTML = Object.entries(latest.skills).map(([skillName, score]) => {
+    const breakdown = latest.skills || Object.fromEntries((latest.weakConcepts || []).map(concept => [concept, 0]));
+    const breakdownHTML = Object.entries(breakdown).map(([skillName, score]) => {
       const level = score >= 80 ? 'Strong' : score >= 60 ? 'Good' : score >= 40 ? 'Developing' : 'Needs Improvement';
       const color = score >= 80 ? '#1B6344' : score >= 60 ? '#1B6344' : score >= 40 ? '#8A5E12' : '#992604';
       return `
@@ -583,11 +252,12 @@ async function loadQuickTestTab() {
     document.getElementById('qt-skill-breakdown-list').innerHTML = breakdownHTML;
 
     // AI Insight
-    document.getElementById('qt-ai-insight').textContent = latest.insight;
+    document.getElementById('qt-ai-insight').textContent = latest.insight || `You scored ${latest.score}% on ${latest.topic || latest.trackName}. Review ${latest.weakConcepts?.join(', ') || 'the explanations'} and retry when ready.`;
 
     // Recommendation card
-    document.getElementById('qt-recommendation-title').textContent = latest.weakSkill;
-    const weakScore = latest.skills[latest.weakSkill] || 0;
+    const weakTopic = latest.weakSkill || latest.weakConcepts?.[0] || latest.topic || 'No weak topic recorded';
+    document.getElementById('qt-recommendation-title').textContent = weakTopic;
+    const weakScore = latest.skills?.[latest.weakSkill] || latest.score || 0;
     document.getElementById('qt-recommendation-score').textContent = `${weakScore}%`;
 
     // History list
@@ -602,8 +272,8 @@ async function loadQuickTestTab() {
       return `
         <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:var(--bg-tertiary); border:1px solid var(--border); border-radius:10px; font-size:13px;">
           <div>
-            <strong style="color:var(--text-primary); font-weight:700;">${a.date}</strong>
-            <div style="color:var(--text-secondary); font-size:11px; margin-top:2px; font-weight:500;">${a.trackName}</div>
+            <strong style="color:var(--text-primary); font-weight:700;">${a.date || new Date(a.attemptedAt).toLocaleDateString()}</strong>
+            <div style="color:var(--text-secondary); font-size:11px; margin-top:2px; font-weight:500;">${escapeRoadmapText(a.topic || a.trackName || a.stage || 'Topic assessment')} · ${escapeRoadmapText(a.difficulty || 'Mixed')}</div>
           </div>
           <div style="text-align:right;">
             <div style="font-weight:800; color:var(--text-primary);">${a.score}%</div>
@@ -622,22 +292,10 @@ async function loadQuickTestTab() {
     `;
     document.getElementById('qt-last-tested').textContent = "Last tested: Never";
 
-    // Placeholder skill list based on track
-    const placeholderSkills = trackInfo.track === "UI/UX & Design" ? ["Typography", "Color Theory", "Figma", "Design Principles", "UX Research"] : ["JavaScript", "React", "CSS", "APIs", "Git"];
-    document.getElementById('qt-skill-breakdown-list').innerHTML = placeholderSkills.map(skillName => `
-      <div>
-        <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
-          <span style="color:#ffffff; font-weight:600;">${skillName}</span>
-          <span style="color:var(--text-muted); font-weight:700;">--</span>
-        </div>
-        <div class="cc-progress-container">
-          <div class="cc-progress-bar" style="width: 0%;"></div>
-        </div>
-      </div>
-    `).join('');
+    document.getElementById('qt-skill-breakdown-list').innerHTML = '<div style="font-size:13px;color:var(--text-secondary)">Your topic results will appear here after your first assessment.</div>';
 
     document.getElementById('qt-ai-insight').textContent = "Take your first assessment to unlock personalized recommendations and tailor your study roadmap.";
-    document.getElementById('qt-recommendation-title').textContent = "API Integration";
+    document.getElementById('qt-recommendation-title').textContent = topicGroups[0]?.topics[0]?.topic.title || 'Start a roadmap topic';
     document.getElementById('qt-recommendation-score').textContent = "Pending";
     document.getElementById('qt-history-list').innerHTML = `<div style="font-size:12px; color:var(--text-muted); text-align:center; padding: 12px 0;">No previous assessments found.</div>`;
   }
@@ -649,23 +307,25 @@ function startQuickTest() {
   document.getElementById('qt-success-view').style.display = 'none';
   document.getElementById('qt-analysis-view').style.display = 'none';
 
-  // Get user path and select matching question pool
-  const pathTitle = document.getElementById('qt-current-path').textContent || "Frontend Development";
-  let pool = QUICK_TEST_QUESTIONS.software;
-  const normalized = pathTitle.toLowerCase();
-  if (normalized.includes("design") || normalized.includes("ui") || normalized.includes("ux")) {
-    pool = QUICK_TEST_QUESTIONS.design;
-  } else if (normalized.includes("ml") || normalized.includes("ai") || normalized.includes("data") || normalized.includes("scientist")) {
-    pool = QUICK_TEST_QUESTIONS.data;
-  }
-
-  window.qtQuestions = pool;
-  window.qtAnswers = new Array(pool.length).fill(null);
-  window.qtCurrentIndex = 0;
-
-  // Show test panel
-  document.getElementById('qt-test-view').style.display = 'block';
-  renderQtQuestion();
+  // Start from the next actual roadmap topic rather than a role-level generic question pool.
+  (async () => {
+    const { data: profile } = await supabase.from('profiles').select('roadmap_data').eq('id', currentUserId).single();
+    const phases = profile?.roadmap_data?.phases || [];
+    const next = phases.flatMap(phase => (phase.tasks || []).map(task => ({ phase, task })))
+      .find(item => item.task.status !== 'completed');
+    if (!next) {
+      resetQuickTestView();
+      showToast('Complete onboarding to create your topic assessments.', 'info');
+      return;
+    }
+    const { data: matches, error } = await supabase.from('tasks').select('id').eq('user_id', currentUserId).eq('title', next.task.title).eq('roadmap_phase', next.phase.name || next.phase.phase).limit(1);
+    if (error || !matches?.[0]?.id) {
+      resetQuickTestView();
+      showToast('This topic assessment is not ready yet. Open the roadmap to sync your topics.', 'warning');
+      return;
+    }
+    startQuiz(matches[0].id, next.task.title, next.phase.name || next.phase.phase);
+  })();
 }
 
 function renderQtQuestion() {
@@ -1306,12 +966,12 @@ async function generateCourseNotes(taskId, title) {
       videoArea.innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${videos[0].id.videoId}" frameborder="0" allowfullscreen style="border:none;width:100%;height:100%;"></iframe>`;
     } else {
       const fallbackUrl = getFallbackVideoUrl(title);
-      videoArea.innerHTML = `<iframe width="100%" height="100%" src="${fallbackUrl}" frameborder="0" allowfullscreen style="border:none;width:100%;height:100%;"></iframe>`;
+      videoArea.innerHTML = `<a href="${fallbackUrl}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--text-primary);background:var(--bg-tertiary);font-size:13px">Search YouTube for ${escapeRoadmapText(title)} tutorials ↗</a>`;
     }
   }).catch(() => {
     const fallbackUrl = getFallbackVideoUrl(title);
     if (fallbackUrl) {
-      videoArea.innerHTML = `<iframe width="100%" height="100%" src="${fallbackUrl}" frameborder="0" allowfullscreen style="border:none;width:100%;height:100%;"></iframe>`;
+      videoArea.innerHTML = `<a href="${fallbackUrl}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--text-primary);background:var(--bg-tertiary);font-size:13px">Search YouTube for ${escapeRoadmapText(title)} tutorials ↗</a>`;
     } else {
       videoArea.innerHTML = `
         <div style="text-align:center;padding:20px;background:var(--bg-tertiary, #F5EDE4);width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;">
@@ -1720,91 +1380,15 @@ optimizer = optim.Adam(model.parameters(), lr=0.001)</code></pre>
 }
 
 function getFallbackVideoUrl(title) {
-  const t = title.toLowerCase();
-  if (t.includes('neural') || t.includes('deep learning') || t.includes('perceptron') || t.includes('cnn') || t.includes('rnn')) {
-    return 'https://www.youtube.com/embed/aircAruvnKk'; // 3Blue1Brown Neural Networks
-  }
-  if (t.includes('machine learning') || t.includes('scikit') || t.includes('regression') || t.includes('classification')) {
-    return 'https://www.youtube.com/embed/i_LwzRVP7bg'; // freeCodeCamp Machine Learning
-  }
-  if (t.includes('generative ai') || t.includes('genai') || t.includes('llm') || t.includes('transformer') || t.includes('gpt')) {
-    return 'https://www.youtube.com/embed/zjkBMFhNj_g'; // Intro to Large Language Models - Karpathy
-  }
-  if (t.includes('math') || t.includes('linear algebra') || t.includes('calculus')) {
-    return 'https://www.youtube.com/embed/fNk_zzaMoSs'; // 3Blue1Brown Linear Algebra
-  }
-  if (t.includes('conference') || t.includes('speaking') || t.includes('presentation') || t.includes('communication') || t.includes('speech')) {
-    return 'https://www.youtube.com/embed/i5mYphUo680'; // Julian Treasure TED Talk
-  }
-  if (t.includes('interview') || t.includes('resume') || t.includes('career') || t.includes('soft skill')) {
-    return 'https://www.youtube.com/embed/1mHjMNZZvFo';
-  }
-  if (t.includes('api') || t.includes('rest') || t.includes('endpoint') || t.includes('postman')) {
-    return 'https://www.youtube.com/embed/0sOvCWFmrtA'; // APIs for Beginners
-  }
-  if (t.includes('swot')) {
-    return 'https://www.youtube.com/embed/JXXHqM-m1tU';
-  }
-  if (t.includes('figma')) {
-    return 'https://www.youtube.com/embed/jwCmGoU2xo4';
-  }
-  if (t.includes('typography')) {
-    return 'https://www.youtube.com/embed/sByzHoiYFX0';
-  }
-  if (t.includes('color theory') || t.includes('palette')) {
-    return 'https://www.youtube.com/embed/GyVMoeQRL24';
-  }
-  if (t.includes('wireframe') || t.includes('wireframing')) {
-    return 'https://www.youtube.com/embed/0gU32TszVOM';
-  }
-  if (t.includes('router') || t.includes('routing')) {
-    return 'https://www.youtube.com/embed/c02YoWR9gSY';
-  }
-  if (t.includes('hooks') || t.includes('state') || t.includes('prop') || t.includes('react')) {
-    return 'https://www.youtube.com/embed/Ke90Tje7VS0';
-  }
-  if (t.includes('django')) {
-    return 'https://www.youtube.com/embed/rHux0gMZ3Eg';
-  }
-  if (t.includes('python')) {
-    return 'https://www.youtube.com/embed/_uQrJ0TkZlc';
-  }
-  if (t.includes('flexbox') || t.includes('grid') || t.includes('css')) {
-    return 'https://www.youtube.com/embed/3YWtZ3H1JCY';
-  }
-  if (t.includes('html')) {
-    return 'https://www.youtube.com/embed/pQN-pnXPaVg';
-  }
-  if (t.includes('dsa') || t.includes('data structure') || t.includes('algorithm') || t.includes('tree') || t.includes('sort') || t.includes('search')) {
-    return 'https://www.youtube.com/embed/RBSGKlAvoiM';
-  }
-  if (t.includes('sql') || t.includes('database') || t.includes('mongodb') || t.includes('postgres')) {
-    return 'https://www.youtube.com/embed/HXV3zeQKqGY';
-  }
-  if (t.includes('git') || t.includes('github') || t.includes('version control')) {
-    return 'https://www.youtube.com/embed/RGOj5yH7evk';
-  }
-  if (t.includes('system design') || t.includes('architecture')) {
-    return 'https://www.youtube.com/embed/SxgOkLpbV00';
-  }
-  if (t.includes('node') || t.includes('express') || t.includes('backend')) {
-    return 'https://www.youtube.com/embed/Oe421EPjeBE';
-  }
-  if (t.includes('docker') || t.includes('kubernetes') || t.includes('devops')) {
-    return 'https://www.youtube.com/embed/fqMOX6JJhGo';
-  }
-  if (t.includes('next') || t.includes('ssr')) {
-    return 'https://www.youtube.com/embed/843nec-IvW0';
-  }
-  if (t.includes('typescript') || t.includes('ts')) {
-    return 'https://www.youtube.com/embed/d56mG7DezGs';
-  }
-  return 'https://www.youtube.com/embed/W6NZfCO5SIk';
+  return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(String(title || '') + ' tutorial');
 }
 
 async function searchYouTube(query) {
   try {
-    const res = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(query)} tutorial&type=video&maxResults=1&key=${YOUTUBE_API_KEY}`);
+    const token = (await supabase.auth.getSession()).data?.session?.access_token;
+    const res = await fetch(`/api/resources/search?q=${encodeURIComponent(query + ' tutorial')}&maxResults=1`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
     if (!res.ok) throw new Error('YouTube API error status: ' + res.status);
     const data = await res.json();
     return data.items || null;
@@ -1814,14 +1398,24 @@ async function searchYouTube(query) {
   }
 }
 
-async function startQuiz(taskId, taskTitle, phase) {
+async function startQuiz(taskId, taskTitle, phase, difficulty = 'Intermediate') {
   showQuizLoading();
-  const prompt = `Create a quiz for a student learning: Topic: "${taskTitle}" Phase: "${phase}" Generate exactly 5 multiple choice questions. Return ONLY valid JSON: { "questions": [ { "q": "question text", "options": ["A","B","C","D"], "answer": 0, "explanation": "why this is correct" } ] } answer is 0-indexed. Make questions practical and relevant to Indian job interviews.`;
-  const result = await callAI(prompt, 600);
+  const prompt = `Create exactly 5 multiple choice questions testing this roadmap topic: "${taskTitle}" in stage "${phase}". Difficulty: ${difficulty}. Questions must test the topic itself, with a mix of conceptual, code/output prediction, and realistic scenario questions as appropriate. Return ONLY valid JSON: { "questions": [ { "q": "question text", "options": ["A","B","C","D"], "answer": 0, "explanation": "why this is correct", "concept": "specific concept tested" } ] }. answer is 0-indexed.`;
   let quiz;
-  try { const match = result?.match(/\{[\s\S]*\}/); quiz = JSON.parse(match?.[0] || '{}'); } catch (e) { quiz = getFallbackQuiz(taskTitle); }
-  if (!quiz.questions?.length) quiz = getFallbackQuiz(taskTitle);
-  showQuizModal(taskId, taskTitle, quiz, phase);
+  try {
+    const result = await callAI(prompt, 900);
+    const match = result?.match(/\{[\s\S]*\}/);
+    quiz = JSON.parse(match?.[0] || '{}');
+  } catch (error) {
+    console.warn('Topic assessment generation failed:', error);
+  }
+  if (!Array.isArray(quiz?.questions) || quiz.questions.length !== 5 || quiz.questions.some(q => typeof q.q !== 'string' || !Array.isArray(q.options) || q.options.length < 2 || !Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length)) {
+    document.getElementById('quiz-modal')?.remove();
+    resetQuickTestView();
+    showToast(`Could not generate a valid assessment for ${taskTitle}. Please try again.`, 'warning');
+    return;
+  }
+  showQuizModal(taskId, taskTitle, quiz, phase, difficulty);
 }
 
 function getFallbackQuiz(topic) {
@@ -1844,7 +1438,7 @@ function showQuizLoading() {
   document.body.appendChild(modal);
 }
 
-function showQuizModal(taskId, title, quiz, phase) {
+function showQuizModal(taskId, title, quiz, phase, difficulty = 'Intermediate') {
   document.getElementById('quiz-modal')?.remove();
   let currentQ = 0; let score = 0; let answers = [];
   const modal = document.createElement('div');
@@ -1865,10 +1459,10 @@ function showQuizModal(taskId, title, quiz, phase) {
             <div style="height:100%;width:${progress}%;background:var(--primary);border-radius:3px;transition:width 300ms;"></div>
           </div>
         </div>
-        <div style="font-size:16px;font-weight:600;line-height:1.6;margin-bottom:24px;color:var(--navy);">${q.q}</div>
+        <div style="font-size:16px;font-weight:600;line-height:1.6;margin-bottom:24px;color:var(--navy);">${escapeRoadmapText(q.q)}</div>
         <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;">
           ${q.options.map((opt, i) => `
-            <button onclick="selectAnswer(${i}, ${q.answer}, '${q.explanation.replace(/'/g, "\\'")}', this)" 
+            <button data-explanation="${escapeRoadmapText(q.explanation || '')}" onclick="selectAnswer(${i}, ${q.answer}, this)"
               style="text-align:left;padding:14px 18px;border-radius:12px;border:1.5px solid var(--border);background:#FFFFFF;color:var(--navy);cursor:pointer;font-size:14px;transition:all 150ms;display:flex;align-items:center;gap:12px;" 
               onmouseover="if(!this.disabled){this.style.borderColor='var(--primary)';this.style.background='var(--surface-blue)';}" 
               onmouseout="if(!this.disabled){this.style.borderColor='var(--border)';this.style.background='#FFFFFF';}"
@@ -1876,7 +1470,7 @@ function showQuizModal(taskId, title, quiz, phase) {
               <span style="width:28px;height:28px;border-radius:50%;background:var(--surface-blue);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;color:var(--primary-dark);">
                 ${['A', 'B', 'C', 'D'][i]}
               </span>
-              ${opt}
+              ${escapeRoadmapText(opt)}
             </button>
           `).join('')}
         </div>
@@ -1885,15 +1479,16 @@ function showQuizModal(taskId, title, quiz, phase) {
     `;
   }
 
-  window.selectAnswer = function (selected, correct, explanation, btn) {
+  window.selectAnswer = function (selected, correct, btn) {
+    const explanation = btn.dataset.explanation || '';
     modal.querySelectorAll('button[onclick*="selectAnswer"]').forEach(b => b.disabled = true);
     const isCorrect = selected === correct; if (isCorrect) score++;
     answers.push({ selected, correct });
     modal.querySelectorAll('button[onclick*="selectAnswer"]').forEach((b, i) => { if (i === correct) { b.style.background = '#EDF6F1'; b.style.borderColor = 'var(--success)'; b.style.color = '#4F8068'; } else if (i === selected && !isCorrect) { b.style.background = '#FAEEEE'; b.style.borderColor = 'var(--danger)'; b.style.color = '#9B5959'; } });
     const exp = document.getElementById('explanation-area');
-    if (exp) { exp.innerHTML = `<div style="padding:14px 18px;border-radius:12px;background:${isCorrect ? '#EDF6F1' : '#FAEEEE'};border:1px solid ${isCorrect ? 'var(--success)' : 'var(--danger)'};font-size:13px;color:${isCorrect ? '#4F8068' : '#9B5959'};margin-bottom:20px;line-height:1.5;">${isCorrect ? '✓ Correct! ' : '✗ Incorrect. '}${explanation}</div><button onclick="nextQuestion()" style="width:100%;background:var(--primary);color:#FFFFFF;border:none;padding:14px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(79,120,150,0.25);transition:all 200ms;" onmouseover="this.style.background='var(--primary-dark)';" onmouseout="this.style.background='var(--primary)';">${currentQ + 1 < quiz.questions.length ? 'Next Question →' : 'See Results 🏆'}</button>`; }
+    if (exp) { exp.innerHTML = `<div style="padding:14px 18px;border-radius:12px;background:${isCorrect ? '#EDF6F1' : '#FAEEEE'};border:1px solid ${isCorrect ? 'var(--success)' : 'var(--danger)'};font-size:13px;color:${isCorrect ? '#4F8068' : '#9B5959'};margin-bottom:20px;line-height:1.5;">${isCorrect ? '✓ Correct! ' : '✗ Incorrect. '}${escapeRoadmapText(explanation)}</div><button onclick="nextQuestion()" style="width:100%;background:var(--primary);color:#FFFFFF;border:none;padding:14px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(79,120,150,0.25);transition:all 200ms;" onmouseover="this.style.background='var(--primary-dark)';" onmouseout="this.style.background='var(--primary)';">${currentQ + 1 < quiz.questions.length ? 'Next Question →' : 'See Results 🏆'}</button>`; }
   };
-  window.nextQuestion = function () { currentQ++; if (currentQ < quiz.questions.length) { renderQuestion(); } else { showQuizResults(taskId, score, quiz.questions.length, title, phase); } };
+  window.nextQuestion = function () { currentQ++; if (currentQ < quiz.questions.length) { renderQuestion(); } else { showQuizResults(taskId, score, quiz.questions.length, title, phase, difficulty, quiz.questions, answers); } };
   renderQuestion();
   document.body.appendChild(modal);
 }
@@ -1924,7 +1519,7 @@ window.retryQuizNotes = async function (taskTitle) {
   }
 };
 
-async function showQuizResults(taskId, score, total, taskTitle, phase) {
+async function showQuizResults(taskId, score, total, taskTitle, phase, difficulty = 'Intermediate', questions = [], answers = []) {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) return;
   const pct = Math.round((score / total) * 100);
@@ -1932,6 +1527,22 @@ async function showQuizResults(taskId, score, total, taskTitle, phase) {
   let xpEarned = baseXP;
   if (pct === 100) xpEarned = baseXP * 3; else if (pct >= 80) xpEarned = baseXP * 2; else if (pct >= 60) xpEarned = Math.round(baseXP * 1.5);
   await supabase.from('quiz_attempts').insert({ user_id: session.user.id, task_id: taskId, score, total, xp_earned: xpEarned });
+  const weakConcepts = questions.filter((question, index) => answers[index]?.selected !== answers[index]?.correct).map(question => question.concept || taskTitle).filter((concept, index, list) => list.indexOf(concept) === index);
+  const { data: attemptProfile } = await supabase.from('profiles').select('session_history').eq('id', session.user.id).single();
+  const attempts = Array.isArray(attemptProfile?.session_history) ? attemptProfile.session_history : [];
+  attempts.unshift({
+    type: 'assessment', topicId: taskId, topic: taskTitle, stage: phase,
+    score: pct, correct: score, total, difficulty, attemptedAt: new Date().toISOString(),
+    weakConcepts, questionsAttempted: total,
+    responses: questions.map((question, index) => ({
+      question: question.q, options: question.options,
+      selectedAnswer: answers[index]?.selected ?? null,
+      correctAnswer: question.answer,
+      concept: question.concept || taskTitle,
+      explanation: question.explanation || ''
+    }))
+  });
+  await supabase.from('profiles').update({ session_history: attempts }).eq('id', session.user.id);
   const { data: profile } = await supabase.from('profiles').select('xp, level').eq('id', session.user.id).single();
   const newXP = (profile?.xp || 0) + xpEarned; const newLevel = Math.floor(newXP / 100) + 1;
   await supabase.from('profiles').update({ xp: newXP, level: newLevel }).eq('id', session.user.id);
@@ -1947,7 +1558,7 @@ async function showQuizResults(taskId, score, total, taskTitle, phase) {
     await addNotification('🎊 Level Up!', `Congratulations! You leveled up to Level ${newLevel}!`);
   }
 
-  if (pct >= 80) await completeTask(taskId, false);
+  // Assessment results are saved independently. Students explicitly complete learning topics.
   const modal = document.getElementById('quiz-modal'); if (!modal) return;
 
   modal.style.cssText = `position:fixed;inset:0;background:rgba(5,1,13,0.95);backdrop-filter:blur(25px);z-index:10000;display:flex;flex-direction:column;overflow-y:auto;font-family:'Inter',sans-serif;color:#FFFFFF;animation:viewerFadeIn 0.4s ease-out both;`;
@@ -2069,14 +1680,14 @@ async function showQuizResults(taskId, score, total, taskTitle, phase) {
         videoArea.innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${videos[0].id.videoId}" frameborder="0" allowfullscreen style="border:none;"></iframe>`;
       } else {
         const fallbackUrl = getFallbackVideoUrl(taskTitle);
-        videoArea.innerHTML = `<iframe width="100%" height="100%" src="${fallbackUrl}" frameborder="0" allowfullscreen style="border:none;"></iframe>`;
+        videoArea.innerHTML = `<a href="${fallbackUrl}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--text-primary);background:var(--bg-tertiary);font-size:13px">Search YouTube for ${escapeRoadmapText(taskTitle)} tutorials ↗</a>`;
       }
     }
   }).catch(() => {
     const videoArea = document.getElementById('quiz-results-video');
     if (videoArea) {
       const fallbackUrl = getFallbackVideoUrl(taskTitle);
-      videoArea.innerHTML = `<iframe width="100%" height="100%" src="${fallbackUrl}" frameborder="0" allowfullscreen style="border:none;"></iframe>`;
+      videoArea.innerHTML = `<a href="${fallbackUrl}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--text-primary);background:var(--bg-tertiary);font-size:13px">Search YouTube for ${escapeRoadmapText(taskTitle)} tutorials ↗</a>`;
     }
   });
 
@@ -2163,129 +1774,30 @@ function parseAIJson(rawStr) {
   }
 }
 
+async function callAIConversation(messages, maxTokens = 800) {
+  try {
+    if (!supabase) return null;
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.access_token) return null;
+    const response = await fetch('/api/ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + session.access_token },
+      body: JSON.stringify({ messages, maxTokens: Math.min(Math.max(Number(maxTokens) || 800, 64), 3000) })
+    });
+    if (!response.ok) {
+      console.warn('AI service returned status:', response.status);
+      return null;
+    }
+    const result = await response.json();
+    return typeof result.content === 'string' ? result.content : null;
+  } catch (error) {
+    console.warn('AI service is unavailable:', error);
+    return null;
+  }
+}
+
 async function callAI(prompt, maxTokens = 800) {
-  // 1. Try Groq (Ultra-fast)
-  if (GROQ_API_KEY) {
-    const groqModels = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'mixtral-8x7b-32768', 'gemma2-9b-it'];
-    for (const model of groqModels) {
-      try {
-        console.log(`[callAI] Attempting prompt with Groq model: ${model}...`);
-        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${GROQ_API_KEY}`
-          },
-          body: JSON.stringify({
-            model: model,
-            messages: [{ role: 'user', content: prompt }],
-            max_tokens: maxTokens,
-            temperature: 0.2
-          })
-        });
-
-        if (res.ok) {
-          const data = await res.json();
-          const content = data.choices?.[0]?.message?.content;
-          if (content) {
-            console.log(`[callAI] Success with Groq model: ${model}`);
-            return content;
-          }
-        } else {
-          const errBody = await res.json().catch(() => ({}));
-          console.warn(`[callAI] Groq (${model}) returned status:`, res.status, errBody);
-          if (res.status === 401 || res.status === 403) break;
-          continue;
-        }
-      } catch (e) {
-        console.error(`[callAI] Groq (${model}) call failed:`, e);
-      }
-    }
-  }
-
-  // 2. Try Gemini API
-  if (GEMINI_KEY) {
-    const geminiModels = ['gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-pro'];
-    for (const model of geminiModels) {
-      try {
-        console.log(`[callAI] Attempting prompt with Gemini model: ${model}...`);
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_KEY}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: {
-              maxOutputTokens: maxTokens,
-              temperature: 0.2
-            }
-          })
-        });
-
-        if (res.ok) {
-          const data = await res.json();
-          const content = data.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (content) {
-            console.log(`[callAI] Success with Gemini model: ${model}`);
-            return content;
-          }
-        } else {
-          const errBody = await res.json().catch(() => ({}));
-          console.warn(`[callAI] Gemini (${model}) returned status:`, res.status, errBody);
-          if (res.status === 401 || res.status === 403) break;
-          continue;
-        }
-      } catch (e) {
-        console.error(`[callAI] Gemini (${model}) call failed:`, e);
-      }
-    }
-  }
-
-  // 3. Try OpenRouter as final fallback
-  if (OPENROUTER_KEY) {
-    const models = [
-      'meta-llama/llama-3.3-70b-instruct:free',
-      'google/gemini-2.0-flash-exp:free',
-      'mistralai/mistral-7b-instruct:free',
-      'qwen/qwen-2.5-coder-32b-instruct:free'
-    ];
-    for (const model of models) {
-      try {
-        console.log(`[callAI] Attempting prompt with OpenRouter model: ${model}`);
-        const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${OPENROUTER_KEY}`,
-            'HTTP-Referer': window.location.origin,
-            'X-Title': 'SkillBridge'
-          },
-          body: JSON.stringify({
-            model: model,
-            messages: [{ role: 'user', content: prompt }],
-            max_tokens: maxTokens,
-            temperature: 0.2
-          })
-        });
-
-        if (res.ok) {
-          const data = await res.json();
-          const content = data.choices?.[0]?.message?.content;
-          if (content) {
-            console.log(`[callAI] Success with OpenRouter model: ${model}`);
-            return content;
-          }
-        } else {
-          const errBody = await res.json().catch(() => ({}));
-          console.warn(`[callAI] OpenRouter (${model}) returned status ${res.status}:`, errBody);
-          if (res.status === 401 || res.status === 402) break;
-        }
-      } catch (e) {
-        console.error(`[callAI] OpenRouter (${model}) failed:`, e);
-      }
-    }
-  }
-
-  return null;
+  return callAIConversation([{ role: 'user', content: String(prompt || '') }], maxTokens);
 }
 
 // ── RESUME & PORTFOLIO FUNCTIONS ─────────────────────────────
@@ -2789,7 +2301,12 @@ function updateProfileUI(p, email = '') {
 
 function getGoalText(goalField) {
   if (!goalField) return '';
-  try { const parsed = JSON.parse(goalField); if (parsed && typeof parsed === 'object' && 'goal' in parsed) return parsed.goal || ''; } catch (e) { } return goalField;
+  if (typeof goalField === 'object') return goalField.goal || goalField.career_role || goalField.target_role || goalField.targetRole || '';
+  try {
+    const parsed = JSON.parse(goalField);
+    if (parsed && typeof parsed === 'object') return parsed.goal || parsed.career_role || parsed.target_role || parsed.targetRole || '';
+  } catch (e) { }
+  return String(goalField);
 }
 function getProfileCollege(p) { let college = '', branch = ''; if (!p || !p.goal) return { college, branch }; try { const parsed = JSON.parse(p.goal); if (parsed && typeof parsed === 'object') { college = parsed.college_name || ''; branch = parsed.branch || ''; } } catch (e) { } return { college, branch }; }
 
@@ -3094,12 +2611,53 @@ async function loadRoadmapTab() {
   if (status) status.style.display = 'none';
   if (display) display.style.display = 'none';
 
-  const { data: profile } = await supabase.from('profiles').select('roadmap_data').eq('id', currentUserId).single();
+  const { data: profile, error: profileError } = await supabase.from('profiles').select('*').eq('id', currentUserId).single();
+  if (profileError) {
+    console.error('Could not load the saved roadmap profile:', profileError);
+    if (display) {
+      display.innerHTML = `<section style="max-width:760px;margin:24px auto;padding:28px;background:var(--bg-secondary,#fff);border:1px solid var(--border,#e8ddd1);border-radius:16px;color:var(--text-primary,#1a1512)"><h2 style="font-size:20px;margin:0 0 8px">Roadmap could not load</h2><p style="font-size:14px;line-height:1.6;color:var(--text-secondary,#6b5d52)">We couldn’t read your saved career profile. Refresh the page and try again. If the problem continues, check the Supabase profiles table and its access policies.</p></section>`;
+      display.style.display = 'block';
+    }
+    return;
+  }
+  if (!profile) {
+    if (display) {
+      display.innerHTML = '<section style="max-width:760px;margin:24px auto;padding:28px;background:var(--bg-secondary,#fff);border:1px solid var(--border,#e8ddd1);border-radius:16px;color:var(--text-primary,#1a1512)"><h2 style="font-size:20px;margin:0 0 8px">Career profile not found</h2><p style="font-size:14px;line-height:1.6;color:var(--text-secondary,#6b5d52)">Complete your profile before generating a learning roadmap.</p></section>';
+      display.style.display = 'block';
+    }
+    return;
+  }
+  const role = getGoalText(profile?.goal) || '';
 
   if (profile && profile.roadmap_data) {
-    await renderFullRoadmap(profile.roadmap_data);
-    if (display) display.style.display = 'block';
+    const normalized = validateLearningRoadmap(profile.roadmap_data, role);
+    const isCurrent = profile.roadmap_data.schemaVersion === 2
+      && roadmapRoleKey(profile.roadmap_data.role || profile.roadmap_data.career_role) === roadmapRoleKey(role)
+      && normalized;
+    if (isCurrent) {
+      window.currentRoadmap = normalized;
+      if (typeof syncRoadmapTasks === 'function') await syncRoadmapTasks(normalized, currentUserId);
+      if (typeof renderLearningPath === 'function') await renderLearningPath(normalized);
+      if (display) display.style.display = 'block';
+    } else if (display) {
+      display.innerHTML = `
+        <section style="max-width:760px;margin:24px auto;padding:28px;background:var(--bg-secondary,#fff);border:1px solid var(--border,#e8ddd1);border-radius:16px;color:var(--text-primary,#1a1512)">
+          <div style="font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#a95731">Curriculum needs an update</div>
+          <h2 style="font-size:22px;margin:8px 0">Build a technical ${escapeRoadmapText(role)} roadmap</h2>
+          <p style="font-size:14px;line-height:1.6;color:var(--text-secondary,#6b5d52)">The saved roadmap does not meet the current role-specific curriculum checks. Regeneration keeps your profile, project records, assessment history, and any completed topics that match the new curriculum.</p>
+          <button onclick="regenerateOutdatedRoadmap()" class="btn-primary" style="padding:11px 16px">Replace outdated roadmap</button>
+        </section>`;
+      display.style.display = 'block';
+    }
   } else {
+    const { data: profileData } = await supabase.from('profiles').select('*').eq('id', currentUserId).single();
+    const generated = typeof ensurePersonalizedRoadmap === 'function' ? await ensurePersonalizedRoadmap(profileData) : null;
+    if (generated) {
+      window.currentRoadmap = generated;
+      if (display) display.style.display = 'block';
+      if (typeof renderLearningPath === 'function') await renderLearningPath(generated);
+      return;
+    }
     if (display) {
       display.innerHTML = `
         <div style="text-align:center; padding:40px; background:var(--bg-card); border-radius:14px; border:1px solid var(--border); margin-bottom:20px; backdrop-filter:blur(20px);">
@@ -3113,6 +2671,41 @@ async function loadRoadmapTab() {
     }
   }
 }
+
+async function regenerateOutdatedRoadmap() {
+  if (!window.confirm('Replace this outdated roadmap with a technical curriculum for your selected role? Profile data, projects, assessment history, and completed topics with matching titles will be preserved.')) return;
+  const { data: profile, error: profileError } = await supabase.from('profiles')
+    .select('*')
+    .eq('id', currentUserId).single();
+  if (profileError || !profile) { showToast('Could not load your saved learning progress.', 'error'); return; }
+  const replacement = await ensurePersonalizedRoadmap(profile, { force: true });
+  if (!replacement) { showToast('Could not generate a valid technical curriculum. Your saved roadmap is unchanged.', 'error'); return; }
+
+  const completionByTitle = new Map();
+  const rememberCompleted = (title, status) => {
+    if (title && status === 'completed') completionByTitle.set(title.trim().toLowerCase(), true);
+  };
+  (profile.roadmap_data?.phases || []).forEach(stage => (stage.tasks || []).forEach(topic => rememberCompleted(topic.title, topic.status)));
+  const { data: savedTasks } = await supabase.from('tasks').select('title,status').eq('user_id', currentUserId);
+  (savedTasks || []).forEach(task => rememberCompleted(task.title, task.status));
+  let preservedCount = 0;
+  replacement.phases.forEach(stage => (stage.tasks || []).forEach(topic => {
+    if (completionByTitle.has(topic.title.trim().toLowerCase())) {
+      topic.status = 'completed';
+      preservedCount++;
+    }
+  }));
+
+  const { error } = await supabase.from('profiles').update({ roadmap_data: replacement }).eq('id', currentUserId);
+  if (error) { showToast('Could not save the new curriculum. Your previous roadmap is unchanged.', 'error'); return; }
+  window.currentRoadmap = replacement;
+  if (typeof syncRoadmapTasks === 'function') await syncRoadmapTasks(replacement, currentUserId);
+  await renderLearningPath(replacement);
+  const display = document.getElementById('full-roadmap-display');
+  if (display) display.style.display = 'block';
+  showToast(`Technical roadmap saved. Preserved ${preservedCount} completed matching topic${preservedCount === 1 ? '' : 's'}.`, 'success');
+}
+window.regenerateOutdatedRoadmap = regenerateOutdatedRoadmap;
 
 async function loadProfile() {
   const [profile, tasks, projects, certs] = await Promise.all([
@@ -3257,7 +2850,9 @@ function hideTyping() { document.getElementById('typing-indicator')?.remove(); }
 
 async function searchYouTube(query) {
   if (!query) { const { data } = await supabase.from('profiles').select('goal').eq('id', currentUserId).single(); query = (getGoalText(data?.goal) || 'Programming') + ' tutorial for beginners'; }
-  const res = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(query)}&type=video&maxResults=6&relevanceLanguage=en&key=${YOUTUBE_API_KEY}`);
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.access_token) return;
+  const res = await fetch(`/api/resources/search?q=${encodeURIComponent(query)}&maxResults=6`, { headers: { Authorization: `Bearer ${session.access_token}` } });
   const data = await res.json();
   const container = document.getElementById('youtube-results');
   if (container && data.items) container.innerHTML = data.items.map(item => `<div style="border:0.5px solid var(--color-border); border-radius:12px; overflow:hidden; cursor:pointer; background:white;" onclick="window.open('https://youtube.com/watch?v=${item.id.videoId}', '_blank')"><img src="${item.snippet.thumbnails.medium.url}" style="width:100%; aspect-ratio:16/9; object-fit:cover;"><div style="padding:12px;"><div style="font-weight:600; font-size:13px; margin-bottom:6px; color:#0F172A;">${item.snippet.title.substring(0, 60)}...</div><div style="font-size:11px; color:#64748B;">${item.snippet.channelTitle}</div></div></div>`).join('');
@@ -3268,12 +2863,226 @@ async function updateStreakDisplay(userId) { const streak = await calculateStrea
 async function calculateStreak(userId) { const { data } = await supabase.from('user_activity').select('activity_date').eq('user_id', userId).order('activity_date', { ascending: false }); if (!data || data.length === 0) return 0; const todayStr = new Date().toISOString().split('T')[0]; const latestDate = data[0].activity_date; const dayDiff = Math.floor((new Date(todayStr) - new Date(latestDate)) / 86400000); if (dayDiff > 1) return 0; let streak = 0; const dateSet = new Set(data.map(d => d.activity_date)); let checkDate = new Date(latestDate); while (true) { const ds = checkDate.toISOString().split('T')[0]; if (dateSet.has(ds)) { streak++; checkDate.setDate(checkDate.getDate() - 1); } else break; } return streak; }
 
 
+function buildDetailedRoleRoadmap(role, stageBlueprints) {
+  let previousTopic = '';
+  const phases = stageBlueprints.map(([title, description, topics, links = []], stageIndex) => ({
+    phase: `Stage ${stageIndex + 1} · ${title}`,
+    name: `Stage ${stageIndex + 1} · ${title}`,
+    order: stageIndex + 1,
+    description,
+    weeks: `Week ${stageIndex * 2 + 1}-${stageIndex * 2 + 2}`,
+    skills: topics.map(topic => topic.title),
+    project: `${title} practice project`,
+    status: stageIndex === 0 ? 'current' : 'locked',
+    tasks: topics.map((topic, topicIndex) => {
+      const titleText = topic.title;
+      const objectives = topic.objectives || [`Explain ${titleText}`, `Apply ${titleText} to a ${role} problem`];
+      const task = {
+        id: `stage-${stageIndex + 1}-topic-${topicIndex + 1}`,
+        title: titleText,
+        description: topic.description,
+        difficulty: stageIndex < 2 ? 'beginner' : stageIndex < 7 ? 'intermediate' : 'advanced',
+        estimated_hours: topic.hours || 2,
+        prerequisites: topicIndex > 0 ? [topics[topicIndex - 1].title] : previousTopic ? [previousTopic] : [],
+        learning_objectives: objectives,
+        resource: links[topicIndex] || '',
+        notes: {
+          introduction: topic.description,
+          keyConcepts: objectives,
+          example: topic.example || `Apply ${titleText} to a small ${role} example.`,
+          practice: topic.practice || `Complete a short exercise using ${titleText}.`,
+          keyTakeaways: objectives.slice(0, 3)
+        },
+        assessmentRef: `stage-${stageIndex + 1}-topic-${topicIndex + 1}`,
+        status: 'pending'
+      };
+      if (topicIndex === topics.length - 1) previousTopic = titleText;
+      return task;
+    })
+  }));
+  return { schemaVersion: 2, title: `${role} Learning Roadmap`, role, career_role: role, totalWeeks: phases.length * 2, phases };
+}
+
+function getDataScientistRoadmap() {
+  const make = (title, description) => ({ title, description, hours: 2 });
+  return buildDetailedRoleRoadmap('Data Scientist', [
+    ['Python Programming', 'Learn core Python and write small, testable programs for data work.', [
+      make('Python setup, interpreter, and notebooks', 'Run Python scripts and notebook cells; understand the development workflow.'),
+      make('Variables, numeric types, strings, and booleans', 'Store values and convert between common built-in types.'),
+      make('Operators, expressions, and type conversion', 'Build expressions and reason about precedence and conversion.'),
+      make('Conditionals and Boolean logic', 'Use branching to handle data-dependent behavior.'),
+      make('Loops and iteration patterns', 'Repeat operations and iterate safely over collections.'),
+      make('Functions, parameters, and return values', 'Decompose analysis tasks into reusable functions.'),
+      make('Lists, tuples, sets, and dictionaries', 'Choose and manipulate Python collections for common data tasks.'),
+      make('Files, exceptions, modules, and object-oriented basics', 'Read files, handle failures, organize modules, and model simple objects.')
+    ], ['https://docs.python.org/3/tutorial/']],
+    ['Git and GitHub', 'Track analysis code, collaborate through branches, and publish reproducible work.', [
+      make('Repositories, staging, commits, and history', 'Create a repository and record focused changes.'),
+      make('Branches, merges, and conflict resolution', 'Develop changes safely on branches and resolve conflicts.'),
+      make('Remotes, pushes, pulls, and GitHub workflow', 'Synchronize local work with a remote repository.'),
+      make('README files, issues, and pull requests', 'Document a data project and collaborate through review.')
+    ], ['https://git-scm.com/docs', 'https://docs.github.com/en/get-started']],
+    ['Mathematics and Statistics', 'Build the quantitative foundations used to interpret data and evaluate models.', [
+      make('Descriptive statistics and distributions', 'Summarize distributions using center, spread, and shape.'),
+      make('Probability, conditional probability, and Bayes rule', 'Reason about uncertainty and conditional events.'),
+      make('Sampling, confidence intervals, and hypothesis tests', 'Quantify sampling uncertainty and compare evidence.'),
+      make('Vectors, matrices, and linear algebra operations', 'Represent data and transformations with vector and matrix notation.'),
+      make('Derivatives, gradients, and optimization intuition', 'Understand how model parameters can be optimized.')
+    ], ['https://online.stat.psu.edu/statprogram/', 'https://numpy.org/doc/stable/user/tutorials_linear_algebra.html']],
+    ['NumPy and Pandas', 'Use array and table operations to inspect, transform, and summarize datasets.', [
+      make('NumPy arrays, shapes, and dtypes', 'Create arrays and reason about their dimensions and element types.'),
+      make('Vectorized arithmetic, masks, and broadcasting', 'Replace slow loops with array operations and boolean masks.'),
+      make('Pandas Series, DataFrames, and indexing', 'Select, filter, and inspect tabular data.'),
+      make('GroupBy, joins, reshaping, and aggregations', 'Combine tables and compute grouped summaries.'),
+      make('Reading and writing CSV, JSON, and Parquet', 'Load and export common data formats.')
+    ], ['https://numpy.org/doc/stable/user/quickstart.html', 'https://pandas.pydata.org/docs/getting_started/intro_tutorials/']],
+    ['Data Cleaning and Exploratory Data Analysis', 'Find data quality issues and use EDA to guide reliable analysis.', [
+      make('Schema inspection and data type validation', 'Check columns, types, ranges, and expected constraints.'),
+      make('Missing values and imputation choices', 'Measure missingness and select defensible handling strategies.'),
+      make('Duplicates, inconsistent categories, and invalid records', 'Detect and correct common quality problems.'),
+      make('Outliers, distributions, and univariate analysis', 'Identify unusual values and understand individual features.'),
+      make('Bivariate analysis, leakage, and EDA summaries', 'Explore relationships while avoiding target leakage.')
+    ], ['https://pandas.pydata.org/docs/user_guide/missing_data.html']],
+    ['Data Visualization', 'Choose effective charts and communicate evidence from exploratory analysis.', [
+      make('Chart selection for distributions and comparisons', 'Select charts that match the analytical question.'),
+      make('Matplotlib figures, axes, and annotations', 'Build and customize readable static charts.'),
+      make('Seaborn plots for relationships and distributions', 'Use statistical plotting to compare features and groups.'),
+      make('Color, labels, accessibility, and visual integrity', 'Make visualizations readable and avoid misleading scales.'),
+      make('Exploratory reports and data storytelling', 'Present findings with context, caveats, and clear conclusions.')
+    ], ['https://matplotlib.org/stable/tutorials/', 'https://seaborn.pydata.org/tutorial.html']],
+    ['Machine Learning Fundamentals', 'Train and evaluate baseline supervised models with sound validation practices.', [
+      make('Problem framing and train, validation, test splits', 'Define prediction targets and prevent evaluation leakage.'),
+      make('Linear regression and regression metrics', 'Fit a baseline regression model and interpret its errors.'),
+      make('Logistic regression and classification metrics', 'Model class probabilities and evaluate precision and recall.'),
+      make('Preprocessing pipelines and categorical features', 'Apply transformations consistently across training and inference.'),
+      make('Cross-validation, overfitting, and model selection', 'Compare models without overfitting the evaluation process.')
+    ], ['https://scikit-learn.org/stable/supervised_learning.html']],
+    ['Advanced Machine Learning', 'Apply ensembles, unsupervised methods, feature selection, and robust tuning.', [
+      make('Decision trees and random forests', 'Understand tree splits and ensemble variance reduction.'),
+      make('Gradient boosting and ensemble methods', 'Train boosted trees and compare them with simpler baselines.'),
+      make('Clustering and dimensionality reduction', 'Explore unlabeled data with clustering and projection methods.'),
+      make('Feature selection and hyperparameter search', 'Tune models using cross-validation and bounded searches.'),
+      make('Imbalanced data, calibration, and error analysis', 'Choose suitable metrics and inspect model failure cases.')
+    ], ['https://scikit-learn.org/stable/modules/ensemble.html']],
+    ['Model Deployment', 'Package a trained model behind a tested, observable inference service.', [
+      make('Reproducible pipelines and model serialization', 'Package preprocessing and model artifacts consistently.'),
+      make('FastAPI endpoints and request validation', 'Expose prediction functionality through a validated API.'),
+      make('Docker images and environment configuration', 'Build a repeatable container for the inference service.'),
+      make('Deployment, logging, and monitoring basics', 'Deploy a service and observe requests, errors, and model behavior.')
+    ], ['https://fastapi.tiangolo.com/tutorial/', 'https://docs.docker.com/get-started/']],
+    ['End-to-End Data Science Capstone', 'Deliver a reproducible analysis and deployed model for a clearly defined problem.', [
+      make('Choose a measurable problem and document assumptions', 'Define a prediction or analysis question with clear success criteria.'),
+      make('Acquire data and build a reproducible dataset workflow', 'Record data sources, constraints, and preparation steps.'),
+      make('Clean data and perform exploratory analysis', 'Audit data quality and identify meaningful patterns.'),
+      make('Establish baselines and compare candidate models', 'Train models using leakage-safe validation.'),
+      make('Evaluate errors, limitations, and expected impact', 'Report metrics alongside failure modes and limitations.'),
+      make('Deploy the final model and run a smoke evaluation', 'Serve predictions and verify behavior on representative inputs.'),
+      make('Publish code, README, results, and reproducibility steps', 'Create a portfolio-ready repository with clear setup and evidence.')
+    ], ['https://scikit-learn.org/stable/']]
+  ]);
+}
+
+function getAiMlEngineerRoadmap() {
+  const make = (title, description) => ({ title, description, hours: 3 });
+  return buildDetailedRoleRoadmap('AI/ML Engineer', [
+    ['Python and Software Foundations', 'Build production-minded Python skills for machine learning systems.', [make('Python typing, modules, and packaging', 'Organize typed Python code into reusable modules.'), make('Testing, debugging, and dependency management', 'Test data and model code and manage dependencies.'), make('Git collaboration and code review', 'Use branches and reviews to maintain model code.'), make('Linux, shell, and HTTP fundamentals', 'Operate development tools and understand service communication.')]],
+    ['Mathematics and Machine Learning Statistics', 'Understand the mathematics behind optimization and model behavior.', [make('Linear algebra for model representations', 'Use vectors and matrices to reason about model inputs.'), make('Probability and statistical estimation', 'Model uncertainty and estimate population quantities.'), make('Calculus, gradients, and optimization', 'Explain gradient-based parameter updates.'), make('Experimental design and statistical testing', 'Design valid model comparisons.')]],
+    ['Data Engineering for ML', 'Build reliable datasets and feature transformations for model training.', [make('SQL and dataset extraction', 'Query and validate training data.'), make('NumPy and Pandas transformations', 'Build efficient feature preparation steps.'), make('Data validation and leakage prevention', 'Check data contracts and prevent target leakage.'), make('Feature pipelines and versioned datasets', 'Make dataset preparation repeatable.')]],
+    ['Core Machine Learning', 'Train, validate, and compare supervised and unsupervised models.', [make('Regression and classification pipelines', 'Train baseline models with reproducible preprocessing.'), make('Trees, ensembles, and boosting', 'Apply strong tabular model families.'), make('Clustering and anomaly detection', 'Use unsupervised methods for structure and outliers.'), make('Model evaluation and error analysis', 'Select metrics and diagnose model failures.')]],
+    ['Advanced Machine Learning', 'Improve models through tuning, representation, and robust evaluation.', [make('Feature engineering and selection', 'Build features and validate their contribution.'), make('Hyperparameter optimization', 'Search model configurations without contaminating evaluation.'), make('Model calibration and imbalanced learning', 'Improve decisions under class imbalance and uncertain scores.'), make('Experiment tracking and reproducibility', 'Track data, code, parameters, and outcomes.')]],
+    ['Deep Learning and Modern AI', 'Build and evaluate neural models for language, vision, and representation tasks.', [make('Neural networks and backpropagation', 'Explain layers, losses, and gradient propagation.'), make('PyTorch training loops and GPU workflows', 'Train models with batching, optimizers, and checkpoints.'), make('Transformers and language model foundations', 'Understand attention and transformer training objectives.'), make('Inference, embeddings, and evaluation', 'Evaluate and serve model outputs responsibly.')]],
+    ['MLOps and Model Deployment', 'Ship and operate machine learning services with quality controls.', [make('Model packaging and inference APIs', 'Serve validated model predictions through an API.'), make('Docker and CI for model services', 'Build repeatable containers and automated checks.'), make('Cloud deployment and model registry', 'Deploy versioned models to a managed environment.'), make('Monitoring, drift, and rollback', 'Track service health and model quality over time.')]],
+    ['AI/ML Engineering Capstone', 'Deliver a documented, tested, deployed ML system from data to monitoring.', [make('Define the user problem and system constraints', 'Specify quality, latency, cost, and data requirements.'), make('Build data and training pipelines', 'Create repeatable preparation and training workflows.'), make('Compare models and validate quality', 'Evaluate candidates and document limitations.'), make('Deploy inference and add monitoring', 'Run a service and collect operational signals.'), make('Publish architecture, tests, and reproducibility guide', 'Provide a reviewable repository and deployment instructions.')]]
+  ]);
+}
+
+function getSpecializedRoadmapTemplate(goal) {
+  const role = String(goal || '').toLowerCase();
+  if (/data scientist/.test(role)) return getDataScientistRoadmap();
+  if (/ai\s*\/?\s*ml|ai engineer|machine learning/.test(role)) return getAiMlEngineerRoadmap();
+  const tracks = [
+    { match: /cyber|security|soc|appsec|infosec/, title: 'Cybersecurity Engineer', stages: [
+      ['Security Foundations', 'Build a working command of networks, operating systems, and security principles.', ['TCP/IP and network fundamentals', 'Linux command line and permissions', 'Threat modeling and risk basics', 'Python scripting for security'], ['https://developer.mozilla.org/en-US/docs/Web/HTTP', 'https://docs.python.org/3/tutorial/']],
+      ['Defensive Security', 'Monitor systems and investigate common security events.', ['Log analysis and detection rules', 'SIEM data and alert triage', 'Vulnerability scanning and remediation', 'Incident response lifecycle'], ['https://attack.mitre.org/', 'https://owasp.org/www-project-top-ten/']],
+      ['Application and Cloud Security', 'Assess application and cloud controls using practical security methods.', ['Web application security testing', 'Identity and access management', 'Secure configuration and secrets', 'Scripting security checks'], ['https://owasp.org/www-project-web-security-testing-guide/', 'https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html']],
+      ['Security Engineering Capstone', 'Develop a documented security assessment and remediation plan.', ['Define scope and authorization', 'Collect and analyze evidence', 'Prioritize risks and controls', 'Write findings and validate fixes'], ['https://owasp.org/']]
+    ]},
+    { match: /devops|site reliability|\bsre\b|platform engineer/, title: 'DevOps Engineer', stages: [
+      ['Linux and Scripting', 'Automate reliable development and operations tasks.', ['Linux processes and filesystems', 'Bash scripting and automation', 'Git workflows and code review', 'Networking and HTTP fundamentals'], ['https://www.kernel.org/doc/html/latest/', 'https://git-scm.com/docs']],
+      ['Containers and Delivery', 'Package applications and automate repeatable delivery.', ['Docker images and containers', 'Container networking and storage', 'CI pipelines with GitHub Actions', 'Artifact and release management'], ['https://docs.docker.com/', 'https://docs.github.com/en/actions']],
+      ['Cloud and Orchestration', 'Deploy and operate services in cloud environments.', ['Infrastructure as code', 'Kubernetes workloads and services', 'Cloud identity and networking', 'Configuration and secret management'], ['https://kubernetes.io/docs/', 'https://developer.hashicorp.com/terraform/docs']],
+      ['Reliability Capstone', 'Build an observable deployment pipeline with recovery practices.', ['Service level indicators and objectives', 'Metrics, logs, and traces', 'Alerts and incident runbooks', 'Automated deployment and rollback'], ['https://sre.google/workbook/table-of-contents/']]
+    ]},
+    { match: /cloud engineer|cloud architect/, title: 'Cloud Engineer', stages: [
+      ['Cloud and Networking Basics', 'Understand cloud resources, network boundaries, and Linux operations.', ['Cloud service models and regions', 'Virtual networks and subnetting', 'Linux administration and shell basics', 'Identity and access management'], ['https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html', 'https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html']],
+      ['Cloud Infrastructure', 'Provision secure and repeatable infrastructure.', ['Compute and autoscaling', 'Object and block storage', 'Managed relational databases', 'Infrastructure as code'], ['https://developer.hashicorp.com/terraform/docs/']],
+      ['Cloud Operations', 'Operate and troubleshoot resilient cloud services.', ['Load balancing and DNS', 'Monitoring and alerting', 'Backup and disaster recovery', 'Cloud cost controls'], ['https://docs.aws.amazon.com/']],
+      ['Cloud Platform Capstone', 'Design, deploy, and document a secure cloud application.', ['Network and identity design', 'Automated infrastructure provisioning', 'Deploy an application and database', 'Observe, secure, and cost-review the system'], ['https://docs.aws.amazon.com/']]
+    ]},
+    { match: /android|mobile developer/, title: 'Android Developer', stages: [
+      ['Kotlin and Android Foundations', 'Build Kotlin fundamentals and understand Android app structure.', ['Kotlin syntax and null safety', 'Functions, classes, and collections', 'Android project and activity lifecycle', 'Layouts and Material components'], ['https://kotlinlang.org/docs/home.html', 'https://developer.android.com/guide']],
+      ['Application Architecture', 'Build maintainable apps with state, navigation, and local data.', ['Compose UI and state', 'Navigation patterns', 'ViewModel and lifecycle aware data', 'Room persistence and migrations'], ['https://developer.android.com/develop/ui/compose', 'https://developer.android.com/training/data-storage/room']],
+      ['Networking and Quality', 'Connect apps to services and prepare them for real devices.', ['HTTP APIs and serialization', 'Coroutines and background work', 'Unit and UI testing', 'Accessibility and performance'], ['https://developer.android.com/training/testing', 'https://developer.android.com/guide/topics/ui/accessibility']],
+      ['Android App Capstone', 'Deliver a polished app with offline support and a documented release build.', ['Plan user flows and data model', 'Implement core screens and state', 'Add persistence and API integration', 'Test, document, and prepare release'], ['https://developer.android.com/studio/publish']]
+    ]},
+    { match: /product manager|project manager/, title: 'Product Manager', stages: [
+      ['Product Discovery', 'Learn to identify user needs and frame valuable problems.', ['Customer interviews and research synthesis', 'Personas, journeys, and jobs to be done', 'Problem statements and opportunity sizing', 'Competitive and market analysis'], ['https://www.nngroup.com/articles/'],
+      ],
+      ['Strategy and Prioritization', 'Turn product insight into clear goals and tradeoffs.', ['Product vision and strategy', 'Outcome metrics and OKRs', 'Prioritization frameworks', 'Roadmap assumptions and risks'], ['']],
+      ['Delivery and Collaboration', 'Help a cross-functional team deliver useful increments.', ['User stories and acceptance criteria', 'Agile planning and refinement', 'Design and engineering collaboration', 'Launch planning and stakeholder updates'], ['']],
+      ['Product Analytics Capstone', 'Create a product brief and measurable launch plan for a defined user problem.', ['Write a discovery-backed product brief', 'Define MVP scope and success metrics', 'Create prioritized roadmap and experiments', 'Present launch, measurement, and iteration plan'], ['']]
+    ]},
+    { match: /data analyst|business analyst|product analyst/, title: 'Data Analyst', stages: [
+      ['SQL and Spreadsheet Analysis', 'Answer business questions with structured data.', ['Spreadsheet formulas and data quality', 'SQL filtering and joins', 'Aggregation and window functions', 'Descriptive statistics'], ['https://mode.com/sql-tutorial/', 'https://www.postgresql.org/docs/current/tutorial.html']],
+      ['Python and Data Preparation', 'Clean and analyze datasets with reproducible workflows.', ['Python data types and functions', 'Pandas data cleaning', 'Missing values and validation', 'Exploratory analysis'], ['https://pandas.pydata.org/docs/getting_started/intro_tutorials/']],
+      ['Visualization and Communication', 'Build clear reports that support decisions.', ['Chart selection and visual design', 'Dashboard layout and filters', 'Metric definitions and data models', 'Insight writing and presentation'], ['https://learn.microsoft.com/power-bi/']],
+      ['Analytics Capstone', 'Deliver a documented analysis with actionable recommendations.', ['Define the business question', 'Query and validate source data', 'Build a dashboard and analysis', 'Present findings, caveats, and next steps'], ['']]
+    ]},
+    { match: /front.?end|web developer/, title: 'Frontend Developer', stages: [
+      ['Web Foundations', 'Build accessible, responsive interfaces with browser fundamentals.', ['Semantic HTML and page structure', 'CSS layout, Flexbox, and Grid', 'Responsive design and media queries', 'Accessibility and browser tools'], ['https://developer.mozilla.org/en-US/docs/Learn/HTML', 'https://developer.mozilla.org/en-US/docs/Learn/CSS']],
+      ['JavaScript and Web APIs', 'Make interfaces interactive and connect them to services.', ['Modern JavaScript and modules', 'DOM events and state', 'Fetch, promises, and async workflows', 'Forms, validation, and error states'], ['https://developer.mozilla.org/en-US/docs/Web/JavaScript']],
+      ['Component Applications', 'Build reusable interfaces with a modern component framework.', ['React components and props', 'Hooks and state management', 'Routing and data loading', 'Design systems and reusable patterns'], ['https://react.dev/learn']],
+      ['Frontend Quality Capstone', 'Deliver a tested, performant, accessible application.', ['Component and integration testing', 'Performance and bundle analysis', 'Security and accessibility review', 'Deployment and documentation'], ['https://web.dev/']]
+    ]},
+    { match: /full.?stack/, title: 'Full Stack Developer', stages: [
+      ['Programming and Web Foundations', 'Build browser and server programming fundamentals.', ['HTML, CSS, and responsive layouts', 'JavaScript and TypeScript basics', 'HTTP, JSON, and REST concepts', 'Git and test fundamentals'], ['https://developer.mozilla.org/en-US/docs/Learn', 'https://www.typescriptlang.org/docs/']],
+      ['Frontend Applications', 'Create reusable client applications connected to APIs.', ['React components and props', 'State and data fetching', 'Routing and accessible forms', 'Frontend testing'], ['https://react.dev/learn']],
+      ['Backend and Data', 'Build secure services with durable data storage.', ['Node.js and API routing', 'Relational database modeling', 'Authentication and access control', 'API validation and error handling'], ['https://nodejs.org/en/learn', 'https://www.postgresql.org/docs/current/tutorial.html']],
+      ['Full Stack Capstone', 'Deploy a complete application with reliable operations.', ['Connect client and service contracts', 'Add tests and secure configuration', 'Deploy database and application', 'Document architecture and recovery'], ['https://docs.docker.com/']]
+    ]},
+    { match: /backend|server.?side|api developer/, title: 'Backend Developer', stages: [
+      ['Programming and Web Foundations', 'Build backend programming fluency and understand web protocols.', ['JavaScript or TypeScript fundamentals', 'Node.js runtime and modules', 'HTTP, REST, and JSON', 'Git and automated tests'], ['https://nodejs.org/en/learn', 'https://developer.mozilla.org/en-US/docs/Web/HTTP']],
+      ['APIs and Persistence', 'Design services backed by reliable data storage.', ['Express API routing and validation', 'PostgreSQL schema and queries', 'Authentication and authorization', 'API error handling and documentation'], ['https://expressjs.com/', 'https://www.postgresql.org/docs/current/tutorial.html']],
+      ['Reliability and Security', 'Prepare services for production traffic and failure modes.', ['Caching and asynchronous jobs', 'Application security and OWASP', 'Logging and service metrics', 'Docker and deployment pipelines'], ['https://owasp.org/www-project-top-ten/', 'https://docs.docker.com/']],
+      ['Backend Service Capstone', 'Ship a documented service with secure APIs and repeatable deployment.', ['Model domain and API contracts', 'Implement persistence and authorization', 'Add validation, tests, and observability', 'Deploy, document, and review failure handling'], ['']]
+    ]}
+  ];
+  const track = tracks.find(item => item.match.test(role));
+  if (!track) return null;
+  return {
+    title: `${track.title} Learning Roadmap`, role: track.title, totalWeeks: 16, jobReadinessTarget: '4 months',
+    phases: track.stages.map((stage, index) => ({
+      phase: `Stage ${index + 1} · ${stage[0]}`, name: `Stage ${index + 1} · ${stage[0]}`,
+      description: stage[1], weeks: `Week ${index * 4 + 1}-${index * 4 + 4}`,
+      skills: stage[2], project: stage[0] + ' practice project', status: index === 0 ? 'current' : 'locked',
+      tasks: stage[2].map((topic, topicIndex) => ({
+        title: topic, difficulty: index === 0 ? 'Beginner' : index === 3 ? 'Advanced' : 'Intermediate',
+        resource: stage[3][topicIndex] || '', status: 'pending'
+      }))
+    }))
+  };
+}
+
 function getDomainRoadmapTemplate(goal) {
   const g = String(goal || '').toLowerCase();
+  const specializedRoadmap = getSpecializedRoadmapTemplate(goal);
+  if (specializedRoadmap) return specializedRoadmap;
+  const dataRole = /machine learning|\bml\b/.test(g) ? 'Machine Learning Engineer' : /\bai\b/.test(g) ? 'AI/ML Engineer' : /analyst/.test(g) ? 'Data Analyst' : 'Data Scientist';
   
   if (g.includes('data') || g.includes('ai') || g.includes('machine learning') || g.includes('ml') || g.includes('analyst') || g.includes('scientist')) {
     return {
-      title: "Data Scientist Roadmap",
+      title: `${dataRole} Learning Roadmap`,
+      role: dataRole,
       totalWeeks: 16,
       jobReadinessTarget: "4 months",
       phases: [
@@ -3495,7 +3304,12 @@ async function resetUserProgressAndRegenerate(targetGoal) {
   showToast(`Regenerating ${goal} roadmap and resetting progress...`, 'info');
 
   // 2. Generate or obtain domain-specific technical roadmap
-  let roadmap = getDomainRoadmapTemplate(goal);
+  let roadmap = validateLearningRoadmap(getDomainRoadmapTemplate(goal), goal);
+  if (!roadmap?.phases?.length) {
+    console.error('No valid role-specific roadmap template is available for:', goal);
+    showToast(`Could not build a valid ${goal} roadmap. Your existing progress was not changed.`, 'error');
+    return;
+  }
 
   // Try calling AI for fresh custom roadmap if possible
   try {
@@ -3512,10 +3326,8 @@ async function resetUserProgressAndRegenerate(targetGoal) {
     if (aiRes) {
       const match = aiRes.match(/\{[\s\S]*\}/);
       if (match) {
-        const parsed = JSON.parse(match[0]);
-        if (parsed.phases && parsed.phases.length >= 3) {
-          roadmap = parsed;
-        }
+        const parsed = validateLearningRoadmap(JSON.parse(match[0]), goal);
+        if (parsed) roadmap = parsed;
       }
     }
   } catch (e) {
@@ -3526,39 +3338,35 @@ async function resetUserProgressAndRegenerate(targetGoal) {
   // Clear old tasks & insert new technical tasks
   await supabase.from('tasks').delete().eq('user_id', currentUserId);
   const tasksToInsert = [];
-  if (roadmap.phases) {
-    roadmap.phases.forEach((phase, pIdx) => {
-      (phase.tasks || []).forEach(task => {
-        tasksToInsert.push({
-          user_id: currentUserId,
-          title: task.title,
-          difficulty: task.difficulty || 'Medium',
-          resource_link: task.resource || '',
-          roadmap_phase: phase.phase || phase.name,
-          status: pIdx === 0 ? 'pending' : 'locked'
-        });
+  roadmap.phases.forEach((phase, pIdx) => {
+    (phase.tasks || []).forEach(task => {
+      tasksToInsert.push({
+        user_id: currentUserId,
+        title: task.title,
+        difficulty: task.difficulty || 'Medium',
+        resource_link: task.resource || '',
+        roadmap_phase: phase.phase || phase.name,
+        status: pIdx === 0 ? 'pending' : 'locked'
       });
     });
-  }
+  });
   if (tasksToInsert.length > 0) {
     await supabase.from('tasks').insert(tasksToInsert);
   }
 
   // Clear old projects & insert domain projects
   await supabase.from('projects').delete().eq('user_id', currentUserId);
-  if (roadmap.phases) {
-    const projectsToInsert = roadmap.phases.map(p => ({
-      user_id: currentUserId,
-      name: p.project || 'Domain Capstone Project',
-      description: p.description || `Final project for ${p.phase}`,
-      status: 'Upcoming',
-      progress: 0,
-      roadmap_phase: p.phase || p.name,
-      tags: p.skills || []
-    }));
-    if (projectsToInsert.length > 0) {
-      await supabase.from('projects').insert(projectsToInsert);
-    }
+  const projectsToInsert = roadmap.phases.map(p => ({
+    user_id: currentUserId,
+    name: p.project || 'Domain Capstone Project',
+    description: p.description || `Final project for ${p.phase}`,
+    status: 'Upcoming',
+    progress: 0,
+    roadmap_phase: p.phase || p.name,
+    tags: p.skills || []
+  }));
+  if (projectsToInsert.length > 0) {
+    await supabase.from('projects').insert(projectsToInsert);
   }
 
   // Clear placement attempts and reset placement progress
@@ -6533,15 +6341,7 @@ function toggleMicTrack() {
 }
 
 async function geminiCall(prompt) {
-  try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_KEY}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-    });
-    const data = await res.json();
-    return data.candidates[0].content.parts[0].text;
-  } catch (e) { return null; }
+  return callAI(prompt, 800);
 }
 function updatePlacementProgress() {
   const { resume, r1, r2, r3, r1Score, r2Score, r3Score } = placementProgress;
@@ -6824,36 +6624,21 @@ async function loadResourcesTab() {
     .eq('id', session.user.id)
     .single();
 
-  // Build quick topic chips from roadmap
-  const chips = document.getElementById('quick-topic-chips');
-  if (chips && profile?.roadmap_data?.phases) {
-    const allSkills = [];
-    profile.roadmap_data.phases.forEach(p => {
-      (p.skills || []).forEach(s => {
-        if (!allSkills.includes(s)) allSkills.push(s);
-      });
-    });
-
-    chips.innerHTML = allSkills
-      .slice(0, 10)
-      .map(skill => `
-        <button onclick="searchResources('${skill}')"
-          style="padding:5px 12px;
-          background:#F0FDF4;
-          border:1px solid #A7F3D0;
-          color:#059669;border-radius:20px;
-          font-size:12px;cursor:pointer;
-          transition:all 150ms;"
-          onmouseover="this.style.background='#D1FAE5'"
-          onmouseout="this.style.background='#F0FDF4'">
-          ${skill}
-        </button>
-      `).join('');
+  // Recommend a small set using only the learner's saved career role. Never
+  // substitute a preset role or topic when the profile has no target role.
+  const goal = getGoalText(profile?.goal).trim();
+  const roleLabel = document.getElementById('resource-role-label');
+  if (roleLabel) roleLabel.textContent = goal || 'Set a career role to get recommendations';
+  if (goal) {
+    await searchResources(goal, { recommendation: true, limit: 4 });
+  } else {
+    const heading = document.getElementById('results-heading');
+    const count = document.getElementById('results-count');
+    const grid = document.getElementById('video-results-grid');
+    if (heading) heading.textContent = 'Video recommendations';
+    if (count) count.textContent = '';
+    if (grid) grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#64748B;font-size:14px">Add your target career role to receive relevant video recommendations.</div>';
   }
-
-  // Auto-load videos for user's goal
-  const goal = getGoalText(profile?.goal) || 'software development';
-  await searchResources(goal + ' tutorial');
 
   // Load saved videos
   await loadSavedVideos(session.user.id);
@@ -6866,16 +6651,18 @@ async function loadResourcesTab() {
   }
 }
 
-async function searchResources(query) {
+async function searchResources(query, options = {}) {
   if (!query?.trim()) return;
+  const recommendation = options.recommendation === true;
+  const maxResults = recommendation ? 4 : Math.min(Math.max(Number(options.limit) || 9, 1), 9);
 
   const heading = document.getElementById('results-heading');
   const grid = document.getElementById('video-results-grid');
   const count = document.getElementById('results-count');
 
-  if (heading) heading.textContent = `Searching: "${query}"...`;
+  if (heading) heading.textContent = recommendation ? 'Finding videos for your role…' : `Finding videos for: ${query}…`;
   if (grid) grid.innerHTML = `
-    ${Array(6).fill(0).map(() => `
+    ${Array(maxResults).fill(0).map(() => `
       <div style="background:#F8FAFC;
         border-radius:12px;
         aspect-ratio:16/9;
@@ -6885,16 +6672,11 @@ async function searchResources(query) {
   `;
 
   try {
-    const res = await fetch(
-      `https://www.googleapis.com/youtube/v3/search` +
-      `?part=snippet` +
-      `&q=${encodeURIComponent(query + ' tutorial')}` +
-      `&type=video` +
-      `&maxResults=9` +
-      `&relevanceLanguage=en` +
-      `&videoDuration=medium` +
-      `&key=${YOUTUBE_API_KEY}`
-    );
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.access_token) throw new Error('Sign in to search learning resources.');
+    const res = await fetch(`/api/resources/search?q=${encodeURIComponent(query)}&maxResults=${maxResults}`, {
+      headers: { Authorization: `Bearer ${session.access_token}` }
+    });
 
     if (!res.ok) throw new Error('YouTube API error');
     const data = await res.json();
@@ -6904,14 +6686,13 @@ async function searchResources(query) {
         <div style="grid-column:1/-1;
           text-align:center;padding:40px;
           color:#94A3B8;font-size:14px;">
-          No videos found for "${query}". 
-          Try different keywords.
+          ${recommendation ? 'No video recommendations are available for this role right now.' : 'No videos found for this topic.'}
         </div>
       `;
       return;
     }
 
-    if (heading) heading.textContent = `Results for: "${query}"`;
+    if (heading) heading.textContent = recommendation ? `Recommended videos for ${query}` : `Videos for ${query}`;
     if (count) count.textContent = `${data.items.length} videos`;
 
     if (grid) {
@@ -6987,11 +6768,11 @@ async function searchResources(query) {
           margin-bottom:12px;">📺</div>
         <div style="font-size:14px;
           font-weight:500;margin-bottom:6px;">
-          YouTube API error
+          Video recommendations unavailable
         </div>
         <div style="font-size:13px;
           color:#64748B;">
-          Could not load videos. Please check your connection or API key.
+          Could not load videos right now. Please try again later.
         </div>
       </div>
     `;
@@ -7221,6 +7002,37 @@ const suggestedProjects = {
   ]
 };
 
+function getRoleProjectPath(goal, roadmap) {
+  const role = String(getGoalText(goal) || goal || '').toLowerCase();
+  const paths = [
+    { match: /ai|machine learning|ml engineer/, titles: ['Dataset Quality Explorer', 'Supervised Learning Model Lab', 'Model Monitoring Service', 'End-to-End ML Prediction Platform'], stack: ['Python', 'pandas', 'scikit-learn', 'FastAPI'] },
+    { match: /data scientist|data analyst|analytics/, titles: ['Student Performance Analysis', 'Interactive KPI Dashboard', 'Customer Churn Study', 'Decision Support Analytics Platform'], stack: ['SQL', 'Python', 'pandas', 'Power BI'] },
+    { match: /cyber|security|soc|appsec/, titles: ['Security Headers Audit', 'Log Threat Analyzer', 'Vulnerability Triage Toolkit', 'Secure Application Threat Modeling Capstone'], stack: ['Linux', 'Python', 'OWASP', 'Wireshark'] },
+    { match: /devops|cloud|sre|platform/, titles: ['Containerized Service', 'CI Pipeline for a Web API', 'Cloud Observability Dashboard', 'Resilient Cloud Deployment Platform'], stack: ['Docker', 'GitHub Actions', 'Linux', 'Cloud'] },
+    { match: /android|mobile|ios/, titles: ['Habit Tracker Mobile App', 'Offline Notes and Sync', 'Location Aware Service Finder', 'Accessible Production Mobile Application'], stack: ['Kotlin', 'Android', 'Room', 'REST APIs'] },
+    { match: /ui|ux|design|product designer/, titles: ['Responsive Design System', 'Usability Tested Checkout Flow', 'Accessible Analytics Prototype', 'End-to-End Product Design Case Study'], stack: ['Figma', 'Design Systems', 'WCAG', 'User Research'] },
+    { match: /backend|full.?stack|api|software engineer/, titles: ['Personal API and CLI', 'Authenticated Task Service', 'Search and Caching Service', 'Production Ready SaaS Backend'], stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'Docker'] },
+    { match: /frontend|web developer/, titles: ['Responsive Portfolio', 'Accessible Search Interface', 'Data Rich Admin Dashboard', 'Production Ready Web Experience'], stack: ['HTML', 'CSS', 'JavaScript', 'React'] }
+  ];
+  const selected = paths.find(path => path.match.test(role)) || paths[7];
+  const levels = ['Beginner', 'Intermediate', 'Advanced', 'Capstone'];
+  return selected.titles.map((title, index) => ({
+    title,
+    description: `A ${levels[index].toLowerCase()} ${getGoalText(goal) || 'career'} project focused on ${title.toLowerCase()}.`,
+    difficulty: levels[index],
+    tech_stack: selected.stack.slice(0, index < 1 ? 2 : index < 3 ? 3 : 4),
+    estimated_hours: [5, 10, 18, 30][index],
+    xp_reward: [50, 100, 175, 300][index],
+    checkpoints: ['Define the problem and success criteria', 'Plan the data, architecture, or user flow', 'Build the core feature independently', 'Test, document, and review the result'],
+    learning_objectives: [`Apply ${selected.stack[0]} to a role-relevant problem`, 'Explain key implementation decisions', 'Validate the result with tests or user feedback'],
+    prerequisites: index === 0 ? [] : [selected.stack[0], selected.stack[1]],
+    problem_statement: `Design and implement a ${title.toLowerCase()} that solves a clear user or engineering need.`,
+    expected_deliverables: ['Working project or prototype', 'README with setup and design decisions', 'Test or evaluation evidence'],
+    submission_required: index === 3,
+    from_roadmap: true
+  }));
+}
+
 async function loadProjects() {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) return;
@@ -7231,17 +7043,16 @@ async function loadProjects() {
     .eq('id', session.user.id)
     .single();
 
-  const { data: dbProjects } = await supabase
-    .from('projects')
-    .select('*')
-    .eq('user_id', session.user.id)
-    .order('status');
+  const [{ data: dbProjects }, { data: submissions }] = await Promise.all([
+    supabase.from('projects').select('*').eq('user_id', session.user.id).order('status'),
+    supabase.from('capstone_submissions').select('*').eq('user_id', session.user.id).order('submitted_at', { ascending: false })
+  ]);
 
   const goal = (getGoalText(profile?.goal) || '').toLowerCase();
-  let suggested = suggestedProjects.frontend;
-  if (goal.includes('backend') || goal.includes('node') || goal.includes('python')) {
-    suggested = suggestedProjects.backend;
-  }
+  const suggested = getRoleProjectPath(profile?.goal, profile?.roadmap_data);
+  const roadmapTopics = (profile?.roadmap_data?.phases || []).flatMap(phase => phase.tasks || []);
+  const learningProgress = roadmapTopics.length ? roadmapTopics.filter(topic => topic.status === 'completed').length / roadmapTopics.length : 0;
+  suggested.forEach((project, index) => { project.ready = index === 0 || learningProgress >= [0, 0.2, 0.5, 0.75][index]; });
 
   const roadmapProjects = [];
   if (profile?.roadmap_data?.phases) {
@@ -7261,11 +7072,23 @@ async function loadProjects() {
     });
   }
 
+  const savedProjects = (dbProjects || []).map(project => ({
+    ...(suggested.find(item => item.title === project.title) || {}),
+    ...project
+  }));
   const allProjects = [
-    ...(dbProjects || []),
-    ...roadmapProjects.filter(rp => !(dbProjects || []).find(dp => dp.title === rp.title)),
-    ...suggested.filter(sp => !(dbProjects || []).find(dp => dp.title === sp.title))
+    ...savedProjects,
+    ...roadmapProjects.filter(rp => !savedProjects.find(dp => dp.title === rp.title)),
+    ...suggested.filter(sp => !savedProjects.find(dp => dp.title === sp.title))
   ];
+  (submissions || []).forEach(submission => {
+    const project = allProjects.find(item => item.id === submission.project_id);
+    if (project && !project.submission_status) {
+      project.submission_status = submission.status === 'under_review' ? 'Under Review' : submission.status.replace('_', ' ').replace(/^./, c => c.toUpperCase());
+      project.review_feedback = submission.feedback || '';
+      project.github_url = submission.repository_url || project.github_url;
+    }
+  });
 
   window.allProjectsData = allProjects;
   renderProjectsGrid(allProjects);
@@ -7305,6 +7128,8 @@ function renderProjectsGrid(projects) {
               ${proj.from_roadmap ? `<span class="cc-badge badge-purple">Roadmap</span>` : ''}
               ${proj.is_custom ? `<span class="cc-badge badge-cyan">Custom</span>` : ''}
               ${isDone ? `<span class="cc-badge badge-green">✓ Done</span>` : ''}
+              ${proj.submission_status ? `<span class="cc-badge" style="background:#f5fbf7;color:#16845b">${escapeRoadmapText(proj.submission_status)}</span>` : ''}
+              ${proj.ready === false ? `<span class="cc-badge" style="background:#f7f1e8;color:#80644c">Build skills first</span>` : ''}
             </div>
             <span style="font-size:13px;font-weight:700;color:var(--brand-light);">+${proj.xp_reward || 100} XP</span>
           </div>
@@ -7348,6 +7173,7 @@ function filterProjects(filter, btn) {
 async function openProjectDetail(index) {
   const proj = window.allProjectsData?.[index];
   if (!proj) return;
+  if (proj.ready === false) { showToast('Complete more roadmap topics to unlock this project level.', 'info'); return; }
   const modal = document.getElementById('project-detail-modal');
   const content = document.getElementById('project-detail-content');
   if (!modal || !content) return;
@@ -7376,6 +7202,10 @@ async function openProjectDetail(index) {
           <div style="font-size:11px;color:var(--text-muted);">Checkpoints</div>
         </div>
       </div>
+      ${proj.problem_statement ? `<div style="margin:16px 0;padding:14px;border-radius:10px;background:#fbf5eb"><strong>Problem statement</strong><p style="font-size:13px;line-height:1.55;margin:6px 0 0">${proj.problem_statement}</p></div>` : ''}
+      ${proj.learning_objectives?.length ? `<div style="margin-bottom:16px"><strong style="font-size:13px">Learning objectives</strong><ul style="font-size:13px;line-height:1.6">${proj.learning_objectives.map(item => `<li>${item}</li>`).join('')}</ul></div>` : ''}
+      ${proj.prerequisites?.length ? `<div style="margin-bottom:16px;font-size:13px"><strong>Prerequisites:</strong> ${proj.prerequisites.join(', ')}</div>` : ''}
+      ${proj.expected_deliverables?.length ? `<div style="margin-bottom:16px;font-size:13px"><strong>Expected deliverables</strong><ul>${proj.expected_deliverables.map(item => `<li>${item}</li>`).join('')}</ul></div>` : ''}
       ${checkpoints.length > 0 ? `
         <div style="margin-bottom:20px;">
           <h4 style="font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:12px;">📋 Checkpoints</h4>
@@ -7394,6 +7224,7 @@ async function openProjectDetail(index) {
           <button onclick="saveGithubUrl(${index})" class="btn-primary" style="padding:8px 16px;font-size:13px;">Save</button>
         </div>
       </div>
+      ${proj.submission_required ? `<div style="padding:12px 14px;background:#f5fbf7;border-radius:10px;font-size:13px;margin-bottom:16px"><strong>Capstone submission</strong><div style="margin-top:4px">Submit a GitHub repository for review. A submission remains pending until a reviewer records a decision.</div><div style="margin-top:6px">Status: ${proj.submission_status || 'Not Started'}${proj.review_feedback ? `<br>Feedback: ${proj.review_feedback}` : ''}</div><button onclick="submitCapstoneForReview(${index})" class="btn-primary" style="margin-top:10px;padding:9px 14px">Submit for Review</button></div>` : ''}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         ${proj.status !== 'completed' ? `
           <button onclick="markProjectComplete(${index})" class="btn-action" style="padding:12px;font-size:14px;">✅ Mark Complete</button>
@@ -7410,6 +7241,12 @@ async function markProjectComplete(index) {
   if (!proj) return;
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) return;
+  if (proj.submission_required) {
+    const { data: reviews } = await supabase.from('capstone_submissions').select('status').eq('user_id', session.user.id).eq('project_id', proj.id).order('submitted_at', { ascending: false }).limit(1);
+    if (reviews?.[0]?.status !== 'approved') {
+      showToast('Capstone completion requires an approved GitHub submission.', 'info'); return;
+    }
+  }
   if (proj.id) {
     await supabase.from('projects').update({ status: 'completed', progress_pct: 100, completed_at: new Date().toISOString() }).eq('id', proj.id);
   } else {
@@ -7459,7 +7296,10 @@ window.closeProjectDetail = closeProjectDetail;
 async function saveGithubUrl(index) {
   const proj = window.allProjectsData?.[index];
   if (!proj) return;
-  const url = document.getElementById('proj-github-input')?.value;
+  const url = document.getElementById('proj-github-input')?.value?.trim();
+  if (url && !/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/i.test(url)) {
+    showToast('Enter a valid GitHub repository URL.', 'warning'); return;
+  }
 
   if (proj.id) {
     await supabase.from('projects').update({ github_url: url }).eq('id', proj.id);
@@ -7468,6 +7308,38 @@ async function saveGithubUrl(index) {
   } else {
     showToast('Start the project first by marking a checkpoint or completing it!');
   }
+}
+
+async function submitCapstoneForReview(index) {
+  const project = window.allProjectsData?.[index];
+  if (!project?.submission_required) return;
+  const url = document.getElementById('proj-github-input')?.value?.trim() || project.github_url;
+  if (!/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/i.test(url || '')) {
+    showToast('Add a valid GitHub repository URL before submitting.', 'warning'); return;
+  }
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) return;
+  let projectId = project.id;
+  if (!projectId) {
+    const { data: saved, error } = await supabase.from('projects').insert({
+      user_id: session.user.id, title: project.title, description: project.description,
+      tech_stack: project.tech_stack, difficulty: project.difficulty,
+      status: 'in_progress', progress_pct: 0, github_url: url
+    }).select('id').single();
+    if (error) { showToast('Could not save this capstone. Please try again.', 'error'); return; }
+    projectId = saved.id;
+  } else {
+    const { error } = await supabase.from('projects').update({ github_url: url }).eq('id', projectId).eq('user_id', session.user.id);
+    if (error) { showToast('Could not save the repository URL.', 'error'); return; }
+  }
+  const { error } = await supabase.from('capstone_submissions').insert({
+    user_id: session.user.id, project_id: projectId, repository_url: url,
+    status: 'submitted', submitted_at: new Date().toISOString()
+  });
+  if (error) { showToast('Submission could not be recorded. Check that the database migration is applied.', 'error'); return; }
+  project.id = projectId; project.github_url = url; project.submission_status = 'Submitted';
+  showToast('Capstone submitted for review.', 'success');
+  closeProjectDetail(); await loadProjects();
 }
 
 async function toggleCheckpoint(projIndex, cpIndex, id) {
@@ -7483,6 +7355,7 @@ async function toggleCheckpoint(projIndex, cpIndex, id) {
 
 window.saveGithubUrl = saveGithubUrl;
 window.toggleCheckpoint = toggleCheckpoint;
+window.submitCapstoneForReview = submitCapstoneForReview;
 
 // ══ AI MENTOR SYSTEM ══
 let mentorHistory = [];
@@ -7495,7 +7368,7 @@ async function initMentorChat() {
 
   const badge = document.getElementById('mentor-power-badge');
   if (badge) {
-    badge.textContent = GROQ_API_KEY ? 'Powered by Llama 3.3 (Groq)' : 'Powered by Llama 3.1 · Free';
+    badge.textContent = 'Personalized AI mentor';
   }
 
   const { data: { session } } = await supabase.auth.getSession();
@@ -7503,11 +7376,21 @@ async function initMentorChat() {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('full_name,goal,current_level,roadmap_data,xp,level')
+    .select('full_name,goal,current_level,roadmap_data,session_history,xp,level')
     .eq('id', session.user.id)
     .single();
 
+  const [{ data: learningTasks }, { data: projects }] = await Promise.all([
+    supabase.from('tasks').select('title,status,roadmap_phase').eq('user_id', session.user.id),
+    supabase.from('projects').select('title,status,progress_pct').eq('user_id', session.user.id)
+  ]);
+
   const goalText = getGoalText(profile?.goal) || 'Software Developer';
+  const doneTopics = (learningTasks || []).filter(task => task.status === 'completed').map(task => task.title);
+  const currentTopic = (learningTasks || []).find(task => task.status !== 'completed');
+  const recentAttempts = (profile?.session_history || []).filter(attempt => attempt.type === 'assessment').slice(0, 5);
+  const weakConcepts = [...new Set(recentAttempts.flatMap(attempt => attempt.weakConcepts || (attempt.weakSkill ? [attempt.weakSkill] : [])))];
+  const projectProgress = (projects || []).map(project => `${project.title}: ${project.status || 'not started'}${project.progress_pct != null ? ` (${project.progress_pct}%)` : ''}`).join('; ') || 'No project progress recorded';
 
   // Build system context
   window.mentorSystemPrompt = `
@@ -7519,6 +7402,11 @@ Student profile:
 - Current Level: ${profile?.current_level || 'Beginner'}
 - XP: ${profile?.xp || 0} | Level: ${profile?.level || 1}
 - Current roadmap: ${profile?.roadmap_data?.phases?.[0]?.phase || 'Not set yet'}
+- Completed topics: ${doneTopics.slice(-12).join(', ') || 'None recorded'}
+- Current learning topic: ${currentTopic?.title || 'No incomplete topic'}${currentTopic?.roadmap_phase ? ` (${currentTopic.roadmap_phase})` : ''}
+- Recent assessment results: ${recentAttempts.map(attempt => `${attempt.topic || attempt.trackName || 'Assessment'} ${attempt.score}%`).join('; ') || 'No attempts recorded'}
+- Concepts to revisit: ${weakConcepts.join(', ') || 'No weak concepts recorded'}
+- Project progress: ${projectProgress}
 
 Your personality:
 - Encouraging and motivating
@@ -7628,136 +7516,17 @@ async function sendMentorMessage() {
   let success = false;
   let reply = '';
 
-  // Try Groq first with multi-model fallback
-  if (GROQ_API_KEY) {
-    const groqModels = ['llama-3.1-8b-instant', 'llama-3.3-70b-versatile', 'llama3-8b-8192', 'llama3-70b-8192'];
-    for (const model of groqModels) {
-      try {
-        const messages = [
-          { role: 'system', content: window.mentorSystemPrompt },
-          ...mentorHistory.slice(-6)
-        ];
-
-        console.log(`[sendMentorMessage] Attempting prompt with Groq (${model})...`);
-        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${GROQ_API_KEY}`
-          },
-          body: JSON.stringify({
-            model: model,
-            messages,
-            max_tokens: 400,
-            temperature: 0.7
-          })
-        });
-
-        if (res.ok) {
-          const data = await res.json();
-          reply = data.choices?.[0]?.message?.content || '';
-          if (reply) {
-            success = true;
-            console.log(`[sendMentorMessage] Success with Groq (${model})`);
-            break;
-          }
-        } else {
-          const errData = await res.json().catch(() => ({}));
-          console.warn(`[sendMentorMessage] Groq (${model}) returned status:`, res.status, errData);
-          if (res.status === 401) break;
-        }
-      } catch (err) {
-        console.error(`[sendMentorMessage] Groq (${model}) chat error:`, err);
-      }
-    }
+  try {
+    reply = await callAIConversation([
+      { role: 'system', content: window.mentorSystemPrompt },
+      ...mentorHistory.slice(-6)
+    ], 400);
+    success = Boolean(reply);
+  } catch (error) {
+    console.warn('Mentor response is unavailable:', error);
   }
 
-  // Try OpenRouter if Groq failed
-  if (!success && OPENROUTER_KEY) {
-    const openrouterModels = [
-      'meta-llama/llama-3.3-70b-instruct:free',
-      'google/gemini-2.0-flash-exp:free',
-      'mistralai/mistral-7b-instruct:free'
-    ];
-    for (const model of openrouterModels) {
-      try {
-        const messages = [
-          { role: 'system', content: window.mentorSystemPrompt },
-          ...mentorHistory.slice(-6)
-        ];
-
-        const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${OPENROUTER_KEY}`,
-            'HTTP-Referer': window.location.origin
-          },
-          body: JSON.stringify({
-            model: model,
-            messages,
-            max_tokens: 400,
-            temperature: 0.7
-          })
-        });
-
-        if (res.ok) {
-          const data = await res.json();
-          reply = data.choices?.[0]?.message?.content || '';
-          if (reply) {
-            success = true;
-            console.log(`[sendMentorMessage] Success with OpenRouter (${model})`);
-            break;
-          }
-        } else {
-          if (res.status === 401) break;
-        }
-      } catch (err) {
-        console.error('OpenRouter chat error:', err);
-      }
-    }
-  }
-
-  // Fallback to Gemini if other providers failed
-  if (!success && GEMINI_KEY) {
-    const geminiModels = ['gemini-1.5-flash-latest', 'gemini-1.5-flash', 'gemini-2.0-flash', 'gemini-1.5-pro'];
-    for (const model of geminiModels) {
-      try {
-        console.log(`[sendMentorMessage] Falling back to Gemini (${model})...`);
-        const contents = mentorHistory.slice(-6).map(h => ({
-          role: h.role === 'assistant' ? 'model' : 'user',
-          parts: [{ text: h.content }]
-        }));
-
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_KEY}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents,
-            systemInstruction: {
-              parts: [{ text: window.mentorSystemPrompt || 'You are Atlas, a professional career mentor.' }]
-            },
-            generationConfig: {
-              maxOutputTokens: 400,
-              temperature: 0.7
-            }
-          })
-        });
-
-        if (res.ok) {
-          const data = await res.json();
-          reply = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          if (reply) {
-            success = true;
-            console.log(`[sendMentorMessage] Success with Gemini (${model})`);
-            break;
-          }
-        }
-      } catch (err) {
-        console.error('Gemini fallback chat error:', err);
-      }
-    }
-  }
+  // AI calls use the authenticated server route above.
 
   // Intelligent Contextual Fallback if all external APIs are unreachable/exhausted
   if (!success || !reply) {

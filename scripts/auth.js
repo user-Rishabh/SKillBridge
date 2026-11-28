@@ -48,7 +48,30 @@ function showMsg(form, type, text) {
     }
 }
 
-// ── AUTH GUARD ──────────────────────────────────────────────
+// ── AUTH GUARD & POST-LOGIN ONBOARDING REDIRECT ──────────────
+async function redirectAfterLogin(userId) {
+    if (!supabaseAuth || !userId) {
+        window.location.href = '/onboarding';
+        return;
+    }
+    try {
+        const { data: profile } = await supabaseAuth
+            .from('profiles')
+            .select('onboarding_completed')
+            .eq('id', userId)
+            .maybeSingle();
+
+        if (profile && profile.onboarding_completed === true) {
+            window.location.href = '/dashboard';
+        } else {
+            window.location.href = '/onboarding';
+        }
+    } catch (err) {
+        console.warn('Could not check onboarding status, redirecting to /onboarding:', err);
+        window.location.href = '/onboarding';
+    }
+}
+
 async function checkSession() {
     if (!supabaseAuth) return;
     try {
@@ -56,7 +79,7 @@ async function checkSession() {
         if (error) throw error;
         if (session) {
             console.log("👤 User already logged in, redirecting...");
-            window.location.href = 'dashboard.html';
+            await redirectAfterLogin(session.user.id);
         }
     } catch (err) {
         console.error("Session check error:", err);
@@ -99,8 +122,8 @@ if (signinForm) {
                 console.log("✅ Sign-in success:", data);
                 showMsg('signin', 'success', '✅ Welcome back! Redirecting...');
                 setTimeout(() => {
-                    window.location.href = 'dashboard.html';
-                }, 1000);
+                    redirectAfterLogin(data?.user?.id);
+                }, 600);
             }
         } catch (err) {
             showMsg('signin', 'error', '❌ Connection error. Try again.');
@@ -160,7 +183,7 @@ if (signupForm) {
                         branch: branch,
                         dream_job: dreamJob
                     },
-                    emailRedirectTo: window.location.origin + '/dashboard.html'
+                    emailRedirectTo: window.location.origin + '/onboarding'
                 }
             });
 
@@ -174,17 +197,13 @@ if (signupForm) {
                 // Save profile
                 if (data.user) {
                     console.log("📂 Saving profile data...");
-                    const serializedGoal = JSON.stringify({
-                        goal: dreamJob,
-                        college_name: college,
-                        branch: branch
-                    });
-                    supabaseAuth.from('profiles').upsert({
+                    await supabaseAuth.from('profiles').upsert({
                         id: data.user.id,
                         full_name: name,
                         dream_job: dreamJob,
                         college_name: college,
-                        branch: branch
+                        branch: branch,
+                        onboarding_completed: false
                     }).then(({ error: pError }) => {
                         if (pError) console.warn("⚠️ Profile save warning:", pError);
                         else console.log("✅ Profile saved");
@@ -192,9 +211,9 @@ if (signupForm) {
                 }
 
                 setTimeout(() => {
-                    console.log("➡️ Redirecting to dashboard...");
-                    window.location.href = 'dashboard.html';
-                }, 1500);
+                    console.log("➡️ Redirecting to /onboarding...");
+                    window.location.href = '/onboarding';
+                }, 800);
             }
         } catch (err) {
             showMsg('signup', 'error', '❌ Unexpected error. Check console.');
@@ -216,7 +235,7 @@ async function signInWithGoogle() {
     const { error } = await supabaseAuth.auth.signInWithOAuth({
         provider: 'google',
         options: {
-            redirectTo: 'https://s-kill-bridge.vercel.app/dashboard.html'
+            redirectTo: window.location.origin + '/dashboard'
         }
     });
     if (error) showMsg('signin', 'error', '❌ ' + error.message);
@@ -232,7 +251,7 @@ async function signInWithGitHub() {
     const { error } = await supabaseAuth.auth.signInWithOAuth({
         provider: 'github',
         options: {
-            redirectTo: 'https://s-kill-bridge.vercel.app/dashboard.html'
+            redirectTo: window.location.origin + '/dashboard'
         }
     });
     if (error) showMsg('signin', 'error', '❌ ' + error.message);

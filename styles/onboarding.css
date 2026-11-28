@@ -1,0 +1,757 @@
+/* ==========================================================================
+   SkillBridge Onboarding — Warm Cream / Beige / Peach Light Theme
+   No dark backgrounds, no emerald. Multi-color only on small pill tags.
+   ========================================================================== */
+
+:root {
+  --bg-cream: #FDF8F3;
+  --bg-card: #FFFFFF;
+  --bg-beige: #F5EDE4;
+  --bg-peach-soft: #F3D9C4;
+
+  --text-primary: #1A1512;
+  --text-secondary: #5C4D42;
+  --text-muted: #8C7C6F;
+
+  --accent-peach: #E8946A;
+  --accent-peach-hover: #D67D52;
+  --border-warm: #E8DDD1;
+  --danger: #C94A38;
+  --danger-bg: #FDF0ED;
+
+  /* Multi-color strictly for small pill tags */
+  --pill-blue-bg: #EEF2FF;
+  --pill-blue-text: #3B5BDB;
+  --pill-purple-bg: #F3F0FF;
+  --pill-purple-text: #6741D9;
+  --pill-amber-bg: #FFF7E6;
+  --pill-amber-text: #B57409;
+  --pill-peach-bg: #FDF0E6;
+  --pill-peach-text: #C45E2C;
+  --pill-lime-bg: #F2F9E4;
+  --pill-lime-text: #5C8A17;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+  --font-logo: 'Fredoka', 'Poppins', sans-serif;
+
+  --shadow-card: 0 8px 28px rgba(26, 21, 18, 0.05), 0 1px 4px rgba(26, 21, 18, 0.04);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-cream);
+  background-image:
+    linear-gradient(to right, rgba(232, 221, 209, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 221, 209, 0.35) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ob-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 48px;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.ob-header {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 20px 20px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ob-logo {
+  font-family: var(--font-logo);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.ob-logo span {
+  color: var(--accent-peach);
+}
+
+.ob-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ob-user-pill {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-beige);
+  border: 1px solid var(--border-warm);
+  padding: 6px 12px;
+  border-radius: 999px;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ob-link-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.ob-link-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-beige);
+}
+
+/* ── Container ──────────────────────────────────────────────── */
+.ob-container {
+  width: 100%;
+  max-width: 820px;
+  margin: 12px auto 0;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── Stepper Card ───────────────────────────────────────────── */
+.ob-stepper-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.ob-stepper-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ob-step-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-peach-hover);
+  margin-bottom: 4px;
+}
+
+.ob-step-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.ob-progress-pct {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-beige);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.ob-progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-beige);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.ob-progress-fill {
+  height: 100%;
+  background: var(--accent-peach);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.ob-steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.ob-step-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ob-step-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-beige);
+  border: 1px solid var(--border-warm);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ob-step-item.active {
+  color: var(--text-primary);
+}
+
+.ob-step-item.active .ob-step-dot {
+  background: var(--accent-peach);
+  border-color: var(--accent-peach);
+  color: #FFFFFF;
+}
+
+.ob-step-item.done {
+  color: var(--text-secondary);
+}
+
+.ob-step-item.done .ob-step-dot {
+  background: var(--bg-peach-soft);
+  border-color: var(--accent-peach);
+  color: var(--accent-peach-hover);
+}
+
+/* ── Main Card ──────────────────────────────────────────────── */
+.ob-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: 20px;
+  padding: 26px 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.ob-card-subtitle {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* ── Alert Banner ───────────────────────────────────────────── */
+.ob-alert {
+  background: var(--danger-bg);
+  border: 1px solid #F2C4BC;
+  color: var(--danger);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ── Step 1 Form ────────────────────────────────────────────── */
+.ob-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ob-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ob-field-full {
+  grid-column: 1 / -1;
+}
+
+.ob-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ob-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ob-req {
+  color: var(--accent-peach-hover);
+}
+
+.ob-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-warm);
+  background: var(--bg-cream);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ob-input:focus {
+  outline: none;
+  border-color: var(--accent-peach);
+  background: #FFFFFF;
+}
+
+.ob-input.ob-input-error {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.ob-mode-toggle {
+  display: inline-flex;
+  background: var(--bg-beige);
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border-warm);
+}
+
+.ob-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ob-mode-btn.active {
+  background: #FFFFFF;
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(26, 21, 18, 0.08);
+}
+
+.ob-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.ob-chip {
+  background: var(--bg-beige);
+  border: 1px solid var(--border-warm);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ob-chip:hover {
+  background: var(--bg-peach-soft);
+  border-color: var(--accent-peach);
+  color: var(--text-primary);
+}
+
+/* ── Pills (multi-color only on small pill tags) ────────────── */
+.ob-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.ob-pill-blue { background: var(--pill-blue-bg); color: var(--pill-blue-text); }
+.ob-pill-purple { background: var(--pill-purple-bg); color: var(--pill-purple-text); }
+.ob-pill-amber { background: var(--pill-amber-bg); color: var(--pill-amber-text); }
+.ob-pill-peach { background: var(--pill-peach-bg); color: var(--pill-peach-text); }
+.ob-pill-lime { background: var(--pill-lime-bg); color: var(--pill-lime-text); }
+
+/* ── Step 2: Required Skills ────────────────────────────────── */
+.ob-role-banner {
+  background: var(--bg-beige);
+  border: 1px solid var(--border-warm);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.ob-role-heading {
+  margin: 8px 0 4px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ob-role-summary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.ob-skill-group + .ob-skill-group {
+  margin-top: 22px;
+}
+
+.ob-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ob-group-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ob-readonly-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ob-readonly-item {
+  background: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.ob-readonly-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.ob-readonly-why {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* ── Step 3: Self-assessment ────────────────────────────────── */
+.ob-assess-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.ob-assessment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ob-assess-card {
+  background: var(--bg-cream);
+  border: 1.5px solid var(--border-warm);
+  border-radius: 16px;
+  padding: 16px;
+  transition: border-color 0.15s ease;
+}
+
+.ob-assess-card.unrated-error {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.ob-assess-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.ob-assess-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ob-level-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ob-level-btn {
+  padding: 9px 8px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-warm);
+  background: #FFFFFF;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.ob-level-btn:hover {
+  border-color: var(--accent-peach);
+  color: var(--text-primary);
+}
+
+.ob-level-btn.selected {
+  background: var(--accent-peach);
+  border-color: var(--accent-peach);
+  color: #FFFFFF;
+}
+
+/* ── Step 4: Summary & Ready Screen ─────────────────────────── */
+.ob-summary-box {
+  background: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.ob-summary-box + .ob-summary-box {
+  margin-top: 16px;
+}
+
+.ob-summary-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ob-summary-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+
+.ob-summary-item dt {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.ob-summary-item dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ob-summary-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ob-summary-skill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.ob-summary-skill-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ob-ready-screen {
+  text-align: center;
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.ob-ready-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--bg-peach-soft);
+  color: var(--accent-peach-hover);
+  font-size: 26px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ob-ready-title {
+  margin: 4px 0 0;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ob-ready-text {
+  margin: 0 0 8px;
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* ── Footer Buttons ─────────────────────────────────────────── */
+.ob-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ob-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ob-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.ob-btn-primary {
+  background: var(--accent-peach);
+  border: 1.5px solid var(--accent-peach);
+  color: #FFFFFF;
+}
+
+.ob-btn-primary:hover:not(:disabled) {
+  background: var(--accent-peach-hover);
+  border-color: var(--accent-peach-hover);
+  transform: translateY(-1px);
+}
+
+.ob-btn-secondary {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-warm);
+  color: var(--text-primary);
+}
+
+.ob-btn-secondary:hover:not(:disabled) {
+  background: var(--bg-beige);
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .ob-stepper-card,
+  .ob-card {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
+  .ob-step-title {
+    font-size: 19px;
+  }
+
+  .ob-step-label {
+    display: none;
+  }
+
+  .ob-steps-list {
+    gap: 6px;
+  }
+
+  .ob-step-item {
+    justify-content: center;
+  }
+
+  .ob-form-grid,
+  .ob-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ob-level-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ob-footer {
+    gap: 10px;
+  }
+
+  .ob-btn {
+    padding: 12px 16px;
+  }
+}

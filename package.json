@@ -4,11 +4,15 @@
   "description": "India's AI-Powered Career Readiness Co-pilot",
   "main": "index.html",
   "scripts": {
-    "dev": "node load-env.js && npx serve .",
+    "dev": "node load-env.js && npx --yes serve . -p 3000",
     "build": "node load-env.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "dependencies": {}
+  "dependencies": {
+    "next": "^16.4.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
 }

@@ -1,9 +1,5 @@
-// Example Environment Configuration
-// Copy this file to 'config.js' and fill in your actual credentials.
+// Public browser configuration only. Keep provider API keys in server environment variables.
 window.ENV_CONFIG = {
   SUPABASE_URL: 'YOUR_SUPABASE_URL',
-  SUPABASE_ANON_KEY: 'YOUR_SUPABASE_ANON_KEY',
-  OPENROUTER_KEY: 'YOUR_OPENROUTER_KEY',
-  GEMINI_KEY: 'YOUR_GEMINI_KEY',
-  YOUTUBE_API_KEY: 'YOUR_YOUTUBE_API_KEY'
+  SUPABASE_ANON_KEY: 'YOUR_SUPABASE_ANON_KEY'
 };

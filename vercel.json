@@ -1,5 +1,6 @@
 {
   "framework": null,
+  "cleanUrls": true,
   "buildCommand": "node load-env.js",
   "outputDirectory": ".",
   "rewrites": [

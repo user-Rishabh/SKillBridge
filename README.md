@@ -121,19 +121,21 @@ cd skillbridge
   * `SUPABASE_URL`
   * `SUPABASE_ANON_KEY`
 
-### 3. Run Locally
+### 3. Configure server-side API keys
+
+The browser sends AI and video-search requests through authenticated Vercel Functions. Keep `OPENROUTER_KEY`, `GEMINI_KEY`, `GROQ_API_KEY`, and `YOUTUBE_API_KEY` in Vercel's server environment settings. Only `SUPABASE_URL` and the public `SUPABASE_ANON_KEY` are written to browser configuration. The AI and resource routes verify the signed-in Supabase session before contacting providers.
+
+For local development and API testing, run `npm run dev` and provide the same server environment variables to that process. This starts Vercel's local runtime so `/api/ai` and `/api/resources/search` are available. A static file server can preview the pages, but it does not run these API routes.
+
+Before using capstone submissions, apply [`supabase/migrations/202611090001_capstone_submissions.sql`](supabase/migrations/202611090001_capstone_submissions.sql) in the Supabase SQL Editor. Assign the `reviewer` or `admin` value in a trusted user's Supabase `app_metadata.role` claim to allow that user to call the review RPC.
+
+### 4. Run Locally
 
 ```bash
-npx serve .
+npm run dev
 ```
 
-OR
-
-```bash
-python -m http.server 3000
-```
-
-Open:
+Open the local URL printed by Vercel CLI. Static file servers such as `npx serve .` or `python -m http.server` can preview the UI, but AI and video recommendations will return 404 because they cannot execute the serverless API routes.
 
 ```
 http://localhost:3000

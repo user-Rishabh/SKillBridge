@@ -11,6 +11,11 @@ async function initDashboard(profile) {
   
   window.currentUserName = profile.full_name || 'Student';
   window.currentUserId = profile.id || (window.supabase?.auth?.user()?.id);
+
+  // Create a roadmap once for existing, completed onboarding profiles that predate this flow.
+  if (!profile.roadmap_data && profile.goal && typeof ensurePersonalizedRoadmap === 'function') {
+    profile.roadmap_data = await ensurePersonalizedRoadmap(profile);
+  }
   
   // 1. Update greeting and sub-greeting
   const greetEl = document.getElementById('greeting-text');
@@ -48,6 +53,320 @@ async function initDashboard(profile) {
   } catch(err) {
     console.error('Dashboard load error:', err);
   }
+}
+
+function escapeRoadmapText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+}
+
+async function ensurePersonalizedRoadmap(profile, options = {}) {
+  if (window.roadmapCreationPromise) return window.roadmapCreationPromise;
+  window.roadmapCreationPromise = createPersonalizedRoadmapOnce(profile, options);
+  try { return await window.roadmapCreationPromise; }
+  finally { window.roadmapCreationPromise = null; }
+}
+
+async function createPersonalizedRoadmapOnce(profile, options = {}) {
+  const userId = profile?.id || window.currentUserId;
+  if (!userId || !window.supabase || !profile?.goal) return null;
+  const goal = typeof getGoalText === 'function' ? getGoalText(profile.goal) : profile.goal;
+  try {
+    const { data: saved } = await window.supabase.from('profiles').select('roadmap_data').eq('id', userId).single();
+    const savedRoadmap = saved?.roadmap_data;
+    if (savedRoadmap?.phases?.length) {
+      const validSaved = savedRoadmap.schemaVersion === 2
+        && roadmapRoleKey(savedRoadmap.role || savedRoadmap.career_role) === roadmapRoleKey(goal)
+        && validateLearningRoadmap(savedRoadmap, goal);
+      if (validSaved) return validSaved;
+      if (!options.force) return null;
+    }
+
+    const prompt = `Create a technical curriculum for the selected target career role: ${goal}.
+Current level: ${profile.current_level || 'Beginner'}. Existing skills: ${profile.skills || 'not specified'}. Study time: ${profile.timeline || 'not specified'}.
+The target career role is authoritative; do not substitute the academic degree or stream.
+Return ONLY valid JSON using this exact shape: {"career_role":"${goal}","stages":[{"title":"Specific technical stage","description":"Technical outcomes","order":1,"topics":[{"title":"Specific technical concept","description":"What this concept means and where it is used","difficulty":"beginner|intermediate|advanced","estimated_hours":2,"prerequisites":[],"learning_objectives":["Observable learning outcome"],"resource":"https://official-documentation.example/","example":"A small role-relevant example","practice":"A hands-on exercise"}]}]}.
+Create 4–10 logically ordered stages and 4–8 specific technical topics per stage. For Data Scientist use stages covering Python, Git, math and statistics, NumPy and Pandas, cleaning and EDA, visualization, ML fundamentals, advanced ML, deployment, and a complete capstone. For Frontend Developer focus on semantic HTML, CSS, JavaScript, component frameworks, accessibility, testing, and deployment. For Backend Developer focus on programming, HTTP/APIs, databases, authentication/security, testing, and deployment. For AI/ML Engineer focus on Python/software foundations, math, data pipelines, ML, deep learning, and MLOps. Do not include SWOT, communication skills, public speaking, career planning, personal development, or other generic career activities. Use official documentation URLs only when known; otherwise use an empty resource.`;
+    let roadmap;
+    try {
+      const response = await callAI(prompt, 2600);
+      const parsed = typeof parseAIJson === 'function' ? parseAIJson(response) : JSON.parse(response);
+      roadmap = validateLearningRoadmap(parsed, goal);
+    } catch (error) {
+      console.warn('AI roadmap unavailable; using the role-specific roadmap template.', error);
+    }
+    if (!roadmap) roadmap = validateLearningRoadmap(getDomainRoadmapTemplate(goal), goal);
+    if (!roadmap) throw new Error('Could not create a valid roadmap for this career role.');
+
+    // Regeneration is staged for the caller to confirm and merge progress before saving.
+    if (options.force) return roadmap;
+    const { error } = await window.supabase.from('profiles').update({ roadmap_data: roadmap }).eq('id', userId);
+    if (error) throw error;
+    if (typeof syncRoadmapTasks === 'function') await syncRoadmapTasks(roadmap, userId);
+    return roadmap;
+  } catch (error) {
+    console.error('Roadmap creation failed:', error);
+    if (typeof showToast === 'function') showToast('Your roadmap could not be saved. Please try again from Learning Roadmap.', 'warning');
+    return null;
+  }
+}
+
+function isTrustedLearningResource(value) {
+  try {
+    const host = new URL(value).hostname.toLowerCase();
+    const allowedHosts = [
+      'developer.mozilla.org', 'docs.python.org', 'python.org', 'pandas.pydata.org', 'numpy.org',
+      'scikit-learn.org', 'pytorch.org', 'tensorflow.org', 'fastapi.tiangolo.com', 'docs.docker.com',
+      'docs.aws.amazon.com', 'docs.github.com', 'github.com', 'kubernetes.io', 'kernel.org',
+      'git-scm.com', 'attack.mitre.org', 'owasp.org', 'nngroup.com', 'figma.com', 'w3.org',
+      'android.com', 'kotlinlang.org', 'postgresql.org', 'mode.com', 'learn.microsoft.com',
+      'react.dev', 'nodejs.org', 'expressjs.com', 'javascript.info', 'css-tricks.com',
+      'interaction-design.org', 'material.io', 'sre.google', 'hashicorp.com'
+    ];
+    return value.startsWith('https://') && allowedHosts.some(allowed => host === allowed || host.endsWith(`.${allowed}`));
+  } catch (error) {
+    return false;
+  }
+}
+
+function roadmapRoleKey(role) {
+  const value = String(role || '').toLowerCase();
+  if (/data scientist/.test(value)) return 'data_scientist';
+  if (/ai\s*\/?\s*ml|ai engineer|machine learning/.test(value)) return 'ai_ml';
+  if (/front.?end|web developer/.test(value)) return 'frontend';
+  if (/back.?end/.test(value)) return 'backend';
+  return 'technical';
+}
+
+function roadmapHasGenericTasks(stages) {
+  const generic = /\b(?:swot analysis|communication skills|public speaking|career planning|career goals|goal setting|professional development plan|leadership training|personal branding|motivational webinar|mentor a junior|attend industry webinars)\b/i;
+  const vagueTopic = /^(?:master a new programming language|define clear career goals|complete a professional development plan|improve communication|attend webinars|build confidence)$/i;
+  return stages.some(stage => {
+    const stageText = `${stage.title} ${stage.description}`;
+    if (generic.test(stageText)) return true;
+    return (stage.topics || []).some(topic => generic.test(`${topic.title} ${topic.description}`) || vagueTopic.test(topic.title.trim()));
+  });
+}
+
+function roadmapMeetsRoleCurriculum(stages, role) {
+  if (roadmapHasGenericTasks(stages)) return false;
+  const allText = stages.map(stage => `${stage.title} ${stage.description} ${(stage.topics || []).map(topic => `${topic.title} ${topic.description}`).join(' ')}`).join(' ').toLowerCase();
+  const requirements = {
+    data_scientist: [
+      /python/, /git|github/, /math|statistic|probability/, /numpy|pandas/, /clean|eda|exploratory/, /visuali[sz]/,
+      /machine learning|supervised|regression/, /advanced machine learning|ensemble|deep learning|neural network/,
+      /deploy|deployment|fastapi|model serving/, /capstone|end.to.end/
+    ],
+    ai_ml: [/python/, /math|statistic|linear algebra/, /numpy|pandas|data/, /machine learning/, /deep learning|neural network|transformer/, /deploy|deployment|mlops/],
+    frontend: [/html|semantic markup/, /css|responsive|layout/, /javascript|typescript/, /react|vue|angular|component/, /accessibility|testing|performance|deploy/],
+    backend: [/programming|node.js|python|java|go|c#/, /api|http|rest/, /database|sql|postgres|mongodb/, /authentication|authorization|security/, /testing|deploy|docker|observability/],
+    technical: [/programming|engineering|design|analysis|model|api|database|system|security|cloud|research|product|visual|kotlin|android/]
+  }[roadmapRoleKey(role)] || [];
+  const requiredMatches = requirements.filter(pattern => pattern.test(allText)).length;
+  const minimumMatches = roadmapRoleKey(role) === 'technical' ? 1 : 3;
+  const minimumStages = 3;
+  return stages.length >= minimumStages && requiredMatches >= minimumMatches;
+}
+
+function validateLearningRoadmap(raw, role) {
+  if (!raw || typeof raw !== 'object') return null;
+  const declaredRole = raw.career_role || raw.role;
+  if (declaredRole && roadmapRoleKey(declaredRole) !== roadmapRoleKey(role)) return null;
+  const sourceStages = Array.isArray(raw.stages) ? raw.stages : raw.phases;
+  if (!Array.isArray(sourceStages) || sourceStages.length < 4) return null;
+  const phases = sourceStages.map((stage, stageIndex) => {
+    const sourceTopics = Array.isArray(stage.topics) ? stage.topics : stage.tasks;
+    if (!Array.isArray(sourceTopics)) return null;
+    const name = String(stage.title || stage.name || stage.phase || '').trim();
+    const tasks = sourceTopics.filter(topic => topic && typeof topic.title === 'string' && topic.title.trim()).map((topic, topicIndex) => {
+      const title = topic.title.trim();
+      const description = String(topic.description || `Learn and practice ${title} for the ${role} role.`).trim();
+      const objectives = Array.isArray(topic.learning_objectives) ? topic.learning_objectives
+        : Array.isArray(topic.learningObjectives) ? topic.learningObjectives
+          : [`Explain the core concepts of ${title}`, `Apply ${title} in a role-relevant exercise`];
+      const resource = typeof topic.resource === 'string' && isTrustedLearningResource(topic.resource) ? topic.resource : '';
+      return {
+        ...topic,
+        title,
+        description,
+        learningObjectives: objectives.filter(value => typeof value === 'string').slice(0, 6),
+        prerequisites: Array.isArray(topic.prerequisites) ? topic.prerequisites.filter(value => typeof value === 'string') : [],
+        estimatedHours: Number(topic.estimated_hours || topic.estimatedHours) > 0 ? Number(topic.estimated_hours || topic.estimatedHours) : 2,
+        difficulty: ['beginner', 'intermediate', 'advanced', 'Beginner', 'Intermediate', 'Advanced', 'Easy', 'Medium', 'Hard'].includes(topic.difficulty) ? topic.difficulty : 'beginner',
+        resource,
+        resources: Array.isArray(topic.resources) ? topic.resources.filter(item => item?.url && isTrustedLearningResource(item.url)).slice(0, 5) : resource ? [{ title: 'Recommended documentation', type: 'documentation', url: resource }] : [],
+        notes: topic.notes && typeof topic.notes === 'object' ? topic.notes : {
+          introduction: description,
+          keyConcepts: objectives.filter(value => typeof value === 'string').slice(0, 6),
+          example: String(topic.example || ''),
+          practice: String(topic.practice || `Build a small exercise using ${title}.`),
+          keyTakeaways: objectives.filter(value => typeof value === 'string').slice(0, 4)
+        },
+        assessmentRef: String(topic.assessmentRef || topic.assessment_ref || `stage-${stageIndex + 1}-topic-${topicIndex + 1}`),
+        status: ['completed', 'in_progress', 'needs_revision'].includes(topic.status) ? topic.status : 'pending'
+      };
+    }).slice(0, 12);
+    return { ...stage, phase: name, name, description: String(stage.description || ''), skills: Array.isArray(stage.skills) ? stage.skills : [], status: stage.status || (stageIndex === 0 ? 'current' : 'locked'), order: Number(stage.order) || stageIndex + 1, tasks };
+  }).filter(stage => stage && stage.name && stage.tasks.length >= 3);
+  if (!roadmapMeetsRoleCurriculum(phases, role)) return null;
+  return {
+    ...raw,
+    schemaVersion: 2,
+    title: `${role} Learning Roadmap`,
+    role,
+    career_role: role,
+    phases
+  };
+}
+
+async function syncRoadmapTasks(roadmap, userId) {
+  if (!roadmap?.phases?.length || !userId || !window.supabase) return;
+  const { data: existing, error } = await window.supabase.from('tasks').select('id,title,status').eq('user_id', userId);
+  if (error) { console.warn('Could not check roadmap topic records:', error); return; }
+  const known = new Map((existing || []).map(task => [String(task.title || '').trim().toLowerCase(), task]));
+  const missing = [];
+  const updates = [];
+  let roadmapChanged = false;
+  roadmap.phases.forEach((phase, index) => (phase.tasks || []).forEach(task => {
+    if (!task.title) return;
+    const existingTask = known.get(task.title.trim().toLowerCase());
+    if (existingTask) {
+      if (existingTask.status === 'completed' && task.status !== 'completed') {
+        task.status = 'completed';
+        roadmapChanged = true;
+      } else if (task.status === 'completed' && existingTask.status !== 'completed') {
+        updates.push(window.supabase.from('tasks').update({ status: 'completed', completed_at: new Date().toISOString() }).eq('id', existingTask.id));
+      }
+      return;
+    }
+    missing.push({
+      user_id: userId, title: task.title, difficulty: task.difficulty || 'Beginner',
+      resource_link: task.resource || '', roadmap_phase: phase.name || phase.phase,
+      status: task.status === 'completed' ? 'completed' : index === 0 ? 'pending' : 'locked'
+    });
+  }));
+  if (roadmapChanged) await window.supabase.from('profiles').update({ roadmap_data: roadmap }).eq('id', userId);
+  if (updates.length) await Promise.all(updates);
+  if (missing.length) {
+    const { error: insertError } = await window.supabase.from('tasks').insert(missing);
+    if (insertError) console.warn('Could not synchronize roadmap topic records:', insertError);
+  }
+}
+
+async function renderLearningPath(roadmap) {
+  const display = document.getElementById('full-roadmap-display');
+  if (!display || !roadmap?.phases?.length) return;
+  window.currentRoadmap = roadmap;
+  const topics = roadmap.phases.flatMap((phase, phaseIndex) => (phase.tasks || []).map((task, taskIndex) => ({ phase, phaseIndex, task, taskIndex })));
+  const completed = topics.filter(item => item.task.status === 'completed').length;
+  const currentTopic = topics.find(item => item.task.status !== 'completed');
+  const percent = topics.length ? Math.round(completed * 100 / topics.length) : 0;
+  const role = roadmap.role || roadmap.title?.replace(/ learning roadmap/i, '') || 'Career role';
+  const stageMarkup = roadmap.phases.map((phase, phaseIndex) => {
+    const phaseTopics = phase.tasks || [];
+    const phaseDone = phaseTopics.filter(task => task.status === 'completed').length;
+    return `<section class="learning-stage" style="position:relative;padding:20px 22px;margin:0 0 18px 18px;background:var(--bg-secondary,#fff);border:1px solid var(--border,#e8ddd1);border-radius:16px;box-shadow:var(--shadow-card,0 4px 16px rgba(26,21,18,.05));">
+      <span aria-hidden="true" style="position:absolute;left:-27px;top:27px;width:16px;height:16px;border-radius:50%;background:${phaseDone === phaseTopics.length ? '#059669' : '#d8c4ad'};border:3px solid var(--bg-primary,#fdf8f3);box-shadow:0 0 0 2px #d8c4ad;"></span>
+      ${phaseIndex < roadmap.phases.length - 1 ? '<span aria-hidden="true" style="position:absolute;left:-20px;top:45px;bottom:-24px;border-left:2px solid #d8c4ad;"></span>' : ''}
+      <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap"><div><div style="font-size:11px;font-weight:700;color:var(--accent-hover,#a95731);text-transform:uppercase;letter-spacing:.08em">Stage ${phaseIndex + 1}</div><h3 style="font-size:17px;color:var(--text-primary,#1a1512);margin:5px 0">${escapeRoadmapText(phase.name || phase.phase)}</h3><p style="font-size:13px;line-height:1.55;color:var(--text-secondary,#6b5d52);margin:0;max-width:680px">${escapeRoadmapText(phase.description)}</p></div><div style="display:flex;gap:12px;align-items:center"><span style="font-size:12px;color:var(--text-secondary,#6b5d52);white-space:nowrap">${phaseDone}/${phaseTopics.length} completed</span><button type="button" aria-expanded="true" onclick="toggleLearningStage(${phaseIndex},this)" style="border:0;background:transparent;color:#16845b;cursor:pointer;font-weight:650">Collapse</button></div></div>
+      <div id="learning-stage-topics-${phaseIndex}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:16px">${phaseTopics.map((task, taskIndex) => {
+        const isCurrent = task.status === 'in_progress' || (currentTopic?.phaseIndex === phaseIndex && currentTopic?.taskIndex === taskIndex);
+        const state = task.status === 'completed' ? 'Completed' : isCurrent ? 'In Progress' : 'Not Started';
+        return `<button type="button" onclick="openRoadmapTopic(${phaseIndex},${taskIndex})" style="text-align:left;padding:13px 14px;border:1px solid ${state === 'Completed' ? '#9dd5bd' : 'var(--border,#e8ddd1)'};background:${state === 'Completed' ? '#f0faf5' : 'var(--bg-primary,#fdf8f3)'};border-radius:11px;cursor:pointer;color:var(--text-primary,#1a1512)"><span style="display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;font-weight:650"><span>${escapeRoadmapText(task.title)}</span><span aria-label="${state}" style="color:${state === 'Completed' ? '#16845b' : '#9a7355'}">${state === 'Completed' ? '✓' : '○'}</span></span><span style="display:block;font-size:11px;color:var(--text-secondary,#6b5d52);margin-top:7px">${state} · ${escapeRoadmapText(task.difficulty || 'Beginner')}</span></button>`;
+      }).join('')}</div>
+    </section>`;
+  }).join('');
+  display.innerHTML = `<div style="padding:22px 24px;background:var(--bg-secondary,#fff);border:1px solid var(--border,#e8ddd1);border-radius:16px;margin-bottom:22px"><div style="display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap"><div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#16845b">Target career</div><h2 style="font-size:21px;color:var(--text-primary,#1a1512);margin:5px 0">${escapeRoadmapText(role)}</h2><div style="font-size:13px;color:var(--text-secondary,#6b5d52)">${completed} of ${topics.length} topics completed</div></div><div style="font-size:24px;font-weight:750;color:#16845b">${percent}%</div></div><div role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100" style="height:7px;background:#eee6dc;border-radius:8px;margin-top:15px;overflow:hidden"><div style="width:${percent}%;height:100%;background:#16845b;border-radius:8px"></div></div></div><div style="position:relative;padding-left:2px">${stageMarkup}</div>`;
+}
+
+function toggleLearningStage(index, button) {
+  const topics = document.getElementById(`learning-stage-topics-${index}`);
+  if (!topics) return;
+  const expanded = topics.style.display === 'none';
+  topics.style.display = expanded ? 'grid' : 'none';
+  button.setAttribute('aria-expanded', String(expanded));
+  button.textContent = expanded ? 'Collapse' : 'Expand';
+}
+
+async function openRoadmapTopic(phaseIndex, taskIndex) {
+  const { data: result } = await window.supabase.from('profiles').select('*').eq('id', window.currentUserId).single();
+  const phase = result?.roadmap_data?.phases?.[phaseIndex];
+  const task = phase?.tasks?.[taskIndex];
+  if (!task) return;
+  if (task.status !== 'completed' && task.status !== 'in_progress') {
+    task.status = 'in_progress';
+    await window.supabase.from('profiles').update({ roadmap_data: result.roadmap_data }).eq('id', window.currentUserId);
+    window.currentRoadmap = result.roadmap_data;
+    await renderLearningPath(result.roadmap_data);
+  }
+  const previousTasks = result.roadmap_data.phases.slice(0, phaseIndex).flatMap(item => item.tasks || []);
+  const previousWithinStage = (phase.tasks || []).slice(0, taskIndex);
+  const prerequisites = [...previousTasks, ...previousWithinStage].filter(item => item.status !== 'completed').map(item => item.title);
+  const resource = typeof task.resource === 'string' && isTrustedLearningResource(task.resource) ? task.resource : '';
+  const overlay = document.createElement('div');
+  overlay.id = 'roadmap-topic-workspace';
+  overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(26,21,18,.48);display:flex;align-items:center;justify-content:center;padding:16px';
+  overlay.innerHTML = `<article style="background:var(--bg-secondary,#fff);border-radius:20px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:28px;color:var(--text-primary,#1a1512)"><button onclick="document.getElementById('roadmap-topic-workspace').remove()" style="float:right;border:0;background:transparent;font-size:22px;cursor:pointer" aria-label="Close">×</button><div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#16845b;font-weight:700">${escapeRoadmapText(phase.name || phase.phase)} · ${escapeRoadmapText(task.difficulty || 'Beginner')}</div><h2 style="font-size:24px;margin:8px 0 12px">${escapeRoadmapText(task.title)}</h2><p style="line-height:1.6;color:var(--text-secondary,#6b5d52)">Learn the core ideas behind ${escapeRoadmapText(task.title)} and practice applying them to work expected of a ${escapeRoadmapText(result.goal)}.</p>${prerequisites.length ? `<div style="padding:12px 14px;border-radius:10px;background:#fbf5eb;font-size:13px;margin:14px 0"><strong>Suggested foundations</strong><div style="margin-top:5px">${prerequisites.slice(0,5).map(escapeRoadmapText).join(' · ')}</div></div>` : ''}<div id="roadmap-topic-notes" style="padding:16px;background:var(--bg-primary,#fdf8f3);border-radius:12px;line-height:1.65"><strong>Topic overview</strong><p style="margin:8px 0 0">${escapeRoadmapText(task.title)} is part of the ${escapeRoadmapText(result.goal)} learning path. Work through the key concepts, then apply them in a small practical exercise.</p><button type="button" onclick="generateRoadmapTopicNotes(${phaseIndex},${taskIndex})" style="margin-top:12px;padding:9px 13px;border-radius:9px;border:1px solid var(--border,#e8ddd1);background:#fff;cursor:pointer">Generate detailed notes</button></div>${resource ? `<a href="${escapeRoadmapText(resource)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:15px 0;color:#16845b">Open learning resource ↗</a>` : ''}<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px"><button onclick="completeRoadmapTopic(${phaseIndex},${taskIndex})" style="padding:11px 16px;background:#16845b;color:white;border:0;border-radius:10px;font-weight:700;cursor:pointer">${task.status === 'completed' ? 'Completed ✓' : 'Mark as Completed'}</button><label style="font-size:12px">Test difficulty <select id="roadmap-assessment-difficulty" style="padding:9px;border:1px solid var(--border,#e8ddd1);border-radius:8px"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></label><button onclick="openTopicAssessment(${phaseIndex},${taskIndex})" style="padding:11px 16px;background:white;border:1px solid var(--border,#e8ddd1);border-radius:10px;font-weight:650;cursor:pointer">Attempt Assessment</button></div></article>`;
+  const duration = task.estimated_duration || (String(task.difficulty).toLowerCase().includes('advanced') || task.difficulty === 'Hard' ? '4–6 hours' : task.difficulty === 'Intermediate' || task.difficulty === 'Medium' ? '2–3 hours' : '1–2 hours');
+  const objective = document.createElement('div');
+  objective.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary,#6b5d52);margin:0 0 10px';
+  objective.innerHTML = `<span style="padding:6px 9px;background:#f5fbf7;border-radius:7px">Objective: apply ${escapeRoadmapText(task.title)} in a small role-relevant exercise</span><span style="padding:6px 9px;background:#f5fbf7;border-radius:7px">Estimated: ${escapeRoadmapText(duration)}</span>`;
+  overlay.querySelector('h2')?.after(objective);
+  const resourcesButton = document.createElement('button');
+  resourcesButton.type = 'button';
+  resourcesButton.textContent = 'Find videos and tutorials';
+  resourcesButton.style.cssText = 'margin-top:10px;padding:9px 13px;border-radius:9px;border:1px solid #b6dac8;background:#fff;color:#16845b;cursor:pointer';
+  resourcesButton.addEventListener('click', () => {
+    overlay.remove();
+    if (typeof switchTab === 'function') switchTab('resources');
+    if (typeof searchResources === 'function') searchResources(task.title);
+  });
+  overlay.querySelector('#roadmap-topic-notes')?.appendChild(resourcesButton);
+  overlay.addEventListener('click', event => { if (event.target === overlay) overlay.remove(); });
+  document.body.appendChild(overlay);
+}
+
+async function generateRoadmapTopicNotes(phaseIndex, taskIndex) {
+  const { data } = await window.supabase.from('profiles').select('*').eq('id', window.currentUserId).single();
+  const topic = data?.roadmap_data?.phases?.[phaseIndex]?.tasks?.[taskIndex];
+  if (!topic) return;
+  const container = document.getElementById('roadmap-topic-notes');
+  if (container) container.textContent = 'Preparing beginner friendly notes…';
+  try {
+    const notes = await callAI(`Teach ${topic.title} to a ${data.current_level || 'beginner'} learning to become a ${data.goal}. Explain the objective, core concepts, a practical example, a small exercise, and key takeaways. Use concise Markdown.`, 1200);
+    if (container) container.innerHTML = `<strong>Topic notes</strong><div style="white-space:pre-wrap;margin-top:8px">${escapeRoadmapText(notes || 'Notes are temporarily unavailable. Try the official documentation resource.')}</div>`;
+  } catch (error) {
+    if (container) container.textContent = 'Notes are temporarily unavailable. Try the official documentation resource.';
+  }
+}
+
+async function completeRoadmapTopic(phaseIndex, taskIndex) {
+  const { data } = await window.supabase.from('profiles').select('roadmap_data').eq('id', window.currentUserId).single();
+  const roadmap = data?.roadmap_data;
+  const phase = roadmap?.phases?.[phaseIndex];
+  const task = phase?.tasks?.[taskIndex];
+  if (!task) return;
+  task.status = 'completed';
+  const { error } = await window.supabase.from('profiles').update({ roadmap_data: roadmap }).eq('id', window.currentUserId);
+  if (error) { showToast('Could not save topic progress.', 'error'); return; }
+  const { data: matching } = await window.supabase.from('tasks').select('id').eq('user_id', window.currentUserId).eq('title', task.title).eq('roadmap_phase', phase.name || phase.phase).limit(1);
+  if (matching?.[0]?.id) await window.supabase.from('tasks').update({ status: 'completed', completed_at: new Date().toISOString() }).eq('id', matching[0].id);
+  document.getElementById('roadmap-topic-workspace')?.remove();
+  await renderLearningPath(roadmap);
+  showToast('Topic marked completed.', 'success');
+  if (typeof loadDashboardStats === 'function') await loadDashboardStats();
+}
+
+async function openTopicAssessment(phaseIndex, taskIndex) {
+  document.getElementById('roadmap-topic-workspace')?.remove();
+  const roadmap = window.currentRoadmap;
+  const topic = roadmap?.phases?.[phaseIndex]?.tasks?.[taskIndex];
+  if (!topic) return;
+  const phase = roadmap.phases[phaseIndex];
+  const { data: matches } = await window.supabase.from('tasks').select('id').eq('user_id', window.currentUserId).eq('title', topic.title).eq('roadmap_phase', phase.name || phase.phase).limit(1);
+  if (!matches?.[0]?.id) { showToast('Topic assessment is not available yet. Please refresh the roadmap.', 'warning'); return; }
+  startQuiz(matches[0].id, topic.title, phase.name || phase.phase, document.getElementById('roadmap-assessment-difficulty')?.value || 'Intermediate');
 }
 
 // ── Notifications System ─────────────────────────────────────
@@ -450,7 +769,12 @@ window.getRoadmapPrompt = getRoadmapPrompt;
 
 async function generateNewRoadmap() {
   const goalInput = document.getElementById('roadmap-goal-input');
-  const goal = goalInput?.value || "Data Scientist";
+  let goal = goalInput?.value?.trim();
+  if (!goal && window.currentUserId && window.supabase) {
+    const { data: profile } = await window.supabase.from('profiles').select('goal').eq('id', window.currentUserId).single();
+    goal = typeof getGoalText === 'function' ? getGoalText(profile?.goal) : profile?.goal;
+  }
+  goal = goal || 'Software Developer';
   if (typeof resetUserProgressAndRegenerate === 'function') {
     await resetUserProgressAndRegenerate(goal);
     return;

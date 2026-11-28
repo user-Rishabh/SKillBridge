@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillBridge — Placement Profile Setup</title>
+
+  <!-- Landing Page Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/onboarding.css">
+
+  <!-- Supabase & Config -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.42.5/dist/umd/supabase.js"></script>
+  <script src="scripts/config.js"></script>
+  <script src="scripts/skills_config.js"></script>
+  <script src="scripts/onboarding.js" defer></script>
+</head>
+<body>
+  <div class="ob-page">
+    <!-- Top Header -->
+    <header class="ob-header">
+      <a href="index.html" class="ob-logo">
+        Skill<span>Bridge</span>
+      </a>
+      <div class="ob-header-actions">
+        <span id="ob-user-badge" class="ob-user-pill">Loading...</span>
+        <button type="button" id="ob-logout-btn" class="ob-link-btn">Log out</button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="ob-container">
+      <!-- Stepper & Progress Card -->
+      <section class="ob-stepper-card" id="ob-stepper-wrapper">
+        <div class="ob-stepper-top">
+          <div>
+            <span class="ob-step-eyebrow" id="ob-step-eyebrow">Step 1 of 4</span>
+            <h1 class="ob-step-title" id="ob-step-title">Set your placement goals</h1>
+          </div>
+          <span class="ob-progress-pct" id="ob-progress-pct">25%</span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="ob-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" id="ob-progress-track">
+          <div class="ob-progress-fill" id="ob-progress-fill" style="width: 25%;"></div>
+        </div>
+
+        <!-- Step Indicators -->
+        <ol class="ob-steps-list" aria-label="Onboarding steps">
+          <li class="ob-step-item active" data-step="1">
+            <span class="ob-step-dot">1</span>
+            <span class="ob-step-label">Goals</span>
+          </li>
+          <li class="ob-step-item" data-step="2">
+            <span class="ob-step-dot">2</span>
+            <span class="ob-step-label">Required skills</span>
+          </li>
+          <li class="ob-step-item" data-step="3">
+            <span class="ob-step-dot">3</span>
+            <span class="ob-step-label">Self-assessment</span>
+          </li>
+          <li class="ob-step-item" data-step="4">
+            <span class="ob-step-dot">4</span>
+            <span class="ob-step-label">Save &amp; finish</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Inline Validation / Error Banner -->
+      <div id="ob-alert" class="ob-alert" role="alert" style="display: none;"></div>
+
+      <!-- STEP 1: GOALS -->
+      <section class="ob-card ob-step-panel" id="step-panel-1">
+        <p class="ob-card-subtitle">
+          Tell us what you are aiming for so we can map the exact skills companies test for that role.
+        </p>
+
+        <div class="ob-form-grid">
+          <!-- Target Role -->
+          <div class="ob-field ob-field-full">
+            <label for="ob-target-role" class="ob-label">
+              Target role <span class="ob-req">*</span>
+            </label>
+            <select id="ob-target-role" class="ob-input">
+              <option value="">Select your target role</option>
+              <option value="Software Developer">Software Developer</option>
+              <option value="Data Analyst">Data Analyst</option>
+              <option value="Data Scientist">Data Scientist</option>
+              <option value="ML/AI Engineer">ML/AI Engineer</option>
+              <option value="Full Stack Developer">Full Stack Developer</option>
+              <option value="Backend Developer">Backend Developer</option>
+            </select>
+          </div>
+
+          <!-- Target Company Type -->
+          <div class="ob-field ob-field-full">
+            <label for="ob-company-type" class="ob-label">
+              Target company type <span class="ob-req">*</span>
+            </label>
+            <select id="ob-company-type" class="ob-input">
+              <option value="">Select company type</option>
+              <option value="Service-based">Service-based</option>
+              <option value="Product-based">Product-based</option>
+              <option value="Startup">Startup</option>
+              <option value="Not sure">Not sure</option>
+            </select>
+          </div>
+
+          <!-- Current Year of Study -->
+          <div class="ob-field">
+            <label for="ob-study-year" class="ob-label">
+              Current year of study <span class="ob-req">*</span>
+            </label>
+            <select id="ob-study-year" class="ob-input">
+              <option value="">Select year</option>
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year / Final Year</option>
+              <option value="Graduated">Recent Graduate</option>
+            </select>
+          </div>
+
+          <!-- Branch -->
+          <div class="ob-field">
+            <label for="ob-branch" class="ob-label">
+              Branch / Stream <span class="ob-req">*</span>
+            </label>
+            <input
+              type="text"
+              id="ob-branch"
+              class="ob-input"
+              placeholder="e.g., Computer Science, IT, ECE"
+              maxlength="80"
+            >
+          </div>
+
+          <!-- Placement Date or Months Left -->
+          <div class="ob-field">
+            <div class="ob-label-row">
+              <label for="ob-placement-months" class="ob-label" id="ob-timeline-label">
+                Placement timeline <span class="ob-req">*</span>
+              </label>
+              <div class="ob-mode-toggle" role="group" aria-label="Timeline input mode">
+                <button type="button" class="ob-mode-btn active" data-mode="months">Months left</button>
+                <button type="button" class="ob-mode-btn" data-mode="date">Target date</button>
+              </div>
+            </div>
+            <div id="ob-months-wrap">
+              <input
+                type="number"
+                id="ob-placement-months"
+                class="ob-input"
+                min="1"
+                max="48"
+                placeholder="e.g., 6 (months left)"
+              >
+            </div>
+            <div id="ob-date-wrap" style="display: none;">
+              <input
+                type="month"
+                id="ob-placement-date"
+                class="ob-input"
+              >
+            </div>
+          </div>
+
+          <!-- Hours Per Week -->
+          <div class="ob-field">
+            <label for="ob-weekly-hours" class="ob-label">
+              Hours per week for prep <span class="ob-req">*</span>
+            </label>
+            <input
+              type="number"
+              id="ob-weekly-hours"
+              class="ob-input"
+              min="1"
+              max="80"
+              placeholder="e.g., 12"
+            >
+            <div class="ob-quick-chips" aria-label="Quick weekly hour presets">
+              <button type="button" class="ob-chip" data-hours="6">6 hrs/wk</button>
+              <button type="button" class="ob-chip" data-hours="12">12 hrs/wk</button>
+              <button type="button" class="ob-chip" data-hours="20">20 hrs/wk</button>
+              <button type="button" class="ob-chip" data-hours="30">30+ hrs/wk</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: REQUIRED SKILLS (READ-ONLY) -->
+      <section class="ob-card ob-step-panel" id="step-panel-2" style="display: none;">
+        <div class="ob-role-banner">
+          <div>
+            <span class="ob-pill ob-pill-peach">Selected Role</span>
+            <h2 class="ob-role-heading" id="ob-step2-role-name">Software Developer</h2>
+            <p class="ob-role-summary" id="ob-step2-role-summary"></p>
+          </div>
+          <span class="ob-pill ob-pill-blue">Read-only preview</span>
+        </div>
+
+        <div class="ob-skill-group">
+          <div class="ob-group-header">
+            <h3 class="ob-group-title">Core skills</h3>
+            <span class="ob-pill ob-pill-purple">Must-have</span>
+          </div>
+          <div id="ob-core-skills-list" class="ob-readonly-list"></div>
+        </div>
+
+        <div class="ob-skill-group">
+          <div class="ob-group-header">
+            <h3 class="ob-group-title">Good to have</h3>
+            <span class="ob-pill ob-pill-amber">Competitive edge</span>
+          </div>
+          <div id="ob-good-skills-list" class="ob-readonly-list"></div>
+        </div>
+      </section>
+
+      <!-- STEP 3: SELF-ASSESSMENT -->
+      <section class="ob-card ob-step-panel" id="step-panel-3" style="display: none;">
+        <div class="ob-assess-header">
+          <div>
+            <p class="ob-card-subtitle" style="margin-bottom: 0;">
+              Rate your honest comfort level for each skill. All skills must be rated to continue.
+            </p>
+          </div>
+          <span class="ob-pill ob-pill-blue" id="ob-rated-counter">0 of 0 rated</span>
+        </div>
+
+        <div id="ob-assessment-list" class="ob-assessment-list"></div>
+      </section>
+
+      <!-- STEP 4: SAVE & FINISH -->
+      <section class="ob-card ob-step-panel" id="step-panel-4" style="display: none;">
+        <!-- Review & Save State -->
+        <div id="ob-save-review">
+          <p class="ob-card-subtitle">
+            Review your placement profile and skill ratings before saving.
+          </p>
+
+          <div class="ob-summary-box">
+            <h3 class="ob-summary-heading">Your placement goals</h3>
+            <dl class="ob-summary-grid" id="ob-summary-goals"></dl>
+          </div>
+
+          <div class="ob-summary-box">
+            <h3 class="ob-summary-heading">Self-assessment summary</h3>
+            <div class="ob-summary-skills" id="ob-summary-skills"></div>
+          </div>
+        </div>
+
+        <!-- Ready Screen (shown after successful save) -->
+        <div id="ob-ready-screen" class="ob-ready-screen" style="display: none;">
+          <div class="ob-ready-icon" aria-hidden="true">✓</div>
+          <span class="ob-pill ob-pill-lime">Profile saved</span>
+          <h2 class="ob-ready-title">Your profile is ready</h2>
+          <p class="ob-ready-text">
+            We have saved your placement goals and skill levels. Taking you to your dashboard now...
+          </p>
+          <a href="/dashboard" class="ob-btn ob-btn-primary" id="ob-go-dashboard-btn">
+            Go to Dashboard →
+          </a>
+        </div>
+      </section>
+
+      <!-- Navigation Footer -->
+      <footer class="ob-footer" id="ob-nav-footer">
+        <button type="button" id="ob-back-btn" class="ob-btn ob-btn-secondary" style="visibility: hidden;">
+          ← Back
+        </button>
+        <button type="button" id="ob-next-btn" class="ob-btn ob-btn-primary">
+          Next →
+        </button>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
