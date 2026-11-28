@@ -313,6 +313,14 @@
     state.expandedGroups[topic.skillName] = true;
     renderLeftPanel();
 
+    if (window.NotesChat && typeof window.NotesChat.setCurrentTopic === 'function') {
+      window.NotesChat.setCurrentTopic({
+        id: topic.id,
+        title: topic.title,
+        skillName: topic.skillName
+      });
+    }
+
     if (pushUrl && typeof state.onSelectTopicUrl === 'function') {
       state.onSelectTopicUrl(topic.id);
     }
@@ -369,7 +377,7 @@
             <span class="sb-pill sb-pill-purple">${escapeHtml(note.frontmatter.skill || topic.skillName)}</span>
             <span class="sb-pill sb-pill-blue">⏱️ ${note.readingMinutes} min read</span>
           </div>
-          <button type="button" class="nt-ask-ai-btn" disabled title="Coming soon">
+          <button type="button" class="nt-ask-ai-btn nt-ask-ai-btn-enabled" id="nt-reader-ask-ai-btn">
             ✨ Ask AI about this topic
           </button>
         </div>
@@ -385,6 +393,15 @@
 
     wireCopyButtons(reader);
     wireReaderFooter(topic);
+
+    document.getElementById('nt-reader-ask-ai-btn')?.addEventListener('click', () => {
+      if (window.NotesChat && typeof window.NotesChat.open === 'function') {
+        window.NotesChat.open({
+          scope: 'topic',
+          topic: { id: topic.id, title: topic.title, skillName: topic.skillName }
+        });
+      }
+    });
   }
 
   function wireStaticControls() {

@@ -424,6 +424,10 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
+    if (window.NotesChat && typeof window.NotesChat.init === 'function') {
+      window.NotesChat.init({ sb });
+    }
+
     if (window.NotesTab && typeof window.NotesTab.init === 'function') {
       await window.NotesTab.init({
         sb,

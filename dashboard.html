@@ -18,6 +18,7 @@
   <script src="/scripts/skills_config.js"></script>
   <script src="/scripts/topics_config.js"></script>
   <script src="/scripts/notes_loader.js"></script>
+  <script src="/scripts/notes_chat.js" defer></script>
   <script src="/scripts/notes_tab.js" defer></script>
   <script src="/scripts/skills_to_master.js" defer></script>
   <script src="/scripts/dashboard.js" defer></script>
@@ -195,6 +196,9 @@
                   placeholder="Search topics..."
                   aria-label="Search topics by title"
                 >
+                <button type="button" id="notes-left-ask-ai-btn" class="nt-left-ask-btn">
+                  ✨ Ask AI across all notes
+                </button>
               </div>
               <div id="notes-topic-groups" class="nt-topic-groups"></div>
             </aside>
@@ -206,6 +210,47 @@
               <div class="sb-skeleton sb-skel-box" style="height: 220px; margin-top: 16px;"></div>
             </article>
           </div>
+
+          <!-- Notes AI Chat Panel (Desktop side panel / Mobile bottom sheet) -->
+          <div id="notes-ai-backdrop" class="ai-backdrop" aria-hidden="true"></div>
+          <aside id="notes-ai-panel" class="ai-panel" aria-label="Ask AI about notes">
+            <div class="ai-panel-header">
+              <div class="ai-header-top">
+                <strong class="ai-panel-title">✨ Ask SkillBridge AI</strong>
+                <div class="ai-header-actions">
+                  <button type="button" id="notes-ai-clear-btn" class="ai-mini-btn">Clear chat</button>
+                  <button type="button" id="notes-ai-close-btn" class="ai-mini-btn" aria-label="Close AI chat">✕</button>
+                </div>
+              </div>
+              <div class="ai-scope-row">
+                <div class="ai-scope-toggle" role="group" aria-label="Search scope">
+                  <button type="button" id="ai-scope-topic-btn" class="ai-scope-btn active">This topic</button>
+                  <button type="button" id="ai-scope-all-btn" class="ai-scope-btn">All notes</button>
+                </div>
+                <span id="ai-current-topic-label" class="ai-scope-caption">Searching across all indexed notes</span>
+              </div>
+            </div>
+
+            <div id="notes-ai-messages" class="ai-messages"></div>
+
+            <form id="notes-ai-form" class="ai-input-area">
+              <div id="notes-ai-hint" class="ai-hint" style="display: none;"></div>
+              <div class="ai-input-row">
+                <textarea
+                  id="notes-ai-input"
+                  class="ai-textarea"
+                  rows="2"
+                  placeholder="Ask a question about your notes..."
+                  aria-label="Ask a question"
+                ></textarea>
+                <button type="submit" id="notes-ai-send-btn" class="sb-btn ai-send-btn">Ask</button>
+              </div>
+              <div class="ai-input-meta">
+                <span class="ai-meta-note">Grounded in your SkillBridge notes</span>
+                <span id="notes-ai-char-count" class="ai-char-count">0 / 500</span>
+              </div>
+            </form>
+          </aside>
         </section>
 
         <!-- PLACEHOLDER VIEW (Tests, Videos, Placement) -->
