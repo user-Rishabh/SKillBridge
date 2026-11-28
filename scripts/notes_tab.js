@@ -76,6 +76,108 @@
     if (workspace) workspace.style.display = showWorkspace ? 'block' : 'none';
   }
 
+  function getSkillIconSvg(skillName) {
+    const n = String(skillName || '').toLowerCase();
+    if (n.includes('sql') || n.includes('database')) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>';
+    }
+    if (n.includes('object-oriented') || n.includes('oop') || n.includes('python')) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
+    }
+    if (n.includes('data structure') || n.includes('algorithm') || n.includes('visualization') || n.includes('statistics')) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>';
+    }
+    if (n.includes('operating') || n.includes('dbms') || n.includes('etl')) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+    }
+    if (n.includes('network')) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><circle cx="5" cy="19" r="2"/><line x1="14.1" y1="9.9" x2="17.6" y2="6.4"/><line x1="9.9" y1="9.9" x2="6.4" y2="6.4"/><line x1="14.1" y1="14.1" x2="17.6" y2="17.6"/><line x1="9.9" y1="14.1" x2="6.4" y2="17.6"/></svg>';
+    }
+    if (n.includes('system') || n.includes('git') || n.includes('excel')) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
+    }
+    return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>';
+  }
+
+  let pickerFilter = 'all';
+  let pickerQuery = '';
+
+  function renderPickerCards() {
+    const grid = document.getElementById('notes-picker-grid');
+    if (!grid) return;
+
+    const q = pickerQuery.trim().toLowerCase();
+    const roleCfg = (window.ROLE_SKILLS_CONFIG || {})[state.profile?.target_role || state.profile?.goal || ''];
+    const coreSet = new Set((roleCfg?.core || []).map(s => s.name));
+
+    const filtered = state.skills.filter(skill => {
+      const readyCount = skill.topics.filter(t => window.NotesLoader?.hasNoteFile(t.id)).length;
+      if (pickerFilter === 'core' && !coreSet.has(skill.name)) return false;
+      if (pickerFilter === 'good' && coreSet.has(skill.name)) return false;
+      if (pickerFilter === 'ready' && readyCount === 0) return false;
+
+      if (q) {
+        const inName = skill.name.toLowerCase().includes(q);
+        const inTopics = skill.topics.some(t => t.title.toLowerCase().includes(q));
+        if (!inName && !inTopics) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <article class="sb-card" style="grid-column: 1 / -1;">
+          <div class="sb-empty-state">
+            <p class="sb-empty-text">No skills match your filter.</p>
+          </div>
+        </article>
+      `;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(skill => {
+      const totalTopics = skill.topics.length;
+      const readyNotes = skill.topics.filter(t => window.NotesLoader?.hasNoteFile(t.id)).length;
+      const doneCount = skill.topics.filter(t => state.progressMap[t.id] === 'Done').length;
+      const previewText = skill.topics.slice(0, 3).map(t => t.title).join(', ') + (totalTopics > 3 ? '...' : '');
+
+      return `
+        <button type="button" class="sb-card np-skill-card" data-skill-name="${escapeHtml(skill.name)}">
+          <div class="np-skill-icon" aria-hidden="true">${getSkillIconSvg(skill.name)}</div>
+          <div class="np-skill-body">
+            <div class="np-skill-top">
+              <h2 class="np-skill-title">${escapeHtml(skill.name)}</h2>
+              <span class="np-skill-arrow" aria-hidden="true">→</span>
+            </div>
+            <p class="np-skill-preview">${escapeHtml(previewText)}</p>
+            <div class="np-skill-meta">
+              <span>${totalTopics} topics</span>
+              <span>|</span>
+              <span>${doneCount} of ${totalTopics} done</span>
+              <span class="sb-pill ${readyNotes > 0 ? 'sb-pill-lime' : 'sb-pill-amber'}" style="font-size: 10.5px; padding: 2px 8px;">
+                ${readyNotes > 0 ? `${readyNotes} notes ready` : 'Coming soon'}
+              </span>
+            </div>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.np-skill-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const skillName = btn.dataset.skillName || '';
+        const skillObj = state.skills.find(s => s.name === skillName);
+        if (!skillObj) return;
+        state.selectedSkillName = skillName;
+        state.expandedGroups[skillName] = true;
+        const firstTopic = skillObj.topics.find(t => window.NotesLoader?.hasNoteFile(t.id)) || skillObj.topics[0];
+        if (firstTopic) {
+          selectTopic(firstTopic.id, true);
+        }
+      });
+    });
+  }
+
   function showSkillPicker(pushUrl = false) {
     state.selectedSkillName = '';
     state.selectedTopicId = '';
@@ -104,44 +206,40 @@
       return;
     }
 
-    const skillCardsHtml = state.skills.map(skill => {
-      const totalTopics = skill.topics.length;
-      const readyNotes = skill.topics.filter(t => window.NotesLoader?.hasNoteFile(t.id)).length;
-      const doneCount = skill.topics.filter(t => state.progressMap[t.id] === 'Done').length;
-
-      return `
-        <button type="button" class="sb-card ts-skill-pick-card" data-skill-name="${escapeHtml(skill.name)}">
-          <div class="ts-skill-pick-top">
-            <span class="sb-pill ${readyNotes > 0 ? 'sb-pill-lime' : 'sb-pill-amber'}">
-              ${readyNotes > 0 ? `${readyNotes} ${readyNotes === 1 ? 'note' : 'notes'} ready` : 'Notes coming soon'}
-            </span>
-            <span class="ts-pick-arrow" aria-hidden="true">→</span>
-          </div>
-          <h2 class="ts-skill-pick-title">${escapeHtml(skill.name)}</h2>
-          <div class="ts-topic-meta">
-            <span>${totalTopics} topics</span>
-            <span>·</span>
-            <span>${doneCount} of ${totalTopics} done</span>
-          </div>
-        </button>
-      `;
-    }).join('');
-
     picker.innerHTML = `
-      <article class="sb-card sb-header-card">
-        <div class="ts-list-header">
-          <div>
-            <h1 class="sb-greeting" style="margin-bottom: 4px;">Study Notes</h1>
-            <p class="sb-greeting-sub" style="margin-bottom: 0;">
-              Choose a skill first, then read topic notes or ask SkillBridge AI.
-            </p>
+      <article class="sb-card np-hero-banner">
+        <div class="np-hero-left">
+          <div class="np-hero-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           </div>
-          <button type="button" class="sb-btn" id="notes-picker-ask-ai-btn">
-            ✨ Ask AI across all notes
+          <div>
+            <h1 class="np-hero-title">Study Notes</h1>
+            <p class="np-hero-sub">Access your placement notes organized by skill and topic.</p>
+          </div>
+        </div>
+        <div class="np-hero-actions">
+          <input
+            type="search"
+            id="notes-picker-search"
+            class="np-hero-search"
+            placeholder="Search notes..."
+            value="${escapeHtml(pickerQuery)}"
+            aria-label="Search skills or topics"
+          >
+          <button type="button" class="np-ask-ai-cta" id="notes-picker-ask-ai-btn">
+            ✨ Ask AI
           </button>
         </div>
       </article>
-      <div class="ts-skill-grid">${skillCardsHtml}</div>
+
+      <div class="np-filter-bar" role="group" aria-label="Filter skills">
+        <button type="button" class="np-filter-chip ${pickerFilter === 'all' ? 'active' : ''}" data-filter="all">All Skills</button>
+        <button type="button" class="np-filter-chip ${pickerFilter === 'core' ? 'active' : ''}" data-filter="core">Core Subjects</button>
+        <button type="button" class="np-filter-chip ${pickerFilter === 'good' ? 'active' : ''}" data-filter="good">Good to have</button>
+        <button type="button" class="np-filter-chip ${pickerFilter === 'ready' ? 'active' : ''}" data-filter="ready">Notes Ready</button>
+      </div>
+
+      <div id="notes-picker-grid" class="ts-skill-grid"></div>
     `;
 
     document.getElementById('notes-picker-ask-ai-btn')?.addEventListener('click', () => {
@@ -150,19 +248,21 @@
       }
     });
 
-    picker.querySelectorAll('.ts-skill-pick-card').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const skillName = btn.dataset.skillName || '';
-        const skillObj = state.skills.find(s => s.name === skillName);
-        if (!skillObj) return;
-        state.selectedSkillName = skillName;
-        state.expandedGroups[skillName] = true;
-        const firstTopic = skillObj.topics.find(t => window.NotesLoader?.hasNoteFile(t.id)) || skillObj.topics[0];
-        if (firstTopic) {
-          selectTopic(firstTopic.id, true);
-        }
+    const pSearch = document.getElementById('notes-picker-search');
+    pSearch?.addEventListener('input', () => {
+      pickerQuery = pSearch.value || '';
+      renderPickerCards();
+    });
+
+    picker.querySelectorAll('.np-filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        pickerFilter = chip.dataset.filter || 'all';
+        picker.querySelectorAll('.np-filter-chip').forEach(c => c.classList.toggle('active', c === chip));
+        renderPickerCards();
       });
     });
+
+    renderPickerCards();
   }
 
   function renderLeftPanel() {

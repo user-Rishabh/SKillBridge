@@ -2262,3 +2262,312 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Areas to Improve Items & View All Modal ────────────────── */
+.sb-improve-card-item {
+  background: #FAF5EE;
+  border: 1px solid #EDE3D8;
+  border-radius: 14px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sb-improve-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sb-improve-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.sb-improve-fact {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.sb-improve-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sb-mini-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sb-mini-link:hover {
+  background: var(--bg-peach-soft);
+  border-color: var(--accent-peach);
+}
+
+.sb-view-all-row {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sb-view-all-btn {
+  background: transparent;
+  border: none;
+  color: #6B4226;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.sb-view-all-btn:hover {
+  text-decoration: underline;
+}
+
+.sb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(26, 21, 18, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.sb-modal-card {
+  width: 100%;
+  max-width: 620px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sb-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sb-modal-list {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* ── Study Notes Hero & Skill Picker Cards ──────────────────── */
+.np-hero-banner {
+  background: linear-gradient(135deg, #FBF4EB 0%, #F5E9DB 100%);
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.np-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.np-hero-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #EFE1D3;
+  color: #6B4226;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.np-hero-title {
+  margin: 0 0 3px;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.np-hero-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.np-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.np-hero-search {
+  width: 220px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid #E2D4C5;
+  background: #FFFCF8;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.np-hero-search:focus {
+  outline: none;
+  border-color: #6B4226;
+}
+
+.np-ask-ai-cta {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: #6B4226;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.np-ask-ai-cta:hover {
+  background: #57351E;
+}
+
+.np-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.np-filter-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #E5D7C8;
+  background: #F4E6D8;
+  color: #4A3425;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.np-filter-chip:hover {
+  background: #EAD6C3;
+}
+
+.np-filter-chip.active {
+  background: #6B4226;
+  border-color: #6B4226;
+  color: #FFFFFF;
+}
+
+.np-skill-card {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.np-skill-card:hover {
+  border-color: #C49B7B;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(43, 27, 16, 0.08);
+}
+
+.np-skill-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #F5EAE0;
+  color: #6B4226;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.np-skill-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.np-skill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.np-skill-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.np-skill-arrow {
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.np-skill-preview {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.np-skill-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .np-hero-banner {
+    padding: 18px 16px;
+  }
+
+  .np-hero-search {
+    width: 100%;
+  }
+}

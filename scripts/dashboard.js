@@ -125,6 +125,10 @@
       }
     }
 
+    if (key === 'dashboard' && typeof window.refreshDashboardInsights === 'function') {
+      window.refreshDashboardInsights();
+    }
+
     setDrawerOpen(false);
   }
 
@@ -298,12 +302,91 @@
     body.innerHTML = `<div class="sb-level-groups">${html}</div>`;
   }
 
-  // ── Card 3: Areas to Improve (Empty State + Future List) ────
-  function renderAreasToImproveCard(areas) {
+  // ── Topic Lookup Helper from topics_config.js ──────────────
+  function findTopicMetaById(topicId) {
+    const cfg = window.SKILL_TOPICS_CONFIG || {};
+    for (const [skillName, topics] of Object.entries(cfg)) {
+      const found = (topics || []).find(t => t.id === topicId);
+      if (found) {
+        return { topicId: found.id, title: found.title, skillName };
+      }
+    }
+    return null;
+  }
+
+  function buildFlaggedItemHtml(item) {
+    return `
+      <div class="sb-improve-card-item">
+        <div class="sb-improve-top">
+          <div>
+            <div class="sb-improve-topic">${escapeHtml(item.concept)}</div>
+            <div class="sb-improve-meta">${escapeHtml(item.skillName)} · ${escapeHtml(item.topicTitle)}</div>
+          </div>
+          <span class="sb-pill sb-pill-amber">${escapeHtml(item.correctCount)} of ${escapeHtml(item.answersConsidered)} recent answers correct</span>
+        </div>
+        <div class="sb-improve-actions">
+          <a href="/notes/${encodeURIComponent(item.topicId)}" class="sb-mini-link sb-area-notes-link" data-topic-id="${escapeHtml(item.topicId)}">Read notes</a>
+          <a href="/tests/${encodeURIComponent(item.topicId)}" class="sb-mini-link sb-area-test-link" data-topic-id="${escapeHtml(item.topicId)}">Retake test</a>
+        </div>
+      </div>
+    `;
+  }
+
+  function wireAreaLinks(container) {
+    container.querySelectorAll('.sb-area-notes-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const tid = link.dataset.topicId;
+        if (tid && typeof window.openNotesTopic === 'function') {
+          e.preventDefault();
+          closeAreasModal();
+          window.openNotesTopic(tid);
+        }
+      });
+    });
+    container.querySelectorAll('.sb-area-test-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const tid = link.dataset.topicId;
+        if (tid && typeof window.openTestTopic === 'function') {
+          e.preventDefault();
+          closeAreasModal();
+          window.openTestTopic(tid);
+        }
+      });
+    });
+  }
+
+  function openAreasModal(allFlagged) {
+    const backdrop = document.getElementById('sb-areas-modal-backdrop');
+    const list = document.getElementById('sb-areas-modal-list');
+    if (!backdrop || !list) return;
+    list.innerHTML = allFlagged.map(buildFlaggedItemHtml).join('');
+    wireAreaLinks(list);
+    backdrop.style.display = 'flex';
+  }
+
+  function closeAreasModal() {
+    const backdrop = document.getElementById('sb-areas-modal-backdrop');
+    if (backdrop) backdrop.style.display = 'none';
+  }
+
+  // ── Card 3: Areas to Improve (3 states + error) ─────────────
+  function renderAreasToImproveCard({ totalAttempts = 0, flagged = [], errorMsg = '' }) {
     const body = document.getElementById('card-areas-body');
     if (!body) return;
 
-    if (!Array.isArray(areas) || areas.length === 0) {
+    if (errorMsg) {
+      body.innerHTML = `
+        <div class="sb-empty-state">
+          <div class="sb-empty-icon" aria-hidden="true">⚠️</div>
+          <h3 class="sb-empty-title">Could not load test insights</h3>
+          <p class="sb-empty-text">${escapeHtml(errorMsg)}</p>
+        </div>
+      `;
+      return;
+    }
+
+    // State 1: No test attempts yet
+    if (totalAttempts === 0) {
       body.innerHTML = `
         <div class="sb-empty-state">
           <div class="sb-empty-icon" aria-hidden="true">
@@ -320,17 +403,34 @@
       return;
     }
 
-    const listHtml = areas.map(area => `
-      <div class="sb-improve-item">
-        <div>
-          <div class="sb-improve-topic">${escapeHtml(area.topic || area.skill_name)}</div>
-          <div class="sb-improve-note">${escapeHtml(area.note || 'Needs revision')}</div>
+    // State 2: Attempts exist, nothing flagged
+    if (!Array.isArray(flagged) || flagged.length === 0) {
+      body.innerHTML = `
+        <div class="sb-empty-state">
+          <div class="sb-empty-icon" aria-hidden="true">✨</div>
+          <h3 class="sb-empty-title">No areas flagged yet</h3>
+          <p class="sb-empty-text">No areas flagged yet. Keep taking tests to get more accurate insights.</p>
+          <span class="sb-pill sb-pill-blue">${totalAttempts} ${totalAttempts === 1 ? 'test' : 'tests'} taken</span>
         </div>
-        ${area.score !== undefined ? `<span class="sb-pill sb-pill-amber">${escapeHtml(area.score)}%</span>` : ''}
-      </div>
-    `).join('');
+      `;
+      return;
+    }
 
-    body.innerHTML = `<div class="sb-improve-list">${listHtml}</div>`;
+    // State 3: Flagged concepts exist (show up to 5 + View all modal if > 5)
+    const visible = flagged.slice(0, 5);
+    const viewAllHtml = flagged.length > 5
+      ? `<div class="sb-view-all-row"><button type="button" class="sb-view-all-btn" id="sb-view-all-areas-btn">View all (${flagged.length}) →</button></div>`
+      : '';
+
+    body.innerHTML = `
+      <div class="sb-improve-list">${visible.map(buildFlaggedItemHtml).join('')}</div>
+      ${viewAllHtml}
+    `;
+
+    wireAreaLinks(body);
+    document.getElementById('sb-view-all-areas-btn')?.addEventListener('click', () => {
+      openAreasModal(flagged);
+    });
   }
 
   // ── Card 4: Progress Card (Empty State + Future List) ───────
@@ -396,7 +496,7 @@
       console.error('Could not load profile:', profErr);
       renderHeaderCard(null, user);
       renderSkillOverviewCard([]);
-      renderAreasToImproveCard([]);
+      renderAreasToImproveCard({ errorMsg: profErr.message });
       renderProgressCard([]);
       return;
     }
@@ -408,6 +508,12 @@
 
     renderUserMenu(profile, user);
     renderHeaderCard(profile, user);
+
+    // Wire View All modal close
+    document.getElementById('sb-areas-modal-close')?.addEventListener('click', closeAreasModal);
+    document.getElementById('sb-areas-modal-backdrop')?.addEventListener('click', (e) => {
+      if (e.target.id === 'sb-areas-modal-backdrop') closeAreasModal();
+    });
 
     // Fetch saved skill assessments for the user's target role
     const targetRole = profile.target_role || profile.goal || '';
@@ -426,20 +532,72 @@
     }
 
     renderSkillOverviewCard(assessments || []);
-    renderAreasToImproveCard([]);
 
-    const syncDashboardProgress = (stats) => {
-      if (!stats || !stats.hasAnyProgress) {
-        renderProgressCard([]);
-        return;
-      }
-      renderProgressCard([
-        {
+    // Track combined Progress card state (topic progress + tests taken/topics tested)
+    let latestTopicStats = null;
+    let latestTestStats = { testsTaken: 0, topicsTested: 0, totalTopics: 0 };
+
+    const updateProgressDisplay = () => {
+      const items = [];
+      if (latestTopicStats && latestTopicStats.hasAnyProgress) {
+        items.push({
           label: 'Topics mastered',
-          detail: stats.learningTopics > 0 ? `${stats.learningTopics} currently learning` : 'Keep going topic by topic',
-          value: `${stats.doneTopics} of ${stats.totalTopics} done`
-        }
-      ]);
+          detail: latestTopicStats.learningTopics > 0 ? `${latestTopicStats.learningTopics} currently learning` : 'Keep going topic by topic',
+          value: `${latestTopicStats.doneTopics} of ${latestTopicStats.totalTopics} done`
+        });
+      }
+      if (latestTestStats.testsTaken > 0) {
+        items.push({
+          label: 'Tests taken',
+          detail: `${latestTestStats.topicsTested} of ${latestTestStats.totalTopics || latestTopicStats?.totalTopics || 0} topics tested`,
+          value: `${latestTestStats.testsTaken} ${latestTestStats.testsTaken === 1 ? 'attempt' : 'attempts'}`
+        });
+      }
+      renderProgressCard(items);
+    };
+
+    const loadDashboardTestInsights = async () => {
+      try {
+        const [{ data: attemptRows, error: attErr }, { data: conceptRows, error: rpcErr }] = await Promise.all([
+          sb.from('test_attempts').select('id, topic_id').eq('user_id', user.id),
+          sb.rpc('get_user_concept_stats')
+        ]);
+
+        if (attErr) throw attErr;
+        if (rpcErr) throw rpcErr;
+
+        const totalAttempts = (attemptRows || []).length;
+        const testedTopicIds = new Set((attemptRows || []).map(a => a.topic_id).filter(id => Boolean(findTopicMetaById(id))));
+        latestTestStats = {
+          testsTaken: totalAttempts,
+          topicsTested: testedTopicIds.size,
+          totalTopics: latestTopicStats?.totalTopics || 0
+        };
+
+        const flagged = (conceptRows || [])
+          .filter(row => Number(row.answers_considered) >= 2 && Number(row.accuracy) < 70)
+          .map(row => {
+            const meta = findTopicMetaById(row.topic_id);
+            if (!meta) return null; // skip safely if topic_id is missing from topics config
+            return {
+              topicId: meta.topicId,
+              topicTitle: meta.title,
+              skillName: meta.skillName,
+              concept: row.concept,
+              answersConsidered: Number(row.answers_considered),
+              correctCount: Number(row.correct_count),
+              accuracy: Number(row.accuracy)
+            };
+          })
+          .filter(Boolean);
+
+        renderAreasToImproveCard({ totalAttempts, flagged });
+        updateProgressDisplay();
+      } catch (err) {
+        console.warn('Could not load dashboard test insights:', err);
+        renderAreasToImproveCard({ errorMsg: err.message || 'Could not load test insights.' });
+        updateProgressDisplay();
+      }
     };
 
     if (window.SkillsToMaster && typeof window.SkillsToMaster.load === 'function') {
@@ -449,16 +607,22 @@
         profile,
         assessments: assessments || [],
         onProgressChange: (nextStats, updatedTopicId, updatedStatus) => {
-          syncDashboardProgress(nextStats);
+          latestTopicStats = nextStats;
+          if (latestTestStats.totalTopics === 0 && nextStats?.totalTopics) {
+            latestTestStats.totalTopics = nextStats.totalTopics;
+          }
+          updateProgressDisplay();
           if (updatedTopicId && window.NotesTab && typeof window.NotesTab.setStatusLocally === 'function') {
             window.NotesTab.setStatusLocally(updatedTopicId, updatedStatus);
           }
         }
       });
-      syncDashboardProgress(stats);
-    } else {
-      renderProgressCard([]);
+      latestTopicStats = stats;
+      if (stats?.totalTopics) latestTestStats.totalTopics = stats.totalTopics;
     }
+
+    window.refreshDashboardInsights = loadDashboardTestInsights;
+    await loadDashboardTestInsights();
 
     // Initialize Notes tab & wire Skills to Master -> /notes/<topic-id>
     const initialRoute = parseRouteFromLocation();

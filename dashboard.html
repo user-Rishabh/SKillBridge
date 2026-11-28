@@ -312,5 +312,19 @@
       </div>
     </main>
   </div>
+
+  <!-- View All Flagged Concepts Modal -->
+  <div id="sb-areas-modal-backdrop" class="sb-modal-backdrop" style="display: none;" aria-hidden="true">
+    <div class="sb-card sb-modal-card" role="dialog" aria-modal="true" aria-labelledby="sb-areas-modal-title">
+      <div class="sb-modal-header">
+        <div>
+          <h2 class="sb-card-title" id="sb-areas-modal-title">All Areas to Improve</h2>
+          <p class="sb-card-subtitle">Concepts with at least 2 recent answers and under 70% accuracy</p>
+        </div>
+        <button type="button" id="sb-areas-modal-close" class="sb-close-drawer" style="display: inline-flex;" aria-label="Close modal">✕</button>
+      </div>
+      <div id="sb-areas-modal-list" class="sb-improve-list sb-modal-list"></div>
+    </div>
+  </div>
 </body>
 </html>
