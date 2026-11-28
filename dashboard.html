@@ -301,43 +301,52 @@
 
         <!-- VIDEOS VIEW -->
         <section id="view-videos" class="sb-view" style="display: none;">
-          <div class="nt-mobile-bar">
-            <button type="button" id="videos-open-drawer-btn" class="sb-btn" style="padding: 8px 14px;">
-              ☰ Topics
-            </button>
-            <span class="nt-mobile-hint">Videos &amp; notepad</span>
-          </div>
+          <!-- Step 1: Skill Picker -->
+          <div id="videos-skill-picker" class="ts-root"></div>
 
-          <div id="videos-drawer-backdrop" class="nt-drawer-backdrop" aria-hidden="true"></div>
+          <!-- Step 2 & 3: Topic/Video Workspace & Full-Width Player + Notepad -->
+          <div id="videos-workspace" style="display: none;">
+            <div class="nt-mobile-bar">
+              <button type="button" id="videos-open-drawer-btn" class="sb-btn" style="padding: 8px 14px;">
+                ☰ Topics
+              </button>
+              <span class="nt-mobile-hint">Videos &amp; notepad</span>
+            </div>
 
-          <div class="nt-layout">
-            <!-- Left Panel: Search + My Notes + Collapsible Skill Groups -->
-            <aside class="sb-card nt-left-panel" id="videos-left-panel" aria-label="Video topics">
-              <div class="nt-left-header">
-                <span class="nt-left-title">Video Topics</span>
-                <button type="button" id="videos-close-drawer-btn" class="sb-close-drawer" aria-label="Close topic list">✕</button>
-              </div>
-              <div class="nt-search-wrap">
-                <input
-                  type="search"
-                  id="videos-search-input"
-                  class="nt-search-input"
-                  placeholder="Search topics..."
-                  aria-label="Search video topics"
-                >
-                <button type="button" id="videos-my-notes-btn" class="nt-left-ask-btn">
-                  📒 My notes
+            <div id="videos-drawer-backdrop" class="nt-drawer-backdrop" aria-hidden="true"></div>
+
+            <div class="nt-layout">
+              <!-- Left Panel: Back + Search + My Notes + Collapsible Skill Groups -->
+              <aside class="sb-card nt-left-panel" id="videos-left-panel" aria-label="Video topics">
+                <div class="nt-left-header">
+                  <span class="nt-left-title">Video Topics</span>
+                  <button type="button" id="videos-close-drawer-btn" class="sb-close-drawer" aria-label="Close topic list">✕</button>
+                </div>
+                <button type="button" id="videos-back-skills-btn" class="nt-left-back-btn">
+                  ← All skills
                 </button>
-              </div>
-              <div id="videos-topic-groups" class="nt-topic-groups"></div>
-            </aside>
+                <div class="nt-search-wrap">
+                  <input
+                    type="search"
+                    id="videos-search-input"
+                    class="nt-search-input"
+                    placeholder="Search topics..."
+                    aria-label="Search video topics"
+                  >
+                  <button type="button" id="videos-my-notes-btn" class="nt-left-ask-btn">
+                    📒 My notes
+                  </button>
+                </div>
+                <div id="videos-topic-groups" class="nt-topic-groups"></div>
+              </aside>
 
-            <!-- Main Area: Video List / Player + Notepad / My Notes -->
-            <div id="videos-main-area" class="vd-main-area">
-              <article class="sb-card">
-                <div class="sb-skeleton sb-skel-title"></div>
-                <div class="sb-skeleton sb-skel-box"></div>
-              </article>
+              <!-- Main Area: Video List / Player + Notepad / My Notes -->
+              <div id="videos-main-area" class="vd-main-area">
+                <article class="sb-card">
+                  <div class="sb-skeleton sb-skel-title"></div>
+                  <div class="sb-skeleton sb-skel-box"></div>
+                </article>
+              </div>
             </div>
           </div>
         </section>

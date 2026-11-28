@@ -16,6 +16,9 @@
     videos: [],              // loaded from /content/videos.json
     videosByTopic: {},       // { [topicId]: [videoObj...] }
     expandedGroups: {},
+    selectedSkillName: '',
+    pickerFilter: 'all',
+    pickerQuery: '',
     searchQuery: '',
     activeTopicId: '',
     activeVideoId: '',
@@ -53,6 +56,174 @@
     const backdrop = document.getElementById('videos-drawer-backdrop');
     if (panel) panel.classList.toggle('open', open);
     if (backdrop) backdrop.classList.toggle('open', open);
+  }
+
+  function setWorkspaceVisible(showWorkspace, fullWidthMode = false) {
+    const picker = document.getElementById('videos-skill-picker');
+    const workspace = document.getElementById('videos-workspace');
+    if (picker) picker.style.display = showWorkspace ? 'none' : 'flex';
+    if (workspace) {
+      workspace.style.display = showWorkspace ? 'block' : 'none';
+      workspace.classList.toggle('vd-player-mode', Boolean(showWorkspace && fullWidthMode));
+    }
+  }
+
+  function getSkillIconSvg(skillName) {
+    const n = String(skillName || '').toLowerCase();
+    if (n.includes('sql') || n.includes('database')) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>';
+    }
+    if (n.includes('object-oriented') || n.includes('oop') || n.includes('python')) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
+    }
+    if (n.includes('data structure') || n.includes('algorithm') || n.includes('visualization') || n.includes('statistics')) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>';
+    }
+    if (n.includes('operating') || n.includes('dbms') || n.includes('etl')) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+    }
+    if (n.includes('network')) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><circle cx="5" cy="19" r="2"/><line x1="14.1" y1="9.9" x2="17.6" y2="6.4"/><line x1="9.9" y1="9.9" x2="6.4" y2="6.4"/><line x1="14.1" y1="14.1" x2="17.6" y2="17.6"/><line x1="9.9" y1="14.1" x2="6.4" y2="17.6"/></svg>';
+    }
+    if (n.includes('system') || n.includes('git') || n.includes('excel')) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
+    }
+    return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>';
+  }
+
+  function renderVideosPickerCards() {
+    const grid = document.getElementById('videos-picker-grid');
+    if (!grid) return;
+
+    const q = state.pickerQuery.trim().toLowerCase();
+    const roleCfg = (window.ROLE_SKILLS_CONFIG || {})[state.profile?.target_role || state.profile?.goal || ''];
+    const coreSet = new Set((roleCfg?.core || []).map(s => s.name));
+
+    const filtered = state.skills.filter(skill => {
+      const videoCount = skill.topics.reduce((acc, t) => acc + (state.videosByTopic[t.id] || []).length, 0);
+      if (state.pickerFilter === 'core' && !coreSet.has(skill.name)) return false;
+      if (state.pickerFilter === 'good' && coreSet.has(skill.name)) return false;
+      if (state.pickerFilter === 'ready' && videoCount === 0) return false;
+
+      if (q) {
+        const inName = skill.name.toLowerCase().includes(q);
+        const inTopic = skill.topics.some(t => t.title.toLowerCase().includes(q));
+        return inName || inTopic;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <article class="sb-card" style="grid-column: 1 / -1;">
+          <div class="sb-empty-state">
+            <div class="sb-empty-icon">🎬</div>
+            <h2 class="sb-empty-title">No matching skills</h2>
+            <p class="sb-empty-text">Try a different filter or search query.</p>
+          </div>
+        </article>
+      `;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(skill => {
+      const total = skill.topics.length;
+      const videoCount = skill.topics.reduce((acc, t) => acc + (state.videosByTopic[t.id] || []).length, 0);
+      const preview = skill.topics.slice(0, 3).map(t => t.title).join(', ') + (total > 3 ? ' and more...' : '');
+
+      return `
+        <button type="button" class="np-skill-card" data-skill="${escapeHtml(skill.name)}">
+          <div class="np-skill-icon-box">${getSkillIconSvg(skill.name)}</div>
+          <div class="np-skill-body">
+            <div class="np-skill-title-row">
+              <span class="np-skill-title">${escapeHtml(skill.name)}</span>
+              <span class="np-skill-arrow">→</span>
+            </div>
+            <p class="np-skill-preview">${escapeHtml(preview)}</p>
+            <div class="np-skill-meta">
+              <span>🎬 ${total} ${total === 1 ? 'topic' : 'topics'}</span>
+              <span class="np-meta-sep">|</span>
+              <span>${videoCount} ${videoCount === 1 ? 'video' : 'videos'}</span>
+            </div>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.np-skill-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const skillName = card.dataset.skill;
+        const skill = state.skills.find(s => s.name === skillName);
+        if (!skill || skill.topics.length === 0) return;
+
+        state.selectedSkillName = skill.name;
+        state.expandedGroups = { [skill.name]: true };
+        const firstWithVideo = skill.topics.find(t => hasVideosForTopic(t.id));
+        const targetTopic = firstWithVideo || skill.topics[0];
+        openTopicOrVideo(targetTopic.id, '', true);
+      });
+    });
+  }
+
+  function showSkillPicker() {
+    destroyYouTubePlayer();
+    destroyEditor();
+    setWorkspaceVisible(false, false);
+
+    const picker = document.getElementById('videos-skill-picker');
+    if (!picker) return;
+
+    picker.innerHTML = `
+      <div class="np-hero-banner">
+        <div class="np-hero-left">
+          <div class="np-hero-icon" aria-hidden="true">🎬</div>
+          <div>
+            <h1 class="np-hero-title">Video Library</h1>
+            <p class="np-hero-sub">Pick a skill, watch curated lessons, and take timestamped notes.</p>
+          </div>
+        </div>
+        <div class="np-hero-actions">
+          <div class="np-hero-search">
+            <span class="np-search-ico">🔍</span>
+            <input type="search" id="videos-picker-search" placeholder="Search skills or topics..." value="${escapeHtml(state.pickerQuery)}" aria-label="Search video skills">
+          </div>
+          <button type="button" id="videos-picker-mynotes-btn" class="np-ask-ai-hero-btn">
+            📒 My notes (${state.allNotes.length})
+          </button>
+        </div>
+      </div>
+
+      <div class="np-filter-bar">
+        <div class="np-filter-pills">
+          <button type="button" class="np-filter-pill ${state.pickerFilter === 'all' ? 'active' : ''}" data-filter="all">All Skills</button>
+          <button type="button" class="np-filter-pill ${state.pickerFilter === 'core' ? 'active' : ''}" data-filter="core">Core Subjects</button>
+          <button type="button" class="np-filter-pill ${state.pickerFilter === 'good' ? 'active' : ''}" data-filter="good">Good to Have</button>
+          <button type="button" class="np-filter-pill ${state.pickerFilter === 'ready' ? 'active' : ''}" data-filter="ready">With Videos</button>
+        </div>
+      </div>
+
+      <div id="videos-picker-grid" class="ts-skill-grid"></div>
+    `;
+
+    document.getElementById('videos-picker-search')?.addEventListener('input', (e) => {
+      state.pickerQuery = e.target.value || '';
+      renderVideosPickerCards();
+    });
+
+    document.getElementById('videos-picker-mynotes-btn')?.addEventListener('click', () => {
+      openMyNotes(true);
+    });
+
+    picker.querySelectorAll('.np-filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.pickerFilter = btn.dataset.filter || 'all';
+        picker.querySelectorAll('.np-filter-pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        renderVideosPickerCards();
+      });
+    });
+
+    renderVideosPickerCards();
   }
 
   // ── Load /content/videos.json ───────────────────────────────
@@ -575,7 +746,10 @@
             <h1 class="sb-greeting" style="margin-bottom: 4px;">My Notes</h1>
             <p class="sb-greeting-sub" style="margin-bottom: 0;">All saved video and study notes, newest first.</p>
           </div>
-          <button type="button" class="sb-btn" id="mn-new-standalone-btn">+ New note</button>
+          <div class="ts-btn-row">
+            <button type="button" class="nt-nav-btn" id="mn-back-videos-btn">← Video Library</button>
+            <button type="button" class="sb-btn" id="mn-new-standalone-btn">+ New note</button>
+          </div>
         </div>
         <div class="mn-filters">
           <input type="search" id="mn-search-input" class="nt-search-input" placeholder="Search notes by title..." value="${escapeHtml(state.myNotesSearch)}">
@@ -588,6 +762,10 @@
       <div id="mn-list-container" class="ts-groups-wrap"></div>
     `;
 
+    document.getElementById('mn-back-videos-btn')?.addEventListener('click', () => {
+      state.selectedSkillName = '';
+      openTopicOrVideo('', '', true);
+    });
     document.getElementById('mn-new-standalone-btn')?.addEventListener('click', () => {
       openStandaloneNoteEditor(null);
     });
@@ -731,11 +909,10 @@
           <button type="button" class="vd-tb-btn" data-cmd="highlight" title="Highlight">Highlight</button>
           <button type="button" class="vd-tb-btn" data-cmd="link" title="Insert link">Link</button>
           <button type="button" class="vd-tb-btn" data-cmd="hr" title="Divider">―</button>
-          ${
-            state.activeVideoId
-              ? `<button type="button" class="vd-tb-btn vd-ts-insert-btn" id="vd-insert-ts-btn" title="Insert current video timestamp">⏱ Insert timestamp</button>`
-              : ''
-          }
+          ${state.activeVideoId
+        ? `<button type="button" class="vd-tb-btn vd-ts-insert-btn" id="vd-insert-ts-btn" title="Insert current video timestamp">⏱ Insert timestamp</button>`
+        : ''
+      }
         </div>
 
         <div id="vd-editor-mount" class="vd-editor-mount"></div>
@@ -749,6 +926,7 @@
     state.activeTopicId = note?.topic_id || '';
     state.activeVideoId = '';
     destroyYouTubePlayer();
+    setWorkspaceVisible(true, true);
 
     const main = document.getElementById('videos-main-area');
     if (!main) return;
@@ -777,6 +955,7 @@
     const videos = state.videosByTopic[topic.id] || [];
 
     if (videos.length === 0) {
+      setWorkspaceVisible(true, false);
       destroyYouTubePlayer();
       destroyEditor();
       main.innerHTML = `
@@ -792,6 +971,7 @@
     }
 
     if (!videoToPlay) {
+      setWorkspaceVisible(true, false);
       destroyYouTubePlayer();
       destroyEditor();
       const cardsHtml = videos.map(v => `
@@ -828,7 +1008,8 @@
       return;
     }
 
-    // Player (60%) + Notepad (40%)
+    // Player (60%) + Notepad (40%) — full width (left panel hidden)
+    setWorkspaceVisible(true, true);
     main.innerHTML = `
       <div class="vd-player-topbar">
         <div>
@@ -836,7 +1017,10 @@
           <h1 class="vd-video-heading">${escapeHtml(videoToPlay.title)}</h1>
           <span class="vd-video-channel">${escapeHtml(videoToPlay.channel || '')}</span>
         </div>
-        <button type="button" class="nt-nav-btn" id="vd-back-topic-videos-btn">← All topic videos</button>
+        <div class="ts-btn-row">
+          <button type="button" class="nt-nav-btn" id="vd-back-topic-videos-btn">← All topic videos</button>
+          <button type="button" class="nt-nav-btn" id="vd-player-mynotes-btn">📒 My notes</button>
+        </div>
       </div>
 
       <div class="vd-split-workspace">
@@ -852,6 +1036,9 @@
     document.getElementById('vd-back-topic-videos-btn')?.addEventListener('click', async () => {
       await flushSave();
       openTopicOrVideo(topic.id, '', true);
+    });
+    document.getElementById('vd-player-mynotes-btn')?.addEventListener('click', () => {
+      openMyNotes(true);
     });
 
     wireNotepadControls();
@@ -877,27 +1064,12 @@
     if (!main) return;
 
     if (!state.activeTopicId) {
-      destroyYouTubePlayer();
-      destroyEditor();
-      const firstTopicWithVideo = state.flatTopics.find(t => hasVideosForTopic(t.id));
-      if (firstTopicWithVideo && !videoId) {
-        state.activeTopicId = firstTopicWithVideo.id;
-        state.expandedGroups[firstTopicWithVideo.skillName] = true;
-        renderLeftPanel();
-        await renderTopicVideosOrPlayer(firstTopicWithVideo, null, null);
-        return;
-      }
-      main.innerHTML = `
-        <article class="sb-card">
-          <div class="sb-empty-state">
-            <div class="sb-empty-icon">🎬</div>
-            <h2 class="sb-empty-title">No videos added yet</h2>
-            <p class="sb-empty-text">Pick a topic from the left panel or add real YouTube entries to <code>/content/videos.json</code>.</p>
-          </div>
-        </article>
-      `;
+      state.selectedSkillName = '';
+      showSkillPicker();
       return;
     }
+
+    setWorkspaceVisible(true, Boolean(state.activeVideoId));
 
     const topic = state.flatTopics.find(t => t.id === state.activeTopicId);
     if (!topic) {
@@ -952,12 +1124,29 @@
     if (pushUrl && typeof state.onNavigateUrl === 'function') {
       state.onNavigateUrl({ myNotes: true });
     }
+    setWorkspaceVisible(true, true);
     renderLeftPanel();
     await fetchUserNotes();
     renderMyNotesView();
   }
 
   function wireStaticControls() {
+    const backSkillsBtn = document.getElementById('videos-back-skills-btn');
+    if (backSkillsBtn && !backSkillsBtn.dataset.wired) {
+      backSkillsBtn.dataset.wired = '1';
+      backSkillsBtn.addEventListener('click', async () => {
+        await flushSave();
+        state.selectedSkillName = '';
+        state.activeTopicId = '';
+        state.activeVideoId = '';
+        setVideosDrawerOpen(false);
+        if (typeof state.onNavigateUrl === 'function') {
+          state.onNavigateUrl({ topicId: '', videoId: '', myNotes: false });
+        }
+        showSkillPicker();
+      });
+    }
+
     const searchEl = document.getElementById('videos-search-input');
     if (searchEl && !searchEl.dataset.wired) {
       searchEl.dataset.wired = '1';

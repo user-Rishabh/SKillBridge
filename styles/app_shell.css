@@ -2375,6 +2375,15 @@ body {
 }
 
 /* ── Videos Tab, Player & TipTap Notepad ────────────────────── */
+.vd-player-mode .nt-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.vd-player-mode #videos-left-panel,
+.vd-player-mode .nt-mobile-bar {
+  display: none !important;
+}
+
 .vd-main-area {
   min-width: 0;
   display: flex;

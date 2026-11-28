@@ -1,1 +1,121 @@
-[]
+[
+  {
+    "id": "sql-joins-v1",
+    "topic_id": "sql-joins",
+    "title": "SQL Joins Basics (Visually Explained) | INNER, LEFT, RIGHT, FULL",
+    "channel": "YouTube",
+    "youtube_id": "SSKVgrwhzus"
+  },
+  {
+    "id": "sql-aggregations-v1",
+    "topic_id": "sql-aggregations-group-by",
+    "title": "MySQL: GROUP BY & Aggregations",
+    "channel": "Bro Code",
+    "youtube_id": "FztbYXeOEQ4"
+  },
+  {
+    "id": "sql-normalization-v1",
+    "topic_id": "sql-normalization",
+    "title": "Learn Database Normalization - 1NF, 2NF, 3NF, 4NF, 5NF",
+    "channel": "Decomplexify",
+    "youtube_id": "UrYLYV7WSHM"
+  },
+  {
+    "id": "sql-normalization-v2",
+    "topic_id": "sql-normalization",
+    "title": "Database Design: ER Modeling & Normalization (1NF, 2NF, 3NF)",
+    "channel": "YouTube",
+    "youtube_id": "0lPf5ac6wW8"
+  },
+  {
+    "id": "sql-indexes-v1",
+    "topic_id": "sql-indexes",
+    "title": "How SQL Indexes Actually Work (Step-by-Step)",
+    "channel": "YouTube",
+    "youtube_id": "clrtT_4WBAw"
+  },
+  {
+    "id": "sql-indexes-v2",
+    "topic_id": "sql-indexes",
+    "title": "SQL Index | Indexes in SQL | Database Index",
+    "channel": "Socratica",
+    "youtube_id": "fsWPqrmki0Q"
+  },
+  {
+    "id": "sql-indexes-v3",
+    "topic_id": "sql-indexes",
+    "title": "SQL Indexes (Visually Explained) | Clustered vs Nonclustered",
+    "channel": "Data with Baraa",
+    "youtube_id": "ZZpWp9sb1B0"
+  },
+  {
+    "id": "sql-transactions-v1",
+    "topic_id": "sql-transactions",
+    "title": "Relational Database ACID Transactions (Explained by Example)",
+    "channel": "ByteByteGo",
+    "youtube_id": "kKOWw7cGhSQ"
+  },
+  {
+    "id": "sql-transactions-v2",
+    "topic_id": "sql-transactions",
+    "title": "ACID Properties in Databases With Examples",
+    "channel": "ByteByteGo",
+    "youtube_id": "mJz8_KuZn2M"
+  },
+  {
+    "id": "dsa-big-o-v1",
+    "topic_id": "dsa-complexity-big-o",
+    "title": "Big-O Notation - For Coding Interviews",
+    "channel": "NeetCode",
+    "youtube_id": "BgLTDT03QtU"
+  },
+  {
+    "id": "dsa-big-o-v2",
+    "topic_id": "dsa-complexity-big-o",
+    "title": "Introduction to Big O Notation and Time Complexity",
+    "channel": "CS Dojo",
+    "youtube_id": "__vSpbhMvjA"
+  },
+  {
+    "id": "git-basics-v1",
+    "topic_id": "git-basics-workflow",
+    "title": "Git and GitHub for Beginners - Crash Course",
+    "channel": "freeCodeCamp",
+    "youtube_id": "RGOj5yH7evk"
+  },
+  {
+    "id": "git-branching-v1",
+    "topic_id": "git-branching-merging",
+    "title": "Learn Git – Full Course for Beginners",
+    "channel": "freeCodeCamp",
+    "youtube_id": "USjZcfj8CxE"
+  },
+  {
+    "id": "git-remotes-v1",
+    "topic_id": "git-remotes-prs",
+    "title": "Git & GitHub Crash Course",
+    "channel": "Traversy Media",
+    "youtube_id": "SWYqp7iY_Tc"
+  },
+  {
+    "id": "api-rest-v1",
+    "topic_id": "api-rest-resources",
+    "title": "What is a REST API?",
+    "channel": "Programming with Mosh",
+    "youtube_id": "QARI-7_J9bI"
+  },
+  {
+    "id": "api-rest-v2",
+    "topic_id": "api-rest-resources",
+    "title": "What Is A RESTful API? Explanation of REST & HTTP",
+    "channel": "Traversy Media",
+    "youtube_id": "-MTSQjw5DrM"
+  },
+  {
+    "id": "api-validation-v1",
+    "topic_id": "api-validation-errors",
+    "title": "How to build a REST API with Node.js & Express",
+    "channel": "Programming with Mosh",
+    "youtube_id": "pKd0RchmzEs"
+  }
+]
