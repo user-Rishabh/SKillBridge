@@ -12,15 +12,18 @@
 
   <link rel="stylesheet" href="/styles/app_shell.css">
 
-  <!-- Supabase & Config -->
+  <!-- Supabase, Export & App Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.42.5/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
   <script src="/scripts/config.js"></script>
   <script src="/scripts/skills_config.js"></script>
   <script src="/scripts/topics_config.js"></script>
   <script src="/scripts/notes_loader.js"></script>
+  <script src="/scripts/note_exporters.js" defer></script>
   <script src="/scripts/notes_chat.js" defer></script>
   <script src="/scripts/notes_tab.js" defer></script>
   <script src="/scripts/tests_tab.js" defer></script>
+  <script src="/scripts/videos_tab.js" defer></script>
   <script src="/scripts/skills_to_master.js" defer></script>
   <script src="/scripts/dashboard.js" defer></script>
 </head>
@@ -296,7 +299,50 @@
           <div id="tests-root" class="ts-root"></div>
         </section>
 
-        <!-- PLACEHOLDER VIEW (Videos, Placement) -->
+        <!-- VIDEOS VIEW -->
+        <section id="view-videos" class="sb-view" style="display: none;">
+          <div class="nt-mobile-bar">
+            <button type="button" id="videos-open-drawer-btn" class="sb-btn" style="padding: 8px 14px;">
+              ☰ Topics
+            </button>
+            <span class="nt-mobile-hint">Videos &amp; notepad</span>
+          </div>
+
+          <div id="videos-drawer-backdrop" class="nt-drawer-backdrop" aria-hidden="true"></div>
+
+          <div class="nt-layout">
+            <!-- Left Panel: Search + My Notes + Collapsible Skill Groups -->
+            <aside class="sb-card nt-left-panel" id="videos-left-panel" aria-label="Video topics">
+              <div class="nt-left-header">
+                <span class="nt-left-title">Video Topics</span>
+                <button type="button" id="videos-close-drawer-btn" class="sb-close-drawer" aria-label="Close topic list">✕</button>
+              </div>
+              <div class="nt-search-wrap">
+                <input
+                  type="search"
+                  id="videos-search-input"
+                  class="nt-search-input"
+                  placeholder="Search topics..."
+                  aria-label="Search video topics"
+                >
+                <button type="button" id="videos-my-notes-btn" class="nt-left-ask-btn">
+                  📒 My notes
+                </button>
+              </div>
+              <div id="videos-topic-groups" class="nt-topic-groups"></div>
+            </aside>
+
+            <!-- Main Area: Video List / Player + Notepad / My Notes -->
+            <div id="videos-main-area" class="vd-main-area">
+              <article class="sb-card">
+                <div class="sb-skeleton sb-skel-title"></div>
+                <div class="sb-skeleton sb-skel-box"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- PLACEHOLDER VIEW (Placement) -->
         <section id="view-placeholder" class="sb-view" style="display: none;">
           <article class="sb-card sb-placeholder-card">
             <span class="sb-pill sb-pill-peach" id="placeholder-badge">Coming soon</span>

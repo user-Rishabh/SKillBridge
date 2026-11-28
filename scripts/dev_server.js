@@ -82,8 +82,13 @@ function resolveStaticFile(urlPathname) {
     return path.join(ROOT_DIR, 'index.html');
   }
 
-  // Rewrite /notes, /notes/:topicId, /tests, /tests/:topicId to dashboard.html
-  if (cleanPath === '/notes' || cleanPath.startsWith('/notes/') || cleanPath === '/tests' || cleanPath.startsWith('/tests/')) {
+  // Rewrite /notes, /tests, /videos, /my-notes to dashboard.html
+  if (
+    cleanPath === '/notes' || cleanPath.startsWith('/notes/') ||
+    cleanPath === '/tests' || cleanPath.startsWith('/tests/') ||
+    cleanPath === '/videos' || cleanPath.startsWith('/videos/') ||
+    cleanPath === '/my-notes'
+  ) {
     return path.join(ROOT_DIR, 'dashboard.html');
   }
 

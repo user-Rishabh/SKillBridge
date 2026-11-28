@@ -61,20 +61,33 @@
 
   function parseRouteFromLocation() {
     const path = window.location.pathname.replace(/\/+$/, '');
+    const params = new URLSearchParams(window.location.search);
     if (path === '/notes' || path.startsWith('/notes/')) {
       const topicId = path.startsWith('/notes/') ? decodeURIComponent(path.slice('/notes/'.length)) : '';
-      return { tab: 'notes', topicId };
+      return { tab: 'notes', topicId, videoId: '', myNotes: false };
     }
     if (path === '/tests' || path.startsWith('/tests/')) {
       const topicId = path.startsWith('/tests/') ? decodeURIComponent(path.slice('/tests/'.length)) : '';
-      return { tab: 'tests', topicId };
+      return { tab: 'tests', topicId, videoId: '', myNotes: false };
+    }
+    if (path === '/videos' || path.startsWith('/videos/')) {
+      const topicId = path.startsWith('/videos/') ? decodeURIComponent(path.slice('/videos/'.length)) : '';
+      const videoId = params.get('v') || '';
+      return { tab: 'videos', topicId, videoId, myNotes: false };
+    }
+    if (path === '/my-notes') {
+      return { tab: 'videos', topicId: '', videoId: '', myNotes: true };
     }
     const hashTab = window.location.hash.replace('#', '').trim();
-    return { tab: TABS[hashTab] ? hashTab : 'dashboard', topicId: '' };
+    return { tab: TABS[hashTab] ? hashTab : 'dashboard', topicId: '', videoId: '', myNotes: false };
   }
 
   // ── Tab Routing ─────────────────────────────────────────────
-  function switchTab(tabKey, updateUrl = true, subTopicId = '') {
+  function switchTab(tabKey, updateUrl = true, subTopicId = '', subVideoId = '') {
+    if (activeTab === 'videos' && tabKey !== 'videos' && window.VideosTab && typeof window.VideosTab.flushSave === 'function') {
+      window.VideosTab.flushSave();
+    }
+
     const key = TABS[tabKey] ? tabKey : 'dashboard';
     activeTab = key;
 
@@ -89,14 +102,16 @@
     const skillsView = document.getElementById('view-skills');
     const notesView = document.getElementById('view-notes');
     const testsView = document.getElementById('view-tests');
+    const videosView = document.getElementById('view-videos');
     const placeholderView = document.getElementById('view-placeholder');
 
     if (dashView) dashView.style.display = key === 'dashboard' ? 'block' : 'none';
     if (skillsView) skillsView.style.display = key === 'skills' ? 'block' : 'none';
     if (notesView) notesView.style.display = key === 'notes' ? 'block' : 'none';
     if (testsView) testsView.style.display = key === 'tests' ? 'block' : 'none';
+    if (videosView) videosView.style.display = key === 'videos' ? 'block' : 'none';
 
-    if (key !== 'dashboard' && key !== 'skills' && key !== 'notes' && key !== 'tests') {
+    if (key !== 'dashboard' && key !== 'skills' && key !== 'notes' && key !== 'tests' && key !== 'videos') {
       if (placeholderView) placeholderView.style.display = 'block';
       const titleEl = document.getElementById('placeholder-title');
       const textEl = document.getElementById('placeholder-text');
@@ -115,6 +130,12 @@
       } else if (key === 'tests') {
         const targetPath = subTopicId ? `/tests/${encodeURIComponent(subTopicId)}` : '/tests';
         if (window.location.pathname !== targetPath) {
+          history.pushState(null, '', targetPath);
+        }
+      } else if (key === 'videos') {
+        let targetPath = subTopicId ? `/videos/${encodeURIComponent(subTopicId)}` : '/videos';
+        if (subTopicId && subVideoId) targetPath += `?v=${encodeURIComponent(subVideoId)}`;
+        if (window.location.pathname + window.location.search !== targetPath) {
           history.pushState(null, '', targetPath);
         }
       } else {
@@ -142,6 +163,9 @@
         } else if (tab === 'tests') {
           switchTab('tests', true);
           if (window.TestsTab) window.TestsTab.openTopic('', false);
+        } else if (tab === 'videos') {
+          switchTab('videos', true);
+          if (window.VideosTab) window.VideosTab.openTopicOrVideo('', '', false);
         } else {
           switchTab(tab, true);
         }
@@ -157,6 +181,7 @@
     document.getElementById('sb-drawer-backdrop')?.addEventListener('click', () => setDrawerOpen(false));
 
     document.getElementById('sb-logout-btn')?.addEventListener('click', async () => {
+      if (window.VideosTab) await window.VideosTab.flushSave();
       if (sb) await sb.auth.signOut();
       window.location.href = '/auth.html';
     });
@@ -170,6 +195,10 @@
       }
       if (route.tab === 'tests' && window.TestsTab) {
         window.TestsTab.openTopic(route.topicId || '', false);
+      }
+      if (route.tab === 'videos' && window.VideosTab) {
+        if (route.myNotes) window.VideosTab.openMyNotes(false);
+        else window.VideosTab.openTopicOrVideo(route.topicId || '', route.videoId || '', false);
       }
     };
 
@@ -655,6 +684,40 @@
             if (window.location.pathname !== targetPath) {
               history.pushState(null, '', targetPath);
             }
+          }
+        }
+      });
+    }
+
+    window.openVideosTopic = (topicId, videoId = '') => {
+      switchTab('videos', true, topicId, videoId);
+      if (window.VideosTab) {
+        window.VideosTab.openTopicOrVideo(topicId, videoId, false);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    if (window.VideosTab && typeof window.VideosTab.init === 'function') {
+      await window.VideosTab.init({
+        sb,
+        user,
+        profile,
+        assessments: assessments || [],
+        initialTopicId: initialRoute.tab === 'videos' ? initialRoute.topicId : '',
+        initialVideoId: initialRoute.tab === 'videos' ? initialRoute.videoId : '',
+        initialMyNotes: initialRoute.myNotes,
+        onNavigateUrl: ({ topicId, videoId, myNotes }) => {
+          if (activeTab !== 'videos') return;
+          if (myNotes) {
+            if (window.location.pathname !== '/my-notes') {
+              history.pushState(null, '', '/my-notes');
+            }
+            return;
+          }
+          let targetPath = topicId ? `/videos/${encodeURIComponent(topicId)}` : '/videos';
+          if (topicId && videoId) targetPath += `?v=${encodeURIComponent(videoId)}`;
+          if (window.location.pathname + window.location.search !== targetPath) {
+            history.pushState(null, '', targetPath);
           }
         }
       });

@@ -2374,6 +2374,276 @@ body {
   padding-right: 4px;
 }
 
+/* ── Videos Tab, Player & TipTap Notepad ────────────────────── */
+.vd-main-area {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vd-player-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.vd-video-heading {
+  margin: 8px 0 2px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.vd-video-channel {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.vd-split-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.vd-player-card {
+  padding: 14px;
+}
+
+.vd-player-slot {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-beige);
+}
+
+.vd-yt-frame,
+.vd-player-slot iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.vd-player-fallback {
+  height: 100%;
+  justify-content: center;
+}
+
+.vd-notepad-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vd-notepad-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vd-note-title-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-warm);
+  background: var(--bg-cream);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.vd-note-title-input:focus {
+  outline: none;
+  border-color: #6B4226;
+  background: #FFFFFF;
+}
+
+.vd-notepad-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vd-notepad-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vd-dl-wrap {
+  position: relative;
+}
+
+.vd-dl-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 170px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(26, 21, 18, 0.12);
+  padding: 6px;
+  z-index: 30;
+}
+
+.vd-dl-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.vd-dl-item:hover {
+  background: var(--bg-beige);
+}
+
+.vd-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+}
+
+.vd-tb-btn {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vd-tb-btn:hover {
+  border-color: var(--border-warm);
+  background: var(--bg-beige);
+}
+
+.vd-ts-insert-btn {
+  background: #F4E6D8;
+  border-color: #E2C8B0;
+  color: #5C3820;
+}
+
+.vd-editor-mount {
+  min-height: 290px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-warm);
+  background: var(--bg-cream);
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.vd-editor-mount .ProseMirror {
+  outline: none;
+  min-height: 260px;
+}
+
+.vd-editor-mount .ProseMirror h1,
+.vd-editor-mount .ProseMirror h2 {
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  margin: 12px 0 6px;
+}
+
+.vd-editor-mount .ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 4px;
+}
+
+.vd-editor-mount .ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.vd-editor-mount .ProseMirror pre {
+  background: var(--bg-beige);
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.vd-editor-mount .ProseMirror code {
+  background: var(--bg-beige);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: ui-monospace, monospace;
+  font-size: 12.5px;
+}
+
+.vd-editor-mount .ProseMirror mark {
+  background: #FFF2C2;
+  padding: 1px 3px;
+  border-radius: 4px;
+}
+
+.vd-ts-chip {
+  display: inline-flex;
+  align-items: center;
+  background: #F4E6D8;
+  color: #5C3820;
+  border: 1px solid #DFC5AC;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 0 2px;
+}
+
+.vd-ts-chip:hover {
+  background: #E8D2BC;
+}
+
+.mn-filters {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mn-filters .nt-search-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+@media (max-width: 1024px) {
+  .vd-split-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ── Study Notes Hero & Skill Picker Cards ──────────────────── */
 .np-hero-banner {
   background: linear-gradient(135deg, #FBF4EB 0%, #F5E9DB 100%);

@@ -4,6 +4,9 @@
     { "source": "/notes", "destination": "/dashboard.html" },
     { "source": "/notes/:topicId", "destination": "/dashboard.html" },
     { "source": "/tests", "destination": "/dashboard.html" },
-    { "source": "/tests/:topicId", "destination": "/dashboard.html" }
+    { "source": "/tests/:topicId", "destination": "/dashboard.html" },
+    { "source": "/videos", "destination": "/dashboard.html" },
+    { "source": "/videos/:topicId", "destination": "/dashboard.html" },
+    { "source": "/my-notes", "destination": "/dashboard.html" }
   ]
 }

@@ -398,6 +398,9 @@
     const hasTest = window.TestsTab && typeof window.TestsTab.hasTestFile === 'function'
       ? window.TestsTab.hasTestFile(topic.id)
       : false;
+    const hasVideos = window.VideosTab && typeof window.VideosTab.hasVideosForTopic === 'function'
+      ? window.VideosTab.hasVideosForTopic(topic.id)
+      : false;
 
     return `
       <div class="nt-reader-footer">
@@ -411,6 +414,11 @@
         </div>
 
         <div class="nt-footer-nav">
+          ${
+            hasVideos
+              ? `<a href="/videos/${encodeURIComponent(topic.id)}" class="nt-nav-btn nt-watch-videos-link" id="nt-watch-videos-btn" style="text-decoration: none;">Watch videos</a>`
+              : ''
+          }
           ${
             hasTest
               ? `<a href="/tests/${encodeURIComponent(topic.id)}" class="sb-btn nt-take-test-link" id="nt-take-test-btn" style="padding: 9px 14px; font-size: 13px;">Take test →</a>`
@@ -431,6 +439,13 @@
     const idx = state.flatTopics.findIndex(t => t.id === topic.id);
     const prevTopic = idx > 0 ? state.flatTopics[idx - 1] : null;
     const nextTopic = idx >= 0 && idx < state.flatTopics.length - 1 ? state.flatTopics[idx + 1] : null;
+
+    document.getElementById('nt-watch-videos-btn')?.addEventListener('click', (e) => {
+      if (typeof window.openVideosTopic === 'function') {
+        e.preventDefault();
+        window.openVideosTopic(topic.id);
+      }
+    });
 
     document.getElementById('nt-take-test-btn')?.addEventListener('click', (e) => {
       if (typeof window.openTestTopic === 'function') {

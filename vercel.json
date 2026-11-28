@@ -21,6 +21,18 @@
       "destination": "/dashboard.html"
     },
     {
+      "source": "/videos",
+      "destination": "/dashboard.html"
+    },
+    {
+      "source": "/videos/:topicId*",
+      "destination": "/dashboard.html"
+    },
+    {
+      "source": "/my-notes",
+      "destination": "/dashboard.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
