@@ -28,6 +28,7 @@
     skills: [],
     flatTopics: [],
     attemptsByTopic: {}, // { [topicId]: [attemptRows...] }
+    selectedSkillName: '',
     searchQuery: '',
     activeTopicId: '',
     runner: null,        // active in-memory 5-question session (never saved until all 5 complete)
@@ -129,12 +130,10 @@
     state.attemptsByTopic = grouped;
   }
 
-  // ── Topic List View (/tests) ────────────────────────────────
+  // ── Step 1: Skill Picker & Step 2: Topic List (/tests) ──────
   function renderTopicList() {
     const root = document.getElementById('tests-root');
     if (!root) return;
-
-    const q = state.searchQuery.trim().toLowerCase();
 
     if (state.skills.length === 0) {
       root.innerHTML = `
@@ -149,13 +148,66 @@
       return;
     }
 
+    // If no skill chosen yet, show Step 1: Choose a skill
+    if (!state.selectedSkillName) {
+      const skillCardsHtml = state.skills.map(skill => {
+        const totalTopics = skill.topics.length;
+        const readyTests = skill.topics.filter(t => hasTestFile(t.id)).length;
+        const totalAttempts = skill.topics.reduce((sum, t) => sum + (state.attemptsByTopic[t.id]?.length || 0), 0);
+
+        return `
+          <button type="button" class="sb-card ts-skill-pick-card" data-skill-name="${escapeHtml(skill.name)}">
+            <div class="ts-skill-pick-top">
+              <span class="sb-pill ${readyTests > 0 ? 'sb-pill-blue' : 'sb-pill-amber'}">
+                ${readyTests > 0 ? `${readyTests} ${readyTests === 1 ? 'test' : 'tests'} ready` : 'Tests coming soon'}
+              </span>
+              <span class="ts-pick-arrow" aria-hidden="true">→</span>
+            </div>
+            <h2 class="ts-skill-pick-title">${escapeHtml(skill.name)}</h2>
+            <div class="ts-topic-meta">
+              <span>${totalTopics} topics</span>
+              <span>·</span>
+              <span>${totalAttempts} ${totalAttempts === 1 ? 'attempt' : 'attempts'}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      root.innerHTML = `
+        <article class="sb-card sb-header-card">
+          <div class="ts-list-header">
+            <div>
+              <h1 class="sb-greeting" style="margin-bottom: 4px;">Topic Tests</h1>
+              <p class="sb-greeting-sub" style="margin-bottom: 0;">
+                Choose a skill first, then pick a topic to start a 5-question test.
+              </p>
+            </div>
+          </div>
+        </article>
+        <div class="ts-skill-grid">${skillCardsHtml}</div>
+      `;
+
+      root.querySelectorAll('.ts-skill-pick-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedSkillName = btn.dataset.skillName || '';
+          state.searchQuery = '';
+          renderTopicList();
+        });
+      });
+      return;
+    }
+
+    // Step 2: Topics inside the selected skill
     root.innerHTML = `
       <article class="sb-card sb-header-card">
         <div class="ts-list-header">
           <div>
-            <h1 class="sb-greeting" style="margin-bottom: 4px;">Topic Tests</h1>
+            <button type="button" class="nt-nav-btn ts-back-skills-btn" id="ts-all-skills-btn" style="margin-bottom: 10px;">
+              ← All skills
+            </button>
+            <h1 class="sb-greeting" style="margin-bottom: 4px;">${escapeHtml(state.selectedSkillName)}</h1>
             <p class="sb-greeting-sub" style="margin-bottom: 0;">
-              5 randomized questions per session. Practice and record your progress topic by topic.
+              5 randomized questions per session. Select any topic below to start.
             </p>
           </div>
           <input
@@ -170,6 +222,12 @@
       </article>
       <div id="tests-groups-container" class="ts-groups-wrap"></div>
     `;
+
+    document.getElementById('ts-all-skills-btn')?.addEventListener('click', () => {
+      state.selectedSkillName = '';
+      state.searchQuery = '';
+      renderTopicList();
+    });
 
     const searchEl = document.getElementById('tests-search-input');
     searchEl?.addEventListener('input', () => {
@@ -188,7 +246,11 @@
     container.innerHTML = '';
     let matchCount = 0;
 
-    state.skills.forEach(skill => {
+    const skillsToRender = state.selectedSkillName
+      ? state.skills.filter(s => s.name === state.selectedSkillName)
+      : state.skills;
+
+    skillsToRender.forEach(skill => {
       const filtered = q
         ? skill.topics.filter(t => t.title.toLowerCase().includes(q))
         : skill.topics;
@@ -682,11 +744,15 @@
     }
 
     if (!state.activeTopicId) {
+      state.selectedSkillName = '';
       renderTopicList();
       return;
     }
 
     const topic = state.flatTopics.find(t => t.id === state.activeTopicId);
+    if (topic) {
+      state.selectedSkillName = topic.skillName || '';
+    }
     if (!topic) {
       const root = document.getElementById('tests-root');
       if (root) {

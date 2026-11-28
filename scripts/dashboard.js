@@ -134,7 +134,6 @@
         const tab = btn.dataset.tab;
         if (tab === 'notes') {
           switchTab('notes', true);
-          if (window.NotesTab) window.NotesTab.selectTopic(window.location.pathname.startsWith('/notes/') ? decodeURIComponent(window.location.pathname.slice('/notes/'.length)) : '', false);
         } else if (tab === 'tests') {
           switchTab('tests', true);
           if (window.TestsTab) window.TestsTab.openTopic('', false);
@@ -178,7 +177,8 @@
   // ── User Menu ───────────────────────────────────────────────
   function renderUserMenu(profile, user) {
     const fullName = profile?.full_name || user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Student';
-    const role = profile?.target_role || profile?.goal || 'Placement Prep';
+    const subParts = [profile?.branch, profile?.study_year].filter(Boolean);
+    const subtitle = subParts.length > 0 ? subParts.join(' · ') : (profile?.target_role || profile?.goal || 'Placement Prep');
 
     const avatarEl = document.getElementById('sb-user-avatar');
     const nameEl = document.getElementById('sb-user-name');
@@ -186,7 +186,7 @@
 
     if (avatarEl) avatarEl.textContent = fullName.trim().charAt(0).toUpperCase() || 'S';
     if (nameEl) nameEl.textContent = fullName;
-    if (roleEl) roleEl.textContent = role;
+    if (roleEl) roleEl.textContent = subtitle;
   }
 
   // ── Card 1: Header Card ─────────────────────────────────────
@@ -213,12 +213,25 @@
     const timeLeft = profile.placement_timeline || 'Timeline not set';
 
     container.innerHTML = `
-      <h1 class="sb-greeting">Welcome back, ${escapeHtml(firstName)}</h1>
-      <p class="sb-greeting-sub">Here is your saved placement setup. You can update your goals anytime.</p>
+      <div class="sb-hero-top">
+        <div>
+          <h1 class="sb-greeting">Welcome back, ${escapeHtml(firstName)} 👋</h1>
+          <p class="sb-greeting-sub">Here is your saved placement setup. You can update your goals anytime.</p>
+        </div>
+      </div>
       <div class="sb-meta-pills">
-        <span class="sb-pill sb-pill-peach">🎯 Role: ${escapeHtml(targetRole)}</span>
-        <span class="sb-pill sb-pill-blue">🏢 Company: ${escapeHtml(companyType)}</span>
-        <span class="sb-pill sb-pill-purple">⏳ Time left: ${escapeHtml(timeLeft)}</span>
+        <span class="sb-meta-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Role: ${escapeHtml(targetRole)}
+        </span>
+        <span class="sb-meta-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+          Company: ${escapeHtml(companyType)}
+        </span>
+        <span class="sb-meta-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Time left: ${escapeHtml(timeLeft)}
+        </span>
       </div>
     `;
   }
@@ -253,6 +266,13 @@
       }
     });
 
+    const LEVEL_ICONS = {
+      'Advanced': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+      'Intermediate': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+      'Beginner': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>',
+      'Never heard of it': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>'
+    };
+
     const html = SKILL_LEVEL_META.map(({ level, pillClass }) => {
       const skills = grouped[level] || [];
       const tagsHtml = skills.length > 0
@@ -262,7 +282,10 @@
       return `
         <div class="sb-level-box">
           <div class="sb-level-top">
-            <span class="sb-level-name">${escapeHtml(level)}</span>
+            <div class="sb-level-heading">
+              <span class="sb-level-icon" aria-hidden="true">${LEVEL_ICONS[level] || ''}</span>
+              <span class="sb-level-name">${escapeHtml(level)}</span>
+            </div>
             <span class="sb-level-count">${skills.length}</span>
           </div>
           <div class="sb-skill-tags">${tagsHtml}</div>
@@ -281,14 +304,16 @@
     if (!Array.isArray(areas) || areas.length === 0) {
       body.innerHTML = `
         <div class="sb-empty-state">
-          <div class="sb-empty-icon">🧪</div>
+          <div class="sb-empty-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
           <h3 class="sb-empty-title">No test results yet</h3>
           <p class="sb-empty-text">Take topic tests to see what to improve.</p>
           <button type="button" class="sb-btn" id="sb-go-tests-btn">Go to Tests →</button>
         </div>
       `;
       document.getElementById('sb-go-tests-btn')?.addEventListener('click', () => {
-        switchTab('tests');
+        switchTab('tests', true);
       });
       return;
     }
@@ -314,9 +339,11 @@
     if (!Array.isArray(progressItems) || progressItems.length === 0) {
       body.innerHTML = `
         <div class="sb-empty-state">
-          <div class="sb-empty-icon">📈</div>
+          <div class="sb-empty-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </div>
           <h3 class="sb-empty-title">No activity yet</h3>
-          <p class="sb-empty-text">Your progress will appear here once you start learning.</p>
+          <p class="sb-empty-text">Start learning to see your progress!</p>
         </div>
       `;
       return;
