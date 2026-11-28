@@ -348,10 +348,10 @@
       <div class="sb-improve-card-item">
         <div class="sb-improve-top">
           <div>
-            <div class="sb-improve-topic">${escapeHtml(item.concept)}</div>
-            <div class="sb-improve-meta">${escapeHtml(item.skillName)} · ${escapeHtml(item.topicTitle)}</div>
+            <div class="sb-improve-topic">${escapeHtml(item.topicTitle)}</div>
+            <div class="sb-improve-meta">${escapeHtml(item.skillName)}</div>
           </div>
-          <span class="sb-pill sb-pill-amber">${escapeHtml(item.correctCount)} of ${escapeHtml(item.answersConsidered)} recent answers correct</span>
+          <span class="sb-pill sb-pill-amber">Last test: ${escapeHtml(item.correctCount)} of ${escapeHtml(item.totalQuestions)} correct</span>
         </div>
         <div class="sb-improve-actions">
           <a href="/notes/${encodeURIComponent(item.topicId)}" class="sb-mini-link sb-area-notes-link" data-topic-id="${escapeHtml(item.topicId)}">Read notes</a>
@@ -399,7 +399,7 @@
   }
 
   // ── Card 3: Areas to Improve (3 states + error) ─────────────
-  function renderAreasToImproveCard({ totalAttempts = 0, flagged = [], errorMsg = '' }) {
+  function renderAreasToImproveCard({ totalAttempts = 0, topicsTested = 0, flagged = [], errorMsg = '' }) {
     const body = document.getElementById('card-areas-body');
     if (!body) return;
 
@@ -432,14 +432,15 @@
       return;
     }
 
-    // State 2: Attempts exist, nothing flagged
+    // State 2: Attempts exist, nothing below 70%
     if (!Array.isArray(flagged) || flagged.length === 0) {
+      const count = topicsTested || 0;
       body.innerHTML = `
         <div class="sb-empty-state">
           <div class="sb-empty-icon" aria-hidden="true">✨</div>
-          <h3 class="sb-empty-title">No areas flagged yet</h3>
-          <p class="sb-empty-text">No areas flagged yet. Keep taking tests to get more accurate insights.</p>
-          <span class="sb-pill sb-pill-blue">${totalAttempts} ${totalAttempts === 1 ? 'test' : 'tests'} taken</span>
+          <h3 class="sb-empty-title">Nothing to improve right now</h3>
+          <p class="sb-empty-text">Nothing to improve right now. Keep taking tests.</p>
+          <span class="sb-pill sb-pill-blue">${count} ${count === 1 ? 'topic' : 'topics'} tested</span>
         </div>
       `;
       return;
@@ -587,9 +588,9 @@
 
     const loadDashboardTestInsights = async () => {
       try {
-        const [{ data: attemptRows, error: attErr }, { data: conceptRows, error: rpcErr }] = await Promise.all([
+        const [{ data: attemptRows, error: attErr }, { data: topicRows, error: rpcErr }] = await Promise.all([
           sb.from('test_attempts').select('id, topic_id').eq('user_id', user.id),
-          sb.rpc('get_user_concept_stats')
+          sb.rpc('get_user_topic_areas_to_improve')
         ]);
 
         if (attErr) throw attErr;
@@ -603,8 +604,8 @@
           totalTopics: latestTopicStats?.totalTopics || 0
         };
 
-        const flagged = (conceptRows || [])
-          .filter(row => Number(row.answers_considered) >= 2 && Number(row.accuracy) < 70)
+        const flagged = (topicRows || [])
+          .filter(row => Number(row.accuracy) < 70)
           .map(row => {
             const meta = findTopicMetaById(row.topic_id);
             if (!meta) return null; // skip safely if topic_id is missing from topics config
@@ -612,15 +613,18 @@
               topicId: meta.topicId,
               topicTitle: meta.title,
               skillName: meta.skillName,
-              concept: row.concept,
-              answersConsidered: Number(row.answers_considered),
               correctCount: Number(row.correct_count),
+              totalQuestions: Number(row.total_questions),
               accuracy: Number(row.accuracy)
             };
           })
           .filter(Boolean);
 
-        renderAreasToImproveCard({ totalAttempts, flagged });
+        renderAreasToImproveCard({
+          totalAttempts,
+          topicsTested: testedTopicIds.size,
+          flagged
+        });
         updateProgressDisplay();
       } catch (err) {
         console.warn('Could not load dashboard test insights:', err);
