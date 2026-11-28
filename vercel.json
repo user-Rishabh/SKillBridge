@@ -5,6 +5,14 @@
   "outputDirectory": ".",
   "rewrites": [
     {
+      "source": "/notes",
+      "destination": "/dashboard.html"
+    },
+    {
+      "source": "/notes/:topicId*",
+      "destination": "/dashboard.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

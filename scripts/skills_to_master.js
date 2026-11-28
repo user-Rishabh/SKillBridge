@@ -314,12 +314,16 @@
               await updateTopicStatus(topic.id, nextStatus, select);
             });
 
-            const notesBtn = document.createElement('button');
-            notesBtn.type = 'button';
-            notesBtn.className = 'stm-action-btn';
-            notesBtn.disabled = true;
-            notesBtn.title = 'Coming soon';
-            notesBtn.textContent = 'Notes';
+            const notesLink = document.createElement('a');
+            notesLink.href = `/notes/${encodeURIComponent(topic.id)}`;
+            notesLink.className = 'stm-action-btn stm-action-btn-active';
+            notesLink.textContent = 'Notes';
+            notesLink.addEventListener('click', (e) => {
+              if (typeof window.openNotesTopic === 'function') {
+                e.preventDefault();
+                window.openNotesTopic(topic.id);
+              }
+            });
 
             const testBtn = document.createElement('button');
             testBtn.type = 'button';
@@ -329,7 +333,7 @@
             testBtn.textContent = 'Test';
 
             controls.appendChild(select);
-            controls.appendChild(notesBtn);
+            controls.appendChild(notesLink);
             controls.appendChild(testBtn);
 
             row.appendChild(info);
@@ -353,7 +357,7 @@
     if (selectEl) selectEl.disabled = true;
     renderSummary();
     if (typeof state.onProgressChange === 'function') {
-      state.onProgressChange(getProgressStats());
+      state.onProgressChange(getProgressStats(), topicId, newStatus);
     }
 
     try {
@@ -429,8 +433,18 @@
     }
   }
 
+  function setStatusLocally(topicId, status) {
+    state.progressMap[topicId] = status;
+    renderSummary();
+    renderSkillList();
+    if (typeof state.onProgressChange === 'function') {
+      state.onProgressChange(getProgressStats(), topicId, newStatus);
+    }
+  }
+
   window.SkillsToMaster = {
     load,
-    getProgressStats
+    getProgressStats,
+    setStatusLocally
   };
 })();

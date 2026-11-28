@@ -10,15 +10,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles/app_shell.css">
+  <link rel="stylesheet" href="/styles/app_shell.css">
 
   <!-- Supabase & Config -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.42.5/dist/umd/supabase.js"></script>
-  <script src="scripts/config.js"></script>
-  <script src="scripts/skills_config.js"></script>
-  <script src="scripts/topics_config.js"></script>
-  <script src="scripts/skills_to_master.js" defer></script>
-  <script src="scripts/dashboard.js" defer></script>
+  <script src="/scripts/config.js"></script>
+  <script src="/scripts/skills_config.js"></script>
+  <script src="/scripts/topics_config.js"></script>
+  <script src="/scripts/notes_loader.js"></script>
+  <script src="/scripts/notes_tab.js" defer></script>
+  <script src="/scripts/skills_to_master.js" defer></script>
+  <script src="/scripts/dashboard.js" defer></script>
 </head>
 <body>
   <div class="sb-shell">
@@ -167,7 +169,46 @@
           <div id="skills-master-list" class="stm-skill-list"></div>
         </section>
 
-        <!-- PLACEHOLDER VIEW (Notes, Tests, Videos, Placement) -->
+        <!-- NOTES VIEW -->
+        <section id="view-notes" class="sb-view" style="display: none;">
+          <div class="nt-mobile-bar">
+            <button type="button" id="notes-open-drawer-btn" class="sb-btn" style="padding: 8px 14px;">
+              ☰ Topics
+            </button>
+            <span class="nt-mobile-hint">Browse skills &amp; notes</span>
+          </div>
+
+          <div id="notes-drawer-backdrop" class="nt-drawer-backdrop" aria-hidden="true"></div>
+
+          <div class="nt-layout">
+            <!-- Left Panel: Search + Collapsible Skill Groups -->
+            <aside class="sb-card nt-left-panel" id="notes-left-panel" aria-label="Notes topics">
+              <div class="nt-left-header">
+                <span class="nt-left-title">Topics</span>
+                <button type="button" id="notes-close-drawer-btn" class="sb-close-drawer" aria-label="Close topic list">✕</button>
+              </div>
+              <div class="nt-search-wrap">
+                <input
+                  type="search"
+                  id="notes-search-input"
+                  class="nt-search-input"
+                  placeholder="Search topics..."
+                  aria-label="Search topics by title"
+                >
+              </div>
+              <div id="notes-topic-groups" class="nt-topic-groups"></div>
+            </aside>
+
+            <!-- Right Panel: Notebook Reader -->
+            <article class="sb-card nt-reader-card" id="notes-reader-card">
+              <div class="sb-skeleton sb-skel-title"></div>
+              <div class="sb-skeleton sb-skel-line" style="width: 45%;"></div>
+              <div class="sb-skeleton sb-skel-box" style="height: 220px; margin-top: 16px;"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- PLACEHOLDER VIEW (Tests, Videos, Placement) -->
         <section id="view-placeholder" class="sb-view" style="display: none;">
           <article class="sb-card sb-placeholder-card">
             <span class="sb-pill sb-pill-peach" id="placeholder-badge">Coming soon</span>

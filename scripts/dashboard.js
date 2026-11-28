@@ -59,8 +59,18 @@
     if (backdrop) backdrop.classList.toggle('open', open);
   }
 
+  function parseRouteFromLocation() {
+    const path = window.location.pathname.replace(/\/+$/, '');
+    if (path === '/notes' || path.startsWith('/notes/')) {
+      const topicId = path.startsWith('/notes/') ? decodeURIComponent(path.slice('/notes/'.length)) : '';
+      return { tab: 'notes', topicId };
+    }
+    const hashTab = window.location.hash.replace('#', '').trim();
+    return { tab: TABS[hashTab] ? hashTab : 'dashboard', topicId: '' };
+  }
+
   // ── Tab Routing ─────────────────────────────────────────────
-  function switchTab(tabKey, updateHash = true) {
+  function switchTab(tabKey, updateUrl = true, noteTopicId = '') {
     const key = TABS[tabKey] ? tabKey : 'dashboard';
     activeTab = key;
 
@@ -73,28 +83,35 @@
 
     const dashView = document.getElementById('view-dashboard');
     const skillsView = document.getElementById('view-skills');
+    const notesView = document.getElementById('view-notes');
     const placeholderView = document.getElementById('view-placeholder');
 
-    if (key === 'dashboard') {
-      if (dashView) dashView.style.display = 'block';
-      if (skillsView) skillsView.style.display = 'none';
-      if (placeholderView) placeholderView.style.display = 'none';
-    } else if (key === 'skills') {
-      if (dashView) dashView.style.display = 'none';
-      if (skillsView) skillsView.style.display = 'block';
-      if (placeholderView) placeholderView.style.display = 'none';
-    } else {
-      if (dashView) dashView.style.display = 'none';
-      if (skillsView) skillsView.style.display = 'none';
+    if (dashView) dashView.style.display = key === 'dashboard' ? 'block' : 'none';
+    if (skillsView) skillsView.style.display = key === 'skills' ? 'block' : 'none';
+    if (notesView) notesView.style.display = key === 'notes' ? 'block' : 'none';
+
+    if (key !== 'dashboard' && key !== 'skills' && key !== 'notes') {
       if (placeholderView) placeholderView.style.display = 'block';
       const titleEl = document.getElementById('placeholder-title');
       const textEl = document.getElementById('placeholder-text');
       if (titleEl) titleEl.textContent = TABS[key].title;
       if (textEl) textEl.textContent = TABS[key].description;
+    } else if (placeholderView) {
+      placeholderView.style.display = 'none';
     }
 
-    if (updateHash && window.location.hash !== `#${key}`) {
-      history.replaceState(null, '', `#${key}`);
+    if (updateUrl) {
+      if (key === 'notes') {
+        const targetPath = noteTopicId ? `/notes/${encodeURIComponent(noteTopicId)}` : '/notes';
+        if (window.location.pathname !== targetPath) {
+          history.pushState(null, '', targetPath);
+        }
+      } else {
+        const targetUrl = `/dashboard#${key}`;
+        if (window.location.pathname !== '/dashboard' || window.location.hash !== `#${key}`) {
+          history.pushState(null, '', targetUrl);
+        }
+      }
     }
 
     setDrawerOpen(false);
@@ -102,11 +119,19 @@
 
   function initNavigation() {
     document.querySelectorAll('#sb-nav .sb-nav-item').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        if (tab === 'notes') {
+          switchTab('notes', true);
+          if (window.NotesTab) window.NotesTab.selectTopic(window.location.pathname.startsWith('/notes/') ? decodeURIComponent(window.location.pathname.slice('/notes/'.length)) : '', false);
+        } else {
+          switchTab(tab, true);
+        }
+      });
     });
 
     document.getElementById('placeholder-back-btn')?.addEventListener('click', () => {
-      switchTab('dashboard');
+      switchTab('dashboard', true);
     });
 
     document.getElementById('sb-open-drawer')?.addEventListener('click', () => setDrawerOpen(true));
@@ -115,16 +140,22 @@
 
     document.getElementById('sb-logout-btn')?.addEventListener('click', async () => {
       if (sb) await sb.auth.signOut();
-      window.location.href = 'auth.html';
+      window.location.href = '/auth.html';
     });
 
-    window.addEventListener('hashchange', () => {
-      const hashTab = window.location.hash.replace('#', '').trim();
-      switchTab(hashTab || 'dashboard', false);
-    });
+    const handleRouteSync = () => {
+      const route = parseRouteFromLocation();
+      switchTab(route.tab, false);
+      if (route.tab === 'notes' && route.topicId && window.NotesTab) {
+        window.NotesTab.selectTopic(route.topicId, false);
+      }
+    };
 
-    const initialTab = window.location.hash.replace('#', '').trim();
-    switchTab(TABS[initialTab] ? initialTab : 'dashboard', false);
+    window.addEventListener('hashchange', handleRouteSync);
+    window.addEventListener('popstate', handleRouteSync);
+
+    const initial = parseRouteFromLocation();
+    switchTab(initial.tab, false);
   }
 
   // ── User Menu ───────────────────────────────────────────────
@@ -371,11 +402,49 @@
         user,
         profile,
         assessments: assessments || [],
-        onProgressChange: syncDashboardProgress
+        onProgressChange: (nextStats, updatedTopicId, updatedStatus) => {
+          syncDashboardProgress(nextStats);
+          if (updatedTopicId && window.NotesTab && typeof window.NotesTab.setStatusLocally === 'function') {
+            window.NotesTab.setStatusLocally(updatedTopicId, updatedStatus);
+          }
+        }
       });
       syncDashboardProgress(stats);
     } else {
       renderProgressCard([]);
+    }
+
+    // Initialize Notes tab & wire Skills to Master -> /notes/<topic-id>
+    const initialRoute = parseRouteFromLocation();
+    window.openNotesTopic = (topicId) => {
+      switchTab('notes', true, topicId);
+      if (window.NotesTab) {
+        window.NotesTab.selectTopic(topicId, false);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    if (window.NotesTab && typeof window.NotesTab.init === 'function') {
+      await window.NotesTab.init({
+        sb,
+        user,
+        profile,
+        assessments: assessments || [],
+        initialTopicId: initialRoute.tab === 'notes' ? initialRoute.topicId : '',
+        onSelectTopicUrl: (topicId) => {
+          if (activeTab === 'notes') {
+            const targetPath = `/notes/${encodeURIComponent(topicId)}`;
+            if (window.location.pathname !== targetPath) {
+              history.pushState(null, '', targetPath);
+            }
+          }
+        },
+        onProgressChange: (topicId, newStatus) => {
+          if (window.SkillsToMaster && typeof window.SkillsToMaster.setStatusLocally === 'function') {
+            window.SkillsToMaster.setStatusLocally(topicId, newStatus);
+          }
+        }
+      });
     }
   }
 

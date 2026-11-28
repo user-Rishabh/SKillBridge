@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/notes", "destination": "/dashboard.html" },
+    { "source": "/notes/:topicId", "destination": "/dashboard.html" }
+  ]
+}
