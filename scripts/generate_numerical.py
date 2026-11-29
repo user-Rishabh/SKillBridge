@@ -600,7 +600,7 @@ def gen_hcf_lcm(rng: random.Random, idx_cycle):
                 lcm = (a * b) // g
                 q_text = f"The HCF of two numbers is {g} and their LCM is {lcm}. If one number is {a}, find the other number."
                 exp = f"Other number = (HCF × LCM) / {a} = ({g} × {lcm}) / {a} = {b}."
-                wrong = [str(b + g), str(max(1, b - g)), str(lcm // p)]
+                wrong = [str(b + g), str(max(1, b - g)), str(lcm // q)]
                 ans_str = str(b)
             else:
                 # Traffic lights / bells ringing together
@@ -609,7 +609,7 @@ def gen_hcf_lcm(rng: random.Random, idx_cycle):
                 lcm_xyz = (lcm_xy * z) // math.gcd(lcm_xy, z)
                 q_text = f"Three bells toll at intervals of {x}, {y}, and {z} seconds respectively. If they toll together at 9:00:00 AM, after how many seconds will they next toll together?"
                 exp = f"They next toll together after LCM({x}, {y}, {z}) = {lcm_xyz} seconds."
-                wrong = [f"{lcm_xy} seconds", f"{x + y + z} seconds", f"{lcm_xyz * 2} seconds"]
+                wrong = [f"{lcm_xyz // 2} seconds", f"{x + y + z} seconds", f"{lcm_xyz * 2} seconds"]
                 ans_str = f"{lcm_xyz} seconds"
 
             if q_text in used_q:

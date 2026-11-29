@@ -115,5 +115,177 @@
     "options": ["when", "then", "since", "No improvement"],
     "correct_index": 0,
     "explanation": "The correlative conjunction pair is 'Scarcely ... when' (not 'than')."
+  },
+  {
+    "id": "verb-11",
+    "section": "verbal",
+    "topic": "Error Spotting",
+    "difficulty": "easy",
+    "question": "Identify the part with a grammatical error:\n\"Each of the interns (A) / were given (B) / a separate sandbox account (C) / for testing. (D)\"",
+    "options": ["Part (A)", "Part (B)", "Part (C)", "No error"],
+    "correct_index": 1,
+    "explanation": "'Each' is singular, so the verb should be 'was given' instead of 'were given'."
+  },
+  {
+    "id": "verb-12",
+    "section": "verbal",
+    "topic": "Sentence Completion",
+    "difficulty": "easy",
+    "question": "Choose the word that best completes the sentence:\n\"To avoid last-minute delays, the team ______ a clear checklist before every production deployment.\"",
+    "options": ["abandons", "follows", "ignores", "forgets"],
+    "correct_index": 1,
+    "explanation": "'Follows' fits the context of using a checklist to avoid delays."
+  },
+  {
+    "id": "verb-13",
+    "section": "verbal",
+    "topic": "Synonyms",
+    "difficulty": "medium",
+    "question": "Select the word closest in meaning to PRAGMATIC:",
+    "options": ["Idealistic", "Practical", "Reckless", "Theoretical"],
+    "correct_index": 1,
+    "explanation": "'Pragmatic' means dealing with things sensibly and realistically, i.e., 'practical'."
+  },
+  {
+    "id": "verb-14",
+    "section": "verbal",
+    "topic": "Antonyms",
+    "difficulty": "easy",
+    "question": "Select the word most nearly opposite in meaning to CONCISE:",
+    "options": ["Brief", "Clear", "Verbose", "Exact"],
+    "correct_index": 2,
+    "explanation": "'Concise' means brief and to the point; 'verbose' means using more words than needed."
+  },
+  {
+    "id": "verb-15",
+    "section": "verbal",
+    "topic": "Prepositions and Idioms",
+    "difficulty": "medium",
+    "question": "Choose the correct preposition:\n\"The database schema is compatible ______ the new reporting service.\"",
+    "options": ["to", "with", "for", "at"],
+    "correct_index": 1,
+    "explanation": "The standard collocation is 'compatible with'."
+  },
+  {
+    "id": "verb-16",
+    "section": "verbal",
+    "topic": "Para Jumbles",
+    "difficulty": "medium",
+    "question": "Arrange the sentences to form a coherent paragraph:\nP. Code reviews help catch subtle edge cases early.\nQ. They also spread knowledge of the codebase across team members.\nR. Consequently, teams that review pull requests regularly ship fewer regressions.\nS. Every pull request should therefore be read by at least one peer.",
+    "options": ["P-Q-R-S", "S-R-Q-P", "Q-S-P-R", "R-P-Q-S"],
+    "correct_index": 0,
+    "explanation": "P states the first benefit, Q adds a second benefit, R gives the result, and S states the concluding recommendation."
+  },
+  {
+    "id": "verb-17",
+    "section": "verbal",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "passage": "Caching stores frequently requested data in fast memory so applications do not have to recompute or re-query a slower database on every request. However, if cached data is not updated or expired when the underlying record changes, users may briefly see stale values.",
+    "question": "According to the passage, what risk arises if cached data is not updated or expired properly?",
+    "options": [
+      "The database permanently deletes old rows",
+      "Users may briefly see stale values",
+      "Network bandwidth drops to zero",
+      "Applications stop accepting new requests"
+    ],
+    "correct_index": 1,
+    "explanation": "The passage states that without proper updates or expiration, users may briefly see stale values."
+  },
+  {
+    "id": "verb-18",
+    "section": "verbal",
+    "topic": "Reading Comprehension",
+    "difficulty": "medium",
+    "passage": "Caching stores frequently requested data in fast memory so applications do not have to recompute or re-query a slower database on every request. However, if cached data is not updated or expired when the underlying record changes, users may briefly see stale values.",
+    "question": "Why do applications use caching in the first place?",
+    "options": [
+      "To avoid recomputing or re-querying a slower database repeatedly",
+      "To replace primary databases permanently",
+      "To encrypt user passwords in transit",
+      "To reduce the size of front-end CSS files"
+    ],
+    "correct_index": 0,
+    "explanation": "Caching keeps frequently requested data in fast memory to avoid repeated recomputation or database queries."
+  },
+  {
+    "id": "verb-19",
+    "section": "verbal",
+    "topic": "Error Spotting",
+    "difficulty": "medium",
+    "question": "Identify the part with a grammatical error:\n\"She has been working (A) / on this microservice (B) / since three months (C) / without a break. (D)\"",
+    "options": ["Part (A)", "Part (B)", "Part (C)", "No error"],
+    "correct_index": 2,
+    "explanation": "Duration ('three months') takes 'for', not 'since' ('for three months')."
+  },
+  {
+    "id": "verb-20",
+    "section": "verbal",
+    "topic": "Active and Passive Voice",
+    "difficulty": "medium",
+    "question": "Choose the correct passive voice form of: \"The mentor is reviewing the candidate's project.\"",
+    "options": [
+      "The candidate's project was reviewed by the mentor.",
+      "The candidate's project is being reviewed by the mentor.",
+      "The candidate's project has been reviewed by the mentor.",
+      "The candidate's project will be reviewed by the mentor."
+    ],
+    "correct_index": 1,
+    "explanation": "Present continuous ('is reviewing') converts to 'is being reviewed'."
+  },
+  {
+    "id": "verb-21",
+    "section": "verbal",
+    "topic": "Sentence Completion",
+    "difficulty": "medium",
+    "question": "Choose the word that best completes the sentence:\n\"Although the initial prototype had minor flaws, the engineers remained ______ about meeting the launch date.\"",
+    "options": ["optimistic", "indifferent", "hostile", "reluctant"],
+    "correct_index": 0,
+    "explanation": "'Although' signals contrast: despite minor flaws, they remained 'optimistic'."
+  },
+  {
+    "id": "verb-22",
+    "section": "verbal",
+    "topic": "Synonyms",
+    "difficulty": "hard",
+    "question": "Select the word closest in meaning to UBIQUITOUS:",
+    "options": ["Rare", "Omnipresent", "Outdated", "Hidden"],
+    "correct_index": 1,
+    "explanation": "'Ubiquitous' means present or found everywhere, matching 'omnipresent'."
+  },
+  {
+    "id": "verb-23",
+    "section": "verbal",
+    "topic": "Antonyms",
+    "difficulty": "medium",
+    "question": "Select the word most nearly opposite in meaning to ROBUST:",
+    "options": ["Sturdy", "Fragile", "Reliable", "Efficient"],
+    "correct_index": 1,
+    "explanation": "'Robust' means strong and resilient; its opposite is 'fragile'."
+  },
+  {
+    "id": "verb-24",
+    "section": "verbal",
+    "topic": "Sentence Improvement",
+    "difficulty": "easy",
+    "question": "Choose the best replacement for the underlined phrase:\n\"He is *more smarter* than most of his peers at debugging.\"",
+    "options": ["smarter", "most smart", "more smart", "No improvement"],
+    "correct_index": 0,
+    "explanation": "Double comparatives ('more smarter') are incorrect; use 'smarter'."
+  },
+  {
+    "id": "verb-25",
+    "section": "verbal",
+    "topic": "Prepositions and Idioms",
+    "difficulty": "hard",
+    "question": "Choose the option that best explains the idiom 'to cut corners':",
+    "options": [
+      "To take shortcuts that reduce quality",
+      "To design a geometric interface",
+      "To work overtime before a deadline",
+      "To divide a project into smaller modules"
+    ],
+    "correct_index": 0,
+    "explanation": "'To cut corners' means doing something in the easiest or cheapest way by skipping important steps, often reducing quality."
   }
 ]

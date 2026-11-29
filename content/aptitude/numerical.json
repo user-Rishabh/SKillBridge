@@ -5,7 +5,12 @@
     "topic": "Percentages",
     "difficulty": "easy",
     "question": "A laptop priced at ₹48,000 is discounted by 15%, and then an 8% tax is added on the discounted price. What is the final price?",
-    "options": ["₹43,680", "₹44,064", "₹44,640", "₹45,120"],
+    "options": [
+      "₹43,680",
+      "₹44,064",
+      "₹44,640",
+      "₹45,120"
+    ],
     "correct_index": 1,
     "explanation": "After a 15% discount, the price is 48,000 × 0.85 = ₹40,800. Adding 8% tax gives 40,800 × 1.08 = ₹44,064."
   },
@@ -15,7 +20,12 @@
     "topic": "Time and Work",
     "difficulty": "medium",
     "question": "Rohan can complete a task in 12 days and Meera can complete it in 18 days. They work together for 4 days, and then Rohan leaves. How many more days will Meera take to finish the remaining work?",
-    "options": ["6 days", "7 days", "8 days", "9 days"],
+    "options": [
+      "6 days",
+      "7 days",
+      "8 days",
+      "9 days"
+    ],
     "correct_index": 2,
     "explanation": "Together they complete (1/12 + 1/18) = 5/36 of the work per day. In 4 days they finish 20/36 = 5/9, leaving 4/9. Meera finishes 4/9 at 1/18 per day in (4/9) ÷ (1/18) = 8 days."
   },
@@ -25,7 +35,12 @@
     "topic": "Ratios and Mixtures",
     "difficulty": "medium",
     "question": "A 60-litre mixture of milk and water has milk and water in the ratio 7:3. How many litres of water must be added to make the ratio 7:5?",
-    "options": ["12 litres", "10 litres", "14 litres", "15 litres"],
+    "options": [
+      "12 litres",
+      "10 litres",
+      "14 litres",
+      "15 litres"
+    ],
     "correct_index": 0,
     "explanation": "In 60 L, milk = 42 L and water = 18 L. Let w litres of water be added: 42 / (18 + w) = 7 / 5, so 210 = 126 + 7w, giving w = 12 litres."
   },
@@ -35,7 +50,12 @@
     "topic": "Profit and Loss",
     "difficulty": "easy",
     "question": "A shopkeeper sells an article for ₹1,380 at a 15% profit. At what price should he sell it to earn a 25% profit?",
-    "options": ["₹1,450", "₹1,480", "₹1,500", "₹1,550"],
+    "options": [
+      "₹1,450",
+      "₹1,480",
+      "₹1,500",
+      "₹1,550"
+    ],
     "correct_index": 2,
     "explanation": "Cost price = 1,380 / 1.15 = ₹1,200. For a 25% profit, selling price = 1,200 × 1.25 = ₹1,500."
   },
@@ -45,7 +65,12 @@
     "topic": "Time, Speed and Distance",
     "difficulty": "easy",
     "question": "A train 180 m long crosses a platform 220 m long in 20 seconds. What is the speed of the train in km/h?",
-    "options": ["54 km/h", "60 km/h", "64 km/h", "72 km/h"],
+    "options": [
+      "54 km/h",
+      "60 km/h",
+      "64 km/h",
+      "72 km/h"
+    ],
     "correct_index": 3,
     "explanation": "Total distance = 180 + 220 = 400 m. Speed = 400 / 20 = 20 m/s = 20 × (18/5) = 72 km/h."
   },
@@ -55,7 +80,12 @@
     "topic": "Averages",
     "difficulty": "easy",
     "question": "The average of 8 numbers is 27. If one number is excluded, the average becomes 25. What is the excluded number?",
-    "options": ["39", "41", "43", "45"],
+    "options": [
+      "39",
+      "41",
+      "43",
+      "45"
+    ],
     "correct_index": 1,
     "explanation": "Sum of 8 numbers = 8 × 27 = 216. Sum of remaining 7 numbers = 7 × 25 = 175. Excluded number = 216 − 175 = 41."
   },
@@ -65,7 +95,12 @@
     "topic": "Interest",
     "difficulty": "medium",
     "question": "What is the difference between compound interest (compounded annually) and simple interest on ₹10,000 at 10% per annum for 2 years?",
-    "options": ["₹100", "₹120", "₹150", "₹200"],
+    "options": [
+      "₹100",
+      "₹120",
+      "₹150",
+      "₹200"
+    ],
     "correct_index": 0,
     "explanation": "For 2 years, CI − SI = P × (r/100)² = 10,000 × (10/100)² = 10,000 × 0.01 = ₹100."
   },
@@ -75,7 +110,12 @@
     "topic": "Probability",
     "difficulty": "easy",
     "question": "Two fair six-sided dice are rolled together. What is the probability that the sum of the two numbers is 9?",
-    "options": ["1/12", "1/8", "1/9", "5/36"],
+    "options": [
+      "1/12",
+      "1/8",
+      "1/9",
+      "5/36"
+    ],
     "correct_index": 2,
     "explanation": "Out of 36 equally likely outcomes, the pairs summing to 9 are (3,6), (4,5), (5,4), and (6,3), which is 4/36 = 1/9."
   },
@@ -85,7 +125,12 @@
     "topic": "Number System",
     "difficulty": "easy",
     "question": "The HCF and LCM of two numbers are 12 and 360 respectively. If one of the numbers is 60, what is the other number?",
-    "options": ["64", "72", "84", "96"],
+    "options": [
+      "64",
+      "72",
+      "84",
+      "96"
+    ],
     "correct_index": 1,
     "explanation": "Product of two numbers = HCF × LCM, so the other number is (12 × 360) / 60 = 72."
   },
@@ -95,8 +140,1053 @@
     "topic": "Mensuration",
     "difficulty": "medium",
     "question": "The perimeter of a rectangular garden is 84 m, and its length is 6 m more than its breadth. What is the area of the garden?",
-    "options": ["384 sq. m", "405 sq. m", "420 sq. m", "432 sq. m"],
+    "options": [
+      "384 sq. m",
+      "405 sq. m",
+      "420 sq. m",
+      "432 sq. m"
+    ],
     "correct_index": 3,
     "explanation": "Half-perimeter L + B = 42. With L = B + 6, 2B + 6 = 42 gives B = 18 m and L = 24 m. Area = 24 × 18 = 432 sq. m."
+  },
+  {
+    "id": "num-percentages-001",
+    "section": "numerical",
+    "topic": "Percentages",
+    "difficulty": "easy",
+    "question": "A jacket is marked at ₹400. During a sale it is reduced by 20%. What is the sale price?",
+    "options": [
+      "₹340",
+      "₹480",
+      "₹320",
+      "₹80"
+    ],
+    "correct_index": 2,
+    "explanation": "Discount = 20% of ₹400 = ₹80. Sale price = ₹400 − ₹80 = ₹320.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-percentages-002",
+    "section": "numerical",
+    "topic": "Percentages",
+    "difficulty": "easy",
+    "question": "A monthly bus pass costs ₹800. If the fare increases by 30%, what is the new pass price?",
+    "options": [
+      "₹1,080",
+      "₹830",
+      "₹560",
+      "₹1,040"
+    ],
+    "correct_index": 3,
+    "explanation": "30% of ₹800 = ₹240. New price = ₹800 + ₹240 = ₹1,040.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-percentages-003",
+    "section": "numerical",
+    "topic": "Percentages",
+    "difficulty": "medium",
+    "question": "An item's price of ₹2,000 is first raised by 20% and then lowered by 10%. What is the final price?",
+    "options": [
+      "₹2,160",
+      "₹2,640",
+      "₹2,200",
+      "₹2,100"
+    ],
+    "correct_index": 0,
+    "explanation": "After 20% rise: ₹2,000 × 120/100 = ₹2,400. After 10% drop: ₹2,400 × 90/100 = ₹2,160.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-percentages-004",
+    "section": "numerical",
+    "topic": "Percentages",
+    "difficulty": "medium",
+    "question": "An item's price of ₹5,000 is first raised by 30% and then lowered by 25%. What is the final price?",
+    "options": [
+      "₹5,050",
+      "₹8,125",
+      "₹4,875",
+      "₹5,250"
+    ],
+    "correct_index": 2,
+    "explanation": "After 30% rise: ₹5,000 × 130/100 = ₹6,500. After 25% drop: ₹6,500 × 75/100 = ₹4,875.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-percentages-005",
+    "section": "numerical",
+    "topic": "Percentages",
+    "difficulty": "hard",
+    "question": "After a 25% hike, an employee's monthly allowance became ₹4,000. What was the allowance before the hike?",
+    "options": [
+      "₹3,200",
+      "₹3,300",
+      "₹3,750",
+      "₹3,000"
+    ],
+    "correct_index": 0,
+    "explanation": "Original × (100 + 25)/100 = ₹4,000. So original = ₹4,000 × 100 / 125 = ₹3,200.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-ratio-001",
+    "section": "numerical",
+    "topic": "Ratio and Proportion",
+    "difficulty": "easy",
+    "question": "A sum of ₹1,100 is divided between Ankit and Neha in the ratio 4:7. How much does Ankit receive?",
+    "options": [
+      "₹400",
+      "₹500",
+      "₹700",
+      "₹275"
+    ],
+    "correct_index": 0,
+    "explanation": "Total parts = 4 + 7 = 11. One part = ₹1,100 / 11 = ₹100. Ankit's share = 4 × ₹100 = ₹400.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-ratio-002",
+    "section": "numerical",
+    "topic": "Ratio and Proportion",
+    "difficulty": "easy",
+    "question": "A sum of ₹975 is divided between Ankit and Neha in the ratio 5:8. How much does Ankit receive?",
+    "options": [
+      "₹375",
+      "₹600",
+      "₹450",
+      "₹195"
+    ],
+    "correct_index": 0,
+    "explanation": "Total parts = 5 + 8 = 13. One part = ₹975 / 13 = ₹75. Ankit's share = 5 × ₹75 = ₹375.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-ratio-003",
+    "section": "numerical",
+    "topic": "Ratio and Proportion",
+    "difficulty": "medium",
+    "question": "Three partners share ₹612 in the ratio 2:3:4. How much more does the third partner get than the first?",
+    "options": [
+      "₹408",
+      "₹136",
+      "₹78",
+      "₹272"
+    ],
+    "correct_index": 1,
+    "explanation": "Total parts = 9. Each part = ₹68. Difference = (4 − 2) × ₹68 = ₹136.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-ratio-004",
+    "section": "numerical",
+    "topic": "Ratio and Proportion",
+    "difficulty": "medium",
+    "question": "Three partners share ₹372 in the ratio 1:2:3. How much more does the third partner get than the first?",
+    "options": [
+      "₹72",
+      "₹248",
+      "₹186",
+      "₹124"
+    ],
+    "correct_index": 3,
+    "explanation": "Total parts = 6. Each part = ₹62. Difference = (3 − 1) × ₹62 = ₹124.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-ratio-005",
+    "section": "numerical",
+    "topic": "Ratio and Proportion",
+    "difficulty": "hard",
+    "question": "The present ages of Kabir and Tina are in the ratio 4:5. After 6 years, their ages will be in the ratio 26:31. What is Kabir's present age?",
+    "options": [
+      "20 years",
+      "26 years",
+      "18 years",
+      "25 years"
+    ],
+    "correct_index": 0,
+    "explanation": "Let present ages be 4k and 5k. Then (4k + 6)/(5k + 6) = 26/31, which solves to k = 5. Kabir's age = 4 × 5 = 20 years.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-profit-loss-001",
+    "section": "numerical",
+    "topic": "Profit and Loss",
+    "difficulty": "easy",
+    "question": "A trader buys a keyboard for ₹800 and sells it at a 10% profit. What is the selling price?",
+    "options": [
+      "₹720",
+      "₹880",
+      "₹930",
+      "₹810"
+    ],
+    "correct_index": 1,
+    "explanation": "Profit = 10% of ₹800 = ₹80. Selling price = ₹800 + ₹80 = ₹880.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-profit-loss-002",
+    "section": "numerical",
+    "topic": "Profit and Loss",
+    "difficulty": "easy",
+    "question": "A trader buys a keyboard for ₹600 and sells it at a 10% profit. What is the selling price?",
+    "options": [
+      "₹710",
+      "₹610",
+      "₹660",
+      "₹540"
+    ],
+    "correct_index": 2,
+    "explanation": "Profit = 10% of ₹600 = ₹60. Selling price = ₹600 + ₹60 = ₹660.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-profit-loss-003",
+    "section": "numerical",
+    "topic": "Profit and Loss",
+    "difficulty": "medium",
+    "question": "By selling a chair for ₹1,700, a dealer incurs a 15% loss. At what price must he sell it to make a 10% profit?",
+    "options": [
+      "₹2,100",
+      "₹1,870",
+      "₹2,200",
+      "₹2,000"
+    ],
+    "correct_index": 2,
+    "explanation": "Cost price = ₹1,700 × 100 / 85 = ₹2,000. Target selling price = ₹2,000 × 110/100 = ₹2,200.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-profit-loss-004",
+    "section": "numerical",
+    "topic": "Profit and Loss",
+    "difficulty": "medium",
+    "question": "By selling a chair for ₹1,020, a dealer incurs a 15% loss. At what price must he sell it to make a 25% profit?",
+    "options": [
+      "₹1,500",
+      "₹1,275",
+      "₹1,400",
+      "₹1,200"
+    ],
+    "correct_index": 0,
+    "explanation": "Cost price = ₹1,020 × 100 / 85 = ₹1,200. Target selling price = ₹1,200 × 125/100 = ₹1,500.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-profit-loss-005",
+    "section": "numerical",
+    "topic": "Profit and Loss",
+    "difficulty": "hard",
+    "question": "A shopkeeper marks an item 25% above its cost price of ₹1,200 and allows a 20% discount on the marked price. What is his net profit percentage?",
+    "options": [
+      "4%",
+      "10%",
+      "0%",
+      "5%"
+    ],
+    "correct_index": 2,
+    "explanation": "Marked price = ₹1,500. Selling price after 20% discount = ₹1,200. Profit = ₹0 on ₹1,200, which is 0%.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-si-001",
+    "section": "numerical",
+    "topic": "Simple Interest",
+    "difficulty": "easy",
+    "question": "Find the simple interest on ₹12,000 at 9% per annum for 2 years.",
+    "options": [
+      "₹2,160",
+      "₹14,160",
+      "₹2,250",
+      "₹1,080"
+    ],
+    "correct_index": 0,
+    "explanation": "SI = (P × R × T) / 100 = (12000 × 9 × 2) / 100 = ₹2,160.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-si-002",
+    "section": "numerical",
+    "topic": "Simple Interest",
+    "difficulty": "easy",
+    "question": "Find the simple interest on ₹6,000 at 5% per annum for 2 years.",
+    "options": [
+      "₹300",
+      "₹600",
+      "₹6,600",
+      "₹650"
+    ],
+    "correct_index": 1,
+    "explanation": "SI = (P × R × T) / 100 = (6000 × 5 × 2) / 100 = ₹600.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-si-003",
+    "section": "numerical",
+    "topic": "Simple Interest",
+    "difficulty": "medium",
+    "question": "A sum invested at 12% per annum simple interest amounts to ₹11,100 in 4 years. What was the principal invested?",
+    "options": [
+      "₹5,772",
+      "₹3,600",
+      "₹8,000",
+      "₹7,500"
+    ],
+    "correct_index": 3,
+    "explanation": "Amount = P × (1 + 12×4/100) = P × 148/100 = ₹11,100. Thus P = ₹7,500.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-si-004",
+    "section": "numerical",
+    "topic": "Simple Interest",
+    "difficulty": "medium",
+    "question": "A sum invested at 10% per annum simple interest amounts to ₹14,000 in 4 years. What was the principal invested?",
+    "options": [
+      "₹10,000",
+      "₹8,400",
+      "₹10,500",
+      "₹4,000"
+    ],
+    "correct_index": 0,
+    "explanation": "Amount = P × (1 + 10×4/100) = P × 140/100 = ₹14,000. Thus P = ₹10,000.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-si-005",
+    "section": "numerical",
+    "topic": "Simple Interest",
+    "difficulty": "hard",
+    "question": "At what annual rate of simple interest will a sum of money double itself in 10 years?",
+    "options": [
+      "20%",
+      "10%",
+      "7%",
+      "15%"
+    ],
+    "correct_index": 1,
+    "explanation": "To double, SI = P. Using P = (P × R × 10) / 100 gives R = 100 / 10 = 10%.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-ci-001",
+    "section": "numerical",
+    "topic": "Compound Interest",
+    "difficulty": "easy",
+    "question": "What is the compound interest on ₹20,000 at 15% per annum for 2 years, compounded annually?",
+    "options": [
+      "₹26,450",
+      "₹6,550",
+      "₹6,000",
+      "₹6,450"
+    ],
+    "correct_index": 3,
+    "explanation": "Year 1 interest = ₹3,000. Year 2 interest = 15% of ₹23,000 = ₹3,450. Total CI = ₹6,450.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-ci-002",
+    "section": "numerical",
+    "topic": "Compound Interest",
+    "difficulty": "easy",
+    "question": "What is the compound interest on ₹5,000 at 8% per annum for 2 years, compounded annually?",
+    "options": [
+      "₹932",
+      "₹5,832",
+      "₹832",
+      "₹800"
+    ],
+    "correct_index": 2,
+    "explanation": "Year 1 interest = ₹400. Year 2 interest = 8% of ₹5,400 = ₹432. Total CI = ₹832.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-ci-003",
+    "section": "numerical",
+    "topic": "Compound Interest",
+    "difficulty": "medium",
+    "question": "A sum of ₹10,000 is invested at 12% per annum compound interest, compounded annually. What is the total amount after 2 years?",
+    "options": [
+      "₹12,544",
+      "₹12,394",
+      "₹12,400",
+      "₹2,544"
+    ],
+    "correct_index": 0,
+    "explanation": "Amount = 10000 × (1 + 12/100)² = 10000 × 12544/10000 = ₹12,544.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-ci-004",
+    "section": "numerical",
+    "topic": "Compound Interest",
+    "difficulty": "medium",
+    "question": "A sum of ₹15,000 is invested at 12% per annum compound interest, compounded annually. What is the total amount after 2 years?",
+    "options": [
+      "₹18,600",
+      "₹18,666",
+      "₹18,816",
+      "₹3,816"
+    ],
+    "correct_index": 2,
+    "explanation": "Amount = 15000 × (1 + 12/100)² = 15000 × 12544/10000 = ₹18,816.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-ci-005",
+    "section": "numerical",
+    "topic": "Compound Interest",
+    "difficulty": "hard",
+    "question": "The difference between compound interest (compounded annually) and simple interest on a certain sum at 12% per annum for 2 years is ₹216. Find the sum.",
+    "options": [
+      "₹17,000",
+      "₹1,800",
+      "₹7,500",
+      "₹15,000"
+    ],
+    "correct_index": 3,
+    "explanation": "For 2 years, CI − SI = P × (r/100)². So 216 = P × (12/100)², giving P = ₹15,000.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-time-work-001",
+    "section": "numerical",
+    "topic": "Time and Work",
+    "difficulty": "easy",
+    "question": "A can finish a job in 10 days and B can finish the same job in 15 days. In how many days can they finish it working together?",
+    "options": [
+      "8 days",
+      "6 days",
+      "25 days",
+      "12 days"
+    ],
+    "correct_index": 1,
+    "explanation": "Combined 1-day work = 1/10 + 1/15 = 1/6. Days needed = 6 days.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-time-work-002",
+    "section": "numerical",
+    "topic": "Time and Work",
+    "difficulty": "easy",
+    "question": "A can finish a job in 30 days and B can finish the same job in 15 days. In how many days can they finish it working together?",
+    "options": [
+      "45 days",
+      "22 days",
+      "12 days",
+      "10 days"
+    ],
+    "correct_index": 3,
+    "explanation": "Combined 1-day work = 1/30 + 1/15 = 1/10. Days needed = 10 days.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-time-work-003",
+    "section": "numerical",
+    "topic": "Time and Work",
+    "difficulty": "medium",
+    "question": "P can complete a project in 10 days and Q in 40 days. They work together for 7 days, after which P leaves. How many more days will Q take to finish the remaining work?",
+    "options": [
+      "33 days",
+      "3 days",
+      "5 days",
+      "7 days"
+    ],
+    "correct_index": 2,
+    "explanation": "In 7 days together they complete 7 × (1/10 + 1/40) = 7/8. Remaining = 1/8. Q finishes at 1/40 per day in 5 days.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-time-work-004",
+    "section": "numerical",
+    "topic": "Time and Work",
+    "difficulty": "medium",
+    "question": "P can complete a project in 6 days and Q in 24 days. They work together for 3 days, after which P leaves. How many more days will Q take to finish the remaining work?",
+    "options": [
+      "7 days",
+      "9 days",
+      "21 days",
+      "11 days"
+    ],
+    "correct_index": 1,
+    "explanation": "In 3 days together they complete 3 × (1/6 + 1/24) = 5/8. Remaining = 3/8. Q finishes at 1/24 per day in 9 days.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-time-work-005",
+    "section": "numerical",
+    "topic": "Time and Work",
+    "difficulty": "hard",
+    "question": "Pipe X fills a tank in 10 hours, Pipe Y fills it in 15 hours, and an outlet Pipe Z empties it in 24 hours. If all three are opened together, in how many hours will the tank be full?",
+    "options": [
+      "1 hours",
+      "8 hours",
+      "5 hours",
+      "12 hours"
+    ],
+    "correct_index": 1,
+    "explanation": "Net 1-hour fill = 1/10 + 1/15 − 1/24 = 1/8. Time to fill = 8 hours.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-tsd-001",
+    "section": "numerical",
+    "topic": "Time, Speed and Distance",
+    "difficulty": "easy",
+    "question": "A car travels at a uniform speed of 72 km/h for 5 hours. What total distance does it cover?",
+    "options": [
+      "360 km",
+      "77 km",
+      "432 km",
+      "340 km"
+    ],
+    "correct_index": 0,
+    "explanation": "Distance = Speed × Time = 72 × 5 = 360 km.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-tsd-002",
+    "section": "numerical",
+    "topic": "Time, Speed and Distance",
+    "difficulty": "easy",
+    "question": "A car travels at a uniform speed of 60 km/h for 3 hours. What total distance does it cover?",
+    "options": [
+      "160 km",
+      "240 km",
+      "180 km",
+      "63 km"
+    ],
+    "correct_index": 2,
+    "explanation": "Distance = Speed × Time = 60 × 3 = 180 km.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-tsd-003",
+    "section": "numerical",
+    "topic": "Time, Speed and Distance",
+    "difficulty": "medium",
+    "question": "A train 120 m long runs at 36 km/h. How long will it take to cross a 60 m long bridge?",
+    "options": [
+      "12 seconds",
+      "23 seconds",
+      "14 seconds",
+      "18 seconds"
+    ],
+    "correct_index": 3,
+    "explanation": "Speed = 36 × 5/18 = 10 m/s. Total distance = 120 + 60 = 180 m. Time = 180 / 10 = 18 seconds.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-tsd-004",
+    "section": "numerical",
+    "topic": "Time, Speed and Distance",
+    "difficulty": "medium",
+    "question": "A train 200 m long runs at 108 km/h. How long will it take to cross a 160 m long bridge?",
+    "options": [
+      "12 seconds",
+      "8 seconds",
+      "6 seconds",
+      "17 seconds"
+    ],
+    "correct_index": 0,
+    "explanation": "Speed = 108 × 5/18 = 30 m/s. Total distance = 200 + 160 = 360 m. Time = 360 / 30 = 12 seconds.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-tsd-005",
+    "section": "numerical",
+    "topic": "Time, Speed and Distance",
+    "difficulty": "hard",
+    "question": "A cyclist rides from town A to town B at 30 km/h and returns along the same route at 60 km/h. What is his average speed for the entire round trip?",
+    "options": [
+      "45 km/h",
+      "36 km/h",
+      "40 km/h",
+      "44 km/h"
+    ],
+    "correct_index": 2,
+    "explanation": "For equal distances, average speed = 2×30×60 / (30+60) = 3600 / 90 = 40 km/h.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-averages-001",
+    "section": "numerical",
+    "topic": "Averages",
+    "difficulty": "easy",
+    "question": "Find the average of the numbers: 34, 35, 36, 37, 38, 39, 40.",
+    "options": [
+      "39",
+      "35",
+      "42",
+      "37"
+    ],
+    "correct_index": 3,
+    "explanation": "Sum = 259. Average = 259 / 7 = 37.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-averages-002",
+    "section": "numerical",
+    "topic": "Averages",
+    "difficulty": "easy",
+    "question": "Find the average of the numbers: 39, 40, 41, 42, 43, 44, 45.",
+    "options": [
+      "47",
+      "42",
+      "40",
+      "44"
+    ],
+    "correct_index": 1,
+    "explanation": "Sum = 294. Average = 294 / 7 = 42.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-averages-003",
+    "section": "numerical",
+    "topic": "Averages",
+    "difficulty": "medium",
+    "question": "The average score of 8 students is 35. When a new student joins, the average increases by 2. What is the new student's score?",
+    "options": [
+      "58",
+      "37",
+      "53",
+      "51"
+    ],
+    "correct_index": 2,
+    "explanation": "Old total = 8 × 35 = 280. New total = 9 × 37 = 333. New student's score = 333 − 280 = 53.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-averages-004",
+    "section": "numerical",
+    "topic": "Averages",
+    "difficulty": "medium",
+    "question": "The average score of 6 students is 22. When a new student joins, the average increases by 2. What is the new student's score?",
+    "options": [
+      "41",
+      "36",
+      "34",
+      "24"
+    ],
+    "correct_index": 1,
+    "explanation": "Old total = 6 × 22 = 132. New total = 7 × 24 = 168. New student's score = 168 − 132 = 36.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-averages-005",
+    "section": "numerical",
+    "topic": "Averages",
+    "difficulty": "hard",
+    "question": "The average weight of 12 parcels increases by 2 kg when a parcel weighing 52 kg is replaced by a new parcel. What is the weight of the new parcel?",
+    "options": [
+      "54 kg",
+      "74 kg",
+      "80 kg",
+      "76 kg"
+    ],
+    "correct_index": 3,
+    "explanation": "Total weight increases by 12 × 2 = 24 kg. New parcel weight = 52 + 24 = 76 kg.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-hcf-lcm-001",
+    "section": "numerical",
+    "topic": "HCF and LCM",
+    "difficulty": "easy",
+    "question": "What is the LCM of 12 and 18?",
+    "options": [
+      "36",
+      "42",
+      "6",
+      "18"
+    ],
+    "correct_index": 0,
+    "explanation": "HCF(12, 18) = 6. LCM = (12 × 18) / 6 = 36.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-hcf-lcm-002",
+    "section": "numerical",
+    "topic": "HCF and LCM",
+    "difficulty": "easy",
+    "question": "What is the LCM of 30 and 45?",
+    "options": [
+      "105",
+      "45",
+      "90",
+      "15"
+    ],
+    "correct_index": 2,
+    "explanation": "HCF(30, 45) = 15. LCM = (30 × 45) / 15 = 90.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-hcf-lcm-003",
+    "section": "numerical",
+    "topic": "HCF and LCM",
+    "difficulty": "medium",
+    "question": "The HCF of two numbers is 12 and their LCM is 168. If one number is 24, find the other number.",
+    "options": [
+      "72",
+      "84",
+      "96",
+      "24"
+    ],
+    "correct_index": 1,
+    "explanation": "Other number = (HCF × LCM) / 24 = (12 × 168) / 24 = 84.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-hcf-lcm-004",
+    "section": "numerical",
+    "topic": "HCF and LCM",
+    "difficulty": "medium",
+    "question": "The HCF of two numbers is 8 and their LCM is 224. If one number is 32, find the other number.",
+    "options": [
+      "56",
+      "48",
+      "32",
+      "64"
+    ],
+    "correct_index": 0,
+    "explanation": "Other number = (HCF × LCM) / 32 = (8 × 224) / 32 = 56.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-hcf-lcm-005",
+    "section": "numerical",
+    "topic": "HCF and LCM",
+    "difficulty": "hard",
+    "question": "Three bells toll at intervals of 15, 20, and 30 seconds respectively. If they toll together at 9:00:00 AM, after how many seconds will they next toll together?",
+    "options": [
+      "120 seconds",
+      "65 seconds",
+      "30 seconds",
+      "60 seconds"
+    ],
+    "correct_index": 3,
+    "explanation": "They next toll together after LCM(15, 20, 30) = 60 seconds.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-mixtures-001",
+    "section": "numerical",
+    "topic": "Mixtures and Alligation",
+    "difficulty": "easy",
+    "question": "A 40-litre solution contains milk and water in the ratio 4:1. How many litres of milk are in the solution?",
+    "options": [
+      "32 litres",
+      "24 litres",
+      "8 litres",
+      "40 litres"
+    ],
+    "correct_index": 0,
+    "explanation": "Total parts = 5. Milk = (4/5) × 40 = 32 litres.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-mixtures-002",
+    "section": "numerical",
+    "topic": "Mixtures and Alligation",
+    "difficulty": "easy",
+    "question": "A 100-litre solution contains milk and water in the ratio 7:3. How many litres of milk are in the solution?",
+    "options": [
+      "30 litres",
+      "60 litres",
+      "80 litres",
+      "70 litres"
+    ],
+    "correct_index": 3,
+    "explanation": "Total parts = 10. Milk = (7/10) × 100 = 70 litres.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-mixtures-003",
+    "section": "numerical",
+    "topic": "Mixtures and Alligation",
+    "difficulty": "medium",
+    "question": "In what ratio should rice costing ₹40/kg be mixed with rice costing ₹90/kg to get a mixture worth ₹75/kg?",
+    "options": [
+      "7:3",
+      "3:8",
+      "3:7",
+      "4:7"
+    ],
+    "correct_index": 2,
+    "explanation": "By alligation: (90 − 75) : (75 − 40) = 15:35 = 3:7.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-mixtures-004",
+    "section": "numerical",
+    "topic": "Mixtures and Alligation",
+    "difficulty": "medium",
+    "question": "In what ratio should rice costing ₹50/kg be mixed with rice costing ₹90/kg to get a mixture worth ₹65/kg?",
+    "options": [
+      "5:3",
+      "5:4",
+      "6:3",
+      "3:5"
+    ],
+    "correct_index": 0,
+    "explanation": "By alligation: (90 − 65) : (65 − 50) = 25:15 = 5:3.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-mixtures-005",
+    "section": "numerical",
+    "topic": "Mixtures and Alligation",
+    "difficulty": "hard",
+    "question": "A 90-litre mixture of milk and water has ratio 7:2. How many litres of water must be added to make the ratio 7:5?",
+    "options": [
+      "26 litres",
+      "30 litres",
+      "35 litres",
+      "50 litres"
+    ],
+    "correct_index": 1,
+    "explanation": "Milk = 70 L, Water = 20 L. To get 7:5, water must become 5×10 = 50 L, so add 50 − 20 = 30 litres.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-probability-001",
+    "section": "numerical",
+    "topic": "Probability",
+    "difficulty": "easy",
+    "question": "A bag contains 5 red, 8 blue, and 4 green balls. One ball is drawn at random. What is the probability that it is red?",
+    "options": [
+      "4/17",
+      "5/13",
+      "8/17",
+      "5/17"
+    ],
+    "correct_index": 3,
+    "explanation": "Total balls = 5+8+4 = 17. P(red) = 5/17 = 5/17.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-probability-002",
+    "section": "numerical",
+    "topic": "Probability",
+    "difficulty": "easy",
+    "question": "A bag contains 6 red, 5 blue, and 4 green balls. One ball is drawn at random. What is the probability that it is red?",
+    "options": [
+      "4/15",
+      "2/5",
+      "1/3",
+      "6/11"
+    ],
+    "correct_index": 1,
+    "explanation": "Total balls = 6+5+4 = 15. P(red) = 6/15 = 2/5.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-probability-003",
+    "section": "numerical",
+    "topic": "Probability",
+    "difficulty": "medium",
+    "question": "One card is drawn at random from a standard 52-card deck. What is the probability of drawing a heart or diamond?",
+    "options": [
+      "1/4",
+      "7/13",
+      "1/2",
+      "6/13"
+    ],
+    "correct_index": 2,
+    "explanation": "There are 26 favourable cards out of 52. Probability = 26/52 = 1/2.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-probability-004",
+    "section": "numerical",
+    "topic": "Probability",
+    "difficulty": "medium",
+    "question": "One card is drawn at random from a standard 52-card deck. What is the probability of drawing a king or queen?",
+    "options": [
+      "3/26",
+      "4/13",
+      "5/26",
+      "2/13"
+    ],
+    "correct_index": 3,
+    "explanation": "There are 8 favourable cards out of 52. Probability = 8/52 = 2/13.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-probability-005",
+    "section": "numerical",
+    "topic": "Probability",
+    "difficulty": "hard",
+    "question": "Two fair six-sided dice are rolled simultaneously. What is the probability of getting a sum of at least 7?",
+    "options": [
+      "7/12",
+      "23/36",
+      "5/12",
+      "5/9"
+    ],
+    "correct_index": 0,
+    "explanation": "Out of 36 outcomes, 21 pairs have sum ≥ 7. Probability = 21/36 = 7/12.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-mensuration-001",
+    "section": "numerical",
+    "topic": "Mensuration",
+    "difficulty": "easy",
+    "question": "Find the area of a rectangle whose length is 22 cm and breadth is 20 cm.",
+    "options": [
+      "462 sq. cm",
+      "440 sq. cm",
+      "42 sq. cm",
+      "84 sq. cm"
+    ],
+    "correct_index": 1,
+    "explanation": "Area = length × breadth = 22 × 20 = 440 sq. cm.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-mensuration-002",
+    "section": "numerical",
+    "topic": "Mensuration",
+    "difficulty": "easy",
+    "question": "Find the area of a rectangle whose length is 20 cm and breadth is 14 cm.",
+    "options": [
+      "300 sq. cm",
+      "34 sq. cm",
+      "280 sq. cm",
+      "68 sq. cm"
+    ],
+    "correct_index": 2,
+    "explanation": "Area = length × breadth = 20 × 14 = 280 sq. cm.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-mensuration-003",
+    "section": "numerical",
+    "topic": "Mensuration",
+    "difficulty": "medium",
+    "question": "What is the area of a triangle with base 12 cm and height 14 cm?",
+    "options": [
+      "26 sq. cm",
+      "168 sq. cm",
+      "96 sq. cm",
+      "84 sq. cm"
+    ],
+    "correct_index": 3,
+    "explanation": "Area = (1/2) × base × height = (1/2) × 12 × 14 = 84 sq. cm.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-mensuration-004",
+    "section": "numerical",
+    "topic": "Mensuration",
+    "difficulty": "medium",
+    "question": "A rectangular water tank is 7 m long, 9 m wide, and 6 m deep. What is its volume in cubic metres?",
+    "options": [
+      "441 cubic m",
+      "318 cubic m",
+      "69 cubic m",
+      "378 cubic m"
+    ],
+    "correct_index": 3,
+    "explanation": "Volume = 7 × 9 × 6 = 378 cubic m.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-mensuration-005",
+    "section": "numerical",
+    "topic": "Mensuration",
+    "difficulty": "hard",
+    "question": "Find the volume of a right circular cylinder of radius 14 cm and height 15 cm (take π = 22/7).",
+    "options": [
+      "1320 cubic cm",
+      "9240 cubic cm",
+      "4620 cubic cm",
+      "9394 cubic cm"
+    ],
+    "correct_index": 1,
+    "explanation": "Volume = πr²h = (22/7) × 14 × 14 × 15 = 9240 cubic cm.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-di-001",
+    "section": "numerical",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "question": "Units sold (in hundreds) by 4 regions across Q1, Q2, and Q3:\nRegion | Q1  | Q2  | Q3\n-------+-----+-----+----\nNorth  | 240 | 280 | 320\nSouth  | 200 | 250 | 300\nEast   | 160 | 200 | 240\nWest   | 180 | 220 | 260\n\nWhat is the total Q1 sales (in hundreds) across all four regions?",
+    "options": [
+      "780",
+      "860",
+      "720",
+      "820"
+    ],
+    "correct_index": 0,
+    "explanation": "Total Q1 sales = 240 + 200 + 160 + 180 = 780.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-di-002",
+    "section": "numerical",
+    "topic": "Data Interpretation",
+    "difficulty": "medium",
+    "question": "Units sold (in hundreds) by 4 regions across Q1, Q2, and Q3:\nRegion | Q1  | Q2  | Q3\n-------+-----+-----+----\nNorth  | 240 | 280 | 320\nSouth  | 200 | 250 | 300\nEast   | 160 | 200 | 240\nWest   | 180 | 220 | 260\n\nWhat is the percentage increase in South region sales from Q1 to Q3?",
+    "options": [
+      "33%",
+      "40%",
+      "50%",
+      "65%"
+    ],
+    "correct_index": 2,
+    "explanation": "Increase = 300 − 200 = 100 on base 200, which is (100/200) × 100 = 50%.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-di-003",
+    "section": "numerical",
+    "topic": "Data Interpretation",
+    "difficulty": "medium",
+    "question": "Units sold (in hundreds) by 4 regions across Q1, Q2, and Q3:\nRegion | Q1  | Q2  | Q3\n-------+-----+-----+----\nNorth  | 240 | 280 | 320\nSouth  | 200 | 250 | 300\nEast   | 160 | 200 | 240\nWest   | 180 | 220 | 260\n\nWhat is the ratio of total sales in the East region to total sales in the North region?",
+    "options": [
+      "7:5",
+      "3:4",
+      "5:7",
+      "2:3"
+    ],
+    "correct_index": 2,
+    "explanation": "East total = 160+200+240 = 600. North total = 240+280+320 = 840. Ratio = 600:840 = 5:7.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-di-004",
+    "section": "numerical",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "question": "Annual Revenue and Expenses (in ₹ lakhs) of a company:\nYear | Revenue | Expenses\n-----+---------+---------\n2022 | 420     | 340\n2023 | 500     | 380\n2024 | 560     | 440\n2025 | 640     | 480\n\nWhat is the average annual profit (Revenue − Expenses) across the 4 years?",
+    "options": [
+      "₹120 lakhs",
+      "₹105 lakhs",
+      "₹480 lakhs",
+      "₹140 lakhs"
+    ],
+    "correct_index": 0,
+    "explanation": "Profits are 80, 120, 120, and 160 lakhs. Total = 480 lakhs; average = 480 / 4 = ₹120 lakhs.",
+    "verified_by": "code"
+  },
+  {
+    "id": "num-di-005",
+    "section": "numerical",
+    "topic": "Data Interpretation",
+    "difficulty": "hard",
+    "question": "Annual Revenue and Expenses (in ₹ lakhs) of a company:\nYear | Revenue | Expenses\n-----+---------+---------\n2022 | 420     | 340\n2023 | 500     | 380\n2024 | 560     | 440\n2025 | 640     | 480\n\nIn 2025, what was the profit percentage relative to expenses?",
+    "options": [
+      "30%",
+      "40%",
+      "25%",
+      "100/3%"
+    ],
+    "correct_index": 3,
+    "explanation": "In 2025, Profit = 640 − 480 = 160 lakhs on Expenses = 480 lakhs. Profit % = (160/480) × 100 = 100/3%.",
+    "verified_by": "code"
   }
 ]

@@ -45,6 +45,12 @@
     }
   }
 
+  function setFullscreenMode(active) {
+    if (document.body) {
+      document.body.classList.toggle('fn-fullscreen-active', Boolean(active));
+    }
+  }
+
   async function getAccessToken() {
     if (!state.sb) return '';
     const { data } = await state.sb.auth.getSession();
@@ -72,6 +78,7 @@
 
   function renderIntro() {
     clearTimer();
+    setFullscreenMode(false);
     state.mode = 'intro';
     const root = getContainer();
     if (!root) return;
@@ -175,7 +182,10 @@
 
       const payload = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(payload.error || 'Could not start Foundation test.');
+        if (res.status === 404 && !payload.error) {
+          throw new Error('API route /api/foundation/start was not found (404). Please restart "npm run dev" and try again.');
+        }
+        throw new Error(payload.error || `Could not start Foundation test (HTTP ${res.status}).`);
       }
 
       if (payload.status === 'submitted') {
@@ -193,6 +203,7 @@
 
   function applyInProgressPayload(payload) {
     state.mode = 'running';
+    setFullscreenMode(true);
     state.attemptId = payload.attempt_id;
     state.sectionId = payload.current_section;
     state.sectionTitle = payload.section_title;
@@ -591,6 +602,7 @@
   }
 
   function renderReview() {
+    setFullscreenMode(false);
     const root = getContainer();
     if (!root || !state.reviewData) return;
 
@@ -701,6 +713,7 @@
 
   function unmount() {
     clearTimer();
+    setFullscreenMode(false);
   }
 
   window.FoundationTest = {

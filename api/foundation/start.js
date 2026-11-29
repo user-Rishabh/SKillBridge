@@ -110,7 +110,8 @@ module.exports = async function handler(req, res) {
     });
 
     if (!createRes.ok || !Array.isArray(createRes.data) || !createRes.data[0]) {
-      throw new Error('Could not start Foundation test attempt.');
+      const msg = createRes.data?.message || createRes.data?.error || `HTTP ${createRes.status}`;
+      throw new Error(`Could not start Foundation test attempt (${msg}).`);
     }
 
     attempt = createRes.data[0];

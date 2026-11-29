@@ -27,21 +27,21 @@
           "title": "Numerical Ability",
           "bank_file": "numerical.json",
           "duration_minutes": 25,
-          "question_count": 20
+          "question_count": 25
         },
         {
           "id": "verbal",
           "title": "Verbal Ability",
           "bank_file": "verbal.json",
           "duration_minutes": 25,
-          "question_count": 20
+          "question_count": 25
         },
         {
           "id": "reasoning",
           "title": "Reasoning Ability",
           "bank_file": "reasoning.json",
           "duration_minutes": 25,
-          "question_count": 20
+          "question_count": 25
         }
       ],
       "available": true

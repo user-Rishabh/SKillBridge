@@ -3224,6 +3224,30 @@ body {
 }
 
 /* ── Stage 2: Foundation Practice Test ──────────────────────── */
+body.fn-fullscreen-active .sb-sidebar,
+body.fn-fullscreen-active .sb-mobile-bar,
+body.fn-fullscreen-active .pl-stepper-card,
+body.fn-fullscreen-active #view-placement > #placement-root > .sb-header-card {
+  display: none !important;
+}
+
+body.fn-fullscreen-active .sb-shell {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+body.fn-fullscreen-active .sb-main {
+  padding: 18px 24px 32px !important;
+}
+
+body.fn-fullscreen-active .sb-content-wrap {
+  max-width: 1280px !important;
+  width: 100%;
+}
+
+body.fn-fullscreen-active .pl-journey-layout {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
 .fn-intro-sections {
   display: flex;
   flex-direction: column;

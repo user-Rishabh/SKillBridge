@@ -108,5 +108,165 @@
     "options": ["23rd", "24th", "25th", "22nd"],
     "correct_index": 1,
     "explanation": "Position from back = Total − Position from front + 1 = 35 − 12 + 1 = 24th."
+  },
+  {
+    "id": "reas-11",
+    "section": "reasoning",
+    "topic": "Number Series",
+    "difficulty": "easy",
+    "question": "Find the missing number in the series: 5, 11, 23, 47, 95, ?",
+    "options": ["189", "191", "193", "195"],
+    "correct_index": 1,
+    "explanation": "Each term is (previous × 2) + 1: 95 × 2 + 1 = 191."
+  },
+  {
+    "id": "reas-12",
+    "section": "reasoning",
+    "topic": "Coding-Decoding",
+    "difficulty": "medium",
+    "question": "If CLOUD is coded as DMPVE, how is QUERY coded in the same pattern?",
+    "options": ["RVFSZ", "RVFTZ", "SVFSZ", "RVESZ"],
+    "correct_index": 0,
+    "explanation": "Each letter shifts by +1: Q→R, U→V, E→F, R→S, Y→Z, giving RVFSZ."
+  },
+  {
+    "id": "reas-13",
+    "section": "reasoning",
+    "topic": "Direction Sense",
+    "difficulty": "medium",
+    "question": "Riya walks 12 m East, turns left and walks 5 m. What is the shortest distance between her starting point and ending point?",
+    "options": ["13 m", "17 m", "15 m", "11 m"],
+    "correct_index": 0,
+    "explanation": "By Pythagoras' theorem, √(12² + 5²) = √(144 + 25) = √169 = 13 m."
+  },
+  {
+    "id": "reas-14",
+    "section": "reasoning",
+    "topic": "Blood Relations",
+    "difficulty": "easy",
+    "question": "A is B's brother. C is A's mother. D is C's father. How is D related to B?",
+    "options": ["Uncle", "Maternal grandfather", "Father", "Brother"],
+    "correct_index": 1,
+    "explanation": "C is the mother of both A and B. C's father D is B's maternal grandfather."
+  },
+  {
+    "id": "reas-15",
+    "section": "reasoning",
+    "topic": "Syllogism",
+    "difficulty": "medium",
+    "question": "Statements:\n1. All databases store data.\n2. No cache is a database.\nConclusions:\nI. No cache stores data.\nII. Some things that store data are databases.",
+    "options": [
+      "Only Conclusion I follows",
+      "Only Conclusion II follows",
+      "Both I and II follow",
+      "Neither I nor II follows"
+    ],
+    "correct_index": 1,
+    "explanation": "'All databases store data' implies 'Some things that store data are databases' (II). Caches could still store data without being databases, so I does not follow."
+  },
+  {
+    "id": "reas-16",
+    "section": "reasoning",
+    "topic": "Analogy",
+    "difficulty": "easy",
+    "question": "Bug : Debug :: Error : ?",
+    "options": ["Crash", "Fix", "Loop", "Write"],
+    "correct_index": 1,
+    "explanation": "To debug is to remove a bug; to fix is to resolve an error."
+  },
+  {
+    "id": "reas-17",
+    "section": "reasoning",
+    "topic": "Odd One Out",
+    "difficulty": "easy",
+    "question": "Find the odd one out: Python, Java, C++, PostgreSQL",
+    "options": ["Python", "Java", "C++", "PostgreSQL"],
+    "correct_index": 3,
+    "explanation": "Python, Java, and C++ are programming languages, whereas PostgreSQL is a relational database management system."
+  },
+  {
+    "id": "reas-18",
+    "section": "reasoning",
+    "topic": "Seating Arrangement",
+    "difficulty": "hard",
+    "question": "Six people P, Q, R, S, T, and U sit around a circular table facing the centre. P sits opposite Q. R is to the immediate right of P. T is to the immediate left of Q. Who sits between R and Q?",
+    "options": ["S or U", "P", "T", "R"],
+    "correct_index": 0,
+    "explanation": "Moving counter-clockwise from P: R is immediate right, then one seat before Q, then Q (opposite P), then T (immediate left of Q), then one seat before P. The seat between R and Q is occupied by either S or U."
+  },
+  {
+    "id": "reas-19",
+    "section": "reasoning",
+    "topic": "Data Sufficiency",
+    "difficulty": "medium",
+    "question": "Question: On which day of the week did Aman submit his assignment?\nStatement I: He submitted it after Wednesday and before Saturday.\nStatement II: He did not submit it on Thursday.",
+    "options": [
+      "Statement I alone is sufficient",
+      "Statement II alone is sufficient",
+      "Both I and II together are sufficient",
+      "Neither I nor II is sufficient"
+    ],
+    "correct_index": 2,
+    "explanation": "From I, the day is Thursday or Friday. From II, it is not Thursday, so it must be Friday. Both together are sufficient."
+  },
+  {
+    "id": "reas-20",
+    "section": "reasoning",
+    "topic": "Letter Series",
+    "difficulty": "easy",
+    "question": "Find the next term in the series: AZ, BY, CX, DW, ?",
+    "options": ["EV", "EU", "FV", "EW"],
+    "correct_index": 0,
+    "explanation": "First letter advances (+1: A, B, C, D, E) and second letter moves back (−1: Z, Y, X, W, V), giving EV."
+  },
+  {
+    "id": "reas-21",
+    "section": "reasoning",
+    "topic": "Ranking and Order",
+    "difficulty": "medium",
+    "question": "Among five laptops, L1 is heavier than L2 but lighter than L3. L4 is lighter than L2. L5 is heavier than L3. Which laptop is the lightest?",
+    "options": ["L1", "L2", "L4", "L5"],
+    "correct_index": 2,
+    "explanation": "Order from heaviest to lightest: L5 > L3 > L1 > L2 > L4. So L4 is the lightest."
+  },
+  {
+    "id": "reas-22",
+    "section": "reasoning",
+    "topic": "Calendar",
+    "difficulty": "medium",
+    "question": "If 1st March of a non-leap year is a Wednesday, what day of the week is 15th March of the same year?",
+    "options": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+    "correct_index": 1,
+    "explanation": "15 − 1 = 14 days = 2 exact weeks, so 15th March is also a Wednesday."
+  },
+  {
+    "id": "reas-23",
+    "section": "reasoning",
+    "topic": "Venn Diagrams",
+    "difficulty": "easy",
+    "question": "In a batch of 50 students, 30 know Python, 25 know SQL, and 10 know both. How many students know at least one of the two?",
+    "options": ["45", "55", "40", "35"],
+    "correct_index": 0,
+    "explanation": "Using inclusion-exclusion: 30 + 25 − 10 = 45 students."
+  },
+  {
+    "id": "reas-24",
+    "section": "reasoning",
+    "topic": "Number Series",
+    "difficulty": "hard",
+    "question": "Find the wrong number in the series: 2, 6, 12, 20, 31, 42",
+    "options": ["12", "20", "31", "42"],
+    "correct_index": 2,
+    "explanation": "The pattern is n(n+1): 1×2=2, 2×3=6, 3×4=12, 4×5=20, 5×6=30 (not 31), 6×7=42."
+  },
+  {
+    "id": "reas-25",
+    "section": "reasoning",
+    "topic": "Coding-Decoding",
+    "difficulty": "hard",
+    "question": "If A = 1, B = 2, ..., Z = 26, what is the sum of the letter values in the word CODE?",
+    "options": ["25", "27", "29", "31"],
+    "correct_index": 1,
+    "explanation": "C(3) + O(15) + D(4) + E(5) = 27."
   }
 ]
