@@ -481,12 +481,17 @@
       stageBodyHtml = renderResumeStagePanel();
     } else if (activeStage.id === 'foundation' && activeStage.unlocked) {
       stageBodyHtml = '<div id="pl-foundation-root"></div>';
+    } else if (activeStage.id === 'interview_technical_managerial' && activeStage.unlocked) {
+      stageBodyHtml = '<div id="pl-interview-root"></div>';
     } else {
       stageBodyHtml = renderLockedStagePanel(activeStage);
     }
 
     if (activeStage.id !== 'foundation' && window.FoundationTest && typeof window.FoundationTest.unmount === 'function') {
       window.FoundationTest.unmount();
+    }
+    if (activeStage.id !== 'interview_technical_managerial' && window.InterviewStage && typeof window.InterviewStage.unmount === 'function') {
+      window.InterviewStage.unmount();
     }
 
     root.innerHTML = `
@@ -596,6 +601,20 @@
         onRefreshJourney: async () => {
           state.journeyData = await fetchJourneyStatus();
         },
+        onBackToJourney: () => {
+          state.selectedStageId = 'resume';
+          fetchJourneyStatus().then(d => {
+            state.journeyData = d;
+            renderJourneyView();
+          }).catch(() => renderJourneyView());
+        }
+      });
+    }
+
+    if (activeStage.id === 'interview_technical_managerial' && activeStage.unlocked && window.InterviewStage) {
+      window.InterviewStage.mount({
+        sb: state.sb,
+        journeyData: state.journeyData,
         onBackToJourney: () => {
           state.selectedStageId = 'resume';
           fetchJourneyStatus().then(d => {

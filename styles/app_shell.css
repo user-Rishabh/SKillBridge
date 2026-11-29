@@ -3610,3 +3610,151 @@ body.fn-fullscreen-active .pl-journey-layout {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
+
+/* ── Stage 3: Live Voice Interview ──────────────────────────── */
+.iv-mic-test-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+}
+
+.iv-mic-test-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.iv-level-bar-bg {
+  margin-top: 12px;
+  height: 10px;
+  border-radius: 999px;
+  background: #EFE2D4;
+  overflow: hidden;
+}
+
+.iv-level-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #4C8B5D;
+  transition: width 0.08s linear;
+}
+
+.iv-call-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.iv-call-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.iv-orb-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 12px;
+  gap: 14px;
+}
+
+.iv-orb {
+  width: 112px;
+  height: 112px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 35%, #F9E5D2, #DFB895);
+  box-shadow: 0 0 0 10px rgba(223, 184, 149, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.iv-orb-core {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: #6B4226;
+  opacity: 0.85;
+}
+
+.iv-orb-listening {
+  animation: ivPulseListen 2.2s ease-in-out infinite;
+}
+
+.iv-orb-thinking {
+  opacity: 0.78;
+  animation: ivPulseThink 1.2s ease-in-out infinite;
+}
+
+.iv-orb-speaking {
+  background: radial-gradient(circle at 35% 35%, #FCEBD9, #D89A68);
+  animation: ivPulseSpeak 0.9s ease-in-out infinite;
+}
+
+@keyframes ivPulseListen {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 10px rgba(107, 66, 38, 0.14); }
+  50% { transform: scale(1.05); box-shadow: 0 0 0 18px rgba(107, 66, 38, 0.06); }
+}
+
+@keyframes ivPulseThink {
+  0%, 100% { transform: scale(0.97); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes ivPulseSpeak {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 12px rgba(216, 154, 104, 0.28); }
+  50% { transform: scale(1.1); box-shadow: 0 0 0 24px rgba(216, 154, 104, 0.12); }
+}
+
+.iv-orb-label {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.iv-controls-bar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.iv-touch-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+}
+
+.iv-captions-box {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+}
+
+.iv-captions-stream {
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.iv-cap-line.interviewer strong {
+  color: #6B4226;
+}
+
+.iv-cap-line.candidate strong {
+  color: #2A6237;
+}

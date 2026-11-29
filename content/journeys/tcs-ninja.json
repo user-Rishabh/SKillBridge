@@ -52,7 +52,7 @@
       "title": "Technical & Managerial Interview",
       "description": "Practice interview grounded in your resume projects and fundamentals.",
       "pass_threshold": 60,
-      "available": false
+      "available": true
     },
     {
       "id": "interview_hr",

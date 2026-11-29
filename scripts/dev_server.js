@@ -124,6 +124,9 @@ const foundationStartHandler = require('../api/foundation/start.js');
 const foundationAnswerHandler = require('../api/foundation/answer.js');
 const foundationAdvanceHandler = require('../api/foundation/advance.js');
 const foundationReviewHandler = require('../api/foundation/review.js');
+const interviewStartHandler = require('../api/interview/start.js');
+const interviewTurnsHandler = require('../api/interview/turns.js');
+const interviewEndHandler = require('../api/interview/end.js');
 
 const API_ROUTES = {
   '/api/ask': askHandler,
@@ -133,7 +136,10 @@ const API_ROUTES = {
   '/api/foundation/start': foundationStartHandler,
   '/api/foundation/answer': foundationAnswerHandler,
   '/api/foundation/advance': foundationAdvanceHandler,
-  '/api/foundation/review': foundationReviewHandler
+  '/api/foundation/review': foundationReviewHandler,
+  '/api/interview/start': interviewStartHandler,
+  '/api/interview/turns': interviewTurnsHandler,
+  '/api/interview/end': interviewEndHandler
 };
 
 const server = http.createServer(async (req, res) => {

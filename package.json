@@ -12,6 +12,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@google/genai": "^3.6.1",
     "next": "^16.4.5",
     "pdf-parse": "^1.1.1",
     "react": "^19.3.1",
