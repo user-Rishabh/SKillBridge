@@ -1,0 +1,112 @@
+[
+  {
+    "id": "reas-1",
+    "section": "reasoning",
+    "topic": "Number Series",
+    "difficulty": "easy",
+    "question": "Find the next number in the series: 3, 7, 15, 31, 63, ?",
+    "options": ["95", "115", "127", "131"],
+    "correct_index": 2,
+    "explanation": "Each term follows (previous × 2) + 1: 63 × 2 + 1 = 127."
+  },
+  {
+    "id": "reas-2",
+    "section": "reasoning",
+    "topic": "Coding-Decoding",
+    "difficulty": "easy",
+    "question": "In a certain code, BRIDGE is written as CSJEHF. How is SYSTEM written in that code?",
+    "options": ["TZTUFN", "TZTVFN", "TZTUFO", "TZTUGN"],
+    "correct_index": 0,
+    "explanation": "Each letter is shifted forward by +1: S→T, Y→Z, S→T, T→U, E→F, M→N, giving TZTUFN."
+  },
+  {
+    "id": "reas-3",
+    "section": "reasoning",
+    "topic": "Syllogism",
+    "difficulty": "medium",
+    "question": "Statements:\n1. All laptops are devices.\n2. Some devices are portable.\nConclusions:\nI. Some laptops are portable.\nII. Some devices are laptops.",
+    "options": [
+      "Only Conclusion I follows",
+      "Only Conclusion II follows",
+      "Both I and II follow",
+      "Neither I nor II follows"
+    ],
+    "correct_index": 1,
+    "explanation": "From 'All laptops are devices', 'Some devices are laptops' (II) definitely follows. Laptops and portable devices need not overlap, so I does not follow."
+  },
+  {
+    "id": "reas-4",
+    "section": "reasoning",
+    "topic": "Blood Relations",
+    "difficulty": "medium",
+    "question": "Pointing to a photograph, Arjun said, \"She is the daughter of the only son of my grandfather.\" How is the person in the photograph related to Arjun?",
+    "options": ["Mother", "Aunt", "Sister", "Cousin"],
+    "correct_index": 2,
+    "explanation": "The only son of Arjun's grandfather is Arjun's father. His daughter is Arjun's sister."
+  },
+  {
+    "id": "reas-5",
+    "section": "reasoning",
+    "topic": "Direction Sense",
+    "difficulty": "easy",
+    "question": "Kavya walks 10 m North, turns right and walks 15 m, then turns right and walks 10 m. How far and in which direction is she from her starting point?",
+    "options": ["15 m West", "15 m East", "10 m East", "25 m East"],
+    "correct_index": 1,
+    "explanation": "10 m North and 10 m South cancel out vertically; she moved 15 m to the East."
+  },
+  {
+    "id": "reas-6",
+    "section": "reasoning",
+    "topic": "Seating Arrangement",
+    "difficulty": "medium",
+    "question": "Five friends A, B, C, D, and E sit in a row facing North. C sits in the middle. A is to the immediate left of C, and B is at the extreme right end. D is not next to B. Who sits at the extreme left end?",
+    "options": ["A", "D", "E", "Cannot be determined"],
+    "correct_index": 1,
+    "explanation": "Positions 1..5: C is at 3, A is at 2, B is at 5. Remaining spots are 1 and 4. Since D is not next to B (spot 4), D must be at spot 1 (extreme left), with E at spot 4."
+  },
+  {
+    "id": "reas-7",
+    "section": "reasoning",
+    "topic": "Odd One Out",
+    "difficulty": "easy",
+    "question": "Find the odd number pair out: (4, 16), (6, 36), (7, 49), (9, 72)",
+    "options": ["(4, 16)", "(6, 36)", "(7, 49)", "(9, 72)"],
+    "correct_index": 3,
+    "explanation": "In the first three pairs, the second number is the square of the first (4²=16, 6²=36, 7²=49). 9² is 81, not 72."
+  },
+  {
+    "id": "reas-8",
+    "section": "reasoning",
+    "topic": "Analogy",
+    "difficulty": "easy",
+    "question": "Compiler : Code :: Editor : ?",
+    "options": ["Book", "Text", "Printer", "Paper"],
+    "correct_index": 1,
+    "explanation": "A compiler processes code; an editor processes text."
+  },
+  {
+    "id": "reas-9",
+    "section": "reasoning",
+    "topic": "Data Sufficiency",
+    "difficulty": "medium",
+    "question": "Question: How many students are in the classroom?\nStatement I: There are 18 boys in the classroom.\nStatement II: The number of girls is half the number of boys.",
+    "options": [
+      "Statement I alone is sufficient",
+      "Statement II alone is sufficient",
+      "Both I and II together are sufficient",
+      "Neither I nor II is sufficient"
+    ],
+    "correct_index": 2,
+    "explanation": "From I, boys = 18. From II, girls = 18 / 2 = 9. Together, total = 27. Neither statement alone is enough."
+  },
+  {
+    "id": "reas-10",
+    "section": "reasoning",
+    "topic": "Ranking and Order",
+    "difficulty": "easy",
+    "question": "In a queue of 35 students, Priya is 12th from the front. What is her position from the back?",
+    "options": ["23rd", "24th", "25th", "22nd"],
+    "correct_index": 1,
+    "explanation": "Position from back = Total − Position from front + 1 = 35 − 12 + 1 = 24th."
+  }
+]

@@ -1,0 +1,119 @@
+[
+  {
+    "id": "verb-1",
+    "section": "verbal",
+    "topic": "Error Spotting",
+    "difficulty": "easy",
+    "question": "Identify the part of the sentence that contains a grammatical error:\n\"Neither the project lead nor the junior developers (A) / was informed about (B) / the change in (C) / the client deadline. (D)\"",
+    "options": ["Part (A)", "Part (B)", "Part (C)", "No error"],
+    "correct_index": 1,
+    "explanation": "With 'neither ... nor', the verb agrees with the nearer subject ('junior developers', plural), so 'was informed' should be 'were informed'."
+  },
+  {
+    "id": "verb-2",
+    "section": "verbal",
+    "topic": "Sentence Completion",
+    "difficulty": "easy",
+    "question": "Choose the word that best completes the sentence:\n\"Because the documentation was written in clear, ______ language, even new interns understood the deployment steps.\"",
+    "options": ["ambiguous", "lucid", "obscure", "tedious"],
+    "correct_index": 1,
+    "explanation": "'Lucid' means clear and easy to understand, matching the context that even new interns understood the steps."
+  },
+  {
+    "id": "verb-3",
+    "section": "verbal",
+    "topic": "Synonyms",
+    "difficulty": "easy",
+    "question": "Select the word closest in meaning to MITIGATE:",
+    "options": ["Aggravate", "Alleviate", "Postpone", "Fabricate"],
+    "correct_index": 1,
+    "explanation": "'Mitigate' means to make something less severe or painful; 'alleviate' is its closest synonym."
+  },
+  {
+    "id": "verb-4",
+    "section": "verbal",
+    "topic": "Antonyms",
+    "difficulty": "medium",
+    "question": "Select the word most nearly opposite in meaning to EPHEMERAL:",
+    "options": ["Brief", "Fragile", "Enduring", "Sudden"],
+    "correct_index": 2,
+    "explanation": "'Ephemeral' means lasting for a very short time, so its opposite is 'enduring'."
+  },
+  {
+    "id": "verb-5",
+    "section": "verbal",
+    "topic": "Para Jumbles",
+    "difficulty": "medium",
+    "question": "Arrange the following sentences to form a coherent paragraph:\nP. However, writing tests early often prevents costly bugs in production.\nQ. Many beginners skip automated testing to save time.\nR. As a result, they spend hours debugging issues after release.\nS. Treating tests as part of coding builds long-term speed.",
+    "options": ["Q-R-P-S", "P-Q-R-S", "Q-P-S-R", "S-Q-R-P"],
+    "correct_index": 0,
+    "explanation": "Q introduces the habit of skipping tests, R states its consequence, P contrasts it with early testing, and S concludes."
+  },
+  {
+    "id": "verb-6",
+    "section": "verbal",
+    "topic": "Reading Comprehension",
+    "difficulty": "medium",
+    "passage": "Remote work has reshaped how software teams collaborate. Instead of relying on quick desk-side chats, distributed teams increasingly document decisions in shared design notes. While this written-first habit initially feels slower, it gives engineers across time zones equal context and reduces repeated interruptions during deep coding hours.",
+    "question": "According to the passage, what is a key benefit of a written-first collaboration habit?",
+    "options": [
+      "It eliminates the need for all team meetings",
+      "It gives distributed engineers equal context and cuts interruptions",
+      "It makes every engineer write code twice as fast immediately",
+      "It replaces version control systems in remote teams"
+    ],
+    "correct_index": 1,
+    "explanation": "The passage explicitly states that written-first documentation gives engineers across time zones equal context and reduces repeated interruptions."
+  },
+  {
+    "id": "verb-7",
+    "section": "verbal",
+    "topic": "Reading Comprehension",
+    "difficulty": "medium",
+    "passage": "Remote work has reshaped how software teams collaborate. Instead of relying on quick desk-side chats, distributed teams increasingly document decisions in shared design notes. While this written-first habit initially feels slower, it gives engineers across time zones equal context and reduces repeated interruptions during deep coding hours.",
+    "question": "How does the author describe the initial transition to a written-first habit?",
+    "options": [
+      "Completely effortless from day one",
+      "Impossible for large engineering teams",
+      "Initially feeling slower before paying off",
+      "Only useful for non-technical managers"
+    ],
+    "correct_index": 2,
+    "explanation": "The passage notes that 'this written-first habit initially feels slower' before delivering its collaboration benefits."
+  },
+  {
+    "id": "verb-8",
+    "section": "verbal",
+    "topic": "Prepositions and Idioms",
+    "difficulty": "easy",
+    "question": "Choose the correct preposition to complete the sentence:\n\"The QA engineer insisted ______ verifying every edge case before signing off on the release.\"",
+    "options": ["at", "for", "on", "with"],
+    "correct_index": 2,
+    "explanation": "The verb 'insist' takes the preposition 'on' when followed by a gerund ('insisted on verifying')."
+  },
+  {
+    "id": "verb-9",
+    "section": "verbal",
+    "topic": "Active and Passive Voice",
+    "difficulty": "easy",
+    "question": "Choose the correct passive voice form of: \"The DevOps team deployed the hotfix at midnight.\"",
+    "options": [
+      "The hotfix is deployed by the DevOps team at midnight.",
+      "The hotfix was deployed by the DevOps team at midnight.",
+      "The hotfix has been deployed by the DevOps team at midnight.",
+      "The hotfix had deployed by the DevOps team at midnight."
+    ],
+    "correct_index": 1,
+    "explanation": "Simple past active ('deployed') converts to simple past passive ('was deployed')."
+  },
+  {
+    "id": "verb-10",
+    "section": "verbal",
+    "topic": "Sentence Improvement",
+    "difficulty": "medium",
+    "question": "Choose the best replacement for the underlined phrase:\n\"Scarcely had the server restarted *than* traffic began flowing normally.\"",
+    "options": ["when", "then", "since", "No improvement"],
+    "correct_index": 0,
+    "explanation": "The correlative conjunction pair is 'Scarcely ... when' (not 'than')."
+  }
+]

@@ -17,9 +17,34 @@
       "id": "foundation",
       "order": 2,
       "title": "NQT Foundation Practice",
-      "description": "Timed Numerical, Verbal, and Reasoning practice set.",
+      "description": "Timed Numerical, Verbal, and Reasoning practice set (25 min per section).",
       "pass_threshold": 60,
-      "available": false
+      "section_pass_threshold": 50,
+      "negative_marking": false,
+      "sections": [
+        {
+          "id": "numerical",
+          "title": "Numerical Ability",
+          "bank_file": "numerical.json",
+          "duration_minutes": 25,
+          "question_count": 20
+        },
+        {
+          "id": "verbal",
+          "title": "Verbal Ability",
+          "bank_file": "verbal.json",
+          "duration_minutes": 25,
+          "question_count": 20
+        },
+        {
+          "id": "reasoning",
+          "title": "Reasoning Ability",
+          "bank_file": "reasoning.json",
+          "duration_minutes": 25,
+          "question_count": 20
+        }
+      ],
+      "available": true
     },
     {
       "id": "interview_technical_managerial",

@@ -454,11 +454,11 @@
 
     const stepperHtml = stages.map((st, idx) => {
       const isSelected = st.id === activeStage.id;
-      const isLocked = st.id !== 'resume';
+      const isLocked = !st.unlocked;
       const statusText = st.passed
         ? 'Passed'
         : isLocked
-          ? 'Locked · Coming soon'
+          ? (st.available ? 'Locked · Pass previous stage' : 'Locked · Coming soon')
           : 'Active stage';
 
       return `
@@ -476,9 +476,18 @@
       `;
     }).join('');
 
-    const stageBodyHtml = activeStage.id === 'resume'
-      ? renderResumeStagePanel()
-      : renderLockedStagePanel(activeStage);
+    let stageBodyHtml = '';
+    if (activeStage.id === 'resume') {
+      stageBodyHtml = renderResumeStagePanel();
+    } else if (activeStage.id === 'foundation' && activeStage.unlocked) {
+      stageBodyHtml = '<div id="pl-foundation-root"></div>';
+    } else {
+      stageBodyHtml = renderLockedStagePanel(activeStage);
+    }
+
+    if (activeStage.id !== 'foundation' && window.FoundationTest && typeof window.FoundationTest.unmount === 'function') {
+      window.FoundationTest.unmount();
+    }
 
     root.innerHTML = `
       <article class="sb-card sb-header-card" style="margin-bottom: 18px;">
@@ -579,6 +588,23 @@
         renderJourneyView();
       });
     });
+
+    if (activeStage.id === 'foundation' && activeStage.unlocked && window.FoundationTest) {
+      window.FoundationTest.mount({
+        sb: state.sb,
+        journeyData: state.journeyData,
+        onRefreshJourney: async () => {
+          state.journeyData = await fetchJourneyStatus();
+        },
+        onBackToJourney: () => {
+          state.selectedStageId = 'resume';
+          fetchJourneyStatus().then(d => {
+            state.journeyData = d;
+            renderJourneyView();
+          }).catch(() => renderJourneyView());
+        }
+      });
+    }
   }
 
   function fileToBase64(file) {

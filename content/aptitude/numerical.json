@@ -1,0 +1,102 @@
+[
+  {
+    "id": "num-1",
+    "section": "numerical",
+    "topic": "Percentages",
+    "difficulty": "easy",
+    "question": "A laptop priced at ₹48,000 is discounted by 15%, and then an 8% tax is added on the discounted price. What is the final price?",
+    "options": ["₹43,680", "₹44,064", "₹44,640", "₹45,120"],
+    "correct_index": 1,
+    "explanation": "After a 15% discount, the price is 48,000 × 0.85 = ₹40,800. Adding 8% tax gives 40,800 × 1.08 = ₹44,064."
+  },
+  {
+    "id": "num-2",
+    "section": "numerical",
+    "topic": "Time and Work",
+    "difficulty": "medium",
+    "question": "Rohan can complete a task in 12 days and Meera can complete it in 18 days. They work together for 4 days, and then Rohan leaves. How many more days will Meera take to finish the remaining work?",
+    "options": ["6 days", "7 days", "8 days", "9 days"],
+    "correct_index": 2,
+    "explanation": "Together they complete (1/12 + 1/18) = 5/36 of the work per day. In 4 days they finish 20/36 = 5/9, leaving 4/9. Meera finishes 4/9 at 1/18 per day in (4/9) ÷ (1/18) = 8 days."
+  },
+  {
+    "id": "num-3",
+    "section": "numerical",
+    "topic": "Ratios and Mixtures",
+    "difficulty": "medium",
+    "question": "A 60-litre mixture of milk and water has milk and water in the ratio 7:3. How many litres of water must be added to make the ratio 7:5?",
+    "options": ["12 litres", "10 litres", "14 litres", "15 litres"],
+    "correct_index": 0,
+    "explanation": "In 60 L, milk = 42 L and water = 18 L. Let w litres of water be added: 42 / (18 + w) = 7 / 5, so 210 = 126 + 7w, giving w = 12 litres."
+  },
+  {
+    "id": "num-4",
+    "section": "numerical",
+    "topic": "Profit and Loss",
+    "difficulty": "easy",
+    "question": "A shopkeeper sells an article for ₹1,380 at a 15% profit. At what price should he sell it to earn a 25% profit?",
+    "options": ["₹1,450", "₹1,480", "₹1,500", "₹1,550"],
+    "correct_index": 2,
+    "explanation": "Cost price = 1,380 / 1.15 = ₹1,200. For a 25% profit, selling price = 1,200 × 1.25 = ₹1,500."
+  },
+  {
+    "id": "num-5",
+    "section": "numerical",
+    "topic": "Time, Speed and Distance",
+    "difficulty": "easy",
+    "question": "A train 180 m long crosses a platform 220 m long in 20 seconds. What is the speed of the train in km/h?",
+    "options": ["54 km/h", "60 km/h", "64 km/h", "72 km/h"],
+    "correct_index": 3,
+    "explanation": "Total distance = 180 + 220 = 400 m. Speed = 400 / 20 = 20 m/s = 20 × (18/5) = 72 km/h."
+  },
+  {
+    "id": "num-6",
+    "section": "numerical",
+    "topic": "Averages",
+    "difficulty": "easy",
+    "question": "The average of 8 numbers is 27. If one number is excluded, the average becomes 25. What is the excluded number?",
+    "options": ["39", "41", "43", "45"],
+    "correct_index": 1,
+    "explanation": "Sum of 8 numbers = 8 × 27 = 216. Sum of remaining 7 numbers = 7 × 25 = 175. Excluded number = 216 − 175 = 41."
+  },
+  {
+    "id": "num-7",
+    "section": "numerical",
+    "topic": "Interest",
+    "difficulty": "medium",
+    "question": "What is the difference between compound interest (compounded annually) and simple interest on ₹10,000 at 10% per annum for 2 years?",
+    "options": ["₹100", "₹120", "₹150", "₹200"],
+    "correct_index": 0,
+    "explanation": "For 2 years, CI − SI = P × (r/100)² = 10,000 × (10/100)² = 10,000 × 0.01 = ₹100."
+  },
+  {
+    "id": "num-8",
+    "section": "numerical",
+    "topic": "Probability",
+    "difficulty": "easy",
+    "question": "Two fair six-sided dice are rolled together. What is the probability that the sum of the two numbers is 9?",
+    "options": ["1/12", "1/8", "1/9", "5/36"],
+    "correct_index": 2,
+    "explanation": "Out of 36 equally likely outcomes, the pairs summing to 9 are (3,6), (4,5), (5,4), and (6,3), which is 4/36 = 1/9."
+  },
+  {
+    "id": "num-9",
+    "section": "numerical",
+    "topic": "Number System",
+    "difficulty": "easy",
+    "question": "The HCF and LCM of two numbers are 12 and 360 respectively. If one of the numbers is 60, what is the other number?",
+    "options": ["64", "72", "84", "96"],
+    "correct_index": 1,
+    "explanation": "Product of two numbers = HCF × LCM, so the other number is (12 × 360) / 60 = 72."
+  },
+  {
+    "id": "num-10",
+    "section": "numerical",
+    "topic": "Mensuration",
+    "difficulty": "medium",
+    "question": "The perimeter of a rectangular garden is 84 m, and its length is 6 m more than its breadth. What is the area of the garden?",
+    "options": ["384 sq. m", "405 sq. m", "420 sq. m", "432 sq. m"],
+    "correct_index": 3,
+    "explanation": "Half-perimeter L + B = 42. With L = B + 6, 2B + 6 = 42 gives B = 18 m and L = 24 m. Area = 24 × 18 = 432 sq. m."
+  }
+]

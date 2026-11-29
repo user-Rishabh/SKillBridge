@@ -93,6 +93,11 @@ function resolveStaticFile(urlPathname) {
     return path.join(ROOT_DIR, 'dashboard.html');
   }
 
+  // Block direct browser access to server-only aptitude question banks
+  if (cleanPath.startsWith('/content/aptitude/')) {
+    return null;
+  }
+
   const candidate = path.normalize(path.join(ROOT_DIR, cleanPath));
   if (!candidate.startsWith(ROOT_DIR)) return null; // prevent path traversal
 
@@ -115,17 +120,28 @@ const askHandler = require('../api/ask.js');
 const aiHandler = fs.existsSync(path.join(ROOT_DIR, 'api/ai.js')) ? require('../api/ai.js') : null;
 const resumeAnalyzeHandler = require('../api/resume/analyze.js');
 const journeyStatusHandler = require('../api/journey/status.js');
+const foundationStartHandler = require('../api/foundation/start.js');
+const foundationAnswerHandler = require('../api/foundation/answer.js');
+const foundationAdvanceHandler = require('../api/foundation/advance.js');
+const foundationReviewHandler = require('../api/foundation/review.js');
+
+const API_ROUTES = {
+  '/api/ask': askHandler,
+  '/api/ai': aiHandler,
+  '/api/resume/analyze': resumeAnalyzeHandler,
+  '/api/journey/status': journeyStatusHandler,
+  '/api/foundation/start': foundationStartHandler,
+  '/api/foundation/answer': foundationAnswerHandler,
+  '/api/foundation/advance': foundationAdvanceHandler,
+  '/api/foundation/review': foundationReviewHandler
+};
 
 const server = http.createServer(async (req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
 
   // API routes
-  if (
-    urlPath === '/api/ask' ||
-    urlPath === '/api/ai' ||
-    urlPath === '/api/resume/analyze' ||
-    urlPath === '/api/journey/status'
-  ) {
+  const apiHandler = API_ROUTES[urlPath];
+  if (apiHandler) {
     if (req.method === 'POST' || req.method === 'PATCH' || req.method === 'PUT') {
       try {
         req.body = await readJsonBody(req);
@@ -139,22 +155,8 @@ const server = http.createServer(async (req, res) => {
     }
 
     const wrapped = wrapRes(res);
-    if (urlPath === '/api/ask') {
-      await askHandler(req, wrapped);
-      return;
-    }
-    if (urlPath === '/api/ai' && aiHandler) {
-      await aiHandler(req, wrapped);
-      return;
-    }
-    if (urlPath === '/api/resume/analyze') {
-      await resumeAnalyzeHandler(req, wrapped);
-      return;
-    }
-    if (urlPath === '/api/journey/status') {
-      await journeyStatusHandler(req, wrapped);
-      return;
-    }
+    await apiHandler(req, wrapped);
+    return;
   }
 
   // Static files
