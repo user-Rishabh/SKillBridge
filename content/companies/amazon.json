@@ -1,0 +1,136 @@
+{
+    "slug": "amazon",
+    "name": "Amazon",
+    "type": "product",
+    "overview": "Amazon hires fresh graduates mainly as Software Development Engineers (SDE). The process is built around coding ability and Amazon's Leadership Principles. Amazon states that its interviews are based on the Leadership Principles and that it avoids brain teasers.",
+    "roles_hired": [
+        "SDE (new grad)",
+        "SDE Intern"
+    ],
+    "eligibility_notes": "Eligibility changes by role and hiring cycle. Check the specific job posting on amazon.jobs for degree, graduation year and skill requirements.",
+    "rounds": [
+        {
+            "name": "Application and recruiter step",
+            "format": "Online application on amazon.jobs, sometimes followed by a recruiter contact or a hiring interest form (candidate-reported)",
+            "duration": "Varies",
+            "what_is_tested": "Resume shortlisting. Amazon says candidates may start with one or two phone screens, followed by role-specific assessments.",
+            "question_types": [
+                "Resume and profile screening"
+            ],
+            "difficulty": "easy",
+            "tips": "Keep the resume to one page with measurable results, such as what you built and what improved.",
+            "related_topic_ids": []
+        },
+        {
+            "name": "Online assessment: coding",
+            "format": "Timed online coding test (candidate and third-party reports)",
+            "duration": "Reported as around 70 to 90 minutes",
+            "what_is_tested": "Two coding problems on data structures and algorithms, reported as easy to medium for new grads. Amazon says no Amazon-specific knowledge is needed for the online assessment.",
+            "question_types": [
+                "Arrays and strings",
+                "Hash maps",
+                "Linked lists, stacks and queues",
+                "Trees and graphs",
+                "Complexity analysis"
+            ],
+            "difficulty": "moderate",
+            "tips": "Aim to pass all test cases, not just the sample ones. Think about edge cases and time complexity before coding. Candidates report that passing both questions fully helps your chances.",
+            "related_topic_ids": []
+        },
+        {
+            "name": "Online assessment: work simulation and work style",
+            "format": "Online scenario-based simulation plus a work-style questionnaire (third-party and candidate reports)",
+            "duration": "Reported to take a few hours at most, completed in one go within a deadline",
+            "what_is_tested": "A day-in-the-life style simulation of an SDE's tasks, and a questionnaire on how you work. The work-style questions are reported to map to the Leadership Principles.",
+            "question_types": [
+                "Workplace scenarios and prioritisation",
+                "Work-style statements with agree/disagree style choices"
+            ],
+            "difficulty": "moderate",
+            "tips": "Answer consistently and honestly based on how you actually work. Read the Leadership Principles beforehand so the scenarios make sense.",
+            "related_topic_ids": []
+        },
+        {
+            "name": "Technical and Leadership Principles interviews",
+            "format": "Virtual interview loop with different interviewers (candidate-reported)",
+            "duration": "Reports mention about 45 to 60 minutes per round, usually 2 to 3 rounds",
+            "what_is_tested": "Each round is reported to mix one or two coding problems with behavioural questions on Leadership Principles. You code live in a shared editor and explain your approach while the interviewer asks follow-ups. Amazon recommends the STAR method (Situation, Task, Action, Result) for behavioural answers.",
+            "question_types": [
+                "Data structures and algorithms problems",
+                "Complexity and edge-case discussion",
+                "Behavioural questions on Leadership Principles",
+                "Sometimes OOP or low-level design basics"
+            ],
+            "difficulty": "moderate to hard",
+            "tips": "Talk while you solve: clarify the problem, give a brute force idea, then improve it. Prepare 6 to 8 real stories from projects, internships or college that can be reused for different principles, with numbers where you can.",
+            "related_topic_ids": []
+        },
+        {
+            "name": "Bar Raiser round",
+            "format": "Interview with a trained interviewer from outside the hiring team (candidate and third-party reports)",
+            "duration": "Reported as about 1 hour",
+            "what_is_tested": "Mostly Leadership Principles, with deep follow-ups into your examples. Reports say this interviewer has a strong say in the final decision.",
+            "question_types": [
+                "Tell me about a time you missed a deadline",
+                "A problem you found on your own and fixed",
+                "Simplifying a process",
+                "Deep follow-ups: what exactly did YOU do, and what would you change"
+            ],
+            "difficulty": "hard",
+            "tips": "Use I, not we, and be specific about your own actions. Be honest about failures and say what you learned. Expect repeated follow-up questions on the same story.",
+            "related_topic_ids": []
+        }
+    ],
+    "interview_experience": {
+        "flow": "Based on candidate reports (LeetCode, Glassdoor) and Amazon's own interview guidance, and the exact format changes by team, country and year. A common pattern for India fresher SDE roles is: application, online assessment (two coding questions plus work simulation and work style), then a virtual loop of technical plus Leadership Principles rounds, often including a Bar Raiser. Some candidates report the rounds being spread over several weeks. One 2026 report for a more experienced role mentions AI-related questions and a changed assessment format, so check the latest instructions from your recruiter.",
+        "common_mistakes": [
+            "Preparing only DSA and ignoring the Leadership Principles stories",
+            "Saying we instead of I when describing your contribution",
+            "Jumping to code without clarifying the problem and edge cases",
+            "Having one story and reusing it for every behavioural question"
+        ],
+        "sample_questions": [
+            "Design and implement an LRU cache.",
+            "Find the first non-repeating character in a string.",
+            "Implement push to front, push to back and pop from front on a linked list.",
+            "Check whether a partially filled Sudoku board is valid.",
+            "Tell me about a time you disagreed with a teammate.",
+            "Tell me about a time you missed a deadline.",
+            "Describe a problem you noticed and solved without being asked."
+        ]
+    },
+    "preparation_tips": [
+        "Build a solid base in arrays, strings, hash maps, linked lists, trees, graphs and complexity analysis.",
+        "Practise solving on a timer and explaining your thinking out loud.",
+        "Write down 6 to 8 STAR stories and map each to a few Leadership Principles.",
+        "Read Amazon's own Leadership Principles and interview pages before the loop."
+    ],
+    "sources": [
+        {
+            "title": "Amazon: 6 things every candidate should know about interviewing (official)",
+            "url": "https://www.aboutamazon.com/md/news/workplace/amazon-interview-process-phone-screens-loops"
+        },
+        {
+            "title": "Amazon: What it's like to interview at Amazon (official)",
+            "url": "https://www.aboutamazon.com/md/news/workplace/whats-it-like-to-interview-at-amazon"
+        },
+        {
+            "title": "Amazon Jobs: Online assessment prep for SDE roles (official)",
+            "url": "https://amazon.jobs/content/en/how-we-hire/university/sde-oa"
+        },
+        {
+            "title": "Amazon Jobs: Software development topics (official)",
+            "url": "https://amazon.jobs/software-development-topics"
+        },
+        {
+            "title": "JobTestPrep: Amazon SDE assessment structure (third-party)",
+            "url": "https://jobtestprep.com/amazon-sde"
+        },
+        {
+            "title": "LeetCode discuss: Amazon SDE-1 fresher India interview experience (candidate report)",
+            "url": "https://leetcode.com/discuss/interview-experience/6361672/Amazon-or-SDE-1-Fresher-or-India-or-Interview-Experience/"
+        }
+    ],
+    "last_verified": "2026-11-29",
+    "verified": true
+}

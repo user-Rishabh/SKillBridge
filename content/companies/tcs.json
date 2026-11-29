@@ -1,0 +1,129 @@
+{
+    "slug": "tcs",
+    "name": "TCS",
+    "type": "service",
+    "overview": "TCS hires engineering freshers through the TCS National Qualifier Test (NQT). It is one integrated test, and based on your performance you qualify for the Ninja, Digital or Prime interviews. There is no separate exam for each role.",
+    "roles_hired": [
+        "Ninja",
+        "Digital",
+        "Prime"
+    ],
+    "eligibility_notes": "TCS states that NQT is open to B.Tech / B.E. / M.Tech / M.E. / MCA / M.Sc / M.S. candidates from AICTE or UGC recognised institutions. TCS also says detailed eligibility is shared when registrations open, so always check the live registration page.",
+    "rounds": [
+        {
+            "name": "NQT Part A: Foundation (online)",
+            "format": "Online test on the TCS iON platform",
+            "duration": "75 minutes (25 min each for 3 sections)",
+            "what_is_tested": "Numerical Ability, Verbal Ability and Reasoning Ability. This part is common for all candidates. (Official TCS pattern.)",
+            "question_types": [
+                "Percentages, ratios, time and work, profit and loss",
+                "Reading comprehension, grammar, sentence correction",
+                "Series, puzzles, seating arrangement, data interpretation"
+            ],
+            "difficulty": "easy to moderate",
+            "tips": "Each section is separately timed, so practise with a timer. Accuracy and speed matter more than depth here. Third-party prep sites report there is no negative marking, so confirm this in the live instructions before the exam.",
+            "related_topic_ids": []
+        },
+        {
+            "name": "NQT Part B: Advanced (online)",
+            "format": "Online test on the TCS iON platform",
+            "duration": "115 minutes (25 min Advanced Quantitative and Reasoning + 90 min Advanced Coding)",
+            "what_is_tested": "Harder aptitude and reasoning, plus coding problems. TCS says the Advanced section is mandatory if you want Digital or Prime offers. (Official TCS pattern.)",
+            "question_types": [
+                "Advanced quantitative and reasoning questions",
+                "Coding problems on arrays, strings, basic algorithms and logic building"
+            ],
+            "difficulty": "moderate to hard",
+            "tips": "Practise writing complete working code in one language (C, C++, Java or Python) with correct input and output handling. Do not leave the coding section for the last 10 minutes.",
+            "related_topic_ids": []
+        },
+        {
+            "name": "Technical interview",
+            "format": "Face-to-face or online interview (candidate-reported)",
+            "duration": "Roughly 20 to 30 minutes in several reports",
+            "what_is_tested": "Your resume and projects, programming fundamentals, OOP concepts, DBMS and SQL, and sometimes a small coding or logic problem. Reports say they stay close to the skills written on your resume.",
+            "question_types": [
+                "Explain your final-year or internship project",
+                "OOP concepts with examples",
+                "Basic SQL queries and normalization",
+                "A short logic or coding question"
+            ],
+            "difficulty": "easy to moderate",
+            "tips": "Only list skills you can explain. Be ready to explain your project end to end: problem, your role, tech used, and one challenge you solved. Explaining your thinking clearly is reported to matter more than a perfect answer.",
+            "related_topic_ids": []
+        },
+        {
+            "name": "Managerial interview",
+            "format": "Interview, often in the same sitting as the technical and HR rounds (candidate-reported)",
+            "duration": "Short, varies by panel",
+            "what_is_tested": "How you handle situations, your attitude, and your flexibility. Reports mention questions about work preferences, location and a few scenario questions linked to your resume.",
+            "question_types": [
+                "Situation-based questions",
+                "Preferred role or technology",
+                "Location and relocation flexibility"
+            ],
+            "difficulty": "easy",
+            "tips": "Stay calm and honest. Prepare one or two real examples of teamwork or handling a problem.",
+            "related_topic_ids": []
+        },
+        {
+            "name": "HR interview",
+            "format": "Interview (candidate-reported)",
+            "duration": "Short",
+            "what_is_tested": "Communication, motivation and fit. Typical topics are self-introduction, why TCS, strengths and weaknesses, relocation and career goals.",
+            "question_types": [
+                "Introduce yourself",
+                "Why do you want to join TCS",
+                "Strengths and weaknesses",
+                "Are you comfortable relocating"
+            ],
+            "difficulty": "easy",
+            "tips": "Keep your introduction under one minute, structured as education, skills, project, goal. Candidates report that confidence and calmness are noticed as much as knowledge.",
+            "related_topic_ids": []
+        }
+    ],
+    "interview_experience": {
+        "flow": "Based on candidate-reported experiences (GeeksforGeeks, Glassdoor), not an official TCS description, and it differs by campus, year and role. After the NQT you are tagged to Ninja, Digital or Prime. Many candidates report the technical, managerial and HR parts happening on the same day, sometimes with one panel covering all three and sometimes as separate short rounds. Digital interviews are reported to go a little deeper into skills and projects than Ninja ones.",
+        "common_mistakes": [
+            "Writing skills on the resume that you cannot explain",
+            "Memorising an introduction and sounding scripted",
+            "Not knowing your own project details such as the tech stack and your exact role",
+            "Not having a clear answer on relocation and location preference"
+        ],
+        "sample_questions": [
+            "Walk me through your final-year or internship project.",
+            "What are the four pillars of OOP? Give a real example of one.",
+            "Write a query to find the second highest salary in a table.",
+            "What is normalization and why do we do it?",
+            "Which programming language are you most comfortable in and why?",
+            "Why do you want to join TCS?",
+            "Are you ready to relocate to any city?"
+        ]
+    },
+    "preparation_tips": [
+        "Start with the aptitude sections early; they decide whether you reach the interview at all.",
+        "Practise Advanced coding on a timer in the language you will use in the exam.",
+        "Revise OOP, DBMS and SQL basics, and one project in depth.",
+        "Prepare a clear one-minute self-introduction and a straight answer on relocation."
+    ],
+    "sources": [
+        {
+            "title": "TCS official NQT page (test pattern, sections, eligibility)",
+            "url": "https://tcs.com/careers/india/tcs-fresher-hiring-nqt-2025"
+        },
+        {
+            "title": "FACE Prep: TCS NQT exam pattern (third-party)",
+            "url": "https://www.faceprep.in/article/tcs-exam-pattern/"
+        },
+        {
+            "title": "GeeksforGeeks: TCS interview experience (candidate report)",
+            "url": "https://www.geeksforgeeks.org/tcs-interview-experience-43/"
+        },
+        {
+            "title": "GeeksforGeeks: TCS Ninja + Digital interview experience (candidate report)",
+            "url": "https://www.geeksforgeeks.org/?p=946895"
+        }
+    ],
+    "last_verified": "2026-11-29",
+    "verified": true
+}
