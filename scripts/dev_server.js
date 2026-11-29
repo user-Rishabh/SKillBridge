@@ -82,11 +82,12 @@ function resolveStaticFile(urlPathname) {
     return path.join(ROOT_DIR, 'index.html');
   }
 
-  // Rewrite /notes, /tests, /videos, /my-notes to dashboard.html
+  // Rewrite /notes, /tests, /videos, /my-notes, /placement to dashboard.html
   if (
     cleanPath === '/notes' || cleanPath.startsWith('/notes/') ||
     cleanPath === '/tests' || cleanPath.startsWith('/tests/') ||
     cleanPath === '/videos' || cleanPath.startsWith('/videos/') ||
+    cleanPath === '/placement' || cleanPath.startsWith('/placement/') ||
     cleanPath === '/my-notes'
   ) {
     return path.join(ROOT_DIR, 'dashboard.html');
@@ -112,18 +113,29 @@ loadEnv();
 
 const askHandler = require('../api/ask.js');
 const aiHandler = fs.existsSync(path.join(ROOT_DIR, 'api/ai.js')) ? require('../api/ai.js') : null;
+const resumeAnalyzeHandler = require('../api/resume/analyze.js');
+const journeyStatusHandler = require('../api/journey/status.js');
 
 const server = http.createServer(async (req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
 
   // API routes
-  if (urlPath === '/api/ask' || urlPath === '/api/ai') {
-    try {
-      req.body = await readJsonBody(req);
-    } catch (e) {
-      res.writeHead(400, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: 'Invalid JSON body' }));
-      return;
+  if (
+    urlPath === '/api/ask' ||
+    urlPath === '/api/ai' ||
+    urlPath === '/api/resume/analyze' ||
+    urlPath === '/api/journey/status'
+  ) {
+    if (req.method === 'POST' || req.method === 'PATCH' || req.method === 'PUT') {
+      try {
+        req.body = await readJsonBody(req);
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Invalid JSON body' }));
+        return;
+      }
+    } else {
+      req.body = {};
     }
 
     const wrapped = wrapRes(res);
@@ -133,6 +145,14 @@ const server = http.createServer(async (req, res) => {
     }
     if (urlPath === '/api/ai' && aiHandler) {
       await aiHandler(req, wrapped);
+      return;
+    }
+    if (urlPath === '/api/resume/analyze') {
+      await resumeAnalyzeHandler(req, wrapped);
+      return;
+    }
+    if (urlPath === '/api/journey/status') {
+      await journeyStatusHandler(req, wrapped);
       return;
     }
   }

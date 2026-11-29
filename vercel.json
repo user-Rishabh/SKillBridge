@@ -33,6 +33,14 @@
       "destination": "/dashboard.html"
     },
     {
+      "source": "/placement",
+      "destination": "/dashboard.html"
+    },
+    {
+      "source": "/placement/:path*",
+      "destination": "/dashboard.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

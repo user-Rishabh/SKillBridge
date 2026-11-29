@@ -2850,3 +2850,375 @@ body {
     width: 100%;
   }
 }
+
+/* ── Placement Hub & TCS Ninja Practice Journey ─────────────── */
+.pl-company-grid,
+.pl-rounds-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pl-company-card,
+.pl-round-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pl-company-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pl-company-title {
+  margin: 8px 0 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pl-roles-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pl-company-overview,
+.pl-round-body,
+.pl-round-tips {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.pl-round-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pl-round-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pl-round-meta {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.pl-eligibility-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-beige);
+  border: 1px solid var(--border-warm);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.pl-journey-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.pl-stepper-card {
+  padding: 18px;
+}
+
+.pl-stepper-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pl-stepper-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pl-step-item {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-cream);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.pl-step-item:hover {
+  background: var(--bg-beige);
+}
+
+.pl-step-item.active {
+  background: #F4E6D8;
+  border-color: #C49B7B;
+}
+
+.pl-step-item.locked {
+  opacity: 0.72;
+}
+
+.pl-step-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #EFE1D3;
+  color: #5C3820;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.pl-step-item.passed .pl-step-badge {
+  background: #DFEFE2;
+  color: #2A6237;
+}
+
+.pl-step-title {
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pl-step-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.pl-stage-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pl-stage-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pl-dropzone {
+  margin-top: 14px;
+  padding: 22px 18px;
+  border-radius: 14px;
+  border: 1.5px dashed #CBB7A3;
+  background: #FBF4EB;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.pl-dropzone-icon {
+  font-size: 28px;
+}
+
+.pl-dropzone-text {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.pl-consent-row {
+  margin-top: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.pl-consent-row input[type="checkbox"] {
+  margin-top: 2px;
+  accent-color: #6B4226;
+}
+
+.pl-error-banner {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #FCEAE7;
+  border: 1px solid #E5B2A8;
+  color: #962E20;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pl-practice-footnote,
+.pl-practice-disclaimer {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-beige);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.pl-result-summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.pl-score-ring-wrap {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  flex-shrink: 0;
+}
+
+.pl-score-ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pl-score-ring-text strong {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.pl-score-ring-text span {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.pl-categories-wrap {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pl-subhead {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pl-cat-row {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+}
+
+.pl-cat-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.pl-cat-bar-bg {
+  height: 8px;
+  border-radius: 999px;
+  background: #EFE2D4;
+  overflow: hidden;
+}
+
+.pl-cat-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #6B4226;
+}
+
+.pl-cat-reason {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.pl-two-col-feedback {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pl-feedback-block {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+}
+
+.pl-bullet-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.pl-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pl-history-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-cream);
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.pl-history-item.active {
+  background: #F4E6D8;
+  border-color: #C49B7B;
+}
+
+@media (max-width: 900px) {
+  .pl-company-grid,
+  .pl-rounds-grid,
+  .pl-journey-layout,
+  .pl-two-col-feedback {
+    grid-template-columns: 1fr;
+  }
+}

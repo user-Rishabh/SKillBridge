@@ -1,0 +1,49 @@
+{
+  "company_slug": "tcs",
+  "company_name": "TCS",
+  "track": "ninja",
+  "title": "TCS Ninja Practice Journey",
+  "subtitle": "SkillBridge practice simulation — not TCS's official screening or cutoff.",
+  "stages": [
+    {
+      "id": "resume",
+      "order": 1,
+      "title": "Resume Check",
+      "description": "Upload your fresher resume (PDF) for rubric-based practice feedback.",
+      "pass_threshold": 60,
+      "available": true
+    },
+    {
+      "id": "foundation",
+      "order": 2,
+      "title": "NQT Foundation Practice",
+      "description": "Timed Numerical, Verbal, and Reasoning practice set.",
+      "pass_threshold": 60,
+      "available": false
+    },
+    {
+      "id": "interview_technical_managerial",
+      "order": 3,
+      "title": "Technical & Managerial Interview",
+      "description": "Practice interview grounded in your resume projects and fundamentals.",
+      "pass_threshold": 60,
+      "available": false
+    },
+    {
+      "id": "interview_hr",
+      "order": 4,
+      "title": "HR Interview",
+      "description": "Communication, motivation, and role-fit practice conversation.",
+      "pass_threshold": 60,
+      "available": false
+    },
+    {
+      "id": "final",
+      "order": 5,
+      "title": "Final Practice Summary",
+      "description": "Review your end-to-end SkillBridge practice journey milestones.",
+      "pass_threshold": 60,
+      "available": false
+    }
+  ]
+}

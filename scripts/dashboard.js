@@ -78,6 +78,12 @@
     if (path === '/my-notes') {
       return { tab: 'videos', topicId: '', videoId: '', myNotes: true };
     }
+    if (path === '/placement' || path.startsWith('/placement/')) {
+      const rest = path.startsWith('/placement/') ? path.slice('/placement/'.length).split('/').filter(Boolean) : [];
+      const companySlug = rest[0] ? decodeURIComponent(rest[0]).toLowerCase() : '';
+      const journeyMode = rest[1] === 'journey';
+      return { tab: 'placement', topicId: '', videoId: '', myNotes: false, companySlug, journeyMode };
+    }
     const hashTab = window.location.hash.replace('#', '').trim();
     return { tab: TABS[hashTab] ? hashTab : 'dashboard', topicId: '', videoId: '', myNotes: false };
   }
@@ -103,6 +109,7 @@
     const notesView = document.getElementById('view-notes');
     const testsView = document.getElementById('view-tests');
     const videosView = document.getElementById('view-videos');
+    const placementView = document.getElementById('view-placement');
     const placeholderView = document.getElementById('view-placeholder');
 
     if (dashView) dashView.style.display = key === 'dashboard' ? 'block' : 'none';
@@ -110,8 +117,9 @@
     if (notesView) notesView.style.display = key === 'notes' ? 'block' : 'none';
     if (testsView) testsView.style.display = key === 'tests' ? 'block' : 'none';
     if (videosView) videosView.style.display = key === 'videos' ? 'block' : 'none';
+    if (placementView) placementView.style.display = key === 'placement' ? 'block' : 'none';
 
-    if (key !== 'dashboard' && key !== 'skills' && key !== 'notes' && key !== 'tests' && key !== 'videos') {
+    if (key !== 'dashboard' && key !== 'skills' && key !== 'notes' && key !== 'tests' && key !== 'videos' && key !== 'placement') {
       if (placeholderView) placeholderView.style.display = 'block';
       const titleEl = document.getElementById('placeholder-title');
       const textEl = document.getElementById('placeholder-text');
@@ -136,6 +144,13 @@
         let targetPath = subTopicId ? `/videos/${encodeURIComponent(subTopicId)}` : '/videos';
         if (subTopicId && subVideoId) targetPath += `?v=${encodeURIComponent(subVideoId)}`;
         if (window.location.pathname + window.location.search !== targetPath) {
+          history.pushState(null, '', targetPath);
+        }
+      } else if (key === 'placement') {
+        let targetPath = '/placement';
+        if (subTopicId) targetPath += `/${encodeURIComponent(subTopicId)}`;
+        if (subTopicId && subVideoId === 'journey') targetPath += '/journey';
+        if (window.location.pathname !== targetPath) {
           history.pushState(null, '', targetPath);
         }
       } else {
@@ -166,6 +181,9 @@
         } else if (tab === 'videos') {
           switchTab('videos', true);
           if (window.VideosTab) window.VideosTab.openTopicOrVideo('', '', false);
+        } else if (tab === 'placement') {
+          switchTab('placement', true);
+          if (window.PlacementTab) window.PlacementTab.openRoute({ slug: '', journey: false }, false);
         } else {
           switchTab(tab, true);
         }
@@ -721,6 +739,24 @@
           let targetPath = topicId ? `/videos/${encodeURIComponent(topicId)}` : '/videos';
           if (topicId && videoId) targetPath += `?v=${encodeURIComponent(videoId)}`;
           if (window.location.pathname + window.location.search !== targetPath) {
+            history.pushState(null, '', targetPath);
+          }
+        }
+      });
+    }
+
+    if (window.PlacementTab && typeof window.PlacementTab.init === 'function') {
+      await window.PlacementTab.init({
+        sb,
+        user,
+        initialSlug: initialRoute.tab === 'placement' ? initialRoute.companySlug : '',
+        initialJourney: initialRoute.tab === 'placement' ? initialRoute.journeyMode : false,
+        onNavigateUrl: ({ slug, journey }) => {
+          if (activeTab !== 'placement') return;
+          let targetPath = '/placement';
+          if (slug) targetPath += `/${encodeURIComponent(slug)}`;
+          if (slug && journey) targetPath += '/journey';
+          if (window.location.pathname !== targetPath) {
             history.pushState(null, '', targetPath);
           }
         }
