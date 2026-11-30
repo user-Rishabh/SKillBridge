@@ -33,15 +33,26 @@ module.exports = async function handler(req, res) {
       return res.status(404).json({ error: 'Interview session not found.' });
     }
 
+    const isMostlyDevanagari = (str) => {
+      const letters = String(str || '').replace(/[\s\d\p{P}]/gu, '');
+      if (!letters) return false;
+      const devanagariMatches = letters.match(/[\u0900-\u097F]/g) || [];
+      return (devanagariMatches.length / letters.length) > 0.3;
+    };
+
     const rows = turns
       .filter(t => t && Number.isInteger(Number(t.seq)) && Number(t.seq) >= 1 && (t.speaker === 'interviewer' || t.speaker === 'candidate'))
-      .map(t => ({
-        session_id: sessionId,
-        user_id: auth.userId,
-        seq: Number(t.seq),
-        speaker: t.speaker,
-        text: String(t.text || '').trim()
-      }))
+      .map(t => {
+        const cleanText = String(t.text || '').trim();
+        return {
+          session_id: sessionId,
+          user_id: auth.userId,
+          seq: Number(t.seq),
+          speaker: t.speaker,
+          text: cleanText,
+          needs_review: isMostlyDevanagari(cleanText)
+        };
+      })
       .filter(r => r.text.length > 0);
 
     if (rows.length === 0) {

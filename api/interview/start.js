@@ -10,6 +10,7 @@ const path = require('path');
 const { GoogleGenAI, Modality } = require('@google/genai');
 const cfg = require('../_interview_config.js');
 const { authenticateUser, sbFetch } = require('../_foundation_db.js');
+const { loadInterviewPlan, generateInterviewerTurn } = require('../_interview_llm.js');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -90,7 +91,87 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // 5. Load interviewer prompt from file
+    // 5. Branch on VOICE_PROVIDER ("browser" vs "gemini_live")
+    if (cfg.VOICE_PROVIDER === 'browser') {
+      const plan = loadInterviewPlan(null);
+      const createRes = await sbFetch(`${supabaseUrl}/rest/v1/interview_sessions`, auth.token, {
+        method: 'POST',
+        headers: { Prefer: 'return=representation' },
+        body: JSON.stringify({
+          user_id: auth.userId,
+          journey_id: journey.id,
+          stage: stageId,
+          status: 'active',
+          plan
+        })
+      });
+      if (!createRes.ok || !Array.isArray(createRes.data) || !createRes.data[0]) {
+        const msg = createRes.data?.message || createRes.data?.error || `HTTP ${createRes.status}`;
+        throw new Error(`Could not create interview session record (${msg}).`);
+      }
+
+      const session = createRes.data[0];
+      const promptPath = path.resolve(__dirname, '..', '..', cfg.INTERVIEWER_PROMPT_PATH);
+      const systemPrompt = fs.existsSync(promptPath)
+        ? fs.readFileSync(promptPath, 'utf8').trim()
+        : 'You are a professional warm TCS Ninja interviewer.';
+
+      const opening = await generateInterviewerTurn({
+        systemPrompt,
+        plan,
+        turns: [],
+        elapsedSeconds: 0,
+        questionCount: 0,
+        maxQuestions: cfg.MAX_QUESTIONS_PER_SESSION,
+        closingTimeSeconds: cfg.CLOSING_TIME_SECONDS,
+        forceClosing: false,
+        apiKey: process.env.GEMINI_KEY,
+        model: cfg.TEXT_MODEL
+      });
+
+      const openingSay = opening.response?.say || 'Welcome to your TCS Ninja practice interview on SkillBridge. Please introduce yourself briefly.';
+
+      await sbFetch(`${supabaseUrl}/rest/v1/interview_turns`, auth.token, {
+        method: 'POST',
+        body: JSON.stringify({
+          session_id: session.id,
+          user_id: auth.userId,
+          seq: 1,
+          speaker: 'interviewer',
+          text: openingSay,
+          input_mode: 'voice',
+          needs_review: false
+        })
+      });
+
+      return res.status(200).json({
+        voice_provider: 'browser',
+        session,
+        opening_turn: {
+          seq: 1,
+          speaker: 'interviewer',
+          say: openingSay,
+          type: opening.response?.type || 'question',
+          question_id: opening.response?.question_id || 'intro-1'
+        },
+        text_model: cfg.TEXT_MODEL,
+        closing_time_seconds: cfg.CLOSING_TIME_SECONDS,
+        hard_stop_seconds: cfg.HARD_CAP_SECONDS,
+        browser_config: {
+          ttsRate: cfg.BROWSER_TTS_RATE,
+          sttLang: cfg.BROWSER_STT_LANG,
+          silenceCountdownSeconds: cfg.SILENCE_COUNTDOWN_SECONDS,
+          minWordsToSubmit: cfg.MIN_WORDS_TO_SUBMIT,
+          noSpeechPromptSeconds: cfg.NO_SPEECH_PROMPT_SECONDS,
+          noSpeechRepeatSeconds: cfg.NO_SPEECH_REPEAT_SECONDS,
+          sttRestartDelayMs: cfg.STT_RESTART_DELAY_MS
+        },
+        debug_interview: cfg.DEBUG_INTERVIEW
+      });
+    }
+
+    // Legacy Gemini Live provider ("gemini_live")
+    // Load interviewer prompt from file
     const promptPath = path.resolve(__dirname, '..', '..', cfg.PROMPT_RELATIVE_PATH);
     if (!fs.existsSync(promptPath)) {
       return res.status(500).json({ error: 'Interviewer prompt file is missing.' });
@@ -181,7 +262,17 @@ module.exports = async function handler(req, res) {
       voice_name: cfg.LIVE_VOICE_NAME,
       language: cfg.LIVE_LANGUAGE,
       hard_cap_seconds: cfg.HARD_CAP_SECONDS,
-      wrap_up_at_seconds: cfg.WRAP_UP_AT_SECONDS
+      wrap_up_at_seconds: cfg.WRAP_UP_AT_SECONDS,
+      vad_config: {
+        startOfSpeechSensitivity: cfg.VAD_START_SENSITIVITY,
+        endOfSpeechSensitivity: cfg.VAD_END_SENSITIVITY,
+        silenceDurationMs: cfg.VAD_SILENCE_DURATION_MS,
+        prefixPaddingMs: cfg.VAD_PREFIX_PADDING_MS,
+        activityHandling: cfg.ALLOW_INTERRUPTIONS ? 'START_OF_ACTIVITY_INTERRUPTS' : 'NO_INTERRUPTION',
+        allowInterruptions: cfg.ALLOW_INTERRUPTIONS,
+        speakerPlayingMicGate: cfg.SPEAKER_PLAYING_MIC_GATE
+      },
+      debug_interview: cfg.DEBUG_INTERVIEW
     });
   } catch (err) {
     console.error('POST /api/interview/start error:', err.message);

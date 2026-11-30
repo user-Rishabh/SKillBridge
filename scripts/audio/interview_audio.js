@@ -85,11 +85,12 @@
     workletNode.port.onmessage = (event) => {
       if (stopped) return;
       const { pcmBuffer, level } = event.data || {};
+      const normLevel = muted ? 0 : Math.min(1, Number(level || 0) * 6);
       if (typeof onLevel === 'function') {
-        onLevel(muted ? 0 : Math.min(1, Number(level || 0) * 6));
+        onLevel(normLevel);
       }
       if (!muted && pcmBuffer && typeof onPcmBase64 === 'function') {
-        onPcmBase64(arrayBufferToBase64(pcmBuffer));
+        onPcmBase64(arrayBufferToBase64(pcmBuffer), normLevel);
       }
     };
 

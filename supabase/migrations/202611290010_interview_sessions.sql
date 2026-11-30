@@ -50,9 +50,13 @@ create table if not exists public.interview_turns (
   seq integer not null check (seq >= 1),
   speaker text not null check (speaker in ('interviewer', 'candidate')),
   text text not null,
+  needs_review boolean default false,
   created_at timestamptz not null default now(),
   unique (session_id, seq)
 );
+
+alter table public.interview_turns
+  add column if not exists needs_review boolean default false;
 
 create index if not exists interview_turns_session_idx
   on public.interview_turns (session_id, user_id, seq asc);

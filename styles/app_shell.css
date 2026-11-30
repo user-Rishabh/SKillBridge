@@ -3758,3 +3758,180 @@ body.fn-fullscreen-active .pl-journey-layout {
 .iv-cap-line.candidate strong {
   color: #2A6237;
 }
+
+.iv-mode-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-beige);
+  border: 1px solid var(--border-warm);
+  gap: 4px;
+}
+
+.iv-mode-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.iv-mode-btn.active {
+  background: #6B4226;
+  color: #FFFFFF;
+}
+
+.iv-orb-hint {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 420px;
+}
+
+.iv-manual-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.iv-manual-btn {
+  min-height: 48px;
+  padding: 12px 26px;
+  font-size: 15px;
+}
+
+.iv-debug-card {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #FBF4EB;
+  border: 1px dashed #C49B7B;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.iv-debug-events {
+  max-height: 120px;
+  overflow-y: auto;
+  margin-top: 8px;
+  font-family: ui-monospace, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.iv-precheck-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.iv-precheck-grid .iv-mic-test-box {
+  margin-top: 0;
+}
+
+.iv-camera-precheck-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.iv-camera-preview-box {
+  position: relative;
+  width: 196px;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-beige);
+  border: 1px solid var(--border-warm);
+  flex-shrink: 0;
+}
+
+.iv-mirrored-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  display: block;
+}
+
+.iv-cam-badge {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(43, 27, 16, 0.72);
+  color: #FFFDF9;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.iv-cam-off-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.iv-btn-selected {
+  background: #F4E6D8;
+  border-color: #6B4226;
+  color: #4A3425;
+}
+
+.iv-stage-arena {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.iv-self-tile {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 170px;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-warm);
+  background: var(--bg-beige);
+  box-shadow: 0 8px 20px rgba(43, 27, 16, 0.12);
+}
+
+.iv-typebox-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.iv-typebox-wrap .nt-search-input {
+  flex: 1;
+}
+
+@media (max-width: 780px) {
+  .iv-precheck-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .iv-self-tile {
+    position: static;
+    width: 160px;
+    margin: 0 auto;
+  }
+
+  .iv-stage-arena {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

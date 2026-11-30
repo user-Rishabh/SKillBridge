@@ -1,0 +1,65 @@
+{
+  "track": "tcs-ninja",
+  "stages": [
+    {
+      "stage": "intro",
+      "questions": [
+        {
+          "id": "fb-intro-1",
+          "question": "Please introduce yourself briefly, including your degree, branch, and key technical interests."
+        },
+        {
+          "id": "fb-intro-2",
+          "question": "What motivated you to apply for a software engineering role at TCS?"
+        }
+      ]
+    },
+    {
+      "stage": "resume_project",
+      "questions": [
+        {
+          "id": "fb-proj-1",
+          "question": "Tell me about one project you built recently. What problem did it solve and what was your exact role?"
+        },
+        {
+          "id": "fb-proj-2",
+          "question": "What was the toughest technical challenge you faced in that project, and how did you debug or solve it?"
+        }
+      ]
+    },
+    {
+      "stage": "technical_fundamentals",
+      "questions": [
+        {
+          "id": "fb-tech-1",
+          "question": "What is the difference between abstraction and encapsulation in object-oriented programming, with a real example?"
+        },
+        {
+          "id": "fb-tech-2",
+          "question": "In SQL, what is the difference between INNER JOIN and LEFT JOIN, and when would you use each?"
+        },
+        {
+          "id": "fb-tech-3",
+          "question": "What is database normalization, and why do we usually aim for at least Third Normal Form?"
+        },
+        {
+          "id": "fb-tech-4",
+          "question": "Explain the difference between a primary key, a unique key, and a foreign key in a relational database."
+        }
+      ]
+    },
+    {
+      "stage": "managerial",
+      "questions": [
+        {
+          "id": "fb-mgr-1",
+          "question": "Suppose a teammate misses a deadline right before a project demo. How would you handle the situation?"
+        },
+        {
+          "id": "fb-mgr-2",
+          "question": "Are you comfortable working in different shifts or relocating to another city if a project requires it?"
+        }
+      ]
+    }
+  ]
+}

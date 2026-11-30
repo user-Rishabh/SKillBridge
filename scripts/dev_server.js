@@ -125,6 +125,7 @@ const foundationAnswerHandler = require('../api/foundation/answer.js');
 const foundationAdvanceHandler = require('../api/foundation/advance.js');
 const foundationReviewHandler = require('../api/foundation/review.js');
 const interviewStartHandler = require('../api/interview/start.js');
+const interviewNextTurnHandler = require('../api/interview/next-turn.js');
 const interviewTurnsHandler = require('../api/interview/turns.js');
 const interviewEndHandler = require('../api/interview/end.js');
 
@@ -138,6 +139,7 @@ const API_ROUTES = {
   '/api/foundation/advance': foundationAdvanceHandler,
   '/api/foundation/review': foundationReviewHandler,
   '/api/interview/start': interviewStartHandler,
+  '/api/interview/next-turn': interviewNextTurnHandler,
   '/api/interview/turns': interviewTurnsHandler,
   '/api/interview/end': interviewEndHandler
 };
