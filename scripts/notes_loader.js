@@ -18,7 +18,25 @@
     'sql-normalization',
     'sql-indexes',
     'sql-transactions',
-    'sql-query-optimization'
+    'sql-query-optimization',
+    'dsa-complexity-big-o',
+    'dsa-arrays-two-pointers',
+    'dsa-hashing-maps',
+    'dsa-stacks-queues',
+    'dsa-linked-lists',
+    'dsa-binary-search',
+    'dsa-trees-graphs',
+    'dsa-dp-basics',
+    'oop-classes-encapsulation',
+    'oop-inheritance-polymorphism',
+    'oop-abstraction-interfaces',
+    'oop-solid-principles',
+    'oop-common-patterns',
+    'os-processes-threads',
+    'os-cpu-scheduling',
+    'os-deadlocks-synchronization',
+    'os-virtual-memory-paging',
+    'dbms-concurrency-locking'
   ]);
 
   const noteCache = new Map();
