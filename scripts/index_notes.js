@@ -178,27 +178,43 @@ function chunkMarkdownNote(frontmatter, body) {
   }));
 }
 
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 async function generateEmbedding(text, apiKey, model, dimension) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:embedContent?key=${encodeURIComponent(apiKey)}`;
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model: `models/${model}`,
-      content: { parts: [{ text }] },
-      outputDimensionality: dimension
-    })
-  });
-  if (!res.ok) {
+
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: `models/${model}`,
+        content: { parts: [{ text }] },
+        outputDimensionality: dimension
+      })
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      const values = data?.embedding?.values;
+      if (!Array.isArray(values) || values.length !== dimension) {
+        throw new Error(`Expected ${dimension}-dim embedding, got ${values?.length || 0}`);
+      }
+      return `[${values.join(',')}]`;
+    }
+
     const errText = await res.text();
+    if ((res.status === 429 || res.status >= 500) && attempt < 5) {
+      const waitMs = 1500 * Math.pow(2, attempt - 1);
+      console.warn(`⏳ Embedding rate-limited/retry (${res.status}), waiting ${waitMs}ms (attempt ${attempt}/5)...`);
+      await sleep(waitMs);
+      continue;
+    }
+
     throw new Error(`Gemini embedding failed (${res.status}): ${errText}`);
   }
-  const data = await res.json();
-  const values = data?.embedding?.values;
-  if (!Array.isArray(values) || values.length !== dimension) {
-    throw new Error(`Expected ${dimension}-dim embedding, got ${values?.length || 0}`);
-  }
-  return `[${values.join(',')}]`;
 }
 
 async function supabaseRequest(baseUrl, serviceKey, pathAndQuery, options = {}) {
