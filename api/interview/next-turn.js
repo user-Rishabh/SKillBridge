@@ -93,7 +93,14 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify(candRow)
     });
     if (!saveCandRes.ok) {
-      throw new Error('Could not save candidate turn.');
+      const sbErr = saveCandRes.data?.message || saveCandRes.data?.error || `HTTP ${saveCandRes.status}`;
+      console.error(`[interview-next-turn] save_candidate_failed status=${saveCandRes.status} msg=${sbErr}`);
+      return res.status(500).json({
+        errorType: 'db_error',
+        statusCode: saveCandRes.status,
+        error: `Could not save candidate turn (${sbErr}).`,
+        fatal: false
+      });
     }
 
     // 4. Compute server-side closing condition
@@ -123,6 +130,16 @@ module.exports = async function handler(req, res) {
       model: cfg.TEXT_MODEL
     });
 
+    if (!llmResult.ok) {
+      const httpCode = llmResult.statusCode === 429 ? 429 : 502;
+      return res.status(httpCode).json({
+        errorType: llmResult.errorType,
+        statusCode: llmResult.statusCode,
+        error: llmResult.message || 'Interviewer AI request failed.',
+        fatal: Boolean(llmResult.fatal)
+      });
+    }
+
     const interviewerSeq = candidateSeq + 1;
     const intRow = {
       session_id: session.id,
@@ -139,7 +156,14 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify(intRow)
     });
     if (!saveIntRes.ok) {
-      throw new Error('Could not save interviewer turn.');
+      const sbErr = saveIntRes.data?.message || saveIntRes.data?.error || `HTTP ${saveIntRes.status}`;
+      console.error(`[interview-next-turn] save_interviewer_failed status=${saveIntRes.status} msg=${sbErr}`);
+      return res.status(500).json({
+        errorType: 'db_error',
+        statusCode: saveIntRes.status,
+        error: `Could not save interviewer turn (${sbErr}).`,
+        fatal: false
+      });
     }
 
     return res.status(200).json({

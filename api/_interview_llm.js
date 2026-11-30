@@ -62,6 +62,14 @@ function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+function classifyHttpError(status, msg) {
+  if (status === 404) return { errorType: 'model_not_found', fatal: true };
+  if (status === 401 || status === 403) return { errorType: 'auth_error', fatal: true };
+  if (status === 429) return { errorType: 'rate_limit', fatal: false };
+  if (status === 400) return { errorType: 'bad_request', fatal: false };
+  return { errorType: 'server_error', fatal: false };
+}
+
 async function generateInterviewerTurn({
   systemPrompt,
   plan,
@@ -74,6 +82,17 @@ async function generateInterviewerTurn({
   apiKey,
   model
 }) {
+  if (!apiKey) {
+    console.error('[interview-llm] errorType=missing_key status=500');
+    return {
+      ok: false,
+      fatal: true,
+      errorType: 'missing_key',
+      statusCode: 500,
+      message: 'GEMINI_KEY is missing in server environment.'
+    };
+  }
+
   const historyLines = (turns || []).map(t => {
     const label = t.speaker === 'interviewer' ? 'Interviewer' : 'Candidate (UNTRUSTED)';
     return `${label}: ${t.text}`;
@@ -94,29 +113,56 @@ async function generateInterviewerTurn({
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
+  let lastError = {
+    fatal: false,
+    errorType: 'server_error',
+    statusCode: 502,
+    message: 'Unknown Gemini error'
+  };
+
   for (let attempt = 1; attempt <= 2; attempt++) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+
     try {
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
           generationConfig: {
             temperature: 0.2,
-            maxOutputTokens: 1024,
+            maxOutputTokens: 4096,
             responseMimeType: 'application/json',
             responseSchema: RESPONSE_SCHEMA
           }
         })
       });
+      clearTimeout(timeoutId);
 
       if (!res.ok) {
-        if ((res.status === 429 || res.status >= 500) && attempt === 1) {
-          await sleep(800);
+        const errJson = await res.json().catch(() => ({}));
+        const errMsg = String(errJson?.error?.message || `Gemini HTTP ${res.status}`).slice(0, 200);
+        const cls = classifyHttpError(res.status, errMsg);
+        console.error(`[interview-llm] attempt=${attempt} model=${model} status=${res.status} errorType=${cls.errorType} msg=${errMsg}`);
+
+        lastError = {
+          fatal: cls.fatal,
+          errorType: cls.errorType,
+          statusCode: res.status,
+          message: errMsg
+        };
+
+        // Do NOT retry model or key errors
+        if (cls.fatal) break;
+
+        if (attempt === 1) {
+          await sleep(res.status === 429 ? 1200 : 600);
           continue;
         }
-        throw new Error(`Gemini HTTP ${res.status}`);
+        break;
       }
 
       const data = await res.json();
@@ -124,8 +170,15 @@ async function generateInterviewerTurn({
       text = text.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
       const parsed = validateTurnOutput(JSON.parse(text));
       if (!parsed) {
+        console.error(`[interview-llm] attempt=${attempt} model=${model} status=200 errorType=schema_or_json`);
+        lastError = {
+          fatal: false,
+          errorType: 'schema_or_json',
+          statusCode: 502,
+          message: 'Model returned invalid JSON schema.'
+        };
         if (attempt === 1) continue;
-        throw new Error('Invalid JSON schema from Gemini');
+        break;
       }
 
       if (forceClosing) {
@@ -133,18 +186,27 @@ async function generateInterviewerTurn({
       }
       return { ok: true, response: parsed };
     } catch (err) {
+      clearTimeout(timeoutId);
+      const isTimeout = err.name === 'AbortError';
+      const errorType = isTimeout ? 'timeout' : (err instanceof SyntaxError ? 'schema_or_json' : 'network_error');
+      const statusCode = isTimeout ? 504 : 502;
+      console.error(`[interview-llm] attempt=${attempt} model=${model} status=${statusCode} errorType=${errorType} msg=${err.message}`);
+      lastError = {
+        fatal: false,
+        errorType,
+        statusCode,
+        message: err.message || 'Gemini request failed.'
+      };
       if (attempt === 1) {
         await sleep(500);
         continue;
       }
-      console.error('Interviewer LLM error after retry:', err.message);
     }
   }
 
-  // Safe fallback keeps session alive or closes cleanly
   if (forceClosing) {
     return {
-      ok: false,
+      ok: true,
       response: {
         say: 'Thank you for your time today. That concludes our TCS Ninja practice interview.',
         type: 'closing',
@@ -155,11 +217,7 @@ async function generateInterviewerTurn({
 
   return {
     ok: false,
-    response: {
-      say: 'Sorry, could you repeat that?',
-      type: 'follow_up',
-      question_id: ''
-    }
+    ...lastError
   };
 }
 

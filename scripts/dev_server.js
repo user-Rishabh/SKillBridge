@@ -128,6 +128,7 @@ const interviewStartHandler = require('../api/interview/start.js');
 const interviewNextTurnHandler = require('../api/interview/next-turn.js');
 const interviewTurnsHandler = require('../api/interview/turns.js');
 const interviewEndHandler = require('../api/interview/end.js');
+const interviewHealthHandler = require('../api/interview/health.js');
 
 const API_ROUTES = {
   '/api/ask': askHandler,
@@ -141,7 +142,8 @@ const API_ROUTES = {
   '/api/interview/start': interviewStartHandler,
   '/api/interview/next-turn': interviewNextTurnHandler,
   '/api/interview/turns': interviewTurnsHandler,
-  '/api/interview/end': interviewEndHandler
+  '/api/interview/end': interviewEndHandler,
+  '/api/interview/health': interviewHealthHandler
 };
 
 const server = http.createServer(async (req, res) => {

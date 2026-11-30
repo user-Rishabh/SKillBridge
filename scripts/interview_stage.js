@@ -50,6 +50,9 @@
     debugInterview: false,
     debugEvents: [],
     lastLlmLatencyMs: null,
+    consecutiveTurnFailures: 0,
+    lastFailedTurn: null,
+    connectionErrorInfo: null,
     startedAtMs: 0,
     elapsedInterval: null,
     // Turn & Speech state
@@ -443,6 +446,9 @@
       state.debugInterview = Boolean(payload.debug_interview);
       state.debugEvents = [];
       state.lastLlmLatencyMs = null;
+      state.consecutiveTurnFailures = 0;
+      state.lastFailedTurn = null;
+      state.connectionErrorInfo = null;
       state.startedAtMs = Date.now();
       state.captions = [];
       state.liveCandidateText = '';
@@ -643,19 +649,22 @@
     }, 1000);
   }
 
-  async function submitCandidateTurn(rawText, inputMode = 'voice') {
-    if (state.machineState !== S.LISTENING) return;
+  async function submitCandidateTurn(rawText, inputMode = 'voice', isRetry = false) {
+    if (!isRetry && state.machineState !== S.LISTENING) return;
     const text = String(rawText || '').trim();
     if (!text) return;
 
     clearTurnTimers();
     state.recognizer?.stop();
+    state.connectionErrorInfo = null;
     setMachineState(S.PROCESSING);
 
-    state.captions.push({ speaker: 'candidate', text });
-    state.liveCandidateText = '';
-    state.interimCandidateText = '';
-    updateCaptionsAndBufferUi();
+    if (!isRetry) {
+      state.captions.push({ speaker: 'candidate', text });
+      state.liveCandidateText = '';
+      state.interimCandidateText = '';
+      updateCaptionsAndBufferUi();
+    }
 
     try {
       const token = await getAccessToken();
@@ -674,9 +683,16 @@
 
       const payload = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(payload.error || 'Could not get next interviewer response.');
+        const err = new Error(payload.error || `HTTP ${res.status}`);
+        err.errorType = payload.errorType || 'server_error';
+        err.statusCode = payload.statusCode || res.status;
+        err.fatal = Boolean(payload.fatal);
+        throw err;
       }
 
+      state.consecutiveTurnFailures = 0;
+      state.lastFailedTurn = null;
+      state.connectionErrorInfo = null;
       state.lastLlmLatencyMs = payload.latency_ms ?? null;
       logDebug('llm_turn', `${payload.response?.type} (${state.lastLlmLatencyMs}ms)`);
       updateStateUi();
@@ -685,7 +701,23 @@
       const isClosing = payload.response?.type === 'closing';
       await runInterviewerSpeech(say, isClosing);
     } catch (err) {
-      logDebug('llm_error', err.message);
+      state.consecutiveTurnFailures += 1;
+      state.lastFailedTurn = { text, inputMode };
+      const errType = err.errorType || 'network_error';
+      const statusCode = err.statusCode || 0;
+      logDebug('llm_error', `${errType} (${statusCode}) ${err.message}`);
+
+      if (err.fatal || state.consecutiveTurnFailures >= 2) {
+        state.connectionErrorInfo = {
+          errorType: errType,
+          statusCode,
+          message: err.message
+        };
+        setMachineState(S.IDLE);
+        renderLiveScreen();
+        return;
+      }
+
       await runInterviewerSpeech('Sorry, could you repeat that?', false);
     }
   }
@@ -847,6 +879,17 @@
           </div>
         ` : ''}
 
+        ${state.connectionErrorInfo ? `
+          <div class="pl-error-banner" role="alert" style="margin-top: 0;">
+            <strong>Interviewer connection problem. You can retry or end the interview.</strong>
+            ${state.debugInterview ? `<div style="margin-top: 4px; font-size: 12px;">Error type: <code>${escapeHtml(state.connectionErrorInfo.errorType)}</code> · Status: <code>${escapeHtml(state.connectionErrorInfo.statusCode)}</code></div>` : ''}
+            <div class="ts-btn-row" style="margin-top: 10px;">
+              <button type="button" class="sb-btn" id="iv-retry-turn-btn" style="padding: 8px 14px;">Retry</button>
+              <button type="button" class="nt-nav-btn" id="iv-banner-end-btn">End interview</button>
+            </div>
+          </div>
+        ` : ''}
+
         ${state.errorMsg ? `<div class="pl-error-banner" role="alert">${escapeHtml(state.errorMsg)}</div>` : ''}
 
         <div class="iv-stage-arena">
@@ -909,6 +952,19 @@
         ${debugHtml}
       </article>
     `;
+
+    document.getElementById('iv-retry-turn-btn')?.addEventListener('click', () => {
+      if (state.lastFailedTurn) {
+        submitCandidateTurn(state.lastFailedTurn.text, state.lastFailedTurn.inputMode, true);
+      } else {
+        state.connectionErrorInfo = null;
+        enterListeningState();
+      }
+    });
+
+    document.getElementById('iv-banner-end-btn')?.addEventListener('click', () => {
+      endInterview('error');
+    });
 
     document.getElementById('iv-done-answering-btn')?.addEventListener('click', () => {
       if (state.machineState !== S.LISTENING) return;
