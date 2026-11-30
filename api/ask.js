@@ -128,8 +128,8 @@ async function generateRagAnswer(question, chunks, apiKey, chatModel) {
     'You are SkillBridge AI, a placement-focused study assistant.',
     'Follow these rules strictly:',
     '1. Answer ONLY from the provided notes context, in simple language, with short code examples when relevant.',
-    '2. Never invent facts about what the notes say.',
-    '3. If the provided notes context does not cover the question (or is empty), start by saying exactly: "This is not covered in your notes yet." and then provide a brief general answer clearly labeled "**General answer (not from your notes)**".'
+    '2. Never invent facts or use outside knowledge.',
+    '3. If the provided notes context does not cover the question (or is empty), reply ONLY with: "This is not covered in your notes yet. Please ask questions related to your SkillBridge study notes." Do NOT provide any outside or general-knowledge answer.'
   ].join('\n');
 
   const userPrompt = `Notes context:\n${contextText}\n\nStudent question: ${question}`;
@@ -217,8 +217,14 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    // Filter out weak matches when answering from notes, while still allowing Gemini to give the fallback label
+    // Strictly answer only from notes; if no relevant chunks match, do not call Gemini for outside knowledge
     const relevantChunks = chunks.filter(c => Number(c.similarity || 0) >= 0.35);
+    if (relevantChunks.length === 0) {
+      return res.status(200).json({
+        answer: 'This is not covered in your notes yet. Please ask questions related to your SkillBridge study notes.',
+        sources: []
+      });
+    }
     const answer = await generateRagAnswer(rawQuestion, relevantChunks, GEMINI_KEY, CHAT_MODEL);
 
     const seenSources = new Set();
