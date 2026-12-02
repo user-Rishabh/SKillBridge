@@ -120,10 +120,7 @@ const askHandler = require('../api/ask.js');
 const aiHandler = fs.existsSync(path.join(ROOT_DIR, 'api/ai.js')) ? require('../api/ai.js') : null;
 const resumeAnalyzeHandler = require('../api/resume/analyze.js');
 const journeyStatusHandler = require('../api/journey/status.js');
-const foundationStartHandler = require('../api/foundation/start.js');
-const foundationAnswerHandler = require('../api/foundation/answer.js');
-const foundationAdvanceHandler = require('../api/foundation/advance.js');
-const foundationReviewHandler = require('../api/foundation/review.js');
+const foundationHandler = require('../api/foundation/[action].js');
 const interviewStartHandler = require('../api/interview/start.js');
 const interviewNextTurnHandler = require('../api/interview/next-turn.js');
 const interviewTurnsHandler = require('../api/interview/turns.js');
@@ -135,10 +132,10 @@ const API_ROUTES = {
   '/api/ai': aiHandler,
   '/api/resume/analyze': resumeAnalyzeHandler,
   '/api/journey/status': journeyStatusHandler,
-  '/api/foundation/start': foundationStartHandler,
-  '/api/foundation/answer': foundationAnswerHandler,
-  '/api/foundation/advance': foundationAdvanceHandler,
-  '/api/foundation/review': foundationReviewHandler,
+  '/api/foundation/start': foundationHandler,
+  '/api/foundation/answer': foundationHandler,
+  '/api/foundation/advance': foundationHandler,
+  '/api/foundation/review': foundationHandler,
   '/api/interview/start': interviewStartHandler,
   '/api/interview/next-turn': interviewNextTurnHandler,
   '/api/interview/turns': interviewTurnsHandler,
