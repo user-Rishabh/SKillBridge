@@ -48,7 +48,11 @@
     'net-osi-tcp-ip',
     'net-tcp-vs-udp',
     'net-dns-http-https',
-    'net-http-status-methods'
+    'net-http-status-methods',
+    'test-unit-assertions',
+    'test-mocking-isolation',
+    'test-debugging-breakpoints',
+    'test-integration-basics'
   ]);
 
   const noteCache = new Map();
