@@ -336,6 +336,10 @@ body {
   gap: 20px;
 }
 
+#view-dashboard > * + * {
+  margin-top: 20px;
+}
+
 /* ── Cards & Hero Header ────────────────────────────────────── */
 .sb-hero-header {
   padding: 6px 4px 8px;
