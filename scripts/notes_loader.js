@@ -61,7 +61,11 @@
     'excel-pivot-tables',
     'excel-conditional-formulas',
     'excel-cleaning-shortcuts',
-    'excel-charts-formatting'
+    'excel-charts-formatting',
+    'viz-chart-selection',
+    'viz-star-schema-modeling',
+    'viz-calculated-fields-dax',
+    'viz-interactive-dashboards'
   ]);
 
   const noteCache = new Map();
