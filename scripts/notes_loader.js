@@ -36,7 +36,19 @@
     'os-cpu-scheduling',
     'os-deadlocks-synchronization',
     'os-virtual-memory-paging',
-    'dbms-concurrency-locking'
+    'dbms-concurrency-locking',
+    'git-basics-workflow',
+    'git-branching-merging',
+    'git-remotes-prs',
+    'git-undo-rebase',
+    'sd-client-server-scaling',
+    'sd-caching-cdn',
+    'sd-sql-vs-nosql',
+    'sd-rate-limiting-queues',
+    'net-osi-tcp-ip',
+    'net-tcp-vs-udp',
+    'net-dns-http-https',
+    'net-http-status-methods'
   ]);
 
   const noteCache = new Map();
