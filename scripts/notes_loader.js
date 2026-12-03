@@ -78,7 +78,11 @@
     'kpi-funnel-conversion',
     'kpi-retention-churn',
     'kpi-revenue-cac-ltv',
-    'kpi-root-cause-analysis'
+    'kpi-root-cause-analysis',
+    'etl-dirty-data-patterns',
+    'etl-outliers-missing',
+    'etl-pipeline-basics',
+    'etl-data-quality-checks'
   ]);
 
   const noteCache = new Map();
