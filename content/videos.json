@@ -460,5 +460,61 @@
     "title": "HTTP Fundamentals: Methods, Status Codes, 401 vs 403 & ETags",
     "channel": "Tapan kumar Barik",
     "youtube_id": "oBsxnWyWJXE"
+  },
+  {
+    "id": "test-unit-assertions-v1",
+    "topic_id": "test-unit-assertions",
+    "title": "How To Write Unit Tests in Python • Pytest Tutorial",
+    "channel": "pixegami",
+    "youtube_id": "YbpKMIUjvK8"
+  },
+  {
+    "id": "test-unit-assertions-v2",
+    "topic_id": "test-unit-assertions",
+    "title": "Pytest Tutorial – How to Test Python Code",
+    "channel": "freeCodeCamp.org",
+    "youtube_id": "cHYq1MRoyI0"
+  },
+  {
+    "id": "test-mocking-isolation-v1",
+    "topic_id": "test-mocking-isolation",
+    "title": "Python tests | Pytest Mock and Patch",
+    "channel": "Dr Pi",
+    "youtube_id": "WlY8xJt8XMU"
+  },
+  {
+    "id": "test-mocking-isolation-v2",
+    "topic_id": "test-mocking-isolation",
+    "title": "Intro to Python Mocks | Python tutorial",
+    "channel": "Red Eyed Coder Club",
+    "youtube_id": "xT4SV7AH3G8"
+  },
+  {
+    "id": "test-debugging-breakpoints-v1",
+    "topic_id": "test-debugging-breakpoints",
+    "title": "VS Code Debugger: Breakpoints, Conditional Breakpoints & Logpoints",
+    "channel": "Sebastian Mantey",
+    "youtube_id": "Wgj05nitrtM"
+  },
+  {
+    "id": "test-debugging-breakpoints-v2",
+    "topic_id": "test-debugging-breakpoints",
+    "title": "VS Code Debugger: Launch Configurations & Call Stack",
+    "channel": "Sebastian Mantey",
+    "youtube_id": "yT98qTDp5v4"
+  },
+  {
+    "id": "test-integration-basics-v1",
+    "topic_id": "test-integration-basics",
+    "title": "Unit and Integration Testing Compared",
+    "channel": "Jelvix",
+    "youtube_id": "pf6Zhm-PDfQ"
+  },
+  {
+    "id": "test-integration-basics-v2",
+    "topic_id": "test-integration-basics",
+    "title": "Unit Testing vs Integration Testing",
+    "channel": "CodeWithIndu",
+    "youtube_id": "AMgPMxQdavo"
   }
 ]
