@@ -1,0 +1,141 @@
+{
+  "topic_id": "excel-cleaning-shortcuts",
+  "title": "Data Cleaning & Text Functions",
+  "questions": [
+    {
+      "id": "excel-cleaning-shortcuts-q1",
+      "question": "What is the difference between `TRIM(text)` and `CLEAN(text)` in Excel?",
+      "options": [
+        "`TRIM` removes extra spaces (leading, trailing, and repeated internal spaces); `CLEAN` removes non-printing control characters (ASCII 0–31)",
+        "`CLEAN` removes spaces; `TRIM` removes numbers",
+        "`TRIM` only removes trailing spaces",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Chaining `=TRIM(CLEAN(A2))` handles both extra spaces and invisible line-break/control characters from web/PDF exports.",
+      "concept": "trim vs clean",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-cleaning-shortcuts-q2",
+      "question": "After writing `=PROPER(TRIM(A2))` in column `B`, what happens if you immediately delete messy column `A`?",
+      "options": [
+        "Column B stays clean",
+        "Column B breaks with `#REF!` errors because its formulas still reference column A—you must **Paste Special -> Values** first",
+        "Excel converts column B to values automatically",
+        "Excel deletes column B too"
+      ],
+      "correct": 1,
+      "explanation": "Always copy cleaned formula columns and Paste Values (`Ctrl + Alt + V -> V`) before deleting the original raw column.",
+      "concept": "paste values before delete",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-cleaning-shortcuts-q3",
+      "question": "Which formula extracts the username before `@` from an email address in `A2` (e.g., `asha@mail.com -> asha`)?",
+      "options": [
+        "`=RIGHT(A2, FIND(\"@\", A2))`",
+        "`=LEFT(A2, FIND(\"@\", A2) - 1)`",
+        "`=MID(A2, 1, FIND(\"@\", A2) + 1)`",
+        "`=LEN(A2) - 1`"
+      ],
+      "correct": 1,
+      "explanation": "`FIND(\"@\", A2)` returns the 1-based position of `@`; subtracting `1` gives the exact character count before `@`.",
+      "concept": "left and find extraction",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-cleaning-shortcuts-q4",
+      "question": "What is the difference between `FIND` and `SEARCH` in Excel?",
+      "options": [
+        "`FIND` is **case-sensitive** and doesn't support wildcards; `SEARCH` is **case-insensitive** and supports `*` and `?`",
+        "`SEARCH` is case-sensitive; `FIND` is case-insensitive",
+        "`FIND` searches across all sheets",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Use `SEARCH` when casing may vary (`\"PRO\"` vs `\"pro\"`), and `FIND` when exact case matters.",
+      "concept": "find vs search",
+      "difficulty": "medium"
+    },
+    {
+      "id": "excel-cleaning-shortcuts-q5",
+      "question": "When using **Data -> Remove Duplicates**, which row does Excel keep?",
+      "options": [
+        "The last occurrence",
+        "The **first** occurrence (topmost row), deleting subsequent duplicates matching the selected key columns",
+        "A random occurrence",
+        "It averages duplicate rows"
+      ],
+      "correct": 1,
+      "explanation": "If you want to keep the *latest* record per customer, sort by `Updated_At` descending *before* running Remove Duplicates.",
+      "concept": "remove duplicates order",
+      "difficulty": "medium"
+    },
+    {
+      "id": "excel-cleaning-shortcuts-q6",
+      "question": "Which Excel 365 function dynamically splits `\"Bengaluru, KA, 560001\"` across adjacent columns by `\", \"`?",
+      "options": ["`SPLITTEXT`", "`TEXTSPLIT`", "`TEXTJOIN`", "`CONCAT`"],
+      "correct": 1,
+      "explanation": "`=TEXTSPLIT(A2, \", \")` spills each delimited token into its own cell (while `TEXTJOIN` does the reverse).",
+      "concept": "textsplit",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-cleaning-shortcuts-q7",
+      "question": "What does pressing **`Ctrl + Shift + Down Arrow`** do in an Excel data column?",
+      "options": [
+        "Deletes the column",
+        "Selects from the active cell down to the last contiguous non-blank cell",
+        "Sorts the column descending",
+        "Toggles `$` absolute references"
+      ],
+      "correct": 1,
+      "explanation": "`Ctrl + Shift + Arrow` rapidly selects entire data blocks without slow mouse dragging (`F4` toggles `$` locks).",
+      "concept": "navigation shortcuts",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-cleaning-shortcuts-q8",
+      "question": "How can you quickly convert a column of 5,000 numbers stored as text (green triangle warning) into true numeric values?",
+      "options": [
+        "Wrap every cell in `PROPER()`",
+        "Select the column and run **Data -> Text to Columns -> Finish** (or use `=VALUE(A2)` / Paste Special Multiply by `1`)",
+        "Use `CLEAN()`",
+        "Change font to Arial"
+      ],
+      "correct": 1,
+      "explanation": "`Text to Columns -> Finish` re-parses the selected column in-place into real numbers instantly.",
+      "concept": "text to numbers conversion",
+      "difficulty": "medium"
+    },
+    {
+      "id": "excel-cleaning-shortcuts-q9",
+      "question": "What does `=PROPER(\"JOHN DOE\")` return vs `=UPPER(\"john doe\")`?",
+      "options": [
+        "`\"John Doe\"` and `\"JOHN DOE\"`",
+        "`\"john doe\"` and `\"John Doe\"`",
+        "`\"John doe\"` and `\"JOHN DOE\"`",
+        "Error"
+      ],
+      "correct": 0,
+      "explanation": "`PROPER` capitalizes the first letter of each word; `UPPER` converts all letters to uppercase.",
+      "concept": "case functions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-cleaning-shortcuts-q10",
+      "question": "Why does `TRIM()` sometimes fail to remove spaces copied from HTML web pages?",
+      "options": [
+        "Web pages use tabs only",
+        "HTML often uses **non-breaking spaces (`CHAR(160)`)**, which `TRIM` does not strip unless replaced first via `=TRIM(SUBSTITUTE(A2, CHAR(160), \" \"))`",
+        "`TRIM` only works on numbers",
+        "`TRIM` ignores spaces at the start"
+      ],
+      "correct": 1,
+      "explanation": "`TRIM` only strips regular ASCII space (`CHAR(32)`); substituting `CHAR(160)` first fixes stubborn web-copied whitespace.",
+      "concept": "nbsp char 160 trim",
+      "difficulty": "hard"
+    }
+  ]
+}

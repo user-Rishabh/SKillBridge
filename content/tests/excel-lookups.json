@@ -1,0 +1,141 @@
+{
+  "topic_id": "excel-lookups",
+  "title": "XLOOKUP, VLOOKUP & INDEX-MATCH",
+  "questions": [
+    {
+      "id": "excel-lookups-q1",
+      "question": "What happens if you omit the 4th argument (`[range_lookup]`) in `=VLOOKUP(A2, $D$2:$F$50, 3)`?",
+      "options": [
+        "Excel defaults to Exact Match (`FALSE`)",
+        "Excel defaults to Approximate Match (`TRUE`), which can silently return wrong rows if the lookup column isn't sorted ascending",
+        "Excel returns `#VALUE!`",
+        "Excel searches from right to left"
+      ],
+      "correct": 1,
+      "explanation": "Always pass `FALSE` or `0` as the 4th argument in `VLOOKUP` when matching IDs or text keys.",
+      "concept": "vlookup default match",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-lookups-q2",
+      "question": "Which limitation of `VLOOKUP` is solved by both `INDEX-MATCH` and `XLOOKUP`?",
+      "options": [
+        "They can look up values **to the left** of the lookup column and don't break when columns are inserted",
+        "They work without any arguments",
+        "They automatically sum duplicate matches",
+        "They only work on sorted numbers"
+      ],
+      "correct": 0,
+      "explanation": "`VLOOKUP` only searches the leftmost column and relies on a brittle hardcoded `col_index_num`, whereas `INDEX-MATCH` and `XLOOKUP` decouple lookup and return ranges.",
+      "concept": "index match vs vlookup",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-lookups-q3",
+      "question": "What does `MATCH(\"E102\", $A$2:$A$50, 0)` return?",
+      "options": [
+        "The value in column B next to E102",
+        "The 1-based relative row position of `\"E102\"` within `$A$2:$A$50`",
+        "`TRUE` or `FALSE`",
+        "The count of 'E102' occurrences"
+      ],
+      "correct": 1,
+      "explanation": "`MATCH` returns the numeric position index (`1, 2, ...`), which `INDEX(return_range, pos)` uses to fetch the corresponding value.",
+      "concept": "match return value",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-lookups-q4",
+      "question": "Why does dragging `=VLOOKUP(A2, D2:F100, 2, FALSE)` down a column often produce `#N/A` errors for lower rows?",
+      "options": [
+        "`FALSE` only works on row 2",
+        "Because `D2:F100` is a relative reference, dragging down shifts it to `D3:F101`, `D4:F102`, missing earlier rows—use `$D$2:$F$100`",
+        "`VLOOKUP` stops after 50 rows",
+        "Column 2 cannot contain text"
+      ],
+      "correct": 1,
+      "explanation": "Lock the lookup table range with `$` (F4 shortcut) so the table boundaries stay fixed when copying formulas down.",
+      "concept": "absolute references",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-lookups-q5",
+      "question": "In `XLOOKUP`, what is the default match mode when you write `=XLOOKUP(A2, $D$2:$D$50, $E$2:$E$50, \"Missing\")`?",
+      "options": [
+        "Approximate match",
+        "Exact match (`0`), returning `\"Missing\"` if not found without needing `IFERROR`",
+        "Wildcard match",
+        "Case-sensitive match"
+      ],
+      "correct": 1,
+      "explanation": "`XLOOKUP` defaults to exact match and includes a built-in 4th argument for `if_not_found`.",
+      "concept": "xlookup defaults",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-lookups-q6",
+      "question": "How do you make `XLOOKUP` find the **last (bottom-most)** matching row instead of the first match?",
+      "options": [
+        "Sort the table backward",
+        "Set the 6th argument (`search_mode`) to `-1`",
+        "Wrap it in `MAX()`",
+        "Use `VLOOKUP` with `TRUE`"
+      ],
+      "correct": 1,
+      "explanation": "Passing `search_mode = -1` searches from bottom to top, returning the latest matching entry.",
+      "concept": "xlookup reverse search",
+      "difficulty": "medium"
+    },
+    {
+      "id": "excel-lookups-q7",
+      "question": "Why can `=VLOOKUP(A2, ...)` return `#N/A` even when the ID `1045` visibly appears in both sheets?",
+      "options": [
+        "Excel cannot look up numbers above 1000",
+        "One cell is stored as **text** (`'1045`) or has **trailing spaces**, while the other is a true number",
+        "`VLOOKUP` only works within the same sheet",
+        "The sheet has too many columns"
+      ],
+      "correct": 1,
+      "explanation": "Type mismatches (text vs number) and hidden spaces (`TRIM`) are the #1 cause of unexpected `#N/A` lookup failures.",
+      "concept": "lookup data type mismatch",
+      "difficulty": "medium"
+    },
+    {
+      "id": "excel-lookups-q8",
+      "question": "How do you write a **two-way lookup** (matching both a row header `G2` and a column header `H1`) using `INDEX-MATCH`?",
+      "options": [
+        "`=INDEX(B2:E10, MATCH(G2, A2:A10, 0), MATCH(H1, B1:E1, 0))`",
+        "`=VLOOKUP(G2, B2:E10, H1, FALSE)`",
+        "`=MATCH(G2, H1, 0)`",
+        "`=INDEX(A1:E10, 0, 0)`"
+      ],
+      "correct": 0,
+      "explanation": "Passing row `MATCH` as the 2nd argument and column `MATCH` as the 3rd argument of `INDEX` intersects the exact cell dynamically.",
+      "concept": "two way index match",
+      "difficulty": "medium"
+    },
+    {
+      "id": "excel-lookups-q9",
+      "question": "In legacy Excel without `XLOOKUP`, how do you hide `#N/A` on missing `VLOOKUP` keys cleanly?",
+      "options": [
+        "Use `=IFERROR(VLOOKUP(...), \"Not Found\")`",
+        "Use `=SUM(VLOOKUP(...))`",
+        "Delete the lookup column",
+        "Pass `0` as the 1st argument"
+      ],
+      "correct": 0,
+      "explanation": "`IFERROR` catches `#N/A` and substitutes a clean fallback label or `0`.",
+      "concept": "iferror fallback",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-lookups-q10",
+      "question": "When a lookup key appears **multiple times** in the source table and you need to return **all matching rows** (not just the first), which Excel 365 function should you use instead of `VLOOKUP`/`XLOOKUP`?",
+      "options": ["`TRIM`", "`FILTER`", "`PROPER`", "`ROUND`"],
+      "correct": 1,
+      "explanation": "Standard lookups return only a single match; `=FILTER(array, include)` spills all matching rows dynamically.",
+      "concept": "filter vs lookup",
+      "difficulty": "medium"
+    }
+  ]
+}

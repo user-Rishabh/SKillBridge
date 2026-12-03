@@ -56,7 +56,12 @@
     'api-rest-resources',
     'api-validation-errors',
     'api-auth-jwt-sessions',
-    'api-pagination-filtering'
+    'api-pagination-filtering',
+    'excel-lookups',
+    'excel-pivot-tables',
+    'excel-conditional-formulas',
+    'excel-cleaning-shortcuts',
+    'excel-charts-formatting'
   ]);
 
   let state = {

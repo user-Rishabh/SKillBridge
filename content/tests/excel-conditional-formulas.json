@@ -1,0 +1,131 @@
+{
+  "topic_id": "excel-conditional-formulas",
+  "title": "SUMIFS, COUNTIFS & Logical Formulas",
+  "questions": [
+    {
+      "id": "excel-conditional-formulas-q1",
+      "question": "In `=SUMIFS(sum_range, criteria_range1, criteria1, ...)`, where does `sum_range` go compared to legacy `SUMIF`?",
+      "options": [
+        "Last in both",
+        "**First** in `SUMIFS`, whereas in `SUMIF` `sum_range` goes **last**",
+        "In the middle",
+        "`SUMIFS` doesn't take a `sum_range`"
+      ],
+      "correct": 1,
+      "explanation": "Always put the column to sum **first** in `SUMIFS` (`=SUMIFS(D:D, A:A, \"North\", B:B, \">100\")`).",
+      "concept": "sumifs argument order",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-conditional-formulas-q2",
+      "question": "How do you write a `COUNTIFS` condition checking if column `C` is greater than or equal to the threshold stored in cell `G2`?",
+      "options": [
+        "`=COUNTIFS(C2:C100, \">=G2\")`",
+        "`=COUNTIFS(C2:C100, \">=\" & G2)`",
+        "`=COUNTIFS(C2:C100, >= G2)`",
+        "`=COUNTIFS(C2:C100, G2 >=)`"
+      ],
+      "correct": 1,
+      "explanation": "Putting `G2` inside quotes (`\">=G2\"`) searches for the literal text `'G2'`; concatenate the operator string with `& G2`.",
+      "concept": "operator cell reference",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-conditional-formulas-q3",
+      "question": "Why does `=SUMIFS(D2:D100, B2:B50, \"North\")` return `#VALUE!`?",
+      "options": [
+        "Column D contains zeros",
+        "`sum_range` (`D2:D100`, 99 rows) and `criteria_range1` (`B2:B50`, 49 rows) have **different dimensions**",
+        "`\"North\"` must be lowercase",
+        "`SUMIFS` only supports 1 criterion"
+      ],
+      "correct": 1,
+      "explanation": "Every `criteria_range` in `SUMIFS`/`COUNTIFS` must match `sum_range` in exact row and column size.",
+      "concept": "mismatched range sizes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-conditional-formulas-q4",
+      "question": "Which wildcard character in `COUNTIFS` matches **any sequence of characters** vs **any single character**?",
+      "options": [
+        "`?` matches any sequence; `*` matches 1 character",
+        "`*` matches zero or more characters; `?` matches any single character",
+        "`%` matches any sequence; `_` matches 1 character",
+        "Excel wildcards only work in `VLOOKUP`"
+      ],
+      "correct": 1,
+      "explanation": "Excel uses `*` and `?` (unlike SQL's `%` and `_`). Escape a literal asterisk with `~*`.",
+      "concept": "excel wildcards",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-conditional-formulas-q5",
+      "question": "How does `=IFS(A2>=90, \"A\", A2>=75, \"B\", TRUE, \"C\")` handle fallback values when neither `>=90` nor `>=75` is true?",
+      "options": [
+        "It returns `0` automatically",
+        "Adding **`TRUE, \"C\"`** as the final pair acts as the default `else` branch",
+        "`IFS` throws `#DIV/0!`",
+        "It loops backward"
+      ],
+      "correct": 1,
+      "explanation": "Without a final `TRUE, default` pair, `IFS` returns `#N/A` if no preceding condition matches.",
+      "concept": "ifs default branch",
+      "difficulty": "medium"
+    },
+    {
+      "id": "excel-conditional-formulas-q6",
+      "question": "What logical operator does `SUMIFS` apply across multiple `criteria_range, criteria` pairs by default?",
+      "options": ["OR logic", "AND logic (all conditions must be satisfied simultaneously)", "XOR logic", "NOT logic"],
+      "correct": 1,
+      "explanation": "`SUMIFS` sums rows where *every* criterion is true (`AND`). For `OR` on one column, add two `SUMIFS` or use `SUM(SUMIFS(..., {\"North\",\"East\"}))`.",
+      "concept": "sumifs and vs or",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-conditional-formulas-q7",
+      "question": "How do you exclude rows where `Status` equals `\"Cancelled\"` inside `SUMIFS`?",
+      "options": [
+        "`\"!=Cancelled\"`",
+        "`\"<>Cancelled\"`",
+        "`\"NOT Cancelled\"`",
+        "`\"-Cancelled\"`"
+      ],
+      "correct": 1,
+      "explanation": "Excel uses `<>` for 'not equal to' inside criteria strings.",
+      "concept": "not equal operator",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-conditional-formulas-q8",
+      "question": "Why can wrapping *every* formula in `=IFERROR(..., 0)` during model building be risky?",
+      "options": [
+        "`IFERROR` slows Excel down by 100x",
+        "It can silently mask real structural bugs like `#REF!` or `#NAME?` as `0`, making broken totals look valid",
+        "`IFERROR` only catches `#DIV/0!`",
+        "`IFERROR` deletes formulas"
+      ],
+      "correct": 1,
+      "explanation": "Use `IFERROR` (or `IF(B2=0, 0, A2/B2)`) intentionally for expected edge cases, not to hide broken references.",
+      "concept": "iferror masking bugs",
+      "difficulty": "medium"
+    },
+    {
+      "id": "excel-conditional-formulas-q9",
+      "question": "What does `=IF(AND(B2=\"Paid\", C2>1000), \"Priority\", \"Standard\")` return when `B2=\"Paid\"` and `C2=1000`?",
+      "options": ["Priority", "Standard", "#VALUE!", "TRUE"],
+      "correct": 1,
+      "explanation": "`C2 > 1000` is strict (`1000 > 1000` is `FALSE`), so `AND` returns `FALSE` and `IF` outputs `\"Standard\"`.",
+      "concept": "if and strict inequality",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-conditional-formulas-q10",
+      "question": "Which Excel function computes the conditional arithmetic mean across multiple criteria?",
+      "options": ["`MEANIFS`", "`AVERAGEIFS`", "`AVGIF`", "`MEDIANIFS`"],
+      "correct": 1,
+      "explanation": "`=AVERAGEIFS(average_range, criteria_range1, criteria1, ...)` mirrors `SUMIFS` syntax for averages.",
+      "concept": "averageifs",
+      "difficulty": "easy"
+    }
+  ]
+}

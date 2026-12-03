@@ -1,0 +1,146 @@
+{
+  "topic_id": "excel-pivot-tables",
+  "title": "Pivot Tables & Slicers",
+  "questions": [
+    {
+      "id": "excel-pivot-tables-q1",
+      "question": "Why does Excel sometimes default a numeric column like `Revenue` to **`Count of Revenue`** instead of **`Sum of Revenue`** in a Pivot Table?",
+      "options": [
+        "The column has more than 100 rows",
+        "The source column contains at least one **blank cell or text string**, causing Excel to treat it as non-numeric",
+        "Pivot Tables cannot sum decimals",
+        "Slicers are turned on"
+      ],
+      "correct": 1,
+      "explanation": "Any blank or text entry (`\"N/A\"`) in a numeric column forces Excel to default to `Count`; clean the column or change `Value Field Settings -> Sum`.",
+      "concept": "pivot count vs sum default",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-pivot-tables-q2",
+      "question": "How do you ensure a Pivot Table automatically includes new rows added to the bottom of your raw data sheet?",
+      "options": [
+        "Use merged cells in headers",
+        "Convert the source data into a structured **Excel Table (`Ctrl + T`)** before creating the Pivot Table, then Refresh (`Alt + F5`)",
+        "Rewrite the Pivot Table from scratch every week",
+        "Turn off AutoFilter"
+      ],
+      "correct": 1,
+      "explanation": "An Excel Table expands dynamically as rows are appended, so a Pivot Table bound to it picks up new data on Refresh.",
+      "concept": "excel table pivot source",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-pivot-tables-q3",
+      "question": "Why don't edits in the raw data sheet appear immediately inside an existing Pivot Table?",
+      "options": [
+        "Pivot Tables are read-only images",
+        "Pivot Tables read from an in-memory **Pivot Cache** that only updates when you click **Refresh**",
+        "Excel must be restarted",
+        "Formulas are set to Manual"
+      ],
+      "correct": 1,
+      "explanation": "Refreshing (`Alt + F5` or `Data -> Refresh All`) rebuilds the Pivot Cache from the latest source cells.",
+      "concept": "pivot cache refresh",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-pivot-tables-q4",
+      "question": "How can **one Slicer** filter **three different Pivot Tables** on a dashboard simultaneously?",
+      "options": [
+        "Create three separate copies of the Slicer",
+        "Ensure the Pivot Tables share the same data source/cache, then use **Slicer -> Report Connections** and check all three Pivot Tables",
+        "Use `VLOOKUP` inside the Slicer",
+        "It is impossible in Excel"
+      ],
+      "correct": 1,
+      "explanation": "`Report Connections` links one Slicer (or Timeline) to multiple Pivot Tables sharing the same cache.",
+      "concept": "slicer report connections",
+      "difficulty": "medium"
+    },
+    {
+      "id": "excel-pivot-tables-q5",
+      "question": "Which Pivot Table feature displays each region's share of total company sales without writing extra formulas?",
+      "options": [
+        "Conditional Formatting",
+        "**Show Values As -> % of Grand Total**",
+        "Text to Columns",
+        "Freeze Panes"
+      ],
+      "correct": 1,
+      "explanation": "`Show Values As` computes `% of Grand Total`, `% of Column Total`, `Running Total`, and `Difference From` cleanly.",
+      "concept": "show values as",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-pivot-tables-q6",
+      "question": "Why is a Pivot **Calculated Field** (`= Profit / Revenue`) more accurate for weighted ratios than averaging a row-level `Margin %` column?",
+      "options": [
+        "Calculated Fields ignore zeros",
+        "A Calculated Field sums `Profit` and `Revenue` across the group *first* and divides second, whereas averaging a row-level column computes an unweighted average",
+        "Calculated Fields run faster",
+        "Row-level columns cannot store percentages"
+      ],
+      "correct": 1,
+      "explanation": "Weighted ratio `SUM(Profit) / SUM(Revenue)` gives true aggregate margin regardless of which dimensions are sliced.",
+      "concept": "calculated field weighted ratio",
+      "difficulty": "medium"
+    },
+    {
+      "id": "excel-pivot-tables-q7",
+      "question": "What happens if your raw source data has **merged cells** or a **blank column** in the middle of the header row when creating a Pivot Table?",
+      "options": [
+        "Excel merges the Pivot Table too",
+        "Excel throws `'The PivotTable field name is not valid'` or stops selecting the table at the blank gap",
+        "It converts blanks to `0` automatically",
+        "Nothing happens"
+      ],
+      "correct": 1,
+      "explanation": "Pivot Tables require clean tabular data: one contiguous header row with unique, non-empty column names and no merged cells.",
+      "concept": "pivot source hygiene",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-pivot-tables-q8",
+      "question": "What is a **Timeline** in Excel Pivot Tables?",
+      "options": [
+        "A Gantt chart",
+        "A specialized visual Slicer specifically for filtering **date fields** by Days, Months, Quarters, or Years",
+        "A macro recorder",
+        "A version history log"
+      ],
+      "correct": 1,
+      "explanation": "Timelines let dashboard users drag date ranges cleanly without clicking dozens of individual date checkboxes.",
+      "concept": "pivot timeline",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-pivot-tables-q9",
+      "question": "What is **`GETPIVOTDATA`**?",
+      "options": [
+        "A Power Query connector",
+        "A formula Excel generates when referencing a Pivot cell, pulling values by **field & item names** rather than fragile cell coordinates",
+        "A VBA macro",
+        "A way to export CSVs"
+      ],
+      "correct": 1,
+      "explanation": "`GETPIVOTDATA` keeps references accurate even if rows/columns shift on refresh (though it returns `#REF!` if that item is filtered out).",
+      "concept": "getpivotdata",
+      "difficulty": "medium"
+    },
+    {
+      "id": "excel-pivot-tables-q10",
+      "question": "How can you quickly inspect the exact underlying raw rows that make up a single aggregated cell (e.g. `North Q1 = $12,400`) in a Pivot Table?",
+      "options": [
+        "Press `Ctrl + Z`",
+        "**Double-click** that value cell (Drill Down) to open a new sheet with the matching source rows",
+        "Right-click -> Delete",
+        "Change font color"
+      ],
+      "correct": 1,
+      "explanation": "Double-clicking any Pivot Value cell extracts all contributing source records into a temporary detail sheet.",
+      "concept": "pivot drill down",
+      "difficulty": "easy"
+    }
+  ]
+}

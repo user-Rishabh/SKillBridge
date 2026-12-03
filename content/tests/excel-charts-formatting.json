@@ -1,0 +1,141 @@
+{
+  "topic_id": "excel-charts-formatting",
+  "title": "Conditional Formatting & Quick Charts",
+  "questions": [
+    {
+      "id": "excel-charts-formatting-q1",
+      "question": "You select `A2:F100` and want to highlight an **entire row** red whenever column `E` equals `\"Delayed\"`. Which Conditional Formatting formula is correct?",
+      "options": [
+        "`=$E$2=\"Delayed\"`",
+        "`=$E2=\"Delayed\"`",
+        "`=E$2=\"Delayed\"`",
+        "`=E2=\"Delayed\"`"
+      ],
+      "correct": 1,
+      "explanation": "Lock column `$E` so every column `A..F` checks column `E`, while keeping row `2` relative so each row checks its own row.",
+      "concept": "row conditional formatting",
+      "difficulty": "medium"
+    },
+    {
+      "id": "excel-charts-formatting-q2",
+      "question": "When should you use a **Combo Chart with a Secondary Axis** in Excel?",
+      "options": [
+        "When plotting two metrics with vastly different scales/units on the same chart (e.g., `Revenue ₹` as columns and `Margin %` as a line)",
+        "When you have 20 pie slices",
+        "When comparing two identical columns",
+        "Never—secondary axes are invalid"
+      ],
+      "correct": 0,
+      "explanation": "Without a secondary axis, `0.15` (15%) looks completely flat against `500,000` revenue bars.",
+      "concept": "combo chart secondary axis",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-charts-formatting-q3",
+      "question": "Why should Column and Bar charts almost always start their value axis at **0**?",
+      "options": [
+        "Excel crashes if the minimum is non-zero",
+        "Readers compare bar lengths visually; a truncated baseline (e.g. starting at 90) exaggerates small differences",
+        "Line charts also require zero",
+        "Zero baselines hide labels"
+      ],
+      "correct": 1,
+      "explanation": "Truncated bar baselines distort visual proportions (`95` looks 2.5x taller than `92` when starting at `90`).",
+      "concept": "zero baseline bar chart",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-charts-formatting-q4",
+      "question": "What are **Sparklines** in Excel?",
+      "options": [
+        "3D pie charts",
+        "Tiny single-cell trend/column charts placed inside table rows beside KPIs",
+        "Animated PowerPoint transitions",
+        "Error bars"
+      ],
+      "correct": 1,
+      "explanation": "Sparklines (`Insert -> Sparklines`) show micro-trends per row across dozens of SKUs or regions without cluttering a sheet with 30 full charts.",
+      "concept": "sparklines",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-charts-formatting-q5",
+      "question": "How do you quickly highlight duplicate Order IDs in column `A` without writing a formula?",
+      "options": [
+        "Use `Text to Columns`",
+        "**Home -> Conditional Formatting -> Highlight Cells Rules -> Duplicate Values**",
+        "Use `Freeze Panes`",
+        "Insert a Scatter Plot"
+      ],
+      "correct": 1,
+      "explanation": "Excel's built-in `Duplicate Values` rule flags repeated keys immediately.",
+      "concept": "highlight duplicates",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-charts-formatting-q6",
+      "question": "What does checking **Stop If True** inside **Conditional Formatting -> Manage Rules** do?",
+      "options": [
+        "Deletes the table",
+        "Prevents lower-priority rules below it from evaluating/overriding formatting once the higher-priority rule matches",
+        "Pauses Excel recalculation",
+        "Locks the worksheet"
+      ],
+      "correct": 1,
+      "explanation": "Rule order + `Stop If True` gives deterministic precedence when multiple rules target the same cells.",
+      "concept": "conditional formatting precedence",
+      "difficulty": "medium"
+    },
+    {
+      "id": "excel-charts-formatting-q7",
+      "question": "Which Excel Conditional Formatting option renders horizontal progress bars directly inside numeric cells?",
+      "options": ["Color Scales", "Data Bars", "Icon Sets", "Sparklines"],
+      "correct": 1,
+      "explanation": "`Data Bars` draw proportional bars inside each cell, making relative magnitudes scannable at a glance.",
+      "concept": "data bars",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-charts-formatting-q8",
+      "question": "Why should you avoid **3D Pie Charts** in business deliverables?",
+      "options": [
+        "3D perspective tilts slices, making front slices look larger than equal-valued back slices",
+        "3D charts cannot have titles",
+        "Excel cannot print 3D charts",
+        "They don't support percentages"
+      ],
+      "correct": 0,
+      "explanation": "3D distortion misleads readers; use a sorted 2D horizontal bar chart (or a clean 2D donut for 2–3 parts).",
+      "concept": "avoid 3d distortion",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-charts-formatting-q9",
+      "question": "When category labels on a column chart are long (e.g., 12 full product names) and tilt diagonally, which chart fixes readability instantly?",
+      "options": [
+        "3D Pie Chart",
+        "**Horizontal Bar Chart** (sorted descending)",
+        "Radar Chart",
+        "Area Chart"
+      ],
+      "correct": 1,
+      "explanation": "Horizontal bar charts give long text labels clean horizontal space without rotation.",
+      "concept": "horizontal bar readability",
+      "difficulty": "easy"
+    },
+    {
+      "id": "excel-charts-formatting-q10",
+      "question": "If you use **Sparklines** across 10 product rows, why is setting **Vertical Axis -> Same for All Sparklines** helpful?",
+      "options": [
+        "It turns sparklines into pie charts",
+        "It ensures a flat `10 -> 11` line doesn't look just as dramatic as a `10 -> 1,000` surge",
+        "It removes negative values",
+        "It sorts the rows"
+      ],
+      "correct": 1,
+      "explanation": "By default each sparkline auto-scales to its own row min/max; sharing min/max keeps visual comparisons honest.",
+      "concept": "sparkline shared axis",
+      "difficulty": "medium"
+    }
+  ]
+}
