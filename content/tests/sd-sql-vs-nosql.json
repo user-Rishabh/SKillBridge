@@ -1,0 +1,146 @@
+{
+  "topic_id": "sd-sql-vs-nosql",
+  "title": "SQL vs NoSQL & Sharding",
+  "questions": [
+    {
+      "id": "sd-sql-vs-nosql-q1",
+      "question": "When is a **Relational (SQL)** database clearly preferred over a **NoSQL** store?",
+      "options": [
+        "When you never need transactions or joins",
+        "When data is structured with complex relationships, multi-row **ACID transactions** (e.g., payments/ledger), and ad-hoc querying",
+        "When storing raw video blobs",
+        "Only for datasets under 1,000 rows"
+      ],
+      "correct": 1,
+      "explanation": "SQL excels at relational integrity, foreign keys, complex joins, and strict ACID transactions.",
+      "concept": "sql strengths",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-sql-vs-nosql-q2",
+      "question": "What does the **CAP Theorem** state for a distributed data store during a **Network Partition (`P`)**?",
+      "options": [
+        "It can guarantee Consistency, Availability, and Partition Tolerance all at once",
+        "It must choose between **Consistency (`C`)** (every read sees latest write or errors) and **Availability (`A`)** (every non-failing node responds, possibly stale)",
+        "It must shut down completely",
+        "It only applies to SQL databases"
+      ],
+      "correct": 1,
+      "explanation": "Network partitions are unavoidable in distributed systems, so architectures trade off strict linearizable consistency (CP) vs always-available responses (AP).",
+      "concept": "cap theorem",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-sql-vs-nosql-q3",
+      "question": "How do **Read Replicas** scale a read-heavy SQL database, and what trade-off do they introduce?",
+      "options": [
+        "They scale writes linearly with zero lag",
+        "They offload `SELECT` traffic across replica nodes, introducing **replication lag (eventual consistency)** for reads",
+        "They split tables into smaller columns",
+        "They replace indexes"
+      ],
+      "correct": 1,
+      "explanation": "Async replicas scale reads cleanly, though reading immediately after a write (e.g. user profile edit) may need to hit the primary.",
+      "concept": "read replicas replication lag",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sd-sql-vs-nosql-q4",
+      "question": "What is the difference between **Vertical Partitioning** and **Horizontal Sharding**?",
+      "options": [
+        "Vertical splits **columns** into separate tables/DBs (e.g., moving large `avatar_blob` out); Sharding splits **rows** across multiple DB servers by a shard key",
+        "Sharding splits columns; vertical splits rows",
+        "They are identical",
+        "Sharding only works in MongoDB"
+      ],
+      "correct": 0,
+      "explanation": "Sharding distributes rows across independent database nodes (`user_id % N` or range) to scale write throughput and storage beyond one machine.",
+      "concept": "partitioning vs sharding",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-sql-vs-nosql-q5",
+      "question": "What happens if you choose a **poor Shard Key** like `country` where 80% of your users live in one country?",
+      "options": [
+        "Queries become 80% faster",
+        "**Hotspot / Data Skew**—one shard receives 80% of traffic and storage while other shards sit mostly idle",
+        "Cross-shard joins become O(1)",
+        "The database auto-balances rows without a shard key"
+      ],
+      "correct": 1,
+      "explanation": "A good shard key (like `user_id` or `tenant_id`) has high cardinality and even write/read distribution.",
+      "concept": "shard key hotspot",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sd-sql-vs-nosql-q6",
+      "question": "Why do engineers avoid **Horizontal Sharding** until simpler options (indexing, query tuning, caching, read replicas) are exhausted?",
+      "options": [
+        "Sharding is illegal in PostgreSQL",
+        "Sharding makes **cross-shard JOINs**, **distributed ACID transactions**, and **resharding** operationally complex",
+        "Sharding slows down primary key lookups",
+        "Sharding doubles disk compression"
+      ],
+      "correct": 1,
+      "explanation": "Single-node Postgres/MySQL with good indexes, Redis, and read replicas handles massive scale before sharding complexity is warranted.",
+      "concept": "sharding tradeoffs",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sd-sql-vs-nosql-q7",
+      "question": "Which NoSQL data model is best suited for **high-throughput time-series logs / IoT metrics** or **wide-column event feeds**?",
+      "options": [
+        "Wide-Column Store (e.g., Cassandra / DynamoDB)",
+        "Graph Database (e.g., Neo4j)",
+        "In-memory stack",
+        "Flat CSV files"
+      ],
+      "correct": 0,
+      "explanation": "Wide-column / LSM-tree stores like Cassandra and DynamoDB handle massive write throughput and partition-key time-range queries.",
+      "concept": "nosql families",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sd-sql-vs-nosql-q8",
+      "question": "Which database family is purpose-built for **multi-hop social network queries** (`friends of friends of friends`)?",
+      "options": [
+        "Key-Value Store (Redis)",
+        "Graph Database (Neo4j)",
+        "Columnar Warehouse (BigQuery)",
+        "Document Store (MongoDB)"
+      ],
+      "correct": 1,
+      "explanation": "Graph DBs use index-free adjacency so traversing 3–5 hops stays fast without expensive recursive SQL self-joins.",
+      "concept": "graph database use case",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-sql-vs-nosql-q9",
+      "question": "What does **Eventual Consistency** mean?",
+      "options": [
+        "Data is lost occasionally",
+        "If no new writes occur, all replicas will eventually converge to the same latest value (though immediate reads may briefly see stale data)",
+        "Reads always block until every replica worldwide ACKs",
+        "Writes only happen once per hour"
+      ],
+      "correct": 1,
+      "explanation": "Eventual consistency trades immediate cross-replica freshness for lower latency and higher availability.",
+      "concept": "eventual consistency",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-sql-vs-nosql-q10",
+      "question": "Why does **denormalizing** data inside a Document DB (like embedding `order_items` inside an `orders` document) speed up reads?",
+      "options": [
+        "It eliminates indexes",
+        "All related data for one order is fetched in a single disk/network read without a `JOIN`",
+        "It enforces foreign keys automatically",
+        "It reduces document size to 0"
+      ],
+      "correct": 1,
+      "explanation": "Embedding co-locates data read together, trading write-amplification on updates for fast single-read retrieval.",
+      "concept": "document denormalization",
+      "difficulty": "medium"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "topic_id": "sd-rate-limiting-queues",
+  "title": "Rate Limiting & Message Queues",
+  "questions": [
+    {
+      "id": "sd-rate-limiting-queues-q1",
+      "question": "Which HTTP status code and header are standard when an API rejects a request due to **Rate Limiting**?",
+      "options": [
+        "500 Internal Server Error + `Location`",
+        "429 Too Many Requests + `Retry-After`",
+        "403 Forbidden + `Content-Length`",
+        "404 Not Found + `ETag`"
+      ],
+      "correct": 1,
+      "explanation": "`429 Too Many Requests` tells clients they exceeded quota, and `Retry-After` indicates how many seconds to wait before retrying.",
+      "concept": "http 429 rate limit",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-rate-limiting-queues-q2",
+      "question": "What is the main advantage of **Token Bucket** over a **Fixed Window Counter** rate limiter?",
+      "options": [
+        "Fixed Window uses less memory? No—Token Bucket uses 0 bytes",
+        "Fixed Window allows 2x burst traffic right across a minute boundary (`:59` and `:00`), whereas Token Bucket smooths refill rates while still allowing controlled bursts",
+        "Token Bucket never drops requests",
+        "Fixed Window requires Redis; Token Bucket does not"
+      ],
+      "correct": 1,
+      "explanation": "A Fixed Window of `100 req/min` allows 100 requests at `00:59` and 100 more at `01:01` (200 in 2 seconds). Token Bucket / Sliding Window prevents that boundary spike.",
+      "concept": "token bucket vs fixed window",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sd-rate-limiting-queues-q3",
+      "question": "In a distributed API with 10 stateless backend servers, why shouldn't you store rate-limit counters in each server's local memory?",
+      "options": [
+        "Local memory is slower than Redis",
+        "A user hitting 10 servers via round-robin could make `10 × limit` requests before any single server blocks them",
+        "Node.js cannot store integers",
+        "Local memory clears every 10 ms"
+      ],
+      "correct": 1,
+      "explanation": "Distributed rate limiters share atomic counters in a centralized store like **Redis** (using Lua scripts or `INCR` + `EXPIRE`).",
+      "concept": "distributed rate limiting",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-rate-limiting-queues-q4",
+      "question": "Why do backends offload tasks like sending emails, resizing videos, or generating PDFs to a **Message Queue** (RabbitMQ, SQS, Kafka)?",
+      "options": [
+        "To make the HTTP request wait longer",
+        "**Asynchronous decoupling & load leveling**—the API responds immediately (`202 Accepted`) while workers process jobs at a steady pace without crashing during spikes",
+        "Message queues replace databases",
+        "To disable retries"
+      ],
+      "correct": 1,
+      "explanation": "Queues absorb traffic bursts (backpressure) and isolate slow/flaky downstream tasks from user-facing request latency.",
+      "concept": "async queue decoupling",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-rate-limiting-queues-q5",
+      "question": "In **At-Least-Once** message delivery, a worker might process the same message twice if a network ACK fails. How do you prevent double-charging a user?",
+      "options": [
+        "Disable retries",
+        "Make consumers **idempotent** using a unique `idempotency_key` / `event_id` deduplication check",
+        "Use `At-Most-Once` delivery for payments",
+        "Delete the queue"
+      ],
+      "correct": 1,
+      "explanation": "Combining At-Least-Once delivery with idempotent consumers (recording processed `event_id`s) gives reliable, duplicate-free processing.",
+      "concept": "idempotent consumers",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sd-rate-limiting-queues-q6",
+      "question": "What is a **Dead Letter Queue (DLQ)** used for?",
+      "options": [
+        "Storing expired HTTP cookies",
+        "Isolating 'poison-pill' messages that fail processing after `N` retries so they don't block healthy messages and can be inspected/replayed later",
+        "Deleting old logs",
+        "Broadcasting metrics"
+      ],
+      "correct": 1,
+      "explanation": "Moving persistently failing messages to a DLQ keeps the main queue flowing while preserving failed payloads for debugging.",
+      "concept": "dead letter queue",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-rate-limiting-queues-q7",
+      "question": "How does **Exponential Backoff with Jitter** help when retrying failed external API calls?",
+      "options": [
+        "It retries 100 times in 1 millisecond",
+        "Increasing wait times (`1s, 2s, 4s...`) plus random jitter spreads out retries so thousands of clients don't slam a recovering server simultaneously",
+        "It skips retries completely",
+        "It guarantees 0 latency"
+      ],
+      "correct": 1,
+      "explanation": "Without jitter, synchronized retries create thundering-herd spikes against an already struggling dependency.",
+      "concept": "exponential backoff jitter",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sd-rate-limiting-queues-q8",
+      "question": "How does **Apache Kafka** differ conceptually from a traditional task queue like **RabbitMQ / SQS**?",
+      "options": [
+        "Kafka deletes messages immediately when read",
+        "Kafka is a **distributed append-only commit log** that retains events for a configured time, allowing multiple independent consumer groups to replay streams",
+        "RabbitMQ cannot acknowledge messages",
+        "Kafka only supports 1 consumer"
+      ],
+      "correct": 1,
+      "explanation": "Kafka's partitioned log model supports high-throughput event streaming, ordering per partition key, and replayability across consumer groups.",
+      "concept": "kafka vs traditional queue",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sd-rate-limiting-queues-q9",
+      "question": "What is **Backpressure** in a streaming or queued system?",
+      "options": [
+        "Compressing JSON payloads",
+        "A mechanism where a slow consumer signals upstream producers (or fills bounded queues) to slow down rather than running out of memory",
+        "Adding more indexes to SQL",
+        "Caching static files"
+      ],
+      "correct": 1,
+      "explanation": "Bounded queues + backpressure prevent OOM crashes when producers emit faster than consumers can drain.",
+      "concept": "backpressure",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sd-rate-limiting-queues-q10",
+      "question": "In the **Leaky Bucket** rate-limiting algorithm, how does output leave the bucket?",
+      "options": [
+        "In sudden bursts",
+        "At a constant, steady outflow rate regardless of bursty arrivals (dropping excess when the bucket overflows)",
+        "Randomly",
+        "Only once per hour"
+      ],
+      "correct": 1,
+      "explanation": "Leaky Bucket smooths bursty traffic into a fixed-rate stream, protecting fragile downstream services.",
+      "concept": "leaky bucket",
+      "difficulty": "medium"
+    }
+  ]
+}

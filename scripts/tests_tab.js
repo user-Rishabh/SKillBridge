@@ -40,7 +40,11 @@
     'git-basics-workflow',
     'git-branching-merging',
     'git-remotes-prs',
-    'git-undo-rebase'
+    'git-undo-rebase',
+    'sd-client-server-scaling',
+    'sd-caching-cdn',
+    'sd-sql-vs-nosql',
+    'sd-rate-limiting-queues'
   ]);
 
   let state = {

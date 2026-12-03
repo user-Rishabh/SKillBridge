@@ -1,0 +1,141 @@
+{
+  "topic_id": "sd-caching-cdn",
+  "title": "Caching (Redis) & CDNs",
+  "questions": [
+    {
+      "id": "sd-caching-cdn-q1",
+      "question": "In the **Cache-Aside (Lazy Loading)** pattern, what happens on a cache miss?",
+      "options": [
+        "The cache automatically queries the database itself",
+        "The application queries the database, writes the result into the cache with a TTL, and returns it to the caller",
+        "The request fails with 404",
+        "The entire cache is flushed"
+      ],
+      "correct": 1,
+      "explanation": "In Cache-Aside, the app checks Redis first; on a miss, it reads from DB and populates Redis for subsequent requests.",
+      "concept": "cache aside pattern",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-caching-cdn-q2",
+      "question": "What is the difference between **Write-Through** and **Write-Back (Write-Behind)** caching?",
+      "options": [
+        "Write-Through writes synchronously to both cache and DB before returning; Write-Back updates cache immediately and flushes to DB asynchronously",
+        "Write-Back never writes to the DB",
+        "Write-Through loses data on cache crash",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Write-Through guarantees strong durability at higher write latency, while Write-Back gives ultra-fast writes with risk of data loss if the cache crashes before flushing.",
+      "concept": "write through vs write back",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sd-caching-cdn-q3",
+      "question": "Which cache eviction policy removes the item that has gone the longest without being accessed?",
+      "options": ["FIFO", "LRU (Least Recently Used)", "LFU (Least Frequently Used)", "Random"],
+      "correct": 1,
+      "explanation": "LRU evicts the least recently accessed key first, keeping hot/recent items in memory.",
+      "concept": "eviction policies lru",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-caching-cdn-q4",
+      "question": "What is a **Cache Stampede (Thundering Herd)**, and how do you mitigate it?",
+      "options": [
+        "Too many writes to disk; fixed by disabling TTL",
+        "A hot key expires and thousands of concurrent requests miss the cache at once, slamming the DB; mitigated via **mutex/singleflight locking** or probabilistic early refresh",
+        "Redis running out of disk space",
+        "Browser cookies expiring"
+      ],
+      "correct": 1,
+      "explanation": "With a per-key lock (`singleflight`), only one request recomputes the DB value while others wait or serve stale data briefly.",
+      "concept": "cache stampede",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sd-caching-cdn-q5",
+      "question": "What is **Cache Penetration**, and how does caching `NULL` / empty results or using a **Bloom Filter** prevent it?",
+      "options": [
+        "Hackers reading Redis memory",
+        "Repeated requests for non-existent IDs (`id = -999`) miss both cache and DB every time; caching a short-TTL null sentinel or checking a Bloom Filter blocks DB hits",
+        "Cache overflowing into swap",
+        "Stale reads after updates"
+      ],
+      "correct": 1,
+      "explanation": "If missing keys aren't cached, attackers or bugs querying nonexistent keys bypass the cache straight to the DB.",
+      "concept": "cache penetration",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sd-caching-cdn-q6",
+      "question": "How does a **CDN (Content Delivery Network)** reduce latency for static assets like images, JS bundles, and videos?",
+      "options": [
+        "It upgrades the user's Wi-Fi speed",
+        "It caches assets on geographically distributed **Edge POPs** close to users, avoiding round-trips to the origin server",
+        "It runs SQL queries at the browser",
+        "It disables TCP handshakes"
+      ],
+      "correct": 1,
+      "explanation": "Serving from a nearby Edge location cuts network round-trip latency and offloads bandwidth from your origin.",
+      "concept": "cdn edge caching",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-caching-cdn-q7",
+      "question": "Why do production apps use **content-hashed filenames** (e.g., `app.8f3a2c.js`) with `Cache-Control: public, max-age=31536000, immutable`?",
+      "options": [
+        "To hide file extensions",
+        "So browsers/CDNs can cache assets for 1 year safely, and any new deploy gets a brand-new URL (instant cache busting)",
+        "To make files smaller",
+        "Because CDNs cannot cache `app.js`"
+      ],
+      "correct": 1,
+      "explanation": "Content hashing gives infinite-TTL caching with zero stale-asset risk on deployments.",
+      "concept": "cache busting immutable",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sd-caching-cdn-q8",
+      "question": "Why should you always set a **TTL (Time-To-Live)** on cached database entries in Redis?",
+      "options": [
+        "Redis crashes without a TTL",
+        "It caps how long stale data can live if an invalidation event fails and bounds memory growth",
+        "TTL encrypts the value",
+        "TTL makes lookups O(log n)"
+      ],
+      "correct": 1,
+      "explanation": "TTL acts as a safety net against missed invalidations and stale entries.",
+      "concept": "cache ttl",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-caching-cdn-q9",
+      "question": "When an item is updated in the database, why is **deleting** the cache key (`DEL user:42`) usually safer than updating it (`SET user:42`)?",
+      "options": [
+        "`DEL` is faster than `SET`",
+        "Two concurrent updates could race and write stale data into Redis, whereas invalidating forces the next read to fetch fresh state",
+        "`SET` cannot overwrite existing keys",
+        "`DEL` updates the DB too"
+      ],
+      "correct": 1,
+      "explanation": "Deleting the key avoids race conditions where an older concurrent write overwrites a newer cache value.",
+      "concept": "cache invalidation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sd-caching-cdn-q10",
+      "question": "Which workload benefits **least** from an in-memory Redis cache?",
+      "options": [
+        "Read-heavy product catalog pages",
+        "User session tokens",
+        "Write-once, never-re-read raw audit logs",
+        "Leaderboard top-10 queries"
+      ],
+      "correct": 2,
+      "explanation": "Caching only pays off when keys are read repeatedly (high hit rate); write-heavy, rarely-read logs waste RAM.",
+      "concept": "when not to cache",
+      "difficulty": "easy"
+    }
+  ]
+}

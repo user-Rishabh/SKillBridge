@@ -1,0 +1,146 @@
+{
+  "topic_id": "sd-client-server-scaling",
+  "title": "Client-Server, Load Balancers & Horizontal Scaling",
+  "questions": [
+    {
+      "id": "sd-client-server-scaling-q1",
+      "question": "What is the difference between **Vertical Scaling (Scale Up)** and **Horizontal Scaling (Scale Out)**?",
+      "options": [
+        "Vertical scaling adds more servers; horizontal scaling adds more RAM/CPU to one server",
+        "Vertical scaling upgrades CPU/RAM on a single machine; horizontal scaling adds more machines behind a load balancer",
+        "Horizontal scaling requires no network",
+        "Vertical scaling has zero hardware ceiling"
+      ],
+      "correct": 1,
+      "explanation": "Scale-up hits hardware/cost ceilings and creates a single point of failure, whereas scale-out adds commodity nodes for high availability and near-linear capacity.",
+      "concept": "vertical vs horizontal scaling",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-client-server-scaling-q2",
+      "question": "Why must application servers be **stateless** to scale horizontally behind a Load Balancer?",
+      "options": [
+        "Stateless servers don't need databases",
+        "Any server instance can handle any user's request without relying on local in-memory session state, enabling auto-scaling and rolling restarts",
+        "Stateless servers use UDP instead of TCP",
+        "Load balancers only work on stateless servers if HTTPS is disabled"
+      ],
+      "correct": 1,
+      "explanation": "If session state lives in external stores (like Redis or JWTs), the load balancer can route consecutive requests to any healthy node.",
+      "concept": "stateless services",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-client-server-scaling-q3",
+      "question": "When is the **Least Connections** load-balancing algorithm better than **Round Robin**?",
+      "options": [
+        "When all requests take the exact same 2 ms",
+        "When request durations vary widely (e.g., fast health checks vs heavy PDF exports), so busy servers don't get overloaded",
+        "When there is only 1 backend server",
+        "When servers have identical static files"
+      ],
+      "correct": 1,
+      "explanation": "Round Robin distributes blindly, which can pile slow requests onto one node; Least Connections routes new work to the node with the fewest active connections.",
+      "concept": "load balancing algorithms",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sd-client-server-scaling-q4",
+      "question": "What is the difference between an **L4 (Transport)** Load Balancer and an **L7 (Application)** Load Balancer?",
+      "options": [
+        "L4 inspects HTTP headers and URL paths; L7 only inspects IP/port",
+        "L4 routes based on IP/TCP port without decrypting HTTP; L7 terminates TLS/HTTP and can route by URL path, headers, or cookies",
+        "L7 cannot do SSL termination",
+        "L4 is always slower than L7"
+      ],
+      "correct": 1,
+      "explanation": "L4 forwards TCP/UDP packets quickly by IP/port, while L7 understands HTTP (`/api` vs `/static`) for smart path/header routing.",
+      "concept": "l4 vs l7 load balancer",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sd-client-server-scaling-q5",
+      "question": "How do **Load Balancer Health Checks** improve availability?",
+      "options": [
+        "They encrypt database passwords",
+        "They periodically probe backend `/health` endpoints and stop sending traffic to crashed or unresponsive instances",
+        "They automatically fix bugs in code",
+        "They compress images"
+      ],
+      "correct": 1,
+      "explanation": "Active health checks detect failed instances within seconds and drain/remove them from the rotation.",
+      "concept": "health checks",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-client-server-scaling-q6",
+      "question": "What is a **Single Point of Failure (SPOF)** if you put 5 web servers behind 1 Load Balancer?",
+      "options": [
+        "The 5 web servers",
+        "The single Load Balancer itself—if it crashes, all 5 servers become unreachable",
+        "The client browser",
+        "DNS caching"
+      ],
+      "correct": 1,
+      "explanation": "Eliminate the SPOF by running Load Balancers in active-active or active-passive failover pairs across availability zones.",
+      "concept": "single point of failure",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-client-server-scaling-q7",
+      "question": "What does **SSL/TLS Termination** at the Load Balancer accomplish?",
+      "options": [
+        "Disables HTTPS for users",
+        "Decrypts incoming HTTPS at the load balancer so backend servers avoid repeated TLS CPU overhead and certificate management is centralized",
+        "Deletes user cookies",
+        "Blocks mobile clients"
+      ],
+      "correct": 1,
+      "explanation": "Centralizing TLS certificates and decryption at the edge/LB simplifies ops and frees backend CPU.",
+      "concept": "tls termination",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sd-client-server-scaling-q8",
+      "question": "Why are **Sticky Sessions (Session Affinity)** generally discouraged in modern cloud architectures?",
+      "options": [
+        "They break HTTPS",
+        "They pin users to specific servers, causing uneven load distribution and dropping sessions if that server restarts or scales in",
+        "They require NoSQL",
+        "They double DNS latency"
+      ],
+      "correct": 1,
+      "explanation": "Storing sessions in Redis or stateless JWTs lets any node serve any user cleanly.",
+      "concept": "sticky sessions tradeoff",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sd-client-server-scaling-q9",
+      "question": "What is a **Reverse Proxy** (like Nginx) doing in front of application servers?",
+      "options": [
+        "Hiding client IPs on a user's home Wi-Fi",
+        "Sitting in front of backend servers to handle TLS, compression, caching, rate limiting, and routing requests to internal services",
+        "Compiling JavaScript in the browser",
+        "Running SQL migrations"
+      ],
+      "correct": 1,
+      "explanation": "A forward proxy acts on behalf of clients; a reverse proxy sits in front of servers to protect, route, and accelerate them.",
+      "concept": "reverse proxy",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sd-client-server-scaling-q10",
+      "question": "How does **Consistent Hashing** help when load-balancing across stateful cache nodes?",
+      "options": [
+        "It encrypts every key with AES",
+        "Adding or removing a cache node only remaps ~`1/N` of keys instead of invalidating almost every key like `hash(key) % N`",
+        "It eliminates network latency",
+        "It replicates every key to all nodes"
+      ],
+      "correct": 1,
+      "explanation": "Consistent hashing places nodes and keys on a hash ring so scaling nodes causes minimal cache misses.",
+      "concept": "consistent hashing",
+      "difficulty": "hard"
+    }
+  ]
+}
