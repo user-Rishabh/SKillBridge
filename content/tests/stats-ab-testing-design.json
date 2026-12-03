@@ -1,0 +1,146 @@
+{
+  "topic_id": "stats-ab-testing-design",
+  "title": "A/B Test Setup & Pitfalls",
+  "questions": [
+    {
+      "id": "stats-ab-testing-design-q1",
+      "question": "Why is **Peeking** (checking `p`-values daily and stopping an A/B test as soon as `p < 0.05`) dangerous?",
+      "options": [
+        "It slows down the database",
+        "Repeated optional stopping inflates the true false-positive rate from 5% to **20–30%+**",
+        "It reduces sample size accuracy only on weekends",
+        "It breaks user cookies"
+      ],
+      "correct": 1,
+      "explanation": "Standard fixed-horizon tests assume you evaluate `p` once at the pre-computed sample size `n` (unless using sequential testing).",
+      "concept": "peeking optional stopping",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-ab-testing-design-q2",
+      "question": "You configured a 50/50 split, but observe **10,450 users in Control** and **9,550 in Treatment** (`Chi-Square p < 0.001`). What happened and what should you do?",
+      "options": [
+        "Ship Treatment if its conversion rate is higher",
+        "**Sample Ratio Mismatch (SRM)**—a randomization, redirect, or logging bug invalidated the experiment; stop and debug instrumentation before trusting any KPI",
+        "Drop 900 Control users randomly and continue",
+        "Switch to a one-tailed test"
+      ],
+      "correct": 1,
+      "explanation": "Never interpret lift on an SRM-broken test; differential drop-off (e.g. slower variant page load) biases the remaining users.",
+      "concept": "sample ratio mismatch srm",
+      "difficulty": "medium"
+    },
+    {
+      "id": "stats-ab-testing-design-q3",
+      "question": "Why should most consumer/B2B A/B tests run for **at least 1–2 full weeks** even if required `n` is reached in 2 days?",
+      "options": [
+        "Databases need 7 days to commit",
+        "To capture full **weekday/weekend seasonality** and allow short-term **novelty/primacy effects** to stabilize",
+        "p-values only work after 14 days",
+        "Browsers cache HTML for 7 days"
+      ],
+      "correct": 1,
+      "explanation": "Weekday and weekend users behave differently, and returning users may temporarily react out of curiosity or habit disruption.",
+      "concept": "test duration seasonality novelty",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-ab-testing-design-q4",
+      "question": "What are **Guardrail Metrics** in an A/B test?",
+      "options": [
+        "Metrics used to compute sample size",
+        "Health/safety metrics (e.g., **page latency**, **crash rate**, **refund rate**, **unsubscribe rate**) monitored to ensure a winning primary metric doesn't harm core UX or long-term trust",
+        "Metrics only measured after launch",
+        "Marketing ad spend metrics"
+      ],
+      "correct": 1,
+      "explanation": "A clickbait headline might raise CTR (+8%) while spiking bounce rate (+20%); guardrails catch harmful trade-offs.",
+      "concept": "guardrail metrics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-ab-testing-design-q5",
+      "question": "When should you use **Cluster / Geo Randomization** instead of **User-level Randomization**?",
+      "options": [
+        "Always—user randomization is outdated",
+        "When **network effects / spillover** exist (e.g., rideshare pricing, social messaging, or marketplace supply where Control and Treatment users interact)",
+        "When testing button colors",
+        "When sample size is > 100,000"
+      ],
+      "correct": 1,
+      "explanation": "If Treatment riders take all drivers away from Control riders in the same city, user-level randomization violates SUTVA independence.",
+      "concept": "network effects cluster randomization",
+      "difficulty": "medium"
+    },
+    {
+      "id": "stats-ab-testing-design-q6",
+      "question": "What happens if you randomize a multi-step checkout funnel by **Pageview** instead of **User ID**?",
+      "options": [
+        "Sample size doubles cleanly",
+        "The same user flips between Control and Variant across page reloads, creating an inconsistent UX and broken attribution",
+        "Pageviews cannot be logged",
+        "Conversion rate becomes 100%"
+      ],
+      "correct": 1,
+      "explanation": "Consistent hashing on `user_id` (or `anonymous_device_id`) keeps each user in one bucket for the full experiment.",
+      "concept": "randomization unit",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-ab-testing-design-q7",
+      "question": "What is **MDE (Minimum Detectable Effect)** in pre-test power analysis?",
+      "options": [
+        "The maximum allowed bug rate",
+        "The smallest true lift (e.g., `+0.5%` absolute or `+5%` relative) that your test is powered (typically 80%) to detect reliably",
+        "The median of the metric",
+        "The p-value cutoff"
+      ],
+      "correct": 1,
+      "explanation": "Smaller MDEs require dramatically larger sample sizes (`n` scales inversely with `MDE^2`).",
+      "concept": "mde power analysis",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-ab-testing-design-q8",
+      "question": "What is **Simpson's Paradox** in A/B test analysis?",
+      "options": [
+        "A test with 0 conversions",
+        "An overall combined metric shows Variant B winning, even though Variant B loses in *every* individual segment (e.g. Mobile and Desktop), due to unequal traffic weights",
+        "Two identical p-values",
+        "A bug in `math.erf`"
+      ],
+      "correct": 1,
+      "explanation": "If Variant B received a higher share of high-converting Desktop traffic (SRM/mixed weights), aggregated averages reverse the true segment effect.",
+      "concept": "simpsons paradox",
+      "difficulty": "hard"
+    },
+    {
+      "id": "stats-ab-testing-design-q9",
+      "question": "What is an **A/A Test**, and why do mature experimentation platforms run them?",
+      "options": [
+        "Testing two completely different redesigns",
+        "Running the exact same experience in both Control and Treatment to validate that randomization, logging, SRM checks, and false-positive rates (~5%) work properly",
+        "Testing only returning users",
+        "Running an A/B test twice"
+      ],
+      "correct": 1,
+      "explanation": "A/A tests catch instrumentation bugs and metric-pipeline skew before real product experiments rely on the platform.",
+      "concept": "aa test validation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "stats-ab-testing-design-q10",
+      "question": "How does **CUPED** (or pre-experiment covariate adjustment) help A/B tests?",
+      "options": [
+        "It increases p-values artificially",
+        "It uses a user's **pre-experiment baseline behavior** to reduce metric variance, letting you detect the same MDE faster with fewer users",
+        "It replaces randomization",
+        "It eliminates the need for guardrails"
+      ],
+      "correct": 1,
+      "explanation": "Variance reduction via pre-experiment covariates tightens confidence intervals without changing the unbiased treatment effect.",
+      "concept": "cuped variance reduction",
+      "difficulty": "hard"
+    }
+  ]
+}

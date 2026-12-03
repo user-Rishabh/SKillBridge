@@ -1,0 +1,146 @@
+{
+  "topic_id": "stats-hypothesis-testing",
+  "title": "Hypothesis Testing & p-Values",
+  "questions": [
+    {
+      "id": "stats-hypothesis-testing-q1",
+      "question": "What is the exact definition of a **p-value**?",
+      "options": [
+        "The probability that the null hypothesis `H0` is true",
+        "The probability of observing a test statistic at least as extreme as our sample result, **assuming `H0` is true**",
+        "The percentage lift of Variant B over Control A",
+        "The probability that the feature will succeed in production"
+      ],
+      "correct": 1,
+      "explanation": "A p-value is `P(Data | H0)`—never `P(H0 | Data)`.",
+      "concept": "p-value definition",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-hypothesis-testing-q2",
+      "question": "What is a **Type I Error (`alpha`)** vs a **Type II Error (`beta`)**?",
+      "options": [
+        "Type I is a **False Positive** (rejecting a true `H0`); Type II is a **False Negative** (failing to reject a false `H0`)",
+        "Type I is a False Negative; Type II is a False Positive",
+        "Both mean sample size is too large",
+        "Type I only happens in Python"
+      ],
+      "correct": 0,
+      "explanation": "Alpha (`0.05`) bounds false positives; Beta (`0.20`) bounds missed real effects (`Power = 1 - beta = 80%`).",
+      "concept": "type i vs type ii",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-hypothesis-testing-q3",
+      "question": "Which factors increase **Statistical Power (`1 - beta`)** of an experiment?",
+      "options": [
+        "Smaller sample size and higher variance",
+        "**Larger sample size (`n`)**, **larger true effect size (MDE)**, **lower metric variance**, or higher `alpha`",
+        "Running a shorter test",
+        "Adding more variants"
+      ],
+      "correct": 1,
+      "explanation": "More data, bigger true effects, and cleaner/less noisy metrics make real differences easier to detect.",
+      "concept": "statistical power drivers",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-hypothesis-testing-q4",
+      "question": "Why can a result with `p = 0.0001` still be **not worth shipping**?",
+      "options": [
+        "`p = 0.0001` means it is not statistically significant",
+        "**Statistical significance != Practical significance**: with millions of users, a tiny 0.02% lift can be statistically real yet too small to justify engineering/UX cost",
+        "p-values below 0.01 are invalid",
+        "It means Type I error is 99%"
+      ],
+      "correct": 1,
+      "explanation": "Always compare the Confidence Interval of the lift against your Minimum Practical/Business Impact threshold.",
+      "concept": "statistical vs practical significance",
+      "difficulty": "medium"
+    },
+    {
+      "id": "stats-hypothesis-testing-q5",
+      "question": "Why should product A/B tests default to **two-tailed tests** instead of **one-tailed tests**?",
+      "options": [
+        "One-tailed tests require no math",
+        "A new feature can also **hurt** metrics; two-tailed tests detect significant regressions as well as gains without doubling directional false positives",
+        "Two-tailed tests always give smaller p-values",
+        "One-tailed tests cannot be used on conversion rates"
+      ],
+      "correct": 1,
+      "explanation": "Switching to a one-tailed test after peeking at a positive trend is p-hacking.",
+      "concept": "two tailed vs one tailed",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-hypothesis-testing-q6",
+      "question": "What is the **Multiple Testing Problem** when evaluating 20 independent metrics simultaneously at `alpha = 0.05`?",
+      "options": [
+        "Python runs out of memory",
+        "Even if the feature does nothing at all, you expect **~1 false positive (`20 × 0.05 = 1`)** by pure chance",
+        "All 20 metrics become correlated",
+        "p-values become negative"
+      ],
+      "correct": 1,
+      "explanation": "Adjust significance thresholds using **Bonferroni (`alpha / k`)** or **Benjamini-Hochberg (FDR)** when testing many hypotheses.",
+      "concept": "multiple testing problem",
+      "difficulty": "medium"
+    },
+    {
+      "id": "stats-hypothesis-testing-q7",
+      "question": "Which statistical test is best suited for comparing **conversion rates** (`pA` vs `pB`) between two large independent groups?",
+      "options": [
+        "Paired t-test",
+        "Two-proportion **Z-test** (or Chi-Square test of independence)",
+        "Linear Regression",
+        "ANOVA"
+      ],
+      "correct": 1,
+      "explanation": "Binary outcomes (`converted: 0/1`) across two independent groups map directly to a two-proportion Z-test or 2×2 Chi-Square test.",
+      "concept": "choosing statistical test",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-hypothesis-testing-q8",
+      "question": "Why is **Welch's t-test** preferred over Student's t-test when comparing continuous means between Control and Treatment?",
+      "options": [
+        "Welch's t-test does not require equal variances between the two groups",
+        "Student's t-test only works on integers",
+        "Welch's t-test ignores sample size",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "A treatment can change both the mean and the variance of a metric, making Welch's unequal-variance t-test safer.",
+      "concept": "welch t test",
+      "difficulty": "medium"
+    },
+    {
+      "id": "stats-hypothesis-testing-q9",
+      "question": "What does **'Fail to reject `H0`'** mean when `p = 0.24`?",
+      "options": [
+        "We proved `H0` is 100% true and there is zero difference",
+        "We lack sufficient statistical evidence to rule out random chance at our chosen `alpha` (the test may also have been underpowered)",
+        "Variant B is worse than Control A",
+        "The experiment had a logging bug"
+      ],
+      "correct": 1,
+      "explanation": "Absence of evidence is not evidence of absence—never say 'we proved `H0` true'.",
+      "concept": "fail to reject h0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-hypothesis-testing-q10",
+      "question": "Which non-parametric test compares two independent groups when the metric is heavily skewed and sample size `n` is too small for the CLT?",
+      "options": [
+        "Two-proportion Z-test",
+        "**Mann-Whitney U test** (Wilcoxon rank-sum test)",
+        "Pearson correlation",
+        "F-test"
+      ],
+      "correct": 1,
+      "explanation": "Mann-Whitney U operates on ranks rather than raw values, avoiding normality assumptions.",
+      "concept": "mann whitney u",
+      "difficulty": "hard"
+    }
+  ]
+}

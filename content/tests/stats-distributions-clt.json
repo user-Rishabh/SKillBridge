@@ -1,0 +1,136 @@
+{
+  "topic_id": "stats-distributions-clt",
+  "title": "Probability, Normal Distribution & CLT",
+  "questions": [
+    {
+      "id": "stats-distributions-clt-q1",
+      "question": "What does the **Central Limit Theorem (CLT)** guarantee as sample size `n` grows?",
+      "options": [
+        "Individual raw observations become normally distributed",
+        "The **distribution of the sample mean** approaches a Normal distribution centered at `mu` with variance `sigma^2 / n`, regardless of the population's original shape",
+        "The population variance shrinks to zero",
+        "Outliers disappear from the sample"
+      ],
+      "correct": 1,
+      "explanation": "Even for skewed user metrics, sample means become approximately normal for large `n`, enabling z/t-tests and confidence intervals.",
+      "concept": "central limit theorem",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-distributions-clt-q2",
+      "question": "What is the difference between **Standard Deviation (`sigma`)** and **Standard Error (`SE = sigma / sqrt(n)`)**?",
+      "options": [
+        "They are identical",
+        "Standard Deviation measures spread of **individual data points**; Standard Error measures uncertainty/spread of the **sample mean**",
+        "Standard Error increases as `n` grows",
+        "Standard Deviation shrinks with `sqrt(n)`"
+      ],
+      "correct": 1,
+      "explanation": "`SE` shrinks as sample size `n` grows because larger samples estimate the true mean more precisely.",
+      "concept": "std dev vs standard error",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-distributions-clt-q3",
+      "question": "If you want to cut the width of a 95% Confidence Interval **in half**, how must your sample size `n` change?",
+      "options": [
+        "Double `n` (`2x`)",
+        "Quadruple `n` (`4x`), because `SE` scales with `1 / sqrt(n)`",
+        "Increase `n` by `1.41x`",
+        "Halve `n`"
+      ],
+      "correct": 1,
+      "explanation": "Since `sqrt(4) = 2`, 4x more observations are required to halve the standard error and CI width.",
+      "concept": "sqrt n scaling",
+      "difficulty": "medium"
+    },
+    {
+      "id": "stats-distributions-clt-q4",
+      "question": "In the **68-95-99.7 Empirical Rule** for a Normal distribution, roughly what percentage of observations fall within `±2` standard deviations of the mean?",
+      "options": ["~50%", "~68%", "~95%", "~99.7%"],
+      "correct": 2,
+      "explanation": "~68% fall within `±1σ`, ~95% within `±2σ` (`±1.96σ` exact), and ~99.7% within `±3σ`.",
+      "concept": "empirical rule normal",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-distributions-clt-q5",
+      "question": "What does a **Z-score** of `+2.0` mean?",
+      "options": [
+        "The value is `2.0`",
+        "The observation lies **2 standard deviations above** the mean",
+        "The p-value is `2.0`",
+        "The sample size is `2`"
+      ],
+      "correct": 1,
+      "explanation": "`z = (x - mu) / sigma` standardizes values into units of standard deviation from the mean.",
+      "concept": "z score interpretation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-distributions-clt-q6",
+      "question": "Which statement correctly interprets a **95% Confidence Interval `[4.2%, 6.8%]`**?",
+      "options": [
+        "95% of individual users convert between 4.2% and 6.8%",
+        "If we repeated the sampling procedure many times, **95% of the constructed intervals** would contain the true population parameter",
+        "There is a 95% probability the interval will move tomorrow",
+        "5% of the data is wrong"
+      ],
+      "correct": 1,
+      "explanation": "Confidence refers to the long-run reliability of the interval estimation procedure across repeated random samples.",
+      "concept": "confidence interval interpretation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "stats-distributions-clt-q7",
+      "question": "What is the **Base Rate Fallacy** in conditional probability / Bayes' rule?",
+      "options": [
+        "Dividing by zero",
+        "Ignoring how rare an event is overall (`P(Fraud)`) when interpreting a test's accuracy (`P(Alert | Fraud)`), leading to exaggerated false-positive confidence",
+        "Assuming independent events are dependent",
+        "Using `n - 1` instead of `n`"
+      ],
+      "correct": 1,
+      "explanation": "If fraud occurs in 0.1% of transactions, even a 99% accurate detector produces far more false alarms than true fraud alerts.",
+      "concept": "base rate fallacy bayes",
+      "difficulty": "medium"
+    },
+    {
+      "id": "stats-distributions-clt-q8",
+      "question": "When is `n = 30` **NOT** large enough for the Central Limit Theorem to make the sample mean normal?",
+      "options": [
+        "When the population is already symmetric",
+        "When the underlying metric is **extremely skewed or heavy-tailed** (like whale-driven e-commerce spend), requiring `n >= 500+`",
+        "When data is binary",
+        "CLT always works at `n = 5`"
+      ],
+      "correct": 1,
+      "explanation": "Heavy skewness slows convergence to normality, so `n = 30` is only a rough rule of thumb for mild skew.",
+      "concept": "clt skewed sample size",
+      "difficulty": "hard"
+    },
+    {
+      "id": "stats-distributions-clt-q9",
+      "question": "If events `A` and `B` are **independent**, what is `P(A and B)`?",
+      "options": ["P(A) + P(B)", "P(A) × P(B)", "P(A) / P(B)", "0"],
+      "correct": 1,
+      "explanation": "Independence means knowing `B` gives no information about `A` (`P(A | B) = P(A)`), so `P(A ∩ B) = P(A) * P(B)`.",
+      "concept": "independent events",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-distributions-clt-q10",
+      "question": "Which distribution models the **count of conversions** (`k` successes) out of `n` independent user visits each with probability `p`?",
+      "options": [
+        "Uniform Distribution",
+        "Binomial Distribution",
+        "Exponential Distribution",
+        "Chi-Square Distribution"
+      ],
+      "correct": 1,
+      "explanation": "The Binomial distribution models `k` successes in `n` independent Bernoulli trials with fixed probability `p`.",
+      "concept": "binomial distribution",
+      "difficulty": "easy"
+    }
+  ]
+}

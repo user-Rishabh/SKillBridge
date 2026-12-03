@@ -1,0 +1,141 @@
+{
+  "topic_id": "stats-descriptive",
+  "title": "Mean, Median, Variance & Percentiles",
+  "questions": [
+    {
+      "id": "stats-descriptive-q1",
+      "question": "Why is the **median** preferred over the **mean** when reporting salaries or e-commerce order values?",
+      "options": [
+        "Median is always larger than mean",
+        "Those distributions are right-skewed with extreme high outliers that pull the mean upward, whereas the median reflects the typical observation",
+        "Mean cannot be computed on decimals",
+        "Median includes missing values"
+      ],
+      "correct": 1,
+      "explanation": "A few billionaire incomes or huge wholesale orders inflate the mean while leaving the 50th percentile (median) stable.",
+      "concept": "median vs mean skewness",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-descriptive-q2",
+      "question": "If a distribution is **right-skewed** (positively skewed), which relationship typically holds?",
+      "options": [
+        "Mean < Median",
+        "Mean > Median",
+        "Mean == Median always",
+        "Standard Deviation < 0"
+      ],
+      "correct": 1,
+      "explanation": "The long right tail pulls the arithmetic mean above the median.",
+      "concept": "skewness direction",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-descriptive-q3",
+      "question": "Why does **sample variance** divide by `n - 1` instead of `n`?",
+      "options": [
+        "To make variance smaller",
+        "**Bessel's correction**: dividing by `n - 1` (degrees of freedom) corrects the downward bias from measuring deviations around the sample mean rather than the true population mean",
+        "Because `n` can be zero",
+        "Only for normal distributions"
+      ],
+      "correct": 1,
+      "explanation": "Sample points sit slightly closer to their own sample mean than to the true population mean, so `n - 1` yields an unbiased variance estimator.",
+      "concept": "bessels correction",
+      "difficulty": "medium"
+    },
+    {
+      "id": "stats-descriptive-q4",
+      "question": "Why do engineering teams track **`p95` and `p99` latency** instead of **average latency**?",
+      "options": [
+        "Average latency is harder to compute",
+        "Averages hide slow tail experiences; `p99 = 400 ms` guarantees 99% of requests finish within 400 ms",
+        "`p95` is always equal to the median",
+        "`p99` ignores outliers"
+      ],
+      "correct": 1,
+      "explanation": "Tail percentiles protect the slowest 1–5% of user requests from being masked by fast cached responses.",
+      "concept": "tail percentiles p95 p99",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-descriptive-q5",
+      "question": "What does the **Interquartile Range (`IQR = Q3 - Q1`)** measure?",
+      "options": [
+        "The full `max - min` range",
+        "The spread of the **middle 50%** of observations (25th to 75th percentile), making it robust to extreme outliers",
+        "The average squared deviation",
+        "The mode minus the median"
+      ],
+      "correct": 1,
+      "explanation": "IQR ignores the extreme top 25% and bottom 25%, pairing naturally with the median for skewed data.",
+      "concept": "iqr spread",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-descriptive-q6",
+      "question": "If you add a constant `+10` to every number in a dataset, what happens to the **Mean** and **Standard Deviation**?",
+      "options": [
+        "Both increase by `10`",
+        "Mean increases by `10`; Standard Deviation **stays unchanged**",
+        "Mean stays unchanged; Standard Deviation increases by `10`",
+        "Both double"
+      ],
+      "correct": 1,
+      "explanation": "Shifting all points by `+10` shifts the center (`+10`) without changing distances between points (`std` unchanged).",
+      "concept": "shift invariance std",
+      "difficulty": "medium"
+    },
+    {
+      "id": "stats-descriptive-q7",
+      "question": "If you multiply every number in a dataset by `3`, what happens to the **Standard Deviation** and **Variance**?",
+      "options": [
+        "Both multiply by `3`",
+        "Standard Deviation multiplies by `3`; Variance multiplies by `9` (`3^2`)",
+        "Variance multiplies by `3`; Standard Deviation multiplies by `9`",
+        "Neither changes"
+      ],
+      "correct": 1,
+      "explanation": "Standard deviation scales linearly (`|c| * s`), while variance scales quadratically (`c^2 * s^2`).",
+      "concept": "scale properties variance std",
+      "difficulty": "medium"
+    },
+    {
+      "id": "stats-descriptive-q8",
+      "question": "Can you compute the global company **median salary** by averaging the median salaries of 5 regional offices?",
+      "options": [
+        "Yes, if all regions have positive salaries",
+        "No—medians and percentiles are non-linear and cannot be averaged across groups; you must recompute from raw combined data",
+        "Yes, using a weighted mean of medians",
+        "Only if there are no outliers"
+      ],
+      "correct": 1,
+      "explanation": "Unlike sums and counts, medians/percentiles are not additive across partitions.",
+      "concept": "non additivity of medians",
+      "difficulty": "medium"
+    },
+    {
+      "id": "stats-descriptive-q9",
+      "question": "Which summary metric is best for categorical data such as `'Payment Method'` (`UPI`, `Card`, `COD`)?",
+      "options": ["Mean", "Median", "Mode (most frequent category)", "Variance"],
+      "correct": 2,
+      "explanation": "Mode works on nominal categories where arithmetic means and medians are undefined.",
+      "concept": "mode categorical data",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stats-descriptive-q10",
+      "question": "When IS the **mean** more useful than the **median** even on skewed revenue data?",
+      "options": [
+        "When estimating total revenue (`Total Revenue = N × Mean Order Value`) or budgeting aggregate cash flow",
+        "When describing a typical customer's spend",
+        "When there are negative outliers only",
+        "Never"
+      ],
+      "correct": 0,
+      "explanation": "Total business revenue depends on the arithmetic mean (`sum / N`), whereas typical customer experience depends on the median.",
+      "concept": "when mean matters",
+      "difficulty": "medium"
+    }
+  ]
+}
