@@ -1,0 +1,146 @@
+{
+  "topic_id": "viz-calculated-fields-dax",
+  "title": "Calculated Fields & Basic DAX Measures",
+  "questions": [
+    {
+      "id": "viz-calculated-fields-dax-q1",
+      "question": "What is the key difference between a **Calculated Column** and a **Measure** in Power BI?",
+      "options": [
+        "Calculated Columns are evaluated row-by-row at refresh time and stored in RAM; Measures are evaluated dynamically at query time using the active Filter Context",
+        "Measures are stored per row in RAM",
+        "Calculated Columns cannot be used in Slicers",
+        "Measures cannot use `SUM()`"
+      ],
+      "correct": 0,
+      "explanation": "Use Calculated Columns for row attributes/slicers (e.g. `Age Group`), and Measures for dynamic KPI aggregations.",
+      "concept": "calculated column vs measure",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-calculated-fields-dax-q2",
+      "question": "Why MUST `Profit Margin %` be written as a **Measure** (`DIVIDE(SUM(Profit), SUM(Revenue))`) rather than averaging a row-level `Margin %` column?",
+      "options": [
+        "Columns cannot format as `%`",
+        "Averaging row-level percentages gives an **unweighted average** that treats a `$10` order equally with a `$10,000` order; `SUM/SUM` gives the true weighted margin",
+        "Measures ignore filters",
+        "`DIVIDE` only works in columns"
+      ],
+      "correct": 1,
+      "explanation": "Always aggregate numerators and denominators first before dividing in BI ratios.",
+      "concept": "weighted ratio measure",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-calculated-fields-dax-q3",
+      "question": "What does **`CALCULATE(expression, filter1, ...)`** do in DAX?",
+      "options": [
+        "Only rounds numbers",
+        "Evaluates an expression inside a **modified Filter Context** (adding, replacing, or removing filters)",
+        "Creates a new physical table",
+        "Sorts a bar chart"
+      ],
+      "correct": 1,
+      "explanation": "`CALCULATE` is the core context-transition/filter-modification function in DAX (powering YoY, `% of Total`, and filtered KPIs).",
+      "concept": "dax calculate",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-calculated-fields-dax-q4",
+      "question": "Why is **`DIVIDE(a, b, 0)`** preferred over `a / b` in DAX?",
+      "options": [
+        "`/` is deprecated",
+        "`DIVIDE` safely handles division by zero (`b = 0` or `BLANK()`) by returning the alternate result (`0` or `BLANK()`) instead of `Infinity`/errors",
+        "`DIVIDE` multiplies by 100 automatically",
+        "`DIVIDE` only works on integers"
+      ],
+      "correct": 1,
+      "explanation": "Safe division prevents `Infinity` cards when a sliced category has zero denominator.",
+      "concept": "dax divide safety",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-calculated-fields-dax-q5",
+      "question": "When calculating `% of Selected Total` in a bar chart, why use **`ALLSELECTED(Dim_Region)`** instead of **`ALL(Dim_Region)`** inside `CALCULATE`?",
+      "options": [
+        "`ALL` ignores external page/slicer filters too (giving % of the entire unfiltered dataset), whereas `ALLSELECTED` respects external slicers and sums visible bars to 100%",
+        "`ALLSELECTED` ignores all filters",
+        "`ALL` only works on dates",
+        "They behave identically"
+      ],
+      "correct": 0,
+      "explanation": "If a user filters a Year slicer to `2026`, `ALLSELECTED` keeps the `2026` filter while clearing only the visual's inner `Region` split.",
+      "concept": "all vs allselected",
+      "difficulty": "hard"
+    },
+    {
+      "id": "viz-calculated-fields-dax-q6",
+      "question": "Which DAX function computes prior-year revenue for a **Year-over-Year (YoY)** comparison?",
+      "options": [
+        "`CALCULATE([Revenue], SAMEPERIODLASTYEAR(Dim_Date[Date]))`",
+        "`SUM(Fact_Sales[Revenue]) - 1`",
+        "`PREVIOUSROW([Revenue])`",
+        "`AVERAGE([Revenue])`"
+      ],
+      "correct": 0,
+      "explanation": "`SAMEPERIODLASTYEAR` (or `DATEADD(..., -1, YEAR)`) shifts the active date filter context back exactly one year.",
+      "concept": "dax time intelligence yoy",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-calculated-fields-dax-q7",
+      "question": "In Tableau, what is a **`FIXED` Level of Detail (LOD)** expression like `{ FIXED [Customer ID] : MIN([Order Date]) }` used for?",
+      "options": [
+        "Locking chart colors",
+        "Computing an aggregation at an explicit dimension granularity (`Customer ID`) regardless of what dimensions are on the chart (ideal for Cohort first-purchase date)",
+        "Formatting currencies",
+        "Sorting bars alphabetically"
+      ],
+      "correct": 1,
+      "explanation": "`FIXED` LODs compute values independent of view-level dimensions, making customer cohort and frequency analyses clean.",
+      "concept": "tableau fixed lod",
+      "difficulty": "medium"
+    },
+    {
+      "id": "viz-calculated-fields-dax-q8",
+      "question": "What is the difference between `SUM(Sales[Amount])` and `SUMX(Sales, Sales[Qty] * Sales[UnitPrice])` in DAX?",
+      "options": [
+        "`SUM` sums a single column; `SUMX` is an **iterator** that evaluates an expression row-by-row over a table and sums the results without needing a stored calculated column",
+        "`SUMX` only counts rows",
+        "`SUM` multiplies two columns",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Iterator functions (`SUMX`, `AVERAGEX`) avoid bloating RAM with stored calculated columns.",
+      "concept": "sum vs sumx iterator",
+      "difficulty": "medium"
+    },
+    {
+      "id": "viz-calculated-fields-dax-q9",
+      "question": "Why should you use **`VAR ... RETURN`** inside complex DAX measures?",
+      "options": [
+        "To create global variables across pages",
+        "Variables cache intermediate sub-expressions so they are evaluated once (faster) and make formulas much easier to read and debug",
+        "Variables bypass Filter Context",
+        "`VAR` is required for `SUM`"
+      ],
+      "correct": 1,
+      "explanation": "Reusing `VAR py = [Revenue PY]` in `DIVIDE([Rev] - py, py)` avoids evaluating `[Revenue PY]` twice.",
+      "concept": "dax variables",
+      "difficulty": "medium"
+    },
+    {
+      "id": "viz-calculated-fields-dax-q10",
+      "question": "In Tableau, what is a **Table Calculation** (like `RUNNING_SUM(SUM([Sales]))`) evaluated over?",
+      "options": [
+        "The raw database before filtering",
+        "The aggregated cells currently visible in the visualization (controlled by Compute Using / Partitioning & Addressing)",
+        "Only Dimension tables",
+        "Only CSV files"
+      ],
+      "correct": 1,
+      "explanation": "Table calculations operate last in Tableau's order of operations—directly on the query result table in the view.",
+      "concept": "tableau table calculation",
+      "difficulty": "medium"
+    }
+  ]
+}

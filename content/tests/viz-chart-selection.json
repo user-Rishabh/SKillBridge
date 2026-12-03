@@ -1,0 +1,126 @@
+{
+  "topic_id": "viz-chart-selection",
+  "title": "Choosing the Right Chart Type",
+  "questions": [
+    {
+      "id": "viz-chart-selection-q1",
+      "question": "Which chart is best for comparing revenue across **15 product categories** with long names?",
+      "options": [
+        "Pie chart",
+        "Sorted Horizontal Bar Chart",
+        "Line chart",
+        "3D Column chart"
+      ],
+      "correct": 1,
+      "explanation": "Horizontal bar charts give long category names readable horizontal space and let eyes compare bar lengths accurately.",
+      "concept": "categorical comparison",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-chart-selection-q2",
+      "question": "Which chart is best for showing **monthly active users over 24 months**?",
+      "options": ["Pie chart", "Line chart", "Scatter plot", "Treemap"],
+      "correct": 1,
+      "explanation": "Line charts naturally encode continuous time progression from left to right.",
+      "concept": "time series trend",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-chart-selection-q3",
+      "question": "When should you choose a **Scatter Plot**?",
+      "options": [
+        "When showing part-to-whole market share",
+        "When analyzing the correlation, clusters, or outliers between **two continuous numeric variables** (e.g., Ad Spend vs Sales)",
+        "When comparing 3 categories",
+        "When displaying exact invoice rows"
+      ],
+      "correct": 1,
+      "explanation": "Scatter plots map one numeric variable to X and another to Y, revealing linear/non-linear relationships and outliers.",
+      "concept": "scatter plot correlation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-chart-selection-q4",
+      "question": "Why should **Line Charts** NOT be used for unordered discrete categories (e.g., `India -> Brazil -> Japan`)?",
+      "options": [
+        "Line charts cannot show numbers",
+        "Connecting discrete categories with a line visually implies continuity or progression between unrelated items",
+        "Line charts only work for percentages",
+        "Power BI forbids it"
+      ],
+      "correct": 1,
+      "explanation": "Use bar/column charts for unordered categories; reserve lines for ordered/continuous axes like time.",
+      "concept": "line vs bar misuse",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-chart-selection-q5",
+      "question": "What is the difference between a **Bar Chart** and a **Histogram**?",
+      "options": [
+        "A Bar Chart compares discrete categories (with gaps); a Histogram bins a single continuous numeric variable into contiguous intervals to show frequency distribution",
+        "A Histogram only has 2 bars",
+        "Bar Charts cannot be horizontal",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Histograms inspect distribution shape/skewness of one numeric metric, while bar charts compare named categories.",
+      "concept": "bar vs histogram",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-chart-selection-q6",
+      "question": "When is a **Pie or Donut chart** acceptable in executive reporting?",
+      "options": [
+        "When comparing 12+ categories",
+        "Only for simple part-to-whole splits with **2–4 categories** summing to 100%",
+        "When showing negative variances",
+        "When comparing trends over 6 months"
+      ],
+      "correct": 1,
+      "explanation": "Beyond 4–5 slices, human eyes struggle to judge angles accurately; switch to a sorted bar chart or treemap.",
+      "concept": "pie chart limits",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-chart-selection-q7",
+      "question": "Which chart best displays **median, interquartile range (IQR), and outliers** across 5 departments simultaneously?",
+      "options": ["Pie chart", "Box Plot", "Area chart", "KPI Card"],
+      "correct": 1,
+      "explanation": "Box plots summarize distribution spread, median, and extreme outliers side-by-side without averages hiding skewness.",
+      "concept": "box plot distribution",
+      "difficulty": "medium"
+    },
+    {
+      "id": "viz-chart-selection-q8",
+      "question": "What does a **Bubble Chart** add on top of a standard 2D Scatter Plot?",
+      "options": [
+        "A 3D Z-axis",
+        "A **third numeric variable** encoded by the size (area) of each circle",
+        "A regression line only",
+        "Time animation only"
+      ],
+      "correct": 1,
+      "explanation": "Bubble charts encode `(x, y, size)` (and optionally `color` for a 4th categorical dimension).",
+      "concept": "bubble chart encoding",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-chart-selection-q9",
+      "question": "Which chart is best for showing **step-by-step drop-offs** from `Visit -> Signup -> Activation -> Purchase`?",
+      "options": ["Scatter plot", "Funnel Chart", "Box plot", "Pie chart"],
+      "correct": 1,
+      "explanation": "Funnel charts visualize sequential stage conversion and highlight where the largest drop-off occurs.",
+      "concept": "funnel chart",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-chart-selection-q10",
+      "question": "When showing **revenue contribution broken down by Region -> Category -> Subcategory** (hierarchical part-to-whole), which visual works cleanly?",
+      "options": ["Line chart", "Treemap", "Histogram", "Scatter plot"],
+      "correct": 1,
+      "explanation": "Treemaps display nested hierarchical proportions using rectangle areas.",
+      "concept": "treemap hierarchy",
+      "difficulty": "medium"
+    }
+  ]
+}

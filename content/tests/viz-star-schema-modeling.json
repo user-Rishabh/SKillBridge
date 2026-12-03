@@ -1,0 +1,146 @@
+{
+  "topic_id": "viz-star-schema-modeling",
+  "title": "Data Modeling (Fact & Dimension Tables)",
+  "questions": [
+    {
+      "id": "viz-star-schema-modeling-q1",
+      "question": "In a **Star Schema**, what is the role of a **Fact table** vs a **Dimension table**?",
+      "options": [
+        "Fact tables store descriptive attributes; Dimension tables store transaction amounts",
+        "Fact tables store numeric measurable events & foreign keys at a specific grain; Dimension tables store unique descriptive attributes used for slicing and filtering",
+        "Both store identical columns",
+        "Dimension tables always have more rows than Fact tables"
+      ],
+      "correct": 1,
+      "explanation": "Facts (`Fact_Sales`) are tall and numeric; Dimensions (`Dim_Product`, `Dim_Date`) are shorter, wide, and descriptive.",
+      "concept": "fact vs dimension",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-star-schema-modeling-q2",
+      "question": "Why is a **Star Schema** preferred over loading one giant flat denormalized CSV table into Power BI?",
+      "options": [
+        "Flat tables cannot be sorted",
+        "Star Schema eliminates repeated text strings (smaller RAM footprint), speeds up queries, and lets multiple Fact tables share conformed Dimensions",
+        "Star Schema requires no relationships",
+        "Power BI only allows 1 table"
+      ],
+      "correct": 1,
+      "explanation": "Power BI's VertiPaq engine compresses Star Schemas far better and enables multi-fact analysis (`Sales` vs `Budget`) via shared `Dim_Date`.",
+      "concept": "star schema benefits",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-star-schema-modeling-q3",
+      "question": "What does a **`1:*` (One-to-Many) single-direction** relationship from `Dim_Customer` to `Fact_Orders` mean?",
+      "options": [
+        "Each customer appears many times in `Dim_Customer`",
+        "Each `customer_id` is unique in `Dim_Customer` (`1`), can appear many times in `Fact_Orders` (`*`), and filters flow strictly `Dim -> Fact`",
+        "Filters flow from `Fact` to `Dim` only",
+        "Orders cannot be filtered by customer"
+      ],
+      "correct": 1,
+      "explanation": "Single-direction `Dim -> Fact` filtering keeps filter propagation deterministic and fast.",
+      "concept": "one to many cardinality",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-star-schema-modeling-q4",
+      "question": "Why should you avoid enabling **Bi-Directional (`Both`)** cross-filtering everywhere in a Power BI model?",
+      "options": [
+        "It disables slicers",
+        "It creates ambiguous/circular filter paths across multiple tables and degrades query performance",
+        "It deletes null rows",
+        "It converts measures into columns"
+      ],
+      "correct": 1,
+      "explanation": "Use single-direction `Dim -> Fact` by default and reserve `CROSSFILTER` inside specific DAX measures when truly needed.",
+      "concept": "bidirectional filter risks",
+      "difficulty": "medium"
+    },
+    {
+      "id": "viz-star-schema-modeling-q5",
+      "question": "Why does `(Blank)` sometimes appear in a Power BI Slicer or Bar Chart?",
+      "options": [
+        "The chart title is missing",
+        "The Fact table contains foreign key values (or `NULL`s) that have no matching primary key in the related Dimension table (orphan records)",
+        "The Dimension table is too small",
+        "DAX `DIVIDE` returned 0"
+      ],
+      "correct": 1,
+      "explanation": "Power BI creates a virtual blank row on the Dimension side to account for orphan Fact keys so totals still reconcile.",
+      "concept": "blank row orphan keys",
+      "difficulty": "medium"
+    },
+    {
+      "id": "viz-star-schema-modeling-q6",
+      "question": "Why do BI best practices require a dedicated **`Dim_Date`** table instead of relying on auto date/time columns?",
+      "options": [
+        "Auto dates cannot show years",
+        "A dedicated `Dim_Date` (contiguous calendar dates with no gaps) enables custom fiscal calendars, consistent cross-fact filtering, and reliable DAX time intelligence",
+        "Auto dates slow down Excel exports",
+        "`Dim_Date` removes the need for a Fact table"
+      ],
+      "correct": 1,
+      "explanation": "Functions like `SAMEPERIODLASTYEAR` require a contiguous Date table marked as the model's Date table.",
+      "concept": "dedicated date table",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-star-schema-modeling-q7",
+      "question": "What does the **Grain** of a Fact table mean?",
+      "options": [
+        "The file size in MB",
+        "What a single row in the Fact table represents (e.g., one order line item vs one daily store summary)",
+        "The primary key of `Dim_Date`",
+        "The number of slicers on a page"
+      ],
+      "correct": 1,
+      "explanation": "Defining a consistent grain prevents mixing order-level and line-item-level rows that cause double-counting.",
+      "concept": "fact table grain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-star-schema-modeling-q8",
+      "question": "What is the difference between a **Star Schema** and a **Snowflake Schema**?",
+      "options": [
+        "In a Star Schema, Dimensions connect directly to the Fact table; in a Snowflake Schema, Dimensions are normalized into sub-dimension tables (`Product -> Subcategory -> Category`)",
+        "Snowflake Schemas have no Fact tables",
+        "Star Schemas only work in Tableau",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Star Schemas denormalize Dimensions for fewer joins and simpler, faster BI models.",
+      "concept": "star vs snowflake",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-star-schema-modeling-q9",
+      "question": "What is a **Conformed Dimension**?",
+      "options": [
+        "A dimension with only 1 column",
+        "A shared Dimension table (like `Dim_Date` or `Dim_Product`) linked to multiple Fact tables (`Fact_Sales` and `Fact_Targets`) with consistent keys and meanings",
+        "A hidden table",
+        "A calculated column"
+      ],
+      "correct": 1,
+      "explanation": "Conformed Dimensions let one slicer filter both Actuals and Budget visuals simultaneously.",
+      "concept": "conformed dimensions",
+      "difficulty": "medium"
+    },
+    {
+      "id": "viz-star-schema-modeling-q10",
+      "question": "What is a **Slowly Changing Dimension (SCD) Type 2**?",
+      "options": [
+        "Overwriting old attributes in-place",
+        "Keeping full historical versions of a dimension record by adding a new row with `effective_from` / `effective_to` dates when an attribute (e.g. customer city/tier) changes",
+        "Deleting inactive customers",
+        "Storing dimensions in JSON"
+      ],
+      "correct": 1,
+      "explanation": "SCD Type 2 preserves historical accuracy so past orders still reflect the customer's tier at the time of purchase.",
+      "concept": "scd type 2",
+      "difficulty": "hard"
+    }
+  ]
+}

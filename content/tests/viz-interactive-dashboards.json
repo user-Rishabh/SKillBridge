@@ -1,0 +1,146 @@
+{
+  "topic_id": "viz-interactive-dashboards",
+  "title": "Filters, Drill-Downs & Dashboard Layout",
+  "questions": [
+    {
+      "id": "viz-interactive-dashboards-q1",
+      "question": "What is the recommended top-down **visual hierarchy** for an executive dashboard?",
+      "options": [
+        "Raw 50-column table at the top, KPIs at the bottom",
+        "Title & global slicers at top/left -> 3–5 headline **KPI Cards** across the upper row -> **Trend & Driver charts** in the middle -> **Detail table / Drill-through** at the bottom",
+        "15 pie charts packed onto one screen",
+        "Only text paragraphs"
+      ],
+      "correct": 1,
+      "explanation": "Top-down layout matches natural F/Z reading patterns so executives grasp health in 5 seconds and drill down only when needed.",
+      "concept": "dashboard visual hierarchy",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-interactive-dashboards-q2",
+      "question": "What is the difference between **Drill-Down** and **Drill-Through** in Power BI?",
+      "options": [
+        "**Drill-Down** explores deeper hierarchy levels (`Year -> Quarter -> Month`) inside the *same* visual; **Drill-Through** jumps to a *separate* detail page pre-filtered to the clicked item",
+        "Drill-Through deletes data",
+        "Drill-Down opens an external URL",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Drill-Down stays in-place on a hierarchy; Drill-Through keeps the main page clean by offloading granular investigation to a dedicated page.",
+      "concept": "drill down vs drill through",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-interactive-dashboards-q3",
+      "question": "What is the difference between **Cross-Filtering** and **Cross-Highlighting** when clicking a bar in another visual?",
+      "options": [
+        "**Cross-Filtering** removes non-matching data from target charts; **Cross-Highlighting** keeps the full baseline visible and highlights only the selected share",
+        "Cross-Highlighting only works on KPI cards",
+        "Cross-Filtering modifies the database",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Cross-Filtering is usually cleaner on bar/line charts where partial highlighted slices become hard to compare.",
+      "concept": "cross filter vs highlight",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-interactive-dashboards-q4",
+      "question": "Why does placing **15+ visuals** on a single Power BI report page hurt user experience and load speed?",
+      "options": [
+        "Power BI crashes at 16 visuals",
+        "Every visual fires separate DAX queries against the data model, slowing rendering and overwhelming cognitive load",
+        "Slicers stop working after 10 visuals",
+        "Colors stop rendering"
+      ],
+      "correct": 1,
+      "explanation": "Keep each page focused (4–6 visuals) and move secondary breakdowns to separate tabs or Drill-Through pages.",
+      "concept": "dashboard performance visual count",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-interactive-dashboards-q5",
+      "question": "How do you prevent a specific **Total Company Revenue** KPI card from changing when a user clicks a bar in a regional chart?",
+      "options": [
+        "Delete the regional chart",
+        "Use **Format -> Edit Interactions** in Power BI (or exclude it from the Tableau Filter Action) and set that KPI card's interaction to **None**",
+        "Hardcode the number as text",
+        "Hide the KPI card"
+      ],
+      "correct": 1,
+      "explanation": "Editing visual interactions gives explicit control over which visuals react to selections.",
+      "concept": "edit interactions",
+      "difficulty": "medium"
+    },
+    {
+      "id": "viz-interactive-dashboards-q6",
+      "question": "What are the three filter scopes in Power BI's Filter Pane?",
+      "options": [
+        "Row, Column, Cell",
+        "**Visual-level** (one chart), **Page-level** (all visuals on one tab), and **Report-level** (all pages)",
+        "User, Admin, Guest",
+        "SQL, DAX, Excel"
+      ],
+      "correct": 1,
+      "explanation": "Use Report-level for global exclusions (e.g., `IsTestAccount = False`), Page-level for tab context, and Visual-level for Top-N.",
+      "concept": "filter scopes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-interactive-dashboards-q7",
+      "question": "Why should you avoid placing a dropdown Slicer on a **50,000-item `Order ID`** column?",
+      "options": [
+        "Slicers cannot display numbers",
+        "High-cardinality slicers are unusable for humans and slow down slicer rendering/queries—use a **Search / Top-N / Drill-Through** instead",
+        "Order IDs cannot be filtered",
+        "It deletes rows"
+      ],
+      "correct": 1,
+      "explanation": "Keep slicers to low/medium-cardinality dimensions (`Year`, `Region`, `Segment`, `Category`).",
+      "concept": "slicer cardinality",
+      "difficulty": "medium"
+    },
+    {
+      "id": "viz-interactive-dashboards-q8",
+      "question": "What are **Report Page Tooltips** (Power BI) / **Viz in Tooltip** (Tableau) useful for?",
+      "options": [
+        "Replacing all charts with text",
+        "Revealing a compact secondary breakdown chart when hovering over a data point, keeping the main canvas uncluttered",
+        "Exporting PDFs",
+        "Refreshing the database"
+      ],
+      "correct": 1,
+      "explanation": "Tooltips on hover give progressive disclosure of detail without crowding the primary layout.",
+      "concept": "viz in tooltip",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-interactive-dashboards-q9",
+      "question": "Why is **consistent color encoding** across every chart on a dashboard critical?",
+      "options": [
+        "It reduces file size",
+        "If `'Software'` is blue in Chart 1 and orange in Chart 2, readers waste mental effort re-learning legends and misread comparisons",
+        "Power BI requires identical colors",
+        "It speeds up SQL"
+      ],
+      "correct": 1,
+      "explanation": "Lock category colors consistently across all visuals on a dashboard.",
+      "concept": "color consistency",
+      "difficulty": "easy"
+    },
+    {
+      "id": "viz-interactive-dashboards-q10",
+      "question": "How should large KPI numbers like `$1,243,891.47` be formatted on executive KPI cards?",
+      "options": [
+        "Always show 4 decimal places",
+        "Use compact display units (`$1.24M`) with a clear comparison (`+12.4% vs PY`) so executives scan magnitude in 1 second",
+        "Show scientific notation (`1.24E+6`)",
+        "Hide units"
+      ],
+      "correct": 1,
+      "explanation": "Compact units + relative variance give instant context without precision noise.",
+      "concept": "kpi formatting",
+      "difficulty": "easy"
+    }
+  ]
+}
