@@ -362,5 +362,54 @@
     "title": "DBMS Concurrency Shared, Exclusive Locks & 2 Phase Locking",
     "channel": "Saghir School",
     "youtube_id": "80UvEMdnlJI"
+  },
+  {
+    "id": "git-undo-rebase-v1",
+    "topic_id": "git-undo-rebase",
+    "title": "Git Reset vs Revert vs Rebase - Fix Your Mistakes the Right Way",
+    "channel": "HenrikM Dev",
+    "youtube_id": "Dr1EjJFX86E"
+  },
+  {
+    "id": "git-undo-rebase-v2",
+    "topic_id": "git-undo-rebase",
+    "title": "Git Reset vs Revert vs Rebase Explained",
+    "channel": "Tech Pulse Labs",
+    "youtube_id": "70W91m2F6ds"
+  },
+  {
+    "id": "sd-client-server-scaling-v1",
+    "topic_id": "sd-client-server-scaling",
+    "title": "System Design: Horizontal Scaling & Load Balancers",
+    "channel": "Elite Solutions",
+    "youtube_id": "CjaOX_QRGhU"
+  },
+  {
+    "id": "sd-caching-cdn-v1",
+    "topic_id": "sd-caching-cdn",
+    "title": "Caching For System Design: Redis, CDN, Cache Patterns Explained",
+    "channel": "System Design Lab",
+    "youtube_id": "ETvLl-8bPbo"
+  },
+  {
+    "id": "sd-caching-cdn-v2",
+    "topic_id": "sd-caching-cdn",
+    "title": "Database Scaling, Caching (Redis) & CDN Explained",
+    "channel": "System Design and DSA with Shakti",
+    "youtube_id": "amJTsV_q86g"
+  },
+  {
+    "id": "sd-sql-vs-nosql-v1",
+    "topic_id": "sd-sql-vs-nosql",
+    "title": "SQL vs NOSQL : What, When, Why | System Design",
+    "channel": "Padho with Pratyush",
+    "youtube_id": "sgPK9u_Q9T4"
+  },
+  {
+    "id": "sd-rate-limiting-queues-v1",
+    "topic_id": "sd-rate-limiting-queues",
+    "title": "Kafka vs RabbitMQ | Message Queues in System Design",
+    "channel": "Hello Interview",
+    "youtube_id": "1HOVtQ-_fcE"
   }
 ]
