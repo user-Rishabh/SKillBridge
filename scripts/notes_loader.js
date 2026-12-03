@@ -70,7 +70,11 @@
     'py-pandas-cleaning',
     'py-pandas-groupby-merge',
     'py-numpy-vectorization',
-    'py-eda-plotting'
+    'py-eda-plotting',
+    'stats-descriptive',
+    'stats-distributions-clt',
+    'stats-hypothesis-testing',
+    'stats-ab-testing-design'
   ]);
 
   const noteCache = new Map();
