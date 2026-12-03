@@ -572,5 +572,75 @@
     "title": "Excel Conditional Formatting: Beginners to Advanced",
     "channel": "Simon Sez IT",
     "youtube_id": "ueoMv24thnw"
+  },
+  {
+    "id": "viz-chart-selection-v1",
+    "topic_id": "viz-chart-selection",
+    "title": "How To Choose The Right Graph (Types of Graphs and When To Use Them)",
+    "channel": "UNDATABLE",
+    "youtube_id": "o7F-tbBl_hA"
+  },
+  {
+    "id": "viz-star-schema-modeling-v1",
+    "topic_id": "viz-star-schema-modeling",
+    "title": "Learn Data Modelling & Star Schema for Power BI in 20 minutes",
+    "channel": "Chandoo",
+    "youtube_id": "4ePNrdxWtY0"
+  },
+  {
+    "id": "viz-calculated-fields-dax-v1",
+    "topic_id": "viz-calculated-fields-dax",
+    "title": "Power BI Data Modeling & DAX Tutorial | Relationships & Measures",
+    "channel": "Besant Technologies",
+    "youtube_id": "QedyVbf-yaQ"
+  },
+  {
+    "id": "viz-interactive-dashboards-v1",
+    "topic_id": "viz-interactive-dashboards",
+    "title": "Power BI Dashboard Tutorial for Beginners – Full Project with DAX",
+    "channel": "Learn More",
+    "youtube_id": "WH937Gc_8eg"
+  },
+  {
+    "id": "py-pandas-dataframes-v1",
+    "topic_id": "py-pandas-dataframes",
+    "title": "Master .loc and .iloc in Pandas in Under 10 Minutes!",
+    "channel": "Onur Baltaci",
+    "youtube_id": "X3QTN0YLUH8"
+  },
+  {
+    "id": "py-pandas-cleaning-v1",
+    "topic_id": "py-pandas-cleaning",
+    "title": "Pandas Tutorial: Missing Values, dtypes and Merges",
+    "channel": "Prateek Goel | GrowAsEngineers",
+    "youtube_id": "4thX7upXH2w"
+  },
+  {
+    "id": "py-pandas-groupby-merge-v1",
+    "topic_id": "py-pandas-groupby-merge",
+    "title": "Pandas Python Tutorial: groupby, loc, iloc",
+    "channel": "Geospatial School",
+    "youtube_id": "Vq5Ww2imIsk"
+  },
+  {
+    "id": "py-numpy-vectorization-v1",
+    "topic_id": "py-numpy-vectorization",
+    "title": "Broadcasting & Vectorization in NumPy Explained",
+    "channel": "AVR EdTech Services",
+    "youtube_id": "NdbL8dCS8og"
+  },
+  {
+    "id": "py-eda-plotting-v1",
+    "topic_id": "py-eda-plotting",
+    "title": "Complete Data Visualisation Course: Matplotlib & Seaborn",
+    "channel": "Coding With Sagar",
+    "youtube_id": "ZgOGDI5HUKg"
+  },
+  {
+    "id": "py-eda-plotting-v2",
+    "topic_id": "py-eda-plotting",
+    "title": "Intro to Data Analysis & Visualization with Matplotlib and Pandas",
+    "channel": "CS Dojo",
+    "youtube_id": "a9UrKTVEeZA"
   }
 ]
