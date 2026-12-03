@@ -1,0 +1,146 @@
+{
+  "topic_id": "git-undo-rebase",
+  "title": "Reset, Revert & Rebase",
+  "questions": [
+    {
+      "id": "git-undo-rebase-q1",
+      "question": "Which command is **safe** to use for undoing a commit that has already been pushed to a shared `main` branch?",
+      "options": [
+        "`git reset --hard HEAD~1` followed by `git push --force`",
+        "`git revert <commit-hash>`",
+        "`git rebase -i HEAD~2`",
+        "`git clean -fd`"
+      ],
+      "correct": 1,
+      "explanation": "`git revert` creates a *new* commit that applies the inverse changes without rewriting shared commit history.",
+      "concept": "revert vs reset",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-undo-rebase-q2",
+      "question": "What is the difference between `git reset --soft HEAD~1`, `--mixed HEAD~1` (default), and `--hard HEAD~1`?",
+      "options": [
+        "`--soft` keeps changes **staged**; `--mixed` keeps changes **unstaged** in working tree; `--hard` **discards** working tree & staged changes",
+        "`--hard` keeps staged changes; `--soft` deletes everything",
+        "All three delete working directory files",
+        "`--mixed` pushes to `origin`"
+      ],
+      "correct": 0,
+      "explanation": "All three move `HEAD` back 1 commit, differing only in whether the index (`--soft`) and working directory (`--hard`) are also reset.",
+      "concept": "reset modes",
+      "difficulty": "medium"
+    },
+    {
+      "id": "git-undo-rebase-q3",
+      "question": "What does `git rebase main` do when run on your `feature` branch?",
+      "options": [
+        "Deletes `main`",
+        "Replays your `feature` commits one by one on top of the latest `main` commit, creating a linear history with new commit hashes",
+        "Creates a merge commit on `main`",
+        "Reverts `main` back to when `feature` started"
+      ],
+      "correct": 1,
+      "explanation": "Rebasing moves the base of `feature` to the tip of `main`, replaying each feature commit cleanly in sequence.",
+      "concept": "git rebase mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-undo-rebase-q4",
+      "question": "What is the **Golden Rule of Rebasing**?",
+      "options": [
+        "Always rebase `main` onto `feature`",
+        "Never rebase commits that have already been pushed to a shared branch others are basing work on",
+        "Never resolve conflicts during rebase",
+        "Only rebase empty commits"
+      ],
+      "correct": 1,
+      "explanation": "Rebasing rewrites commit hashes; doing so on shared branches diverges history from teammates' local copies.",
+      "concept": "golden rule of rebase",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-undo-rebase-q5",
+      "question": "If you accidentally ran `git reset --hard HEAD~3` and lost 3 local commits, how can you recover them?",
+      "options": [
+        "They are gone forever—Git never saves reset commits",
+        "Run `git reflog` to find the previous `HEAD` commit hash and `git reset --hard <hash>` (or create a branch at it)",
+        "Run `git pull`",
+        "Run `git clean -fd`"
+      ],
+      "correct": 1,
+      "explanation": "Git's `reflog` records local `HEAD` movements (typically for 30–90 days), letting you restore lost commits before garbage collection.",
+      "concept": "git reflog recovery",
+      "difficulty": "medium"
+    },
+    {
+      "id": "git-undo-rebase-q6",
+      "question": "What is **Interactive Rebase (`git rebase -i HEAD~4`)** used for?",
+      "options": [
+        "Deleting remote repositories",
+        "Cleaning up local commits before opening a PR—reordering, squashing, rewording, or dropping commits",
+        "Comparing two branches visually",
+        "Creating Git tags"
+      ],
+      "correct": 1,
+      "explanation": "`rebase -i` opens an editor where you can `squash`/`fixup` noisy WIP commits and `reword` messages before sharing.",
+      "concept": "interactive rebase",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-undo-rebase-q7",
+      "question": "During a `git rebase` conflict, after fixing the file and running `git add <file>`, what command continues replaying the remaining commits?",
+      "options": [
+        "`git commit`",
+        "`git rebase --continue`",
+        "`git merge --continue`",
+        "`git push`"
+      ],
+      "correct": 1,
+      "explanation": "Use `git rebase --continue` (not `git commit`) to proceed with the remaining rebased commits, or `git rebase --abort` to cancel.",
+      "concept": "rebase conflict resolution",
+      "difficulty": "medium"
+    },
+    {
+      "id": "git-undo-rebase-q8",
+      "question": "What does `git revert -m 1 <merge-commit-hash>` do?",
+      "options": [
+        "Deletes 1 file",
+        "Reverts a **merge commit** by telling Git which parent (`1`, usually `main`) is the mainline to revert back toward",
+        "Merges two branches",
+        "Resets `HEAD` by 1 commit"
+      ],
+      "correct": 1,
+      "explanation": "A merge commit has two parents, so `-m 1` specifies parent #1 (`main`) as the baseline to keep.",
+      "concept": "revert merge commit",
+      "difficulty": "hard"
+    },
+    {
+      "id": "git-undo-rebase-q9",
+      "question": "What does `git bisect` help you do?",
+      "options": [
+        "Split a large file into two files",
+        "Binary-search across commit history to pinpoint the exact commit that introduced a bug",
+        "Squash two branches together",
+        "Clean untracked build artifacts"
+      ],
+      "correct": 1,
+      "explanation": "Marking one `good` and one `bad` commit lets `git bisect` find the culprit commit in `O(log n)` steps.",
+      "concept": "git bisect",
+      "difficulty": "medium"
+    },
+    {
+      "id": "git-undo-rebase-q10",
+      "question": "What is a key difference between `git merge` and `git rebase` when inspecting history later?",
+      "options": [
+        "`merge` preserves exact chronological branching & merge commits; `rebase` produces a clean linear history without merge commits",
+        "`rebase` never has conflicts",
+        "`merge` rewrites commit hashes",
+        "They produce identical commit graphs"
+      ],
+      "correct": 0,
+      "explanation": "`merge` preserves true parallel branch topology, whereas `rebase` replays commits into a straight line.",
+      "concept": "merge vs rebase history",
+      "difficulty": "easy"
+    }
+  ]
+}

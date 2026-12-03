@@ -1,0 +1,146 @@
+{
+  "topic_id": "git-remotes-prs",
+  "title": "Pull Requests & Code Reviews",
+  "questions": [
+    {
+      "id": "git-remotes-prs-q1",
+      "question": "What is the exact difference between `git fetch` and `git pull`?",
+      "options": [
+        "They are identical",
+        "`git fetch` downloads remote commits/refs into `origin/*` without touching your current branch; `git pull` runs `git fetch` followed by `git merge` (or `rebase`)",
+        "`git pull` only downloads tags",
+        "`git fetch` uploads local commits to GitHub"
+      ],
+      "correct": 1,
+      "explanation": "`git fetch` is completely safe to run anytime because it only updates remote-tracking branches (`origin/main`) without modifying your working tree.",
+      "concept": "fetch vs pull",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-remotes-prs-q2",
+      "question": "When comparing **Merge Commit**, **Squash and Merge**, and **Rebase and Merge** on a GitHub Pull Request, what does **Squash and Merge** do?",
+      "options": [
+        "Keeps all 15 'wip' commits separately on `main`",
+        "Combines all PR commits into a single clean commit on `main`",
+        "Deletes the `main` branch",
+        "Skips CI checks"
+      ],
+      "correct": 1,
+      "explanation": "Squash and Merge condenses noisy WIP/fixup commits from a feature branch into one atomic commit on `main`.",
+      "concept": "pr merge strategies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-remotes-prs-q3",
+      "question": "In open-source fork workflows, what do the remote names `origin` and `upstream` conventionally refer to?",
+      "options": [
+        "`origin` is the original project repo; `upstream` is your personal fork",
+        "`origin` is your personal fork on GitHub; `upstream` is the original repository you forked from",
+        "`origin` is local; `upstream` is staging",
+        "They are interchangeable"
+      ],
+      "correct": 1,
+      "explanation": "You push feature branches to `origin` (your fork) and fetch updates from `upstream` (the main project) to keep your fork synced.",
+      "concept": "origin vs upstream",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-remotes-prs-q4",
+      "question": "Why does `git push` fail with `[rejected] (non-fast-forward)` when a teammate pushed to the same branch first?",
+      "options": [
+        "GitHub is down",
+        "Your local branch is missing commits that exist on the remote, so pushing would overwrite them",
+        "Your commit message is too short",
+        "You forgot `git add`"
+      ],
+      "correct": 1,
+      "explanation": "Pull/rebase (`git pull --rebase`) to integrate your teammate's commits before pushing.",
+      "concept": "non fast forward push",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-remotes-prs-q5",
+      "question": "What does `git push -u origin feature-auth` (`--set-upstream`) accomplish?",
+      "options": [
+        "Merges `feature-auth` into `main`",
+        "Links your local branch to `origin/feature-auth` so future `git push` and `git pull` commands need no arguments",
+        "Deletes `origin/feature-auth`",
+        "Force-pushes over protected branches"
+      ],
+      "correct": 1,
+      "explanation": "`-u` sets the upstream tracking relationship once for that branch.",
+      "concept": "upstream tracking",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-remotes-prs-q6",
+      "question": "Why is `git push --force-with-lease` much safer than `git push --force` after rebasing a PR branch?",
+      "options": [
+        "It never rewrites history",
+        "It refuses to overwrite the remote branch if someone else pushed new commits you haven't fetched yet",
+        "It automatically creates a Pull Request",
+        "It runs unit tests first"
+      ],
+      "correct": 1,
+      "explanation": "`--force-with-lease` checks that the remote tip matches what you last fetched, preventing accidental deletion of a teammate's work.",
+      "concept": "force with lease",
+      "difficulty": "medium"
+    },
+    {
+      "id": "git-remotes-prs-q7",
+      "question": "What makes a Pull Request easiest and fastest for teammates to review?",
+      "options": [
+        "Bundling 3 unrelated features and 2,500 lines into one PR",
+        "Small, focused PRs (< ~300 lines) with a clear description, test results, and screenshots/steps to verify",
+        "Leaving commit messages as `'asdf'`",
+        "Disabling branch protection rules"
+      ],
+      "correct": 1,
+      "explanation": "Small, single-purpose PRs catch more bugs in review and merge faster with fewer conflicts.",
+      "concept": "pr best practices",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-remotes-prs-q8",
+      "question": "What do **Branch Protection Rules** on `main` typically enforce?",
+      "options": [
+        "Anyone can force-push to `main`",
+        "Require Pull Requests, passing CI checks, and at least 1 approving review before merging into `main`",
+        "Delete `main` after every merge",
+        "Disable `git clone`"
+      ],
+      "correct": 1,
+      "explanation": "Branch protections prevent accidental direct pushes, untested code, or history rewrites on shared production branches.",
+      "concept": "branch protection",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-remotes-prs-q9",
+      "question": "What happens if you accidentally commit an `.env` API key, push it, and then make a second commit deleting `.env`?",
+      "options": [
+        "The secret is completely safe",
+        "The secret is STILL visible in the earlier commit in Git history—you must **rotate/revoke the key immediately** and purge history if needed",
+        "GitHub automatically encrypts old commits",
+        "`git pull` removes it"
+      ],
+      "correct": 1,
+      "explanation": "Deleting a file in a new commit leaves it in prior commits; once pushed, assume any secret is compromised and rotate it immediately.",
+      "concept": "leaked secrets in git",
+      "difficulty": "medium"
+    },
+    {
+      "id": "git-remotes-prs-q10",
+      "question": "What does `git remote -v` show?",
+      "options": [
+        "All local branches",
+        "Configured remote names (like `origin`) and their fetch/push URLs",
+        "Uncommitted file diffs",
+        "GitHub PR comments"
+      ],
+      "correct": 1,
+      "explanation": "`git remote -v` lists every remote alias and the repository URLs used for fetching and pushing.",
+      "concept": "git remote inspect",
+      "difficulty": "easy"
+    }
+  ]
+}

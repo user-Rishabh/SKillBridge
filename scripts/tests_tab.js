@@ -36,7 +36,11 @@
     'os-cpu-scheduling',
     'os-deadlocks-synchronization',
     'os-virtual-memory-paging',
-    'dbms-concurrency-locking'
+    'dbms-concurrency-locking',
+    'git-basics-workflow',
+    'git-branching-merging',
+    'git-remotes-prs',
+    'git-undo-rebase'
   ]);
 
   let state = {

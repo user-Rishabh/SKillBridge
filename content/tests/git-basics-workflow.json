@@ -1,0 +1,141 @@
+{
+  "topic_id": "git-basics-workflow",
+  "title": "Staging, Committing & History",
+  "questions": [
+    {
+      "id": "git-basics-workflow-q1",
+      "question": "What are the three main local areas in Git's architecture?",
+      "options": [
+        "Localhost, Remote, and Cloud",
+        "Working Directory, Staging Area (Index), and Local Repository (.git)",
+        "Branch, Tag, and Stash",
+        "Master, Origin, and Fork"
+      ],
+      "correct": 1,
+      "explanation": "Files are edited in the **Working Directory**, prepared with `git add` in the **Staging Area (Index)**, and saved permanently into the **Local Repository** via `git commit`.",
+      "concept": "git three areas",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-basics-workflow-q2",
+      "question": "What does `git diff` (with no flags) show by default?",
+      "options": [
+        "Differences between the Staging Area and the last commit",
+        "Unstaged changes in the Working Directory compared to the Staging Area",
+        "All commits on `main`",
+        "Differences between local `main` and `origin/main`"
+      ],
+      "correct": 1,
+      "explanation": "`git diff` shows unstaged edits; use `git diff --staged` (or `--cached`) to inspect what is staged for the next commit.",
+      "concept": "git diff vs staged",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-basics-workflow-q3",
+      "question": "If you already ran `git add app.js` and then edited `app.js` again without re-running `git add`, what gets committed when you run `git commit`?",
+      "options": [
+        "The latest edits on disk",
+        "Only the snapshot of `app.js` that was staged when `git add` ran",
+        "Nothing—Git aborts with an error",
+        "Both versions as two separate commits"
+      ],
+      "correct": 1,
+      "explanation": "`git commit` records the exact snapshot currently in the Staging Area; newer edits remain unstaged until you `git add` again.",
+      "concept": "staging snapshot",
+      "difficulty": "medium"
+    },
+    {
+      "id": "git-basics-workflow-q4",
+      "question": "What happens when you add `*.env` to `.gitignore` AFTER `.env` was already committed to the repository?",
+      "options": [
+        "Git automatically stops tracking `.env` immediately",
+        "Git keeps tracking `.env` until you untrack it with `git rm --cached .env`",
+        "Git deletes `.env` from your disk",
+        "Git rejects `.gitignore`"
+      ],
+      "correct": 1,
+      "explanation": "`.gitignore` only ignores *untracked* files; already-tracked files must be removed from the index using `git rm --cached <file>`.",
+      "concept": "gitignore tracked files",
+      "difficulty": "medium"
+    },
+    {
+      "id": "git-basics-workflow-q5",
+      "question": "What does `git commit --amend -m \"Fix typo\"` do?",
+      "options": [
+        "Creates a brand new commit on top of `HEAD`",
+        "Replaces the most recent commit with a new commit hash combining its changes and any newly staged changes",
+        "Deletes the last two commits",
+        "Pushes changes to GitHub"
+      ],
+      "correct": 1,
+      "explanation": "`--amend` rewrites the tip commit (generating a new SHA hash), so avoid amending commits already pushed to a shared branch.",
+      "concept": "git commit amend",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-basics-workflow-q6",
+      "question": "How does Git store file history internally across commits?",
+      "options": [
+        "Only line-by-line diffs from commit 1",
+        "Content-addressed snapshots (blobs, trees, commits) identified by SHA hashes",
+        "Zip archives of the entire repo on every `git add`",
+        "Plain text logs in `.gitignore`"
+      ],
+      "correct": 1,
+      "explanation": "Git is a content-addressed object store: unchanged files point to existing blob hashes, while modified files create new snapshots.",
+      "concept": "git object model",
+      "difficulty": "medium"
+    },
+    {
+      "id": "git-basics-workflow-q7",
+      "question": "Which command temporarily shelves uncommitted working-directory and staged changes so you can switch branches cleanly?",
+      "options": ["git clean", "git stash", "git tag", "git cherry-pick"],
+      "correct": 1,
+      "explanation": "`git stash` saves dirty changes onto a stack and restores a clean working tree (`git stash pop` reapplies them later).",
+      "concept": "git stash",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-basics-workflow-q8",
+      "question": "What does `git log --oneline --graph -n 10` display?",
+      "options": [
+        "Only files changed in the last commit",
+        "A compact 10-commit ASCII branch/merge history with short hashes and commit subjects",
+        "All untracked files",
+        "Remote URLs"
+      ],
+      "correct": 1,
+      "explanation": "`--oneline` condenses each commit to one line and `--graph` draws ASCII branch/merge lines.",
+      "concept": "git log flags",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-basics-workflow-q9",
+      "question": "What is the difference between `git checkout -- file.txt` (or `git restore file.txt`) and `git restore --staged file.txt`?",
+      "options": [
+        "`git restore file.txt` discards unstaged working-directory edits; `git restore --staged file.txt` unstages a file without losing working-directory edits",
+        "Both delete the file permanently",
+        "`--staged` deletes the last commit",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "`--staged` only resets the Index entry back to `HEAD`, keeping your edits on disk intact.",
+      "concept": "git restore",
+      "difficulty": "medium"
+    },
+    {
+      "id": "git-basics-workflow-q10",
+      "question": "Why does `git add -p` (patch mode) improve commit quality?",
+      "options": [
+        "It pushes directly to production",
+        "It lets you interactively stage specific hunks within a file so unrelated changes stay in separate, atomic commits",
+        "It deletes `.gitignore`",
+        "It bypasses commit messages"
+      ],
+      "correct": 1,
+      "explanation": "Interactive staging (`-p`) keeps commits focused and atomic even if you edited two unrelated things in the same file.",
+      "concept": "atomic commits",
+      "difficulty": "hard"
+    }
+  ]
+}

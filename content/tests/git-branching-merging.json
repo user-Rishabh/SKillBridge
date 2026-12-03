@@ -1,0 +1,146 @@
+{
+  "topic_id": "git-branching-merging",
+  "title": "Branching & Merge Conflicts",
+  "questions": [
+    {
+      "id": "git-branching-merging-q1",
+      "question": "What is a **Git branch** under the hood?",
+      "options": [
+        "A full copy of the project folder on disk",
+        "A lightweight movable pointer (40-char SHA) to a specific commit",
+        "A separate GitHub repository",
+        "A zipped backup of `main`"
+      ],
+      "correct": 1,
+      "explanation": "Creating a branch in Git just writes a tiny file storing a commit hash, which is why branching is instant.",
+      "concept": "branch internals",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-branching-merging-q2",
+      "question": "When does Git perform a **Fast-Forward merge** instead of creating a merge commit?",
+      "options": [
+        "Whenever `--no-ff` is passed",
+        "When the target branch (`main`) has no new commits since the feature branch diverged, so `main` simply moves forward to the feature tip",
+        "When there is a merge conflict",
+        "Only on empty branches"
+      ],
+      "correct": 1,
+      "explanation": "If `main` is a direct ancestor of `feature`, Git can just advance the `main` pointer without a 3-way merge commit.",
+      "concept": "fast forward merge",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-branching-merging-q3",
+      "question": "When does a **merge conflict** occur in Git?",
+      "options": [
+        "Whenever two branches exist at the same time",
+        "When two branches modify the **same lines** of the same file differently (or one modifies a file the other deleted) since their common ancestor",
+        "Whenever a branch has more than 5 commits",
+        "Whenever you run `git status`"
+      ],
+      "correct": 1,
+      "explanation": "If changes are in different files or non-overlapping lines, Git auto-merges cleanly; overlapping edits require manual resolution.",
+      "concept": "merge conflict cause",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-branching-merging-q4",
+      "question": "In a merge conflict block:\n\n```text\n<<<<<<< HEAD\nconst port = 3000;\n=======\nconst port = 8080;\n>>>>>>> feature/api\n```\nWhat do the `HEAD` and `feature/api` sections represent?",
+      "options": [
+        "`HEAD` is the incoming branch; `feature/api` is your current branch",
+        "`HEAD` is your current checked-out branch; `feature/api` is the incoming branch being merged in",
+        "Both lines are already deleted",
+        "`=======` is a syntax comment kept in production"
+      ],
+      "correct": 1,
+      "explanation": "`HEAD` shows your current branch's version above `=======`, and the incoming branch's version sits below `=======`.",
+      "concept": "conflict markers",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-branching-merging-q5",
+      "question": "After editing a conflicted file to remove `<<<<<<<`, `=======`, and `>>>>>>>` markers, what two commands complete the merge?",
+      "options": [
+        "`git push` then `git pull`",
+        "`git add <file>` then `git commit`",
+        "`git merge --abort` then `git stash`",
+        "`git branch -d` then `git checkout`"
+      ],
+      "correct": 1,
+      "explanation": "Staging the resolved file (`git add`) marks the conflict resolved, and `git commit` creates the merge commit.",
+      "concept": "resolving conflicts",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-branching-merging-q6",
+      "question": "What does **HEAD** point to in normal state vs **detached HEAD** state?",
+      "options": [
+        "Normally `HEAD` points to a branch ref (e.g. `refs/heads/main`); in detached HEAD, `HEAD` points directly to a commit SHA",
+        "Normally `HEAD` points to `origin/main`",
+        "Detached HEAD means your repo is corrupted",
+        "`HEAD` always points to the oldest commit"
+      ],
+      "correct": 0,
+      "explanation": "Checking out a specific commit hash or tag detaches `HEAD` from any branch; create a branch (`git switch -c fix`) if you want to keep new commits made there.",
+      "concept": "detached head",
+      "difficulty": "medium"
+    },
+    {
+      "id": "git-branching-merging-q7",
+      "question": "If a merge goes wrong halfway through conflict resolution and you want to cancel everything back to before `git merge`, which command do you run?",
+      "options": [
+        "`git merge --abort`",
+        "`git commit --amend`",
+        "`git branch -D`",
+        "`git push --force`"
+      ],
+      "correct": 0,
+      "explanation": "`git merge --abort` cleanly restores the pre-merge working directory and index.",
+      "concept": "abort merge",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-branching-merging-q8",
+      "question": "What is the difference between `git branch -d feat` and `git branch -D feat`?",
+      "options": [
+        "`-d` deletes a remote branch; `-D` deletes a local branch",
+        "`-d` refuses to delete if `feat` has unmerged commits; `-D` force-deletes it regardless",
+        "`-D` renames the branch",
+        "They are identical"
+      ],
+      "correct": 1,
+      "explanation": "Lowercase `-d` is safe-delete (checks merge status), while uppercase `-D` forces deletion even if commits aren't merged.",
+      "concept": "delete branch flags",
+      "difficulty": "medium"
+    },
+    {
+      "id": "git-branching-merging-q9",
+      "question": "What does `git cherry-pick <commit-hash>` do?",
+      "options": [
+        "Deletes `<commit-hash>` from history",
+        "Applies the changes from a single specific commit onto your current branch as a new commit",
+        "Merges the entire branch containing `<commit-hash>`",
+        "Rewrites all branch names"
+      ],
+      "correct": 1,
+      "explanation": "`cherry-pick` is ideal for pulling a single urgent bugfix commit onto a release branch without merging unrelated feature work.",
+      "concept": "cherry pick",
+      "difficulty": "medium"
+    },
+    {
+      "id": "git-branching-merging-q10",
+      "question": "Why do some teams pass `git merge --no-ff feature` when merging feature branches into `main`?",
+      "options": [
+        "To speed up the merge",
+        "To always create an explicit merge commit so history preserves which commits belonged to that feature",
+        "To skip conflict checks",
+        "To delete the remote repo"
+      ],
+      "correct": 1,
+      "explanation": "`--no-ff` prevents fast-forwarding so a single merge commit groups the feature's commits (making it easy to revert the whole feature if needed).",
+      "concept": "no-ff merge commit",
+      "difficulty": "medium"
+    }
+  ]
+}
