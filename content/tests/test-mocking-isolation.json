@@ -1,0 +1,146 @@
+{
+  "topic_id": "test-mocking-isolation",
+  "title": "Mocking, Stubs & Test Isolation",
+  "questions": [
+    {
+      "id": "test-mocking-isolation-q1",
+      "question": "What is the difference between a **Stub** and a **Mock**?",
+      "options": [
+        "A Stub returns canned answers for state verification; a Mock also records call interactions (`assert_called_once_with(...)`) for behavior verification",
+        "A Mock only runs in production",
+        "A Stub hits the real database",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Stubs supply deterministic responses (`return_value`), while Mocks verify whether and how a collaborator was called.",
+      "concept": "stub vs mock",
+      "difficulty": "medium"
+    },
+    {
+      "id": "test-mocking-isolation-q2",
+      "question": "What is a **Fake** (e.g., an `InMemoryUserRepository` backed by a dictionary) compared to a Mock?",
+      "options": [
+        "A broken test",
+        "A lightweight working implementation suitable for tests (fast, stateful) without hitting real external infrastructure",
+        "A tool that deletes database tables",
+        "A syntax error"
+      ],
+      "correct": 1,
+      "explanation": "Fakes behave like real dependencies in-memory, keeping tests realistic and much less brittle than mocking every SQL call.",
+      "concept": "fakes vs mocks",
+      "difficulty": "medium"
+    },
+    {
+      "id": "test-mocking-isolation-q3",
+      "question": "In Python's `unittest.mock.patch`, what is the golden rule for **where to patch** (`patch('module_a.send_email')` vs `patch('email_lib.send_email')`)?",
+      "options": [
+        "Always patch where the function was originally defined",
+        "Patch **where the object is looked up / imported** (the module under test), not where it was defined",
+        "Always patch `builtins`",
+        "It doesn't matter"
+      ],
+      "correct": 1,
+      "explanation": "If `orders.py` ran `from email_lib import send_email`, patching `email_lib.send_email` leaves `orders.send_email` pointing to the real unpatched function.",
+      "concept": "python patch where used",
+      "difficulty": "hard"
+    },
+    {
+      "id": "test-mocking-isolation-q4",
+      "question": "Why should unit tests avoid hitting live third-party APIs (like Stripe or Twilio)?",
+      "options": [
+        "Live APIs are slow, rate-limited, cost money, require network/secrets, and fail intermittently",
+        "Python cannot make HTTP calls in tests",
+        "Mocking makes production APIs faster",
+        "Test runners block `https://`"
+      ],
+      "correct": 0,
+      "explanation": "Unit tests must be fast, offline-capable, and deterministic—stub external HTTP clients at the boundary.",
+      "concept": "test isolation external apis",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-mocking-isolation-q5",
+      "question": "How does **Dependency Injection (DI)** reduce the need for brittle monkey-patching?",
+      "options": [
+        "It deletes all dependencies",
+        "Passing collaborators (`clock`, `gateway`, `repo`) as constructor/function arguments lets tests pass simple fakes/stubs directly",
+        "It forces global singletons",
+        "It disables unit tests"
+      ],
+      "correct": 1,
+      "explanation": "Clean DI makes dependencies explicit and trivially swappable in tests without fragile import patching.",
+      "concept": "dependency injection testing",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-mocking-isolation-q6",
+      "question": "What happens if Test A mutates a shared global list or environment variable and doesn't clean it up?",
+      "options": [
+        "Nothing—tests share nothing",
+        "**Test pollution (order-dependent tests)**: Test B passes alone but fails when run after Test A",
+        "The test runner automatically resets all globals",
+        "Python raises a warning"
+      ],
+      "correct": 1,
+      "explanation": "Use fresh per-test fixtures (`monkeypatch`, `beforeEach`) so every test starts from an isolated clean state.",
+      "concept": "test pollution isolation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-mocking-isolation-q7",
+      "question": "What is **Over-Mocking**, and why is it dangerous?",
+      "options": [
+        "Writing too many assertions",
+        "Mocking the very logic you are trying to test (or every internal helper), so tests pass even when real integration is completely broken",
+        "Using `pytest` fixtures",
+        "Mocking `datetime.now()`"
+      ],
+      "correct": 1,
+      "explanation": "If you mock everything, you only test your mocks; mock only external boundaries (network, DB, clock, filesystem).",
+      "concept": "over mocking",
+      "difficulty": "medium"
+    },
+    {
+      "id": "test-mocking-isolation-q8",
+      "question": "What does `unittest.mock.create_autospec(RealClient)` (or `spec=RealClient`) protect against?",
+      "options": [
+        "Memory leaks",
+        "Mock drift—calling a misspelled method (`mock.send_emial()`) or wrong argument count on a mock silently passing when the real class would fail",
+        "Slow network calls",
+        "Infinite loops"
+      ],
+      "correct": 1,
+      "explanation": "`autospec` enforces the real object's method names and signatures on the mock.",
+      "concept": "autospec mock drift",
+      "difficulty": "hard"
+    },
+    {
+      "id": "test-mocking-isolation-q9",
+      "question": "What is a **Spy** in testing (e.g., `jest.spyOn(obj, 'save')`)?",
+      "options": [
+        "A security scanner",
+        "A wrapper around a real function/method that lets the real code run (unless overridden) while recording calls and arguments",
+        "A tool to read `.env` files",
+        "A database migration"
+      ],
+      "correct": 1,
+      "explanation": "Spies observe real calls (`toHaveBeenCalledTimes(1)`) without necessarily replacing the real implementation.",
+      "concept": "test spies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-mocking-isolation-q10",
+      "question": "How do you test a function whose behavior depends on the current date/time (`is_expired(expires_at)`) reliably?",
+      "options": [
+        "Only run the test before the expiration date",
+        "Inject a `clock` / `now` parameter (or freeze time with `freezegun` / `jest.useFakeTimers()`)",
+        "Use `time.sleep(60)` inside the unit test",
+        "Hardcode `2026` in production"
+      ],
+      "correct": 1,
+      "explanation": "Injecting/faking time makes expiration tests instant and deterministic in any year or timezone.",
+      "concept": "deterministic time tests",
+      "difficulty": "easy"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "topic_id": "test-integration-basics",
+  "title": "Integration & API Testing Basics",
+  "questions": [
+    {
+      "id": "test-integration-basics-q1",
+      "question": "In the **Testing Pyramid**, how should **Unit**, **Integration**, and **End-to-End (E2E)** tests be proportioned?",
+      "options": [
+        "Mostly E2E tests, very few Unit tests",
+        "Many fast **Unit tests** at the base, a solid layer of **Integration tests** in the middle, and a small set of critical-path **E2E tests** at the top",
+        "Only manual QA testing",
+        "Equal numbers of all three, all hitting production"
+      ],
+      "correct": 1,
+      "explanation": "Unit tests give fast feedback; integration tests verify real wiring (DB, HTTP, serialization); E2E tests cover critical user journeys without slowing CI to a crawl.",
+      "concept": "testing pyramid",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-integration-basics-q2",
+      "question": "What do **Integration Tests** catch that pure **Unit Tests with mocks** often miss?",
+      "options": [
+        "Off-by-one arithmetic inside one function",
+        "Broken SQL queries, schema/column mismatches, serialization errors, auth middleware misconfigurations, and wrong HTTP status codes",
+        "Syntax errors in comments",
+        "CSS font colors"
+      ],
+      "correct": 1,
+      "explanation": "Mocks can pass even when real SQL syntax, foreign keys, or JSON field names don't match; integration tests verify the real boundary.",
+      "concept": "what integration tests catch",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-integration-basics-q3",
+      "question": "What is the best practice for **database state** in API/DB integration tests?",
+      "options": [
+        "Run tests directly against the live production database",
+        "Use an isolated **test database / container** (e.g. Docker / Testcontainers) and roll back transactions or truncate/seed between tests",
+        "Never delete test rows",
+        "Share one staging DB across all developers' local runs simultaneously"
+      ],
+      "correct": 1,
+      "explanation": "Isolated per-run test databases with clean seeding/rollback prevent cross-test interference and never risk production data.",
+      "concept": "test database isolation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-integration-basics-q4",
+      "question": "When writing an API integration test for `POST /api/orders`, what should you assert beyond `status == 201`?",
+      "options": [
+        "Nothing else",
+        "Response JSON schema/fields, persistence in the database, AND negative/error paths (`400` invalid input, `401` unauthenticated, `409` duplicate)",
+        "Only response headers",
+        "Only that the server didn't crash"
+      ],
+      "correct": 1,
+      "explanation": "Verifying both the response contract, persisted side effects, and auth/validation error codes prevents silent regressions.",
+      "concept": "api test assertions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-integration-basics-q5",
+      "question": "What is **Contract Testing** (e.g., Pact or OpenAPI schema validation) between microservices?",
+      "options": [
+        "Signing legal NDAs before coding",
+        "Verifying that a consumer's expected request/response schema matches what the provider service actually produces, without spinning up every service together",
+        "Testing CSS layouts",
+        "Load-testing with 10,000 users"
+      ],
+      "correct": 1,
+      "explanation": "Contract tests catch breaking API field renames/removals early in CI without brittle full-system E2E environments.",
+      "concept": "contract testing",
+      "difficulty": "medium"
+    },
+    {
+      "id": "test-integration-basics-q6",
+      "question": "Why should E2E browser tests (Playwright/Cypress) avoid `await page.waitForTimeout(5000)` (`sleep(5)`)?",
+      "options": [
+        "Browsers don't support timers",
+        "Fixed sleeps slow down every passing run AND still flake when CI is slightly slower than 5s—use **auto-waiting assertions** on visible elements/network responses instead",
+        "Wait calls delete cookies",
+        "They cause syntax errors"
+      ],
+      "correct": 1,
+      "explanation": "Event/locator-based waiting proceeds immediately once ready and retries cleanly up to a timeout.",
+      "concept": "e2e flaky sleeps",
+      "difficulty": "medium"
+    },
+    {
+      "id": "test-integration-basics-q7",
+      "question": "What is **Testcontainers** commonly used for in backend integration tests?",
+      "options": [
+        "Packing HTML into zip files",
+        "Spinning up real, disposable Docker containers (PostgreSQL, Redis, Kafka) programmatically during test runs for production-accurate behavior",
+        "Replacing unit test assertions",
+        "Deploying to Vercel"
+      ],
+      "correct": 1,
+      "explanation": "Running real Postgres/Redis in Docker avoids subtle dialect differences (like SQLite vs Postgres JSONB/locking).",
+      "concept": "testcontainers",
+      "difficulty": "medium"
+    },
+    {
+      "id": "test-integration-basics-q8",
+      "question": "What is the difference between **Smoke Testing** and **Regression Testing**?",
+      "options": [
+        "Smoke testing runs a tiny fast check on core paths after a deploy (`is the app alive and login working?`); Regression testing runs the broader suite to ensure new changes didn't break existing features",
+        "Regression tests only run manually",
+        "Smoke tests take 4 hours",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Smoke tests quickly validate deployment health; regression tests guard existing behavior across the codebase.",
+      "concept": "smoke vs regression",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-integration-basics-q9",
+      "question": "Why is **SQLite in-memory** sometimes risky as a stand-in for **PostgreSQL** in integration tests?",
+      "options": [
+        "SQLite is too slow",
+        "SQLite differs in SQL dialects, type strictness, concurrency/locking, and Postgres-specific features (`ILIKE`, `JSONB`, `ON CONFLICT`)",
+        "SQLite doesn't support `SELECT`",
+        "SQLite costs money"
+      ],
+      "correct": 1,
+      "explanation": "A query can pass on SQLite and crash in production Postgres; test against the real engine when using engine-specific features.",
+      "concept": "sqlite vs postgres testing",
+      "difficulty": "medium"
+    },
+    {
+      "id": "test-integration-basics-q10",
+      "question": "What is **Idempotency** in an API test suite?",
+      "options": [
+        "Running only 1 test per day",
+        "Tests clean up or isolate their own data so running the suite twice in a row passes both times",
+        "Testing only `GET` endpoints",
+        "Disabling database constraints"
+      ],
+      "correct": 1,
+      "explanation": "If a test creates `alice@test.com` without cleanup/unique IDs, the second run fails with `409 Conflict`.",
+      "concept": "idempotent test suites",
+      "difficulty": "easy"
+    }
+  ]
+}

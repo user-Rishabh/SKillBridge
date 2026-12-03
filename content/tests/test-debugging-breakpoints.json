@@ -1,0 +1,146 @@
+{
+  "topic_id": "test-debugging-breakpoints",
+  "title": "Breakpoints, Stack Traces & Logging",
+  "questions": [
+    {
+      "id": "test-debugging-breakpoints-q1",
+      "question": "When reading a **Python** stack trace (`Traceback (most recent call last)`) vs a **Java/JS** stack trace, where is the exact line that threw the error?",
+      "options": [
+        "At the top in both",
+        "At the **bottom** in Python; at the **top** of the stack in Java/JavaScript",
+        "Always in the middle",
+        "Line numbers are not shown in stack traces"
+      ],
+      "correct": 1,
+      "explanation": "Python prints the outermost caller first and the throwing frame last (at the bottom); Java/JS print the throwing frame first at the top.",
+      "concept": "reading stack traces",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-debugging-breakpoints-q2",
+      "question": "In an IDE debugger, what is the difference between **Step Over**, **Step Into**, and **Step Out**?",
+      "options": [
+        "Step Over executes the called function as one step; Step Into enters inside the called function; Step Out finishes the current function and returns to its caller",
+        "Step Into skips functions; Step Over enters them",
+        "Step Out terminates the program",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Use Step Into to inspect suspicious helper functions, Step Over for trusted library calls, and Step Out to climb back up.",
+      "concept": "debugger stepping",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-debugging-breakpoints-q3",
+      "question": "When debugging a `for` loop of 10,000 items where item #7,421 crashes, what debugger feature saves you from pressing Continue 7,420 times?",
+      "options": [
+        "Removing all breakpoints",
+        "A **Conditional Breakpoint** (e.g., `i == 7421` or `user_id is None`)",
+        "Stepping into every iteration",
+        "Restarting the computer"
+      ],
+      "correct": 1,
+      "explanation": "Conditional breakpoints pause execution only when your boolean expression evaluates to true.",
+      "concept": "conditional breakpoints",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-debugging-breakpoints-q4",
+      "question": "Why is **Structured Logging** (e.g., JSON logs with `request_id`, `user_id`, `level`) preferred over `print()` statements in production?",
+      "options": [
+        "`print()` cannot output strings",
+        "Structured logs carry log levels (`INFO`/`ERROR`), timestamps, correlation IDs, and can be filtered/queried cleanly in log aggregators",
+        "`print()` crashes Linux servers",
+        "Structured logging removes all bugs automatically"
+      ],
+      "correct": 1,
+      "explanation": "Searchable fields like `request_id` let you trace one failing request across microservices amid millions of log lines.",
+      "concept": "structured logging",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-debugging-breakpoints-q5",
+      "question": "What should NEVER be written to application logs?",
+      "options": [
+        "Request latency in ms",
+        "Passwords, JWT tokens, API keys, credit card numbers, or raw sensitive PII",
+        "HTTP status codes",
+        "Correlation IDs"
+      ],
+      "correct": 1,
+      "explanation": "Logs are widely accessible across monitoring tools; logging credentials or PII creates severe security and compliance breaches.",
+      "concept": "logging security",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-debugging-breakpoints-q6",
+      "question": "What is a **Heisenbug**?",
+      "options": [
+        "A syntax error in Python",
+        "A timing/concurrency bug that seems to disappear or change behavior when you attach a debugger or add `print` statements",
+        "A bug caused by floating-point math",
+        "An infinite recursion error"
+      ],
+      "correct": 1,
+      "explanation": "Adding breakpoints or `print` alters thread timing, masking race conditions while still failing in production.",
+      "concept": "heisenbug concurrency",
+      "difficulty": "medium"
+    },
+    {
+      "id": "test-debugging-breakpoints-q7",
+      "question": "What is the best first step when debugging an unfamiliar intermittent bug?",
+      "options": [
+        "Rewrite the whole file from scratch",
+        "**Reproduce it reliably** with a minimal failing test case or exact input payload, then isolate variables via binary search",
+        "Ignore it until users complain again",
+        "Change random lines until it works"
+      ],
+      "correct": 1,
+      "explanation": "A minimal reproducible example turns guesswork into systematic root-cause isolation.",
+      "concept": "reproduce and isolate",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-debugging-breakpoints-q8",
+      "question": "In Python, what does `breakpoint()` (or `pdb.set_trace()`) do?",
+      "options": [
+        "Exits the script immediately",
+        "Pauses execution at that line and drops into the interactive `pdb` debugger shell",
+        "Deletes the current file",
+        "Runs all unit tests"
+      ],
+      "correct": 1,
+      "explanation": "Built-in `breakpoint()` (Python 3.7+) lets you inspect variables, evaluate expressions, and step through code interactively.",
+      "concept": "python breakpoint pdb",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-debugging-breakpoints-q9",
+      "question": "What is a **Logpoint** in modern debuggers (like VS Code / Chrome DevTools)?",
+      "options": [
+        "A breakpoint that crashes the app",
+        "A non-pausing breakpoint that prints a formatted message/expression to the debug console without modifying source code",
+        "A Git commit hook",
+        "A SQL index"
+      ],
+      "correct": 1,
+      "explanation": "Logpoints give you temporary `print` visibility without editing files or pausing timing-sensitive loops.",
+      "concept": "logpoints",
+      "difficulty": "medium"
+    },
+    {
+      "id": "test-debugging-breakpoints-q10",
+      "question": "What does a **Correlation ID (`X-Request-ID`)** in HTTP logs solve?",
+      "options": [
+        "Compresses JSON responses",
+        "Links every log line across API gateway, backend service, and worker queues belonging to a single user request",
+        "Encrypts TLS traffic",
+        "Replaces database primary keys"
+      ],
+      "correct": 1,
+      "explanation": "Propagating a `request_id` lets engineers reconstruct the full execution path of one failing request.",
+      "concept": "correlation id tracing",
+      "difficulty": "medium"
+    }
+  ]
+}

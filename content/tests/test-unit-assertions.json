@@ -1,0 +1,146 @@
+{
+  "topic_id": "test-unit-assertions",
+  "title": "Writing Unit Tests & Assertions",
+  "questions": [
+    {
+      "id": "test-unit-assertions-q1",
+      "question": "What does the **AAA (Arrange-Act-Assert)** pattern structure inside a unit test?",
+      "options": [
+        "Authenticate, Authorize, Audit",
+        "Set up test inputs/preconditions (**Arrange**), call the unit under test (**Act**), and verify expected outcomes (**Assert**)",
+        "Allocate, Assign, Abort",
+        "Add, Alter, Archive"
+      ],
+      "correct": 1,
+      "explanation": "AAA keeps every unit test clean, readable, and easy to diagnose when an assertion fails.",
+      "concept": "aaa pattern",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-unit-assertions-q2",
+      "question": "Why does `assert 0.1 + 0.2 == 0.3` fail in Python/JavaScript unit tests?",
+      "options": [
+        "`assert` cannot compare numbers",
+        "IEEE 754 binary floating-point representation leaves tiny rounding error (`0.30000000000000004`); use `pytest.approx` / `math.isclose` / `toBeCloseTo`",
+        "Python rounds floats to integers in `assert`",
+        "`0.1 + 0.2` equals `0.4`"
+      ],
+      "correct": 1,
+      "explanation": "Always compare floating-point outputs with a tolerance (`math.isclose`, `pytest.approx`, or `toBeCloseTo`).",
+      "concept": "float assertions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-unit-assertions-q3",
+      "question": "Why should you test **boundary and edge cases** (like empty lists, `0`, negative values, and `None`) in addition to the happy path?",
+      "options": [
+        "Happy paths never have bugs",
+        "Most production bugs (off-by-one errors, division by zero, null dereferences) happen at boundaries",
+        "Boundary tests run faster",
+        "Compilers require them"
+      ],
+      "correct": 1,
+      "explanation": "Testing `[]`, `[x]`, `0`, `-1`, and `max_val` catches off-by-one and null-handling bugs before users hit them.",
+      "concept": "boundary testing",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-unit-assertions-q4",
+      "question": "What is **Parameterized Testing** (e.g. `@pytest.mark.parametrize` or Jest `test.each`) used for?",
+      "options": [
+        "Testing only random inputs",
+        "Running the same test logic across multiple `(input, expected)` cases without duplicating test functions",
+        "Passing CLI flags to production",
+        "Skipping failing tests"
+      ],
+      "correct": 1,
+      "explanation": "Parameterized tests keep test suites DRY while reporting each failing input case individually.",
+      "concept": "parameterized tests",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-unit-assertions-q5",
+      "question": "In Jest/JavaScript, what is the difference between `expect(a).toBe(b)` and `expect(a).toEqual(b)`?",
+      "options": [
+        "`toBe` checks strict reference equality (`Object.is`); `toEqual` checks deep structural value equality of objects/arrays",
+        "`toEqual` only compares numbers",
+        "`toBe` works on objects with different references",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Two separate `{ id: 1 }` objects fail `.toBe()` because they have different references, but pass `.toEqual()`.",
+      "concept": "toBe vs toEqual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "test-unit-assertions-q6",
+      "question": "Why is **100% line coverage** NOT a guarantee that your code is bug-free?",
+      "options": [
+        "Coverage tools cannot measure `if` statements",
+        "A test can execute a line without asserting the right behavior, or miss untested edge/branch combinations",
+        "Coverage slows down compilation",
+        "Unit tests cannot test exceptions"
+      ],
+      "correct": 1,
+      "explanation": "Line coverage only proves a line ran—strong assertions and branch/edge-case tests determine actual bug-finding power.",
+      "concept": "code coverage limitations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "test-unit-assertions-q7",
+      "question": "How does **Test-Driven Development (TDD)** cycle work?",
+      "options": [
+        "Deploy -> Debug -> Write Tests",
+        "Red (write a failing test) -> Green (write minimal code to pass) -> Refactor (clean up while tests stay green)",
+        "Write all code first, then delete tests",
+        "Refactor -> Red -> Green"
+      ],
+      "correct": 1,
+      "explanation": "Red-Green-Refactor ensures every requirement has a verifiable failing test first before implementation and cleanup.",
+      "concept": "tdd red green refactor",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-unit-assertions-q8",
+      "question": "How do you verify in `pytest` that calling `withdraw(-10)` raises a `ValueError`?",
+      "options": [
+        "`assert withdraw(-10) == ValueError`",
+        "`with pytest.raises(ValueError): withdraw(-10)`",
+        "`try: withdraw(-10) except: pass`",
+        "`assert raises(withdraw(-10))`"
+      ],
+      "correct": 1,
+      "explanation": "`pytest.raises(ValueError)` fails the test if `ValueError` is NOT raised (and lets you assert the error message via `match=`).",
+      "concept": "exception assertions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "test-unit-assertions-q9",
+      "question": "Why is testing **public behavior** better than testing **private helper methods** directly?",
+      "options": [
+        "Private helpers cannot have bugs",
+        "Testing private internals couples tests to implementation details, breaking tests on every safe refactor",
+        "Test runners forbid calling helpers",
+        "Public methods run faster"
+      ],
+      "correct": 1,
+      "explanation": "Behavior-focused tests stay green when you refactor internal helpers cleanly.",
+      "concept": "behavior vs implementation testing",
+      "difficulty": "medium"
+    },
+    {
+      "id": "test-unit-assertions-q10",
+      "question": "What makes a unit test **flaky**?",
+      "options": [
+        "Having 2 assertions",
+        "Depending on non-deterministic factors like current wall-clock time (`Date.now()`), unseeded `random()`, network calls, or shared mutable global state",
+        "Running in under 5 ms",
+        "Using `pytest.approx`"
+      ],
+      "correct": 1,
+      "explanation": "Deterministic unit tests inject fixed clocks/seeds and mock external I/O so they pass reliably every run.",
+      "concept": "flaky tests",
+      "difficulty": "easy"
+    }
+  ]
+}
