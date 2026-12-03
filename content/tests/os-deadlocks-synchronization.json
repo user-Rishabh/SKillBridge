@@ -1,0 +1,146 @@
+{
+  "topic_id": "os-deadlocks-synchronization",
+  "title": "Deadlocks, Mutexes & Semaphores",
+  "questions": [
+    {
+      "id": "os-deadlocks-synchronization-q1",
+      "question": "Which four **Coffman conditions** must ALL hold simultaneously for a deadlock to occur?",
+      "options": [
+        "Starvation, Aging, Paging, Preemption",
+        "Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait",
+        "Mutual Exclusion, Busy Waiting, Priority Inversion, Thrashing",
+        "Fork, Exec, Wait, Exit"
+      ],
+      "correct": 1,
+      "explanation": "Breaking any one of the four Coffman conditions (Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait) makes deadlock impossible.",
+      "concept": "coffman conditions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-deadlocks-synchronization-q2",
+      "question": "What is the most practical way application engineers prevent **deadlocks** when acquiring two locks (`Lock A` and `Lock B`)?",
+      "options": [
+        "Use `sleep(1)` before acquiring locks",
+        "Enforce a **global lock ordering** (always acquire the lower-ID lock first) to break Circular Wait",
+        "Replace all locks with global integers",
+        "Run everything on a single thread"
+      ],
+      "correct": 1,
+      "explanation": "If every thread acquires locks in strict canonical order (`id(A) < id(B)`), a cycle cannot form.",
+      "concept": "lock ordering",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-deadlocks-synchronization-q3",
+      "question": "How does a **Mutex** differ from a **Binary Semaphore**?",
+      "options": [
+        "They are completely identical",
+        "A Mutex has **ownership** (only the thread that locked it can unlock it); a Semaphore is a **signaling** counter that any thread can increment (`signal/post`)",
+        "A Semaphore can only be used inside the kernel",
+        "A Mutex allows 10 threads into a critical section at once"
+      ],
+      "correct": 1,
+      "explanation": "Mutex ownership enables deadlock/priority-inheritance tracking, whereas semaphores coordinate signaling (`producer -> consumer`) or N-slot resource pools.",
+      "concept": "mutex vs semaphore",
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-deadlocks-synchronization-q4",
+      "question": "What is a **Counting Semaphore** initialized to `N` commonly used for?",
+      "options": [
+        "Sorting arrays in parallel",
+        "Limiting concurrent access to a pool of `N` identical resources (e.g., `N` database connections)",
+        "Replacing virtual memory",
+        "Preventing integer overflow"
+      ],
+      "correct": 1,
+      "explanation": "Each `wait()` decrements the count (blocking at `0`), and each `signal()` increments it, capping concurrent users at `N`.",
+      "concept": "counting semaphore",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-deadlocks-synchronization-q5",
+      "question": "Why should a thread waiting on a **Condition Variable** check its predicate inside a **`while` loop** instead of an `if` statement?",
+      "options": [
+        "`if` statements cannot be used inside locks",
+        "To guard against **spurious wakeups** and another thread consuming the condition before this thread reacquires the mutex",
+        "`while` runs faster than `if`",
+        "Condition variables always wake all threads in reverse order"
+      ],
+      "correct": 1,
+      "explanation": "Because of spurious wakeups or Mesa semantics (another thread steals the item before you run), re-checking `while not ready:` is mandatory.",
+      "concept": "condition variable while loop",
+      "difficulty": "hard"
+    },
+    {
+      "id": "os-deadlocks-synchronization-q6",
+      "question": "What is the difference between a **Deadlock** and a **Livelock**?",
+      "options": [
+        "In a deadlock, threads are blocked waiting forever; in a livelock, threads actively keep changing state/retrying in response to each other without making progress",
+        "Livelock only happens in databases; deadlock only in OS",
+        "Deadlock uses 100% CPU; livelock uses 0% CPU",
+        "They are synonyms"
+      ],
+      "correct": 0,
+      "explanation": "Like two people stepping left and right in a hallway, livelocked threads are not blocked—they burn CPU retrying without advancing.",
+      "concept": "deadlock vs livelock",
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-deadlocks-synchronization-q7",
+      "question": "When is a **Spinlock** preferred over a standard sleeping **Mutex**?",
+      "options": [
+        "When the critical section performs slow disk or network I/O",
+        "In kernel/low-level code on multi-core CPUs when the lock is held for just a few nanoseconds (shorter than a context switch)",
+        "On single-core CPUs",
+        "When there are 1,000 contending threads"
+      ],
+      "correct": 1,
+      "explanation": "Busy-waiting avoids expensive sleep/wakeup context switches only if wait time is tiny and another core is actively releasing the lock.",
+      "concept": "spinlock vs mutex",
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-deadlocks-synchronization-q8",
+      "question": "What does a **Read-Write Lock (`RWLock`)** allow?",
+      "options": [
+        "Multiple writers simultaneously, 1 reader",
+        "Multiple concurrent **readers** simultaneously, OR **one exclusive writer**",
+        "Readers and writers simultaneously on the same memory",
+        "Zero locking overhead"
+      ],
+      "correct": 1,
+      "explanation": "Read-heavy workloads scale much better when readers share access while writers still get exclusive access.",
+      "concept": "read write lock",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-deadlocks-synchronization-q9",
+      "question": "What is the **Banker's Algorithm** used for in OS theory?",
+      "options": [
+        "Scheduling CPU bursts",
+        "**Deadlock avoidance**—checking whether granting a resource request keeps the system in a **safe state**",
+        "Page replacement",
+        "Disk defragmentation"
+      ],
+      "correct": 1,
+      "explanation": "Banker's Algorithm simulates allocation against each process's declared maximum need to ensure a safe completion sequence still exists.",
+      "concept": "bankers algorithm",
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-deadlocks-synchronization-q10",
+      "question": "In the **Dining Philosophers** problem, what causes deadlock if every philosopher picks up their left fork first?",
+      "options": [
+        "Starvation of the fastest philosopher",
+        "Circular Wait—every philosopher holds 1 fork and waits forever for their neighbor's fork",
+        "Too few philosophers",
+        "Integer overflow"
+      ],
+      "correct": 1,
+      "explanation": "All 5 philosophers hold their left fork and wait on their right fork in a cycle; breaking symmetry (e.g., odd philosophers pick right first) prevents it.",
+      "concept": "dining philosophers",
+      "difficulty": "easy"
+    }
+  ]
+}

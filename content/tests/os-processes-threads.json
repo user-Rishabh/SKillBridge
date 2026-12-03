@@ -1,0 +1,141 @@
+{
+  "topic_id": "os-processes-threads",
+  "title": "Processes, Threads & Concurrency",
+  "questions": [
+    {
+      "id": "os-processes-threads-q1",
+      "question": "Which memory segments are **shared** across threads of the same process vs kept **private** per thread?",
+      "options": [
+        "Each thread has its own Heap and Code; Stack is shared",
+        "Code, Data, and Heap are shared; each thread has its own Stack and Registers",
+        "Everything is completely isolated between threads",
+        "Only Registers are shared across threads"
+      ],
+      "correct": 1,
+      "explanation": "Threads inside one process share the address space (Code, Data, Heap, open file descriptors), while each thread has its own Stack, Program Counter, and Registers.",
+      "concept": "process vs thread memory",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-processes-threads-q2",
+      "question": "Why is a **thread context switch** significantly faster than a **process context switch**?",
+      "options": [
+        "Threads never save CPU registers",
+        "Threads share the same virtual memory page tables, avoiding a TLB flush",
+        "Processes cannot be interrupted by the OS",
+        "Threads always run on GPU cores"
+      ],
+      "correct": 1,
+      "explanation": "Switching between processes requires changing the page table base register and invalidating TLB entries, whereas threads in the same process keep the same address space.",
+      "concept": "context switch overhead",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-processes-threads-q3",
+      "question": "What is a **Zombie process** in Unix/Linux?",
+      "options": [
+        "A process stuck in an infinite loop using 100% CPU",
+        "A terminated child process whose exit status has not yet been read (`wait()`) by its parent",
+        "A process running without a user ID",
+        "A process swapped out to disk"
+      ],
+      "correct": 1,
+      "explanation": "A zombie has finished executing but keeps its PCB entry until the parent calls `wait()`/`waitpid()` to reap its exit code.",
+      "concept": "zombie vs orphan process",
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-processes-threads-q4",
+      "question": "What happens to an **Orphan process** when its parent terminates before it?",
+      "options": [
+        "The OS kills it immediately",
+        "It is adopted by `init` / `systemd` (PID 1), which will reap it when it finishes",
+        "It becomes a kernel thread",
+        "It leaks memory permanently"
+      ],
+      "correct": 1,
+      "explanation": "Orphan processes are reparented to PID 1 (`init`/`systemd`), which periodically calls `wait()` so they don't stay zombies.",
+      "concept": "orphan process reparenting",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-processes-threads-q5",
+      "question": "In Python (CPython), why does the **Global Interpreter Lock (GIL)** limit multi-threaded CPU-bound code?",
+      "options": [
+        "Python forbids creating more than 2 threads",
+        "Only one thread can execute Python bytecode at a time per process, preventing true multi-core CPU parallelism",
+        "The GIL blocks all network I/O",
+        "Threads cannot share lists in Python"
+      ],
+      "correct": 1,
+      "explanation": "The GIL serializes bytecode execution in CPython; use `multiprocessing` for CPU-bound parallelism (threads still work well for I/O-bound tasks because the GIL is released during blocking I/O).",
+      "concept": "python gil",
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-processes-threads-q6",
+      "question": "What does **Copy-on-Write (CoW)** do when `fork()` creates a child process in Linux?",
+      "options": [
+        "Immediately duplicates all RAM pages of the parent",
+        "Shares the parent's physical pages read-only until either process writes to a page, copying only modified pages",
+        "Writes the process state to SSD first",
+        "Shares the child's stack with all other processes"
+      ],
+      "correct": 1,
+      "explanation": "Copy-on-Write makes `fork()` fast and memory-efficient by deferring page copying until a write fault occurs.",
+      "concept": "fork copy on write",
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-processes-threads-q7",
+      "question": "Which Inter-Process Communication (IPC) mechanism is **fastest** for exchanging large data between processes on the same machine?",
+      "options": ["TCP sockets", "Shared Memory", "Named Pipes (FIFO)", "HTTP REST calls"],
+      "correct": 1,
+      "explanation": "Shared memory maps the same physical RAM into both processes' address spaces, avoiding kernel-space copying after setup.",
+      "concept": "ipc mechanisms",
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-processes-threads-q8",
+      "question": "What is the difference between **Concurrency** and **Parallelism**?",
+      "options": [
+        "They are identical",
+        "Concurrency is structuring/interleaving multiple tasks (even on 1 core); Parallelism is physically executing multiple tasks at the exact same instant across multiple cores",
+        "Parallelism only applies to I/O",
+        "Concurrency requires multiple servers"
+      ],
+      "correct": 1,
+      "explanation": "Concurrency is about dealing with many things at once (task interleaving); parallelism is about doing many things at once on multiple CPU cores.",
+      "concept": "concurrency vs parallelism",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-processes-threads-q9",
+      "question": "In a `Ready -> Running -> Waiting` process state diagram, what transition happens when a running process requests a disk read?",
+      "options": [
+        "Running -> Ready",
+        "Running -> Waiting (Blocked)",
+        "Waiting -> Running directly",
+        "Ready -> Terminated"
+      ],
+      "correct": 1,
+      "explanation": "Waiting for slow I/O moves the process to `Waiting/Blocked` so the scheduler can run another `Ready` process; when I/O completes, it moves to `Ready`.",
+      "concept": "process state transitions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-processes-threads-q10",
+      "question": "Why does a **Race Condition** occur when two threads run `counter += 1` without synchronization?",
+      "options": [
+        "Integers cannot be incremented on 64-bit CPUs",
+        "`counter += 1` is three steps (load, add, store), so interleaved threads can overwrite each other's updates",
+        "Threads always run in reverse order",
+        "The OS drops one thread silently"
+      ],
+      "correct": 1,
+      "explanation": "Non-atomic read-modify-write sequences allow both threads to read `5`, compute `6`, and store `6` instead of `7`.",
+      "concept": "race conditions",
+      "difficulty": "easy"
+    }
+  ]
+}

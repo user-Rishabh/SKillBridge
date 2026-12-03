@@ -1,0 +1,141 @@
+{
+  "topic_id": "os-cpu-scheduling",
+  "title": "CPU Scheduling Algorithms",
+  "questions": [
+    {
+      "id": "os-cpu-scheduling-q1",
+      "question": "Which CPU scheduling algorithm minimizes **average waiting time** for a known set of processes?",
+      "options": [
+        "First-Come, First-Served (FCFS)",
+        "Shortest Job First (SJF) / Shortest Remaining Time First (SRTF)",
+        "Round Robin",
+        "Priority Scheduling"
+      ],
+      "correct": 1,
+      "explanation": "SJF (non-preemptive) and SRTF (preemptive) are provably optimal for minimizing average waiting time when burst times are known.",
+      "concept": "sjf optimality",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-cpu-scheduling-q2",
+      "question": "What is the **Convoy Effect** in FCFS scheduling?",
+      "options": [
+        "Short processes starve forever",
+        "Many short I/O-bound processes get stuck waiting behind one long CPU-bound process, hurting utilization and response time",
+        "Context switches happen too frequently",
+        "Processes run out of order"
+      ],
+      "correct": 1,
+      "explanation": "In non-preemptive FCFS, a single long CPU burst blocks dozens of quick jobs behind it.",
+      "concept": "convoy effect",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-cpu-scheduling-q3",
+      "question": "In **Round Robin** scheduling, what happens if the time quantum `q` is chosen **too small** (e.g., 1 microsecond)?",
+      "options": [
+        "It behaves like FCFS",
+        "Context-switching overhead dominates CPU time, reducing throughput",
+        "Processes starve indefinitely",
+        "Turnaround time becomes zero"
+      ],
+      "correct": 1,
+      "explanation": "If `q` is tiny relative to context-switch cost, the CPU spends a large fraction of time saving/restoring registers instead of doing useful work.",
+      "concept": "round robin quantum",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-cpu-scheduling-q4",
+      "question": "What is **Starvation** in Priority Scheduling, and how does **Aging** solve it?",
+      "options": [
+        "High-priority jobs wait too long; Aging lowers their priority",
+        "Low-priority jobs never get CPU time while high-priority jobs keep arriving; Aging gradually boosts a waiting job's priority over time",
+        "CPU runs out of memory; Aging swaps jobs to disk",
+        "Two jobs deadlock; Aging kills one"
+      ],
+      "correct": 1,
+      "explanation": "Aging ensures even the lowest-priority process eventually climbs high enough to run.",
+      "concept": "starvation and aging",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-cpu-scheduling-q5",
+      "question": "Given Arrival Time `AT`, Completion Time `CT`, and Burst Time `BT`, what are **Turnaround Time (TAT)** and **Waiting Time (WT)**?",
+      "options": [
+        "TAT = CT - BT; WT = TAT - AT",
+        "TAT = CT - AT; WT = TAT - BT",
+        "TAT = BT + AT; WT = CT - AT",
+        "TAT = CT + AT; WT = BT - AT"
+      ],
+      "correct": 1,
+      "explanation": "Turnaround Time is total time from arrival to completion (`CT - AT`), and Waiting Time is time spent waiting in the ready queue (`TAT - BT`).",
+      "concept": "tat and wt formulas",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-cpu-scheduling-q6",
+      "question": "What is **Priority Inversion**, and how is it fixed in real-time OSes?",
+      "options": [
+        "A high-priority task waits for a lock held by a low-priority task while medium-priority tasks preempt the low-priority task; fixed via **Priority Inheritance**",
+        "Two equal-priority tasks run Round Robin",
+        "A task finishes before its arrival time",
+        "A CPU core overheats and throttles"
+      ],
+      "correct": 0,
+      "explanation": "Priority Inheritance temporarily elevates the lock-holding low-priority task to the waiting high-priority task's priority so it can finish and release the lock.",
+      "concept": "priority inversion",
+      "difficulty": "hard"
+    },
+    {
+      "id": "os-cpu-scheduling-q7",
+      "question": "Why does an interactive desktop/web server OS prioritize **Response Time** over pure **Throughput**?",
+      "options": [
+        "Throughput only matters on single-core CPUs",
+        "Users notice lag if keystrokes or API requests wait seconds before their first CPU slice, even if batch throughput is high",
+        "Response time is always equal to Turnaround time",
+        "Interactive tasks never do I/O"
+      ],
+      "correct": 1,
+      "explanation": "Response time measures latency from request submission to *first* response, which governs perceived responsiveness.",
+      "concept": "response time vs throughput",
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-cpu-scheduling-q8",
+      "question": "How does a **Multi-Level Feedback Queue (MLFQ)** estimate whether a process is I/O-bound vs CPU-bound without knowing burst times in advance?",
+      "options": [
+        "It asks the user at startup",
+        "Jobs that use their full time quantum repeatedly are demoted to lower-priority queues; jobs that yield early for I/O stay in high-priority queues",
+        "It runs SJF only",
+        "It assigns random priorities every second"
+      ],
+      "correct": 1,
+      "explanation": "MLFQ learns from observed behavior: interactive/I/O-bound tasks stay responsive at top priority while long CPU jobs sink to longer-quantum background queues.",
+      "concept": "mlfq scheduling",
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-cpu-scheduling-q9",
+      "question": "Three jobs arrive at `t = 0` with burst times `P1 = 24, P2 = 3, P3 = 3` in FCFS order. What is the **average waiting time**?",
+      "options": ["3", "10", "17", "27"],
+      "correct": 2,
+      "explanation": "`WT(P1) = 0`, `WT(P2) = 24`, `WT(P3) = 27`. Average = `(0 + 24 + 27) / 3 = 17`.",
+      "concept": "fcfs calculation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-cpu-scheduling-q10",
+      "question": "Which type of scheduler decides which **Ready** process gets the CPU core next (running every few milliseconds)?",
+      "options": [
+        "Long-term (job) scheduler",
+        "Short-term (CPU) scheduler",
+        "Medium-term (swapper) scheduler",
+        "Disk I/O scheduler"
+      ],
+      "correct": 1,
+      "explanation": "The short-term scheduler selects from the Ready queue on every scheduling tick/interrupt; the medium-term scheduler handles swapping.",
+      "concept": "scheduler types",
+      "difficulty": "easy"
+    }
+  ]
+}

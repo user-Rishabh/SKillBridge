@@ -1,0 +1,146 @@
+{
+  "topic_id": "dbms-concurrency-locking",
+  "title": "Concurrency Control & Locking",
+  "questions": [
+    {
+      "id": "dbms-concurrency-locking-q1",
+      "question": "What is a **Dirty Read** in SQL concurrency?",
+      "options": [
+        "Reading an unindexed table",
+        "Transaction T1 reads uncommitted changes made by T2, which T2 later rolls back",
+        "Reading the same row twice and getting different values",
+        "A query returning NULLs"
+      ],
+      "correct": 1,
+      "explanation": "Dirty reads expose uncommitted, potentially rolled-back data (prevented by `READ COMMITTED` and higher isolation levels).",
+      "concept": "dirty read",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dbms-concurrency-locking-q2",
+      "question": "What is the difference between a **Non-Repeatable Read** and a **Phantom Read**?",
+      "options": [
+        "Non-Repeatable Read: an existing row's value changes between two reads; Phantom Read: a range query returns *new/deleted rows* inserted by another committed transaction",
+        "They are identical",
+        "Phantom Read only happens on primary keys",
+        "Non-Repeatable Read only happens in `SERIALIZABLE`"
+      ],
+      "correct": 0,
+      "explanation": "Non-repeatable reads affect already-read rows (UPDATE/DELETE), whereas phantoms affect `WHERE` range sets (new INSERTs matching the predicate).",
+      "concept": "non repeatable vs phantom",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dbms-concurrency-locking-q3",
+      "question": "Which SQL isolation level is the **default** in PostgreSQL vs MySQL (InnoDB)?",
+      "options": [
+        "SERIALIZABLE in both",
+        "READ COMMITTED in PostgreSQL; REPEATABLE READ in MySQL InnoDB",
+        "READ UNCOMMITTED in both",
+        "REPEATABLE READ in PostgreSQL; READ COMMITTED in MySQL"
+      ],
+      "correct": 1,
+      "explanation": "PostgreSQL defaults to `READ COMMITTED`, while MySQL InnoDB defaults to `REPEATABLE READ` (using MVCC + next-key locks).",
+      "concept": "default isolation levels",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dbms-concurrency-locking-q4",
+      "question": "How does **MVCC (Multi-Version Concurrency Control)** improve database throughput?",
+      "options": [
+        "It disables transactions",
+        "Readers don't block writers and writers don't block readers because readers see a consistent snapshot of committed row versions",
+        "It forces every query to take an exclusive table lock",
+        "It stores all data in RAM only"
+      ],
+      "correct": 1,
+      "explanation": "By keeping row versions with transaction timestamps/IDs, MVCC serves consistent point-in-time reads without read locks.",
+      "concept": "mvcc snapshots",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dbms-concurrency-locking-q5",
+      "question": "What is **Two-Phase Locking (2PL)**?",
+      "options": [
+        "A transaction acquires all needed locks in a **Growing phase** and cannot acquire any new locks after releasing its first lock in the **Shrinking phase**",
+        "Locking two tables at once",
+        "Retrying a failed query twice",
+        "Running commits in two network rounds"
+      ],
+      "correct": 0,
+      "explanation": "Strict 2PL guarantees conflict serializability by holding exclusive locks until `COMMIT`/`ROLLBACK`.",
+      "concept": "two phase locking",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dbms-concurrency-locking-q6",
+      "question": "When is **Optimistic Concurrency Control (OCC)** (e.g., `UPDATE ... WHERE id = 1 AND version = 5`) better than **Pessimistic Locking** (`SELECT ... FOR UPDATE`)?",
+      "options": [
+        "When write contention on the exact same row is extremely high",
+        "When read-heavy workloads have **low write contention**, avoiding lock overhead and retrying only on rare version conflicts",
+        "When transactions cannot be retried",
+        "Never—optimistic locking loses updates"
+      ],
+      "correct": 1,
+      "explanation": "Optimistic locking avoids holding DB locks during user think-time or long reads, checking a `version` column at commit time.",
+      "concept": "optimistic vs pessimistic",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dbms-concurrency-locking-q7",
+      "question": "What is a **Lost Update** anomaly?",
+      "options": [
+        "A disk crash deletes a table",
+        "Two transactions read `balance = 100`, both add `+50` or `-20` independently, and the second write silently overwrites the first",
+        "An `INSERT` fails a foreign key check",
+        "A query hits a timeout"
+      ],
+      "correct": 1,
+      "explanation": "Prevent lost updates using atomic SQL (`SET balance = balance + 50`), `SELECT ... FOR UPDATE`, optimistic `version` checks, or `REPEATABLE READ`/`SERIALIZABLE`.",
+      "concept": "lost update anomaly",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dbms-concurrency-locking-q8",
+      "question": "What is the difference between a **Shared (`S`) lock** and an **Exclusive (`X`) lock**?",
+      "options": [
+        "Multiple transactions can hold `S` locks simultaneously to read, whereas an `X` lock for writing blocks all other `S` and `X` locks on that item",
+        "`X` locks allow concurrent reads",
+        "`S` locks are used for `DELETE`",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Shared locks permit concurrent reading; Exclusive locks ensure only one writer modifies a row at a time.",
+      "concept": "shared vs exclusive locks",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dbms-concurrency-locking-q9",
+      "question": "How does a relational DBMS like PostgreSQL or MySQL handle a **database deadlock** between two transactions?",
+      "options": [
+        "Both transactions hang forever until server restart",
+        "A deadlock detector spots the cycle in the wait-for graph and aborts/rolls back one victim transaction so the other can proceed",
+        "It upgrades both to SERIALIZABLE",
+        "It ignores the locks"
+      ],
+      "correct": 1,
+      "explanation": "Engines run cycle detection on the wait-for graph and roll back the cheaper victim with a deadlock error code so the app can retry.",
+      "concept": "dbms deadlock resolution",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dbms-concurrency-locking-q10",
+      "question": "What does `SELECT ... FOR UPDATE` do inside a transaction?",
+      "options": [
+        "Updates rows automatically without `UPDATE`",
+        "Acquires exclusive row locks on the selected rows until `COMMIT`/`ROLLBACK` to prevent concurrent modifications (pessimistic locking)",
+        "Forces `READ UNCOMMITTED`",
+        "Skips all indexes"
+      ],
+      "correct": 1,
+      "explanation": "`SELECT ... FOR UPDATE` locks matched rows pessimistically—ideal for inventory reservation or bank transfers.",
+      "concept": "select for update",
+      "difficulty": "easy"
+    }
+  ]
+}

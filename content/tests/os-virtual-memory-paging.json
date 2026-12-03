@@ -1,0 +1,136 @@
+{
+  "topic_id": "os-virtual-memory-paging",
+  "title": "Virtual Memory, Paging & Thrashing",
+  "questions": [
+    {
+      "id": "os-virtual-memory-paging-q1",
+      "question": "What are the two main benefits of **Virtual Memory**?",
+      "options": [
+        "Eliminates the need for RAM and disables caching",
+        "**Process isolation** (each process has its own private address space) and ability to run programs larger than physical RAM",
+        "Makes disk I/O as fast as L1 cache",
+        "Prevents all deadlocks"
+      ],
+      "correct": 1,
+      "explanation": "Virtual memory maps per-process virtual pages to physical frames, protecting processes from each other and paging inactive memory to disk.",
+      "concept": "virtual memory benefits",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-virtual-memory-paging-q2",
+      "question": "What triggers a **Page Fault**, and is it always an error?",
+      "options": [
+        "Always a fatal segmentation fault",
+        "Accessing a valid virtual page that is not currently mapped to a physical RAM frame; the OS loads it from disk and resumes (not an error)",
+        "A CPU overheating warning",
+        "A failed system call"
+      ],
+      "correct": 1,
+      "explanation": "A minor/major page fault is normal demand-paging behavior when a page isn't resident in RAM yet; an invalid address causes a `SIGSEGV` instead.",
+      "concept": "page fault handling",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-virtual-memory-paging-q3",
+      "question": "What is the **TLB (Translation Lookaside Buffer)**?",
+      "options": [
+        "A disk swap partition",
+        "A fast hardware cache inside the MMU storing recent virtual-to-physical page translations",
+        "A software garbage collector",
+        "A CPU scheduler queue"
+      ],
+      "correct": 1,
+      "explanation": "Without the TLB, every memory access would require extra RAM lookups to walk the page table; the TLB caches hot translations for single-cycle lookup.",
+      "concept": "tlb hardware cache",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-virtual-memory-paging-q4",
+      "question": "What is **Thrashing**, and what causes it?",
+      "options": [
+        "CPU executing instructions too fast",
+        "The system spends nearly all its time swapping pages between RAM and disk because active working sets exceed physical RAM",
+        "A disk sector getting corrupted",
+        "Too many CPU cores idle"
+      ],
+      "correct": 1,
+      "explanation": "When total working-set memory exceeds RAM, every process constantly page-faults, causing CPU utilization to plummet.",
+      "concept": "thrashing",
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-virtual-memory-paging-q5",
+      "question": "Given a 32-bit virtual address and a **4 KB (`2^12` bytes)** page size, how many bits represent the **page offset** vs **virtual page number (VPN)**?",
+      "options": [
+        "12-bit VPN, 20-bit offset",
+        "20-bit VPN, 12-bit offset",
+        "16-bit VPN, 16-bit offset",
+        "8-bit VPN, 24-bit offset"
+      ],
+      "correct": 1,
+      "explanation": "`4 KB = 2^12`, so the lower 12 bits index bytes within a page (offset), leaving `32 - 12 = 20` bits for the VPN.",
+      "concept": "virtual address split",
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-virtual-memory-paging-q6",
+      "question": "What is **Belady's Anomaly** in page replacement?",
+      "options": [
+        "LRU always beats Optimal",
+        "In **FIFO** page replacement, giving a process *more* physical frames can paradoxically cause *more* page faults for certain access patterns",
+        "Increasing page size reduces internal fragmentation",
+        "TLB hits decrease when RAM increases"
+      ],
+      "correct": 1,
+      "explanation": "FIFO is not a stack algorithm, so adding frames can increase faults; LRU and Optimal are immune to Belady's Anomaly.",
+      "concept": "beladys anomaly",
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-virtual-memory-paging-q7",
+      "question": "What is the difference between **Internal Fragmentation** and **External Fragmentation**?",
+      "options": [
+        "Paging suffers from **internal fragmentation** (unused space inside the last allocated fixed-size page); contiguous variable-size allocation suffers from **external fragmentation** (free holes scattered between blocks)",
+        "Paging suffers from external fragmentation only",
+        "They are identical",
+        "Segmentation has internal fragmentation only"
+      ],
+      "correct": 0,
+      "explanation": "Fixed-size paging eliminates external fragmentation completely, leaving only up to <1 page of internal fragmentation per allocation.",
+      "concept": "internal vs external fragmentation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-virtual-memory-paging-q8",
+      "question": "Why do 64-bit OSes use **multi-level page tables** instead of one giant flat array per process?",
+      "options": [
+        "Flat tables cannot be cached in TLB",
+        "A flat page table for a 48-bit/64-bit address space would consume gigabytes per process even if the process uses 10 MB; multi-level tables only allocate used branches",
+        "Multi-level tables require zero memory",
+        "Flat tables only work with FIFO"
+      ],
+      "correct": 1,
+      "explanation": "Hierarchical (e.g., 4-level) page tables skip unmapped regions, keeping metadata tiny for sparse virtual address spaces.",
+      "concept": "multi level page tables",
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-virtual-memory-paging-q9",
+      "question": "Which practical page replacement algorithm approximates **LRU** using a hardware reference bit (`R`) arranged in a circle?",
+      "options": ["OPT (Belady)", "Clock (Second-Chance) Algorithm", "Random", "LIFO"],
+      "correct": 1,
+      "explanation": "Exact LRU is expensive on every memory read; the Clock algorithm sweeps a pointer and clears `R=1` bits for a cheap, near-LRU approximation.",
+      "concept": "clock algorithm",
+      "difficulty": "hard"
+    },
+    {
+      "id": "os-virtual-memory-paging-q10",
+      "question": "If TLB hit rate is `98%`, TLB lookup is `1 ns`, and RAM access is `100 ns` (1-level page table), what is the Effective Access Time (EAT)?",
+      "options": ["101 ns", "103 ns", "199 ns", "50 ns"],
+      "correct": 1,
+      "explanation": "`0.98 * (1 + 100) + 0.02 * (1 + 100 + 100) = 98.98 + 4.02 = 103 ns`.",
+      "concept": "effective access time",
+      "difficulty": "hard"
+    }
+  ]
+}

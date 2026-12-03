@@ -31,7 +31,12 @@
     'oop-inheritance-polymorphism',
     'oop-abstraction-interfaces',
     'oop-solid-principles',
-    'oop-common-patterns'
+    'oop-common-patterns',
+    'os-processes-threads',
+    'os-cpu-scheduling',
+    'os-deadlocks-synchronization',
+    'os-virtual-memory-paging',
+    'dbms-concurrency-locking'
   ]);
 
   let state = {
