@@ -1,0 +1,146 @@
+{
+  "topic_id": "py-pandas-cleaning",
+  "title": "Handling Missing Values & Duplicates",
+  "questions": [
+    {
+      "id": "py-pandas-cleaning-q1",
+      "question": "Why does `df[df['col'] == np.nan]` return 0 rows even when `col` has missing values?",
+      "options": [
+        "Pandas hides `NaN` in filters",
+        "In IEEE 754 floating-point, `NaN == NaN` evaluates to `False`—always use `df['col'].isna()`",
+        "`np.nan` only equals `None`",
+        "You must convert `NaN` to string `'NaN'` first"
+      ],
+      "correct": 1,
+      "explanation": "Never compare `NaN` with `==` or `!=`; use `.isna()` and `.notna()`.",
+      "concept": "nan comparison",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-cleaning-q2",
+      "question": "What does `pd.to_numeric(df['price'], errors='coerce')` do when it encounters `'N/A'` or `'free'`?",
+      "options": [
+        "Raises a `ValueError` and stops",
+        "Converts unparseable strings to **`NaN`** while parsing valid numbers cleanly",
+        "Replaces `'N/A'` with `0` automatically",
+        "Deletes the entire column"
+      ],
+      "correct": 1,
+      "explanation": "`errors='coerce'` safely turns dirty strings into `NaN` so you can inspect or impute them afterward.",
+      "concept": "to_numeric errors coerce",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-cleaning-q3",
+      "question": "Why is calling `df.dropna()` with **no arguments** dangerous on a wide table?",
+      "options": [
+        "It deletes all columns",
+        "It drops every row that has a missing value in *any* column—even an optional `notes` column—often wiping out most of the dataset",
+        "It only drops `None`, not `NaN`",
+        "It converts floats to ints"
+      ],
+      "correct": 1,
+      "explanation": "Specify `df.dropna(subset=['user_id', 'order_id'])` so only rows missing critical keys are dropped.",
+      "concept": "dropna subset",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-cleaning-q4",
+      "question": "How do you deduplicate by `customer_id` while keeping the **most recently updated** row?",
+      "options": [
+        "`df.drop_duplicates('customer_id')` directly",
+        "`df.sort_values('updated_at').drop_duplicates(subset=['customer_id'], keep='last')`",
+        "`df.drop_duplicates(keep=False)`",
+        "`df.unique('customer_id')`"
+      ],
+      "correct": 1,
+      "explanation": "Sorting ascending by timestamp and passing `keep='last'` guarantees the newest record survives.",
+      "concept": "deduplicate latest row",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-cleaning-q5",
+      "question": "When should you impute missing numeric values with **median** instead of **mean**?",
+      "options": [
+        "When data is perfectly uniform",
+        "When the distribution is skewed or contains extreme outliers (like income or order value)",
+        "When there are zero missing values",
+        "Never—mean is always better"
+      ],
+      "correct": 1,
+      "explanation": "The median resists extreme outliers that pull the mean away from a typical observation.",
+      "concept": "median vs mean imputation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-cleaning-q6",
+      "question": "What bug occurs if you run `df['balance'].ffill()` directly on an unsorted multi-user time-series table?",
+      "options": [
+        "It replaces all values with 0",
+        "It can leak the last balance of User A into the first missing row of User B—always `groupby('user_id').ffill()` after sorting by date",
+        "`ffill()` only works on strings",
+        "It deletes the index"
+      ],
+      "correct": 1,
+      "explanation": "Group-aware forward-filling prevents values from bleeding across entity boundaries.",
+      "concept": "grouped ffill",
+      "difficulty": "medium"
+    },
+    {
+      "id": "py-pandas-cleaning-q7",
+      "question": "Which command counts missing values per column sorted from most-missing to least?",
+      "options": [
+        "`df.isna().sum().sort_values(ascending=False)`",
+        "`df.count().sort_values()`",
+        "`df.isnull().any()`",
+        "`df.describe()`"
+      ],
+      "correct": 0,
+      "explanation": "`df.isna().sum()` sums boolean `True`s per column, giving an immediate missingness audit.",
+      "concept": "audit missing counts",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-cleaning-q8",
+      "question": "What does `df.drop_duplicates(subset=['email'], keep=False)` do?",
+      "options": [
+        "Keeps the first duplicate",
+        "Drops **ALL** rows that have a duplicate `email` (keeping only emails that appeared once)",
+        "Keeps the last duplicate",
+        "Does nothing"
+      ],
+      "correct": 1,
+      "explanation": "`keep=False` removes every occurrence of duplicated keys (useful for isolating conflicting records).",
+      "concept": "drop_duplicates keep false",
+      "difficulty": "medium"
+    },
+    {
+      "id": "py-pandas-cleaning-q9",
+      "question": "How do you clean leading/trailing whitespace and normalize casing on a string column `df['city']` that may contain `NaN`?",
+      "options": [
+        "`df['city'].strip().lower()`",
+        "`df['city'].str.strip().str.lower()`",
+        "`lower(df['city'])`",
+        "`df['city'].apply(str.strip)`"
+      ],
+      "correct": 1,
+      "explanation": "Pandas' `.str` accessor vectorizes string methods and safely preserves `NaN` values without throwing `AttributeError`.",
+      "concept": "str accessor nan safe",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-cleaning-q10",
+      "question": "Why does converting a low-cardinality text column (e.g., `country` with 10 unique values across 2M rows) to `category` dtype help?",
+      "options": [
+        "It sorts rows alphabetically",
+        "It dramatically reduces RAM usage and speeds up `groupby` operations by storing integer codes instead of repeated Python strings",
+        "It removes missing values",
+        "It converts text to JSON"
+      ],
+      "correct": 1,
+      "explanation": "`category` stores a compact dictionary of unique strings plus integer codes.",
+      "concept": "category dtype memory",
+      "difficulty": "medium"
+    }
+  ]
+}

@@ -65,7 +65,12 @@
     'viz-chart-selection',
     'viz-star-schema-modeling',
     'viz-calculated-fields-dax',
-    'viz-interactive-dashboards'
+    'viz-interactive-dashboards',
+    'py-pandas-dataframes',
+    'py-pandas-cleaning',
+    'py-pandas-groupby-merge',
+    'py-numpy-vectorization',
+    'py-eda-plotting'
   ]);
 
   let state = {

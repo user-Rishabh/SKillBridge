@@ -1,0 +1,146 @@
+{
+  "topic_id": "py-numpy-vectorization",
+  "title": "NumPy Arrays & Vectorized Math",
+  "questions": [
+    {
+      "id": "py-numpy-vectorization-q1",
+      "question": "Why are **vectorized NumPy operations** orders of magnitude faster than Python `for` loops?",
+      "options": [
+        "NumPy skips floating-point math",
+        "NumPy stores homogeneous typed values in contiguous memory and runs compiled C/SIMD loops without per-element Python interpreter overhead",
+        "NumPy automatically uses GPUs on all laptops",
+        "Python `for` loops cannot multiply floats"
+      ],
+      "correct": 1,
+      "explanation": "Contiguous typed memory + C-level ufuncs eliminate Python's dynamic type-checking and object-pointer indirection.",
+      "concept": "vectorization speed",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-numpy-vectorization-q2",
+      "question": "For a 2D NumPy matrix `X` of shape `(100, 4)` (100 rows, 4 columns), what does `X.mean(axis=0)` return?",
+      "options": [
+        "A 1D array of shape `(100,)` (one mean per row)",
+        "A 1D array of shape `(4,)` (collapsing down rows to give one mean per column)",
+        "A single scalar float",
+        "A `(4, 100)` transposed matrix"
+      ],
+      "correct": 1,
+      "explanation": "`axis=0` collapses along the row dimension (producing per-column stats); `axis=1` collapses along columns (producing per-row stats).",
+      "concept": "numpy axis 0 vs 1",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-numpy-vectorization-q3",
+      "question": "What is **Broadcasting** in NumPy?",
+      "options": [
+        "Sending arrays over HTTP",
+        "Automatically stretching compatible smaller arrays (e.g., shape `(4,)` across `(100, 4)`) during arithmetic without copying memory",
+        "Converting 2D arrays to 1D lists",
+        "Printing every element"
+      ],
+      "correct": 1,
+      "explanation": "Broadcasting lets you write `X - X.mean(axis=0)` cleanly without `for` loops or duplicating the mean vector 100 times.",
+      "concept": "numpy broadcasting",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-numpy-vectorization-q4",
+      "question": "Which vectorized NumPy function replaces slow `df.apply(lambda r: 'High' if r['score'] >= 75 else 'Low', axis=1)`?",
+      "options": [
+        "`np.apply(df['score'])`",
+        "`np.where(df['score'] >= 75, 'High', 'Low')`",
+        "`np.if_else(...)`",
+        "`np.map(...)`"
+      ],
+      "correct": 1,
+      "explanation": "`np.where(cond, a, b)` evaluates conditional logic across entire arrays in C speed (and `np.select` handles 3+ branches).",
+      "concept": "np where vs apply",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-numpy-vectorization-q5",
+      "question": "In NumPy, what is the difference between a **view** (basic slice `sub = arr[1:4]`) and a **copy** (boolean index `sub = arr[arr > 0]`)?",
+      "options": [
+        "Mutating `sub` from a **view** modifies the original `arr` because they share memory; mutating a **copy** does not affect `arr`",
+        "Views are read-only always",
+        "Copies share memory with `arr`",
+        "There is no difference"
+      ],
+      "correct": 0,
+      "explanation": "Basic slicing returns a zero-copy view; call `.copy()` explicitly if you plan to mutate a slice independently.",
+      "concept": "views vs copies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "py-numpy-vectorization-q6",
+      "question": "What happens if you assign `arr[0] = 3.9` into an integer NumPy array (`dtype=int64`)?",
+      "options": [
+        "The array converts to `float64`",
+        "The `3.9` is silently truncated to `3`",
+        "NumPy raises a `TypeError`",
+        "It rounds to `4`"
+      ],
+      "correct": 1,
+      "explanation": "NumPy arrays have a fixed single `dtype`; assigning a float into an `int64` array truncates the decimal part.",
+      "concept": "fixed dtype truncation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "py-numpy-vectorization-q7",
+      "question": "Which two shapes are **incompatible** for NumPy broadcasting?",
+      "options": [
+        "`(10, 4)` and `(4,)`",
+        "`(10, 4)` and `(10, 1)`",
+        "`(10, 4)` and `(10,)`",
+        "`(3, 1)` and `(1, 5)`"
+      ],
+      "correct": 2,
+      "explanation": "Comparing trailing dimensions of `(10, 4)` and `(10,)` checks `4` vs `10`—neither is `1` nor equal, raising `ValueError: operands could not be broadcast` (use `(10, 1)` instead).",
+      "concept": "broadcasting shape rules",
+      "difficulty": "hard"
+    },
+    {
+      "id": "py-numpy-vectorization-q8",
+      "question": "What does `arr.reshape(-1, 1)` do to a 1D array of length `n`?",
+      "options": [
+        "Reverses the array",
+        "Reshapes it into an `(n, 1)` 2D column vector (`-1` lets NumPy infer `n` automatically)",
+        "Deletes the last element",
+        "Sorts the array"
+      ],
+      "correct": 1,
+      "explanation": "`-1` tells NumPy to compute that dimension from the total element count (`n`).",
+      "concept": "reshape minus one",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-numpy-vectorization-q9",
+      "question": "Why does `np.log1p(x)` exist alongside `np.log(x)` for data analysis?",
+      "options": [
+        "`np.log` only handles integers",
+        "`np.log1p(x)` computes `ln(1 + x)`, which handles `x = 0` cleanly (`0` instead of `-inf`) and preserves precision for tiny `x`",
+        "`np.log1p` uses base 10",
+        "They are identical"
+      ],
+      "correct": 1,
+      "explanation": "Right-skewed metrics like `revenue` or `clicks` often contain `0`, making `np.log1p` ideal for log transformations.",
+      "concept": "log1p skewed features",
+      "difficulty": "medium"
+    },
+    {
+      "id": "py-numpy-vectorization-q10",
+      "question": "What does `a @ b` (or `np.dot(a, b)`) compute vs `a * b` for two 2D NumPy matrices?",
+      "options": [
+        "`a @ b` is **matrix multiplication**; `a * b` is **element-wise** multiplication",
+        "`a * b` is matrix multiplication",
+        "Both compute element-wise products",
+        "`a @ b` computes element-wise division"
+      ],
+      "correct": 0,
+      "explanation": "Standard `*` in NumPy is element-wise (Hadamard) multiplication, while `@` performs linear algebra matrix multiplication.",
+      "concept": "matmul vs elementwise",
+      "difficulty": "easy"
+    }
+  ]
+}

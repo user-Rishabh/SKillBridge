@@ -1,0 +1,146 @@
+{
+  "topic_id": "py-pandas-groupby-merge",
+  "title": "GroupBy Aggregations & Merging Tables",
+  "questions": [
+    {
+      "id": "py-pandas-groupby-merge-q1",
+      "question": "What is the difference between `df.groupby('dept')['salary'].agg('mean')` and `df.groupby('dept')['salary'].transform('mean')`?",
+      "options": [
+        "They return the exact same shape",
+        "`agg` collapses each group into **one summary row**; `transform` returns a Series of the **same length as `df`**, broadcasting the group mean back to every row",
+        "`transform` sorts the DataFrame",
+        "`agg` cannot compute `mean`"
+      ],
+      "correct": 1,
+      "explanation": "`transform` is the Pandas equivalent of SQL window functions (`AVG(salary) OVER (PARTITION BY dept)`).",
+      "concept": "agg vs transform",
+      "difficulty": "medium"
+    },
+    {
+      "id": "py-pandas-groupby-merge-q2",
+      "question": "How do you prevent `pd.merge(orders, customers, on='cust_id', how='left')` from silently exploding row counts if `customers` has duplicate `cust_id`s?",
+      "options": [
+        "Pass `how='inner'`",
+        "Pass **`validate='many_to_one'`** so Pandas raises a `MergeError` immediately if `customers` has duplicate keys",
+        "Pass `sort=True`",
+        "Use `pd.concat` instead"
+      ],
+      "correct": 1,
+      "explanation": "`validate='many_to_one'` (or `'one_to_one'`) catches unexpected duplicate join keys before they double-count revenue.",
+      "concept": "merge validate",
+      "difficulty": "medium"
+    },
+    {
+      "id": "py-pandas-groupby-merge-q3",
+      "question": "Inside `groupby`, how do `count()`, `size()`, and `nunique()` differ?",
+      "options": [
+        "They are identical",
+        "`size()` counts all rows including `NaN`; `count()` counts non-null values; `nunique()` counts distinct non-null values",
+        "`nunique()` includes `NaN` by default",
+        "`count()` returns unique values"
+      ],
+      "correct": 1,
+      "explanation": "Use `nunique` for distinct users/orders, `count` for non-nulls, and `size` for total rows per group.",
+      "concept": "count vs size vs nunique",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-groupby-merge-q4",
+      "question": "What does `df.groupby('region')` do to rows where `region` is `NaN` by default?",
+      "options": [
+        "Puts them in an `'Unknown'` group",
+        "**Drops them silently** (`dropna=True` is the default)—pass `dropna=False` to keep missing keys visible",
+        "Raises a KeyError",
+        "Counts them twice"
+      ],
+      "correct": 1,
+      "explanation": "Always pass `dropna=False` when auditing data completeness so null categories aren't hidden.",
+      "concept": "groupby dropna false",
+      "difficulty": "medium"
+    },
+    {
+      "id": "py-pandas-groupby-merge-q5",
+      "question": "Which syntax produces clean flat columns directly from `groupby` without a MultiIndex?",
+      "options": [
+        "`df.groupby('region', as_index=False).agg(rev=('amount', 'sum'), users=('user_id', 'nunique'))`",
+        "`df.groupby('region').agg({'amount': ['sum', 'mean']})`",
+        "`df.groupby('region').apply(sum)`",
+        "`df.sum('region')`"
+      ],
+      "correct": 0,
+      "explanation": "Named aggregation + `as_index=False` avoids nested MultiIndex column tuples.",
+      "concept": "named aggregation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-groupby-merge-q6",
+      "question": "What is the difference between `pd.merge()` and `pd.concat()`?",
+      "options": [
+        "`pd.merge()` performs SQL-style **joins** on key columns/indexes; `pd.concat()` **stacks** DataFrames vertically (`UNION ALL`) or side-by-side along an axis",
+        "`pd.concat()` only works on 1-column Series",
+        "`pd.merge()` cannot do left joins",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Use `merge` for relational joins on keys, and `concat([jan_df, feb_df], ignore_index=True)` to stack monthly files.",
+      "concept": "merge vs concat",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-groupby-merge-q7",
+      "question": "If both `orders` and `users` have a non-key column named `created_at` when calling `pd.merge(orders, users, on='user_id')`, what does Pandas do?",
+      "options": [
+        "Raises an error",
+        "Renames them `created_at_x` and `created_at_y` (customizable via `suffixes=('_order', '_user')`)",
+        "Drops the second column silently",
+        "Overwrites the first column"
+      ],
+      "correct": 1,
+      "explanation": "Passing explicit `suffixes=('_order', '_user')` keeps merged columns readable.",
+      "concept": "merge suffixes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-groupby-merge-q8",
+      "question": "In `pd.merge(df1, df2, on='id', how='outer', indicator=True)`, what does the added `_merge` column tell you?",
+      "options": [
+        "The memory size of each row",
+        "Whether each row came from `'left_only'`, `'right_only'`, or `'both'`—ideal for debugging unmatched keys",
+        "The join execution time",
+        "Duplicate counts"
+      ],
+      "correct": 1,
+      "explanation": "`indicator=True` lets you audit orphan keys with `merged['_merge'].value_counts()`.",
+      "concept": "merge indicator audit",
+      "difficulty": "medium"
+    },
+    {
+      "id": "py-pandas-groupby-merge-q9",
+      "question": "How do you join two tables when the key is named `customer_id` in `orders` and `id` in `customers`?",
+      "options": [
+        "`pd.merge(orders, customers, on=['customer_id', 'id'])`",
+        "`pd.merge(orders, customers, left_on='customer_id', right_on='id')`",
+        "`pd.concat([orders, customers])`",
+        "You must rename the column first—Pandas doesn't support different key names"
+      ],
+      "correct": 1,
+      "explanation": "`left_on` and `right_on` join tables with differently named key columns.",
+      "concept": "left_on right_on",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-groupby-merge-q10",
+      "question": "What does `df.pivot_table(index='region', columns='quarter', values='revenue', aggfunc='sum', fill_value=0)` produce?",
+      "options": [
+        "A flat list of values",
+        "An Excel-style cross-tab matrix with `region` as rows, `quarter` as columns, summed `revenue` as cells, and `0` for missing combinations",
+        "A scatter plot",
+        "A JSON string"
+      ],
+      "correct": 1,
+      "explanation": "`pivot_table` aggregates and reshapes long data into wide cross-tab summaries cleanly.",
+      "concept": "pandas pivot_table",
+      "difficulty": "easy"
+    }
+  ]
+}

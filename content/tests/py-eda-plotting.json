@@ -1,0 +1,141 @@
+{
+  "topic_id": "py-eda-plotting",
+  "title": "Exploratory Plots with Matplotlib / Seaborn",
+  "questions": [
+    {
+      "id": "py-eda-plotting-q1",
+      "question": "How does a Seaborn/Matplotlib **Box Plot** (`sns.boxplot`) define outlier points beyond the whiskers?",
+      "options": [
+        "Any value above the mean",
+        "Points below `Q1 - 1.5 * IQR` or above `Q3 + 1.5 * IQR` (where `IQR = Q3 - Q1`)",
+        "Only negative values",
+        "The top 1% of rows always"
+      ],
+      "correct": 1,
+      "explanation": "Tukey's `1.5 * IQR` fences flag points outside the whiskers as individual dots.",
+      "concept": "boxplot iqr outliers",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-eda-plotting-q2",
+      "question": "Why does `df.corr()` raise a `ValueError` on mixed-type DataFrames in Pandas 2.0+?",
+      "options": [
+        "Pandas removed `.corr()`",
+        "Pandas no longer silently drops string/object columns—you must pass **`df.corr(numeric_only=True)`**",
+        "Correlations require at least 1,000 rows",
+        "Seaborn must be imported first"
+      ],
+      "correct": 1,
+      "explanation": "Passing `numeric_only=True` (or `df.select_dtypes('number').corr()`) computes correlations cleanly on numeric columns.",
+      "concept": "corr numeric_only",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-eda-plotting-q3",
+      "question": "Why should you still plot a **Scatter Plot** even after checking a Correlation Heatmap (`sns.heatmap`)?",
+      "options": [
+        "Heatmaps cannot show negative correlations",
+        "Pearson `r` only measures **linear** correlation—a strong non-linear curve (like `y = x^2`) can have `r ≈ 0`, and a single extreme outlier can fake high `r`",
+        "Scatter plots compute p-values automatically",
+        "Heatmaps only work for 2 columns"
+      ],
+      "correct": 1,
+      "explanation": "Anscombe's Quartet proves vastly different scatter patterns can share identical Pearson `r` and summary stats.",
+      "concept": "linear r vs scatter",
+      "difficulty": "medium"
+    },
+    {
+      "id": "py-eda-plotting-q4",
+      "question": "What does passing `hue='segment'` to `sns.scatterplot(data=df, x='spend', y='rev', hue='segment')` do?",
+      "options": [
+        "Changes the background color",
+        "Color-codes points by the categorical `segment` column and automatically adds a legend",
+        "Filters out missing values",
+        "Sorts the X-axis"
+      ],
+      "correct": 1,
+      "explanation": "`hue` adds a categorical (or continuous) color dimension to compare subgroups in one plot.",
+      "concept": "seaborn hue",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-eda-plotting-q5",
+      "question": "Why is the Matplotlib object-oriented API (`fig, ax = plt.subplots(1, 2, figsize=(10, 4))`) preferred over global `plt.plot()` for multi-panel EDA?",
+      "options": [
+        "`plt.plot()` cannot draw bar charts",
+        "Explicit `ax` objects let you place Seaborn/Matplotlib plots into exact subplot panels cleanly (`ax=axes[0]`) without mutating global state",
+        "Global `plt` cannot save PNGs",
+        "OO API runs 10x faster"
+      ],
+      "correct": 1,
+      "explanation": "Passing `ax=axes[i]` gives full control over titles, axis labels, and multi-chart grids.",
+      "concept": "matplotlib oo api",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-eda-plotting-q6",
+      "question": "What is the difference between a **Histogram** and a **KDE (Kernel Density Estimate)** in `sns.histplot(..., kde=True)`?",
+      "options": [
+        "A Histogram bins values into discrete bars; a KDE draws a smooth continuous probability density curve",
+        "A KDE only works on categorical strings",
+        "Histograms show medians only",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Combining histogram bars with a KDE overlay reveals both exact bin counts and overall distribution shape.",
+      "concept": "histogram vs kde",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-eda-plotting-q7",
+      "question": "What does **`sns.violinplot`** show that a basic **`sns.boxplot`** hides?",
+      "options": [
+        "Exact row IDs",
+        "The full **density shape** of the distribution (such as bimodal peaks) alongside summary quartiles",
+        "Correlation coefficients",
+        "Time-series trends"
+      ],
+      "correct": 1,
+      "explanation": "A bimodal distribution and a uniform distribution can look identical in a box plot, while a violin plot reveals the two peaks.",
+      "concept": "violin vs box plot",
+      "difficulty": "medium"
+    },
+    {
+      "id": "py-eda-plotting-q8",
+      "question": "What does `plt.tight_layout()` fix in Matplotlib figures?",
+      "options": [
+        "Missing data points",
+        "Overlapping subplot titles, axis labels, and clipped margins",
+        "Wrong colors",
+        "Slow rendering"
+      ],
+      "correct": 1,
+      "explanation": "`plt.tight_layout()` automatically adjusts padding between subplots and figure edges.",
+      "concept": "tight_layout",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-eda-plotting-q9",
+      "question": "Which Seaborn function plots pairwise scatter plots across all numeric columns plus histograms along the diagonal in one line?",
+      "options": ["`sns.heatmap`", "`sns.pairplot`", "`sns.countplot`", "`sns.barplot`"],
+      "correct": 1,
+      "explanation": "`sns.pairplot(df, hue='target')` gives an instant multivariate EDA overview.",
+      "concept": "seaborn pairplot",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-eda-plotting-q10",
+      "question": "What does `sns.countplot(data=df, x='plan')` compute automatically?",
+      "options": [
+        "The mean of `plan`",
+        "The **frequency count** of rows in each category of `'plan'` as a bar chart",
+        "Cumulative sum",
+        "Correlation with index"
+      ],
+      "correct": 1,
+      "explanation": "`countplot` is a categorical histogram showing class balance or missing/rare categories in one call.",
+      "concept": "seaborn countplot",
+      "difficulty": "easy"
+    }
+  ]
+}

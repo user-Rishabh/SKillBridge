@@ -1,0 +1,131 @@
+{
+  "topic_id": "py-pandas-dataframes",
+  "title": "DataFrames, Indexing & Filtering (.loc/.iloc)",
+  "questions": [
+    {
+      "id": "py-pandas-dataframes-q1",
+      "question": "What is the key difference between `.loc` and `.iloc` in Pandas?",
+      "options": [
+        "`.loc` uses 0-based integer positions; `.iloc` uses explicit labels",
+        "`.loc` uses explicit index/column **labels** (with inclusive end slices); `.iloc` uses 0-based **integer positions** (with exclusive end slices)",
+        "Both exclude the stop index when slicing",
+        "`.iloc` cannot select columns"
+      ],
+      "correct": 1,
+      "explanation": "`df.loc[0:2]` includes rows labeled `0, 1, 2`, whereas `df.iloc[0:2]` returns positions `0, 1` only.",
+      "concept": "loc vs iloc",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-dataframes-q2",
+      "question": "Why does `df[df['age'] > 25]['salary'] = 50000` trigger `SettingWithCopyWarning`?",
+      "options": [
+        "Pandas forbids filtering by `>`",
+        "Chained indexing (`[...][...]`) may operate on a temporary copy instead of the original DataFrame; use `df.loc[df['age'] > 25, 'salary'] = 50000`",
+        "`salary` must be a string",
+        "You must sort `df` first"
+      ],
+      "correct": 1,
+      "explanation": "Single-step `.loc[row_mask, col] = value` guarantees direct assignment on the original DataFrame.",
+      "concept": "settingwithcopywarning",
+      "difficulty": "medium"
+    },
+    {
+      "id": "py-pandas-dataframes-q3",
+      "question": "Why does `df[df['region'] == 'North' and df['amount'] > 100]` raise a `ValueError` in Pandas?",
+      "options": [
+        "Strings cannot be compared with `==`",
+        "Python `and` evaluates a scalar truth value instead of element-wise Series logic—use `&` with parentheses around each condition",
+        "`amount` must be a float",
+        "Pandas requires `&&`"
+      ],
+      "correct": 1,
+      "explanation": "Always write `df[(df['region'] == 'North') & (df['amount'] > 100)]` because `&` has higher precedence than `==` and `>`.",
+      "concept": "boolean masking operators",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-dataframes-q4",
+      "question": "What is the return type of `df['revenue']` vs `df[['revenue']]`?",
+      "options": [
+        "Both return a DataFrame",
+        "`df['revenue']` returns a 1D **Series**; `df[['revenue']]` returns a 2D **DataFrame**",
+        "`df['revenue']` returns a Python list",
+        "`df[['revenue']]` raises a KeyError"
+      ],
+      "correct": 1,
+      "explanation": "Single brackets select a 1D Series; passing a list of column names returns a 2D DataFrame.",
+      "concept": "series vs dataframe",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-dataframes-q5",
+      "question": "Which Pandas method cleanly filters rows where `city` matches any value in `['Pune', 'Bengaluru', 'Delhi']`?",
+      "options": [
+        "`df[df['city'].contains(['Pune', 'Bengaluru', 'Delhi'])]`",
+        "`df[df['city'].isin(['Pune', 'Bengaluru', 'Delhi'])]`",
+        "`df[df['city'] == ['Pune', 'Bengaluru', 'Delhi']]`",
+        "`df.filter(city=['Pune', 'Bengaluru', 'Delhi'])`"
+      ],
+      "correct": 1,
+      "explanation": "`.isin(values)` performs vectorized membership checks across a Series.",
+      "concept": "isin filtering",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-dataframes-q6",
+      "question": "When loading a CSV with `pd.read_csv('orders.csv')`, which parameter automatically parses a date column into `datetime64` on load?",
+      "options": ["`date_cols=`", "`parse_dates=['order_date']`", "`as_date=True`", "`dtypes='date'`"],
+      "correct": 1,
+      "explanation": "`parse_dates=['order_date']` converts ISO date strings to `datetime64` during CSV ingestion.",
+      "concept": "read_csv parse_dates",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-dataframes-q7",
+      "question": "What does `df.info()` show that `df.describe()` does NOT?",
+      "options": [
+        "Mean and standard deviation",
+        "Column data types (`dtypes`), **non-null counts**, and memory usage",
+        "Quartiles (`25%, 50%, 75%`)",
+        "Top 5 rows"
+      ],
+      "correct": 1,
+      "explanation": "`df.info()` reveals missing-value counts and `object` vs numeric/datetime types at a glance.",
+      "concept": "df info vs describe",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-dataframes-q8",
+      "question": "How do you invert a boolean Series mask `is_test` in Pandas?",
+      "options": ["`not is_test`", "`~is_test`", "`!is_test`", "`-is_test`"],
+      "correct": 1,
+      "explanation": "Bitwise NOT `~` negates every boolean element in a Pandas Series (`df[~df['is_test']]`).",
+      "concept": "boolean negation tilde",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-dataframes-q9",
+      "question": "After filtering `df` (e.g. keeping 200 rows out of 1,000), why do analysts often chain `.reset_index(drop=True)`?",
+      "options": [
+        "To sort columns alphabetically",
+        "To renumber the row index cleanly `0..199` without keeping the old sparse index as an extra column",
+        "To delete duplicate rows",
+        "To convert the DataFrame to NumPy"
+      ],
+      "correct": 1,
+      "explanation": "Without `drop=True`, `.reset_index()` inserts the old index as a new `'index'` column.",
+      "concept": "reset_index drop",
+      "difficulty": "easy"
+    },
+    {
+      "id": "py-pandas-dataframes-q10",
+      "question": "Which Pandas accessor is fastest for reading or writing a **single scalar cell** by label?",
+      "options": ["`df.loc`", "`df.at[row_label, col_label]`", "`df.iloc`", "`df.query`"],
+      "correct": 1,
+      "explanation": "`.at` (label) and `.iat` (position) bypass slice/list parsing overhead for fast single-cell scalar access.",
+      "concept": "scalar accessors at iat",
+      "difficulty": "medium"
+    }
+  ]
+}
