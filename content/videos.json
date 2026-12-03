@@ -187,5 +187,68 @@
     "title": "SQL Query Optimization: EXPLAIN, Indexes and the Query Planner",
     "channel": "InsydeTech",
     "youtube_id": "0RZHINS4TTQ"
+  },
+  {
+    "id": "dsa-arrays-two-pointers-v1",
+    "topic_id": "dsa-arrays-two-pointers",
+    "title": "Solving All Two Pointer Pattern | Blind75 LeetCode Problems",
+    "channel": "Code with Carter",
+    "youtube_id": "6lX7x1RcLvg"
+  },
+  {
+    "id": "dsa-hashing-maps-v1",
+    "topic_id": "dsa-hashing-maps",
+    "title": "Learn Hash Tables in 13 minutes",
+    "channel": "Bro Code",
+    "youtube_id": "FsfRsGFHuv4"
+  },
+  {
+    "id": "dsa-hashing-maps-v2",
+    "topic_id": "dsa-hashing-maps",
+    "title": "How HashMap works in Java? With Animation",
+    "channel": "Ranjith ramachandran",
+    "youtube_id": "c3RVW3KGIIE"
+  },
+  {
+    "id": "dsa-stacks-queues-v1",
+    "topic_id": "dsa-stacks-queues",
+    "title": "Stacks, Queues and LinkedList Complete Tutorial",
+    "channel": "SCALER",
+    "youtube_id": "BnZLGy3g8y4"
+  },
+  {
+    "id": "dsa-linked-lists-v1",
+    "topic_id": "dsa-linked-lists",
+    "title": "Linked Lists, Stacks & Queues Explained",
+    "channel": "Geek's Lesson",
+    "youtube_id": "8VOPTqJGGYU"
+  },
+  {
+    "id": "dsa-binary-search-v1",
+    "topic_id": "dsa-binary-search",
+    "title": "Binary Search - Leetcode 704 - Python",
+    "channel": "NeetCode",
+    "youtube_id": "s4DPM8ct1pI"
+  },
+  {
+    "id": "dsa-trees-graphs-v1",
+    "topic_id": "dsa-trees-graphs",
+    "title": "Invert Binary Tree - Depth First Search - Leetcode 226",
+    "channel": "NeetCode",
+    "youtube_id": "OnSn2XEQ4MY"
+  },
+  {
+    "id": "dsa-trees-graphs-v2",
+    "topic_id": "dsa-trees-graphs",
+    "title": "Course Schedule - Graph Adjacency List - Leetcode 207",
+    "channel": "NeetCode",
+    "youtube_id": "EgI5nU9etnU"
+  },
+  {
+    "id": "dsa-dp-basics-v1",
+    "topic_id": "dsa-dp-basics",
+    "title": "House Robber - Leetcode 198 - Python Dynamic Programming",
+    "channel": "NeetCode",
+    "youtube_id": "73r3KWiEvyk"
   }
 ]
