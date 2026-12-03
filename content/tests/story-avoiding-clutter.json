@@ -1,0 +1,146 @@
+{
+  "topic_id": "story-avoiding-clutter",
+  "title": "Decluttering Visuals & Titles",
+  "questions": [
+    {
+      "id": "story-avoiding-clutter-q1",
+      "question": "What is the difference between a **Descriptive Title** and an **Action Title** on a chart?",
+      "options": [
+        "Descriptive titles are longer",
+        "A Descriptive Title only names the axes ('Monthly Revenue 2026'); an **Action Title** states the key takeaway ('Q3 Revenue Grew 24% Driven by Enterprise Renewals')",
+        "Action titles omit units",
+        "They are identical"
+      ],
+      "correct": 1,
+      "explanation": "Action titles let busy readers grasp the point in 2 seconds before scanning the bars.",
+      "concept": "action vs descriptive titles",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-avoiding-clutter-q2",
+      "question": "What is Edward Tufte's **Data-Ink Ratio**?",
+      "options": [
+        "Printer ink cost per page",
+        "The share of a visual's ink/pixels devoted to displaying actual data—maximizing it by stripping decorative borders, 3D effects, and heavy gridlines",
+        "The ratio of text to images",
+        "Font size divided by chart width"
+      ],
+      "correct": 1,
+      "explanation": "Removing non-data ink reduces cognitive load and makes the real signal pop.",
+      "concept": "data ink ratio",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-avoiding-clutter-q3",
+      "question": "Why is **'Muted Grey + One Bold Accent Color'** a gold-standard color strategy in business charts?",
+      "options": [
+        "Grey uses less bandwidth",
+        "Grey pushes baseline context into the background while one accent color leverages **pre-attentive processing** to pull the viewer's eye straight to the focal insight",
+        "Projectors cannot display 5 colors",
+        "It hides negative numbers"
+      ],
+      "correct": 1,
+      "explanation": "Rainbow palettes force readers to hunt around; strategic color directs attention effortlessly.",
+      "concept": "preattentive grey plus accent",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-avoiding-clutter-q4",
+      "question": "How do you eliminate **diagonal/rotated X-axis category labels** on a column chart?",
+      "options": [
+        "Shrink font to 6pt",
+        "Switch to a **Horizontal Bar Chart** (sorted descending) so labels read naturally left-to-right",
+        "Delete the labels",
+        "Use a 3D pie chart"
+      ],
+      "correct": 1,
+      "explanation": "Horizontal bars prevent neck-tilting and improve reading speed.",
+      "concept": "horizontal bar vs rotated labels",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-avoiding-clutter-q5",
+      "question": "In a multi-line trend chart with 3 lines, how can you remove the top-right **legend box** to cut eye-tennis?",
+      "options": [
+        "Remove all line names",
+        "Place **direct text labels** at the right end of each line in matching colors",
+        "Use dashed lines only",
+        "Add a table underneath"
+      ],
+      "correct": 1,
+      "explanation": "Direct end-of-line labels let readers identify each series instantly without looking away from the data.",
+      "concept": "direct labeling vs legend",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-avoiding-clutter-q6",
+      "question": "How should you format large numbers like `$1,428,912.44` inside chart data labels?",
+      "options": [
+        "Keep all cents (`$1,428,912.44`)",
+        "Use compact rounded units (`$1.43M`) and note units cleanly in the subtitle",
+        "Use scientific notation (`1.43E6`)",
+        "Remove the `$` sign"
+      ],
+      "correct": 1,
+      "explanation": "Compact formatting reduces visual clutter while preserving decision-relevant precision.",
+      "concept": "compact number formatting",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-avoiding-clutter-q7",
+      "question": "If you put **direct data labels** on every bar of a 5-bar chart, what can you usually remove?",
+      "options": [
+        "The chart title",
+        "The **Y-axis** and **horizontal gridlines** (since exact values are already shown directly on the bars)",
+        "The X-axis category names",
+        "The bars themselves"
+      ],
+      "correct": 1,
+      "explanation": "Keeping both a Y-axis + gridlines AND direct data labels on every bar is redundant clutter.",
+      "concept": "remove redundant axis",
+      "difficulty": "medium"
+    },
+    {
+      "id": "story-avoiding-clutter-q8",
+      "question": "How do you make charts accessible for **color-blind viewers** (red-green deficiency affects ~8% of men)?",
+      "options": [
+        "Use bright red and bright green exclusively",
+        "Use colorblind-safe palettes (e.g. **blue vs orange**), encode emphasis via lightness/grey, and pair color with text labels, icons, or line styles",
+        "Make everything black and white only",
+        "Use 3D shading"
+      ],
+      "correct": 1,
+      "explanation": "Never rely solely on red-vs-green color without redundant visual cues.",
+      "concept": "colorblind accessibility",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-avoiding-clutter-q9",
+      "question": "What does a **1-line subtitle** directly under an Action Title normally specify?",
+      "options": [
+        "The analyst's email address",
+        "**Metric definition, units, scope, and date range** (e.g., `'Monthly recurring revenue ($M), Jan–Dec 2026, active paid accounts'`)",
+        "The SQL table name",
+        "A second unrelated insight"
+      ],
+      "correct": 1,
+      "explanation": "A crisp subtitle keeps the Action Title punchy while still documenting exact scope and units.",
+      "concept": "subtitle scope units",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-avoiding-clutter-q10",
+      "question": "What is **Cognitive Load** in data visualization?",
+      "options": [
+        "CPU usage of Power BI",
+        "The mental effort required for a viewer to decode a chart—high clutter forces readers to work hard before spotting the insight",
+        "The number of rows in a database",
+        "Slide file size in MB"
+      ],
+      "correct": 1,
+      "explanation": "Every visual element should earn its place by aiding comprehension rather than adding mental friction.",
+      "concept": "cognitive load",
+      "difficulty": "easy"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "topic_id": "story-executive-summary",
+  "title": "Structuring an Executive Summary",
+  "questions": [
+    {
+      "id": "story-executive-summary-q1",
+      "question": "What does the **Minto Pyramid Principle (BLUF — Bottom-Line Up Front)** recommend?",
+      "options": [
+        "Build suspense and reveal your conclusion on the final slide",
+        "Lead immediately with your **main recommendation/answer**, support it with 2–3 structured findings, and put granular methodology/SQL in the Appendix",
+        "Put SQL queries on Slide 1",
+        "Write 10 paragraphs on every slide"
+      ],
+      "correct": 1,
+      "explanation": "Busy executives want the decision first so they can evaluate the supporting evidence with context.",
+      "concept": "minto pyramid bluf",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-executive-summary-q2",
+      "question": "What do the four letters of the **SCQA** storytelling framework stand for?",
+      "options": [
+        "Summary, Chart, Query, Action",
+        "**Situation, Complication, Question, Answer**",
+        "Scope, Cost, Quality, Audit",
+        "Start, Clean, Quantify, Analyze"
+      ],
+      "correct": 1,
+      "explanation": "SCQA frames agreed context (S), introduces the tension/problem (C), poses the core question (Q), and delivers the recommendation (A).",
+      "concept": "scqa framework",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-executive-summary-q3",
+      "question": "In a concise **3-slide Executive Summary**, what belongs on Slides 1, 2, and 3?",
+      "options": [
+        "Slide 1: Raw CSV schema; Slide 2: Python imports; Slide 3: Thank You",
+        "Slide 1: **Executive Summary** (headline takeaway + 3 key facts + action); Slide 2: **Key Evidence** (1–2 focused charts); Slide 3: **Action Plan, Impact & Next Steps**",
+        "All 3 slides filled with dense tables",
+        "Slide 1: Agenda only"
+      ],
+      "correct": 1,
+      "explanation": "A crisp 3-slide arc covers decision, proof, and execution without wasting time.",
+      "concept": "three slide structure",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-executive-summary-q4",
+      "question": "Where should data-cleaning edge cases, SQL queries, and statistical sensitivity checks go in an executive deck?",
+      "options": [
+        "On Slide 1 before the recommendation",
+        "In the **Appendix**, ready if a stakeholder asks for technical verification",
+        "Deleted completely",
+        "In 8-point font at the bottom of every slide"
+      ],
+      "correct": 1,
+      "explanation": "Keeping methodology in the Appendix respects executive time while preserving full rigor for deep-dive questions.",
+      "concept": "appendix placement",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-executive-summary-q5",
+      "question": "Why is grouping supporting evidence into **3 pillars** effective for executive communication?",
+      "options": [
+        "PowerPoint only allows 3 bullets",
+        "Human working memory retains 3 distinct, non-overlapping points far better than an ungrouped list of 9–10 bullets",
+        "3 bullets always take 30 seconds",
+        "It hides weak findings"
+      ],
+      "correct": 1,
+      "explanation": "The rule of three keeps executive summaries memorable and scannable.",
+      "concept": "rule of three",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-executive-summary-q6",
+      "question": "What should every executive summary **close** with?",
+      "options": [
+        "'Any questions?' with no next step",
+        "An explicit **decision/ask, owner, and timeline** (*'Eng to hotfix v4.2 by Thursday; Analytics to verify CVR over 7 days'*)",
+        "A list of Python libraries used",
+        "A quote"
+      ],
+      "correct": 1,
+      "explanation": "Clear ownership and next steps turn insights into execution.",
+      "concept": "explicit next step ask",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-executive-summary-q7",
+      "question": "If an executive interrupts Slide 1 to ask a deep methodology question, how should you respond?",
+      "options": [
+        "Say 'Wait until Slide 12'",
+        "Answer concisely in 1 sentence, offer to show the **Appendix** backup right away or after the core summary, and stay anchored on the decision",
+        "Spend 15 minutes walking through Python code",
+        "Skip the question"
+      ],
+      "correct": 1,
+      "explanation": "Direct, concise answers + Appendix readiness keep executive meetings productive.",
+      "concept": "handling executive interruptions",
+      "difficulty": "medium"
+    },
+    {
+      "id": "story-executive-summary-q8",
+      "question": "Which opening sentence follows **BLUF** best?",
+      "options": [
+        "'Last week I pulled 120,000 rows from Postgres and joined them with Stripe.'",
+        "'We can recover ~$72K/month by fixing Android UPI timeouts introduced in Tuesday's v4.2 release.'",
+        "'Today I want to talk about our mobile app.'",
+        "'Let's start by looking at how we defined active users.'"
+      ],
+      "correct": 1,
+      "explanation": "Leading with quantified impact and the concrete fix immediately tells leaders why the meeting matters.",
+      "concept": "bluf opening sentence",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-executive-summary-q9",
+      "question": "How should you structure a **2-minute** verbal executive summary?",
+      "options": [
+        "90 seconds on background, 30 seconds on findings, 0 seconds on action",
+        "~20s headline recommendation + impact, ~60s on 2–3 strongest metrics, ~40s on next steps, owners, and risks",
+        "2 minutes reading a table",
+        "Speak as fast as possible with no pauses"
+      ],
+      "correct": 1,
+      "explanation": "Balanced pacing ensures the recommendation and action plan are never cut off if time runs short.",
+      "concept": "two minute pacing",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-executive-summary-q10",
+      "question": "What does **horizontal vs vertical logic** mean in the Minto Pyramid?",
+      "options": [
+        "Chart orientation",
+        "**Vertical**: each parent claim summarizes the points beneath it; **Horizontal**: sibling points at the same level form a logical, MECE group",
+        "Font alignment",
+        "Slide aspect ratio"
+      ],
+      "correct": 1,
+      "explanation": "Strong pyramid decks read coherently both top-to-bottom and across sibling bullets.",
+      "concept": "pyramid vertical horizontal logic",
+      "difficulty": "hard"
+    }
+  ]
+}

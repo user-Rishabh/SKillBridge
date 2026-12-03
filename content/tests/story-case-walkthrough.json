@@ -1,0 +1,146 @@
+{
+  "topic_id": "story-case-walkthrough",
+  "title": "Walking Through Portfolio Case Studies",
+  "questions": [
+    {
+      "id": "story-case-walkthrough-q1",
+      "question": "How long should your initial **portfolio project walkthrough** be in an interview before pausing for follow-ups?",
+      "options": [
+        "10 seconds",
+        "**90 to 120 seconds**—enough for Problem, Approach, Key Finding, and Impact without rambling",
+        "8–10 minutes nonstop",
+        "30 minutes"
+      ],
+      "correct": 1,
+      "explanation": "A crisp 2-minute arc respects interviewer time and invites targeted technical or business follow-up questions.",
+      "concept": "walkthrough pacing",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-case-walkthrough-q2",
+      "question": "What are the **4 essential parts** of a strong portfolio case study walkthrough?",
+      "options": [
+        "Libraries -> CSV filename -> Colors -> GitHub link",
+        "**Business Problem -> Data & Approach -> Key Quantified Findings -> Business Impact / Recommendation**",
+        "SQL syntax -> Python syntax -> Excel shortcuts -> Summary",
+        "Title -> Agenda -> Conclusion -> Thanks"
+      ],
+      "correct": 1,
+      "explanation": "Framing your project around a business problem and quantified outcome proves job readiness far better than listing libraries.",
+      "concept": "four part walkthrough",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-case-walkthrough-q3",
+      "question": "Why is mentioning **one tricky data bug or modeling trade-off** you caught (e.g., a many-to-many join inflation) so powerful in an interview?",
+      "options": [
+        "It shows you make mistakes",
+        "It proves **genuine hands-on ownership** and shows you actively validate data quality instead of blindly trusting tutorial code",
+        "Interviewers like debugging stories only",
+        "It fills extra time"
+      ],
+      "correct": 1,
+      "explanation": "Real-world edge cases separate authentic builders from copy-paste Kaggle clones.",
+      "concept": "ownership edge case",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-case-walkthrough-q4",
+      "question": "How do you talk about **'Impact'** if your portfolio project used a public/static dataset rather than a live company database?",
+      "options": [
+        "Invent fake company revenue numbers",
+        "Present the **concrete business recommendation** supported by your analysis and **quantify the estimated upside** using the dataset's baseline volume and rates",
+        "Say 'It had no impact because it's fake data'",
+        "Skip the outcome completely"
+      ],
+      "correct": 1,
+      "explanation": "Estimating realistic upside ('Targeting prepaid nudges for Tier-2 COD users could lift D30 retention ~6 pts') shows product thinking.",
+      "concept": "framing static dataset impact",
+      "difficulty": "medium"
+    },
+    {
+      "id": "story-case-walkthrough-q5",
+      "question": "What should you avoid saying when an interviewer asks *'Tell me about your SQL/dashboard project'*?",
+      "options": [
+        "Sharing 1–2 specific numbers you discovered",
+        "Spending 60 seconds reciting a laundry list of tools ('I used Pandas, NumPy, Matplotlib, Seaborn, Power BI') without stating what business question they answered",
+        "Explaining why you chose Star Schema",
+        "Noting a limitation of the dataset"
+      ],
+      "correct": 1,
+      "explanation": "Tools are only means to an end—lead with the business goal and findings.",
+      "concept": "avoid tool laundry list",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-case-walkthrough-q6",
+      "question": "Why is proactively mentioning a **limitation** of your dataset (e.g., *'No marketing spend column, so Paid CAC wasn't computable'*) a strength?",
+      "options": [
+        "It lowers your score",
+        "It demonstrates **analytical maturity and critical thinking**—showing you know what data is missing before making causal claims",
+        "It avoids SQL questions",
+        "It makes the presentation longer"
+      ],
+      "correct": 1,
+      "explanation": "Strong analysts explicitly note scope boundaries and what additional data they would request in production.",
+      "concept": "acknowledging limitations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-case-walkthrough-q7",
+      "question": "How should you answer *'What would you do differently if you rebuilt this project or scaled it 100x?'*",
+      "options": [
+        "'Nothing, it is already perfect.'",
+        "Suggest concrete improvements—such as **incremental SQL/dbt pipelines**, **automated data quality checks**, **Star Schema modeling**, or **validating via an A/B test**",
+        "'Use a faster laptop'",
+        "'Add more pie charts'"
+      ],
+      "correct": 1,
+      "explanation": "Thoughtful reflection shows engineering growth and production awareness.",
+      "concept": "scaling and next steps",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-case-walkthrough-q8",
+      "question": "How should your walkthrough emphasis shift between an **HR Recruiter** screen and a **Hiring Manager** round?",
+      "options": [
+        "Recite SQL CTEs to HR",
+        "With **HR**, emphasize the business goal, collaboration, and clear outcome in plain English; with the **Hiring Manager**, go deeper on SQL/DAX/modeling choices and edge cases",
+        "Skip the business problem for the Hiring Manager",
+        "Use identical jargon for both"
+      ],
+      "correct": 1,
+      "explanation": "Adapting technical depth to the interviewer keeps both rounds engaging and clear.",
+      "concept": "hr vs hiring manager pitch",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-case-walkthrough-q9",
+      "question": "Which finding sounds **strongest** in a portfolio walkthrough?",
+      "options": [
+        "'I found some interesting trends in customer purchases.'",
+        "'Top 10% of SKUs drove 64% of gross margin, while 35% of catalog items generated negative net margin after return shipping.'",
+        "'I made 8 charts in Power BI.'",
+        "'The dataset had 12 columns.'"
+      ],
+      "correct": 1,
+      "explanation": "Specific, decision-relevant numbers make your analytical depth immediately memorable.",
+      "concept": "quantified findings",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-case-walkthrough-q10",
+      "question": "If an interviewer asks a follow-up about a metric or tool you **didn't** include in the project, what is the best response?",
+      "options": [
+        "Pretend you did include it",
+        "Acknowledge honestly it wasn't in scope, explain what data/columns would be needed, and briefly describe how you would compute or integrate it",
+        "Change the subject",
+        "Say that metric is useless"
+      ],
+      "correct": 1,
+      "explanation": "Honesty paired with clear problem-solving demonstrates confidence and integrity.",
+      "concept": "handling unknown followups",
+      "difficulty": "easy"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "topic_id": "story-so-what-insights",
+  "title": "Turning Charts into Actionable Insights",
+  "questions": [
+    {
+      "id": "story-so-what-insights-q1",
+      "question": "What is the difference between an **Observation** and an **Actionable Insight**?",
+      "options": [
+        "Observations use bar charts; insights use pie charts",
+        "An Observation states *what* happened ('Churn rose 4%'); an Actionable Insight explains *why* it happened and pairs it with a specific, quantified business action",
+        "Insights never include numbers",
+        "They are identical"
+      ],
+      "correct": 1,
+      "explanation": "Stakeholders want to know 'So what, and what should we do next?' rather than hearing numbers read aloud.",
+      "concept": "observation vs insight",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-so-what-insights-q2",
+      "question": "What is the **'So What?' Test** for deciding whether a chart belongs in a stakeholder presentation?",
+      "options": [
+        "Whether the chart has 3+ colors",
+        "Whether you can finish the sentence: *'Because of this data, the team should...'* with a concrete decision or experiment",
+        "Whether the SQL query took 100+ lines",
+        "Whether the chart has a legend"
+      ],
+      "correct": 1,
+      "explanation": "If a chart doesn't inform a decision or action, move it to the appendix or cut it.",
+      "concept": "so what test",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-so-what-insights-q3",
+      "question": "How should you prioritize between three valid product recommendations found in an analysis?",
+      "options": [
+        "Pick whichever was easiest to query",
+        "Rank by **expected quantified impact** (revenue/retention upside) relative to **implementation effort and risk**",
+        "Alphabetical order",
+        "Pick the one with the longest title"
+      ],
+      "correct": 1,
+      "explanation": "Impact-vs-Effort sizing lets decision-makers fund high-ROI, low-effort fixes first.",
+      "concept": "impact effort prioritization",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-so-what-insights-q4",
+      "question": "Why should every product recommendation include a **back-of-the-envelope impact estimate** (`affected_users × expected_lift × value`)?",
+      "options": [
+        "To guarantee 100% precision",
+        "To anchor stakeholders on order of magnitude (`$50K` vs `$50L`) and justify engineering investment",
+        "Because Excel requires it",
+        "To replace A/B testing"
+      ],
+      "correct": 1,
+      "explanation": "Even an approximate sizing prevents teams from spending 3 weeks on a tiny `$5K` tweak instead of a `$500K` bottleneck.",
+      "concept": "impact sizing",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-so-what-insights-q5",
+      "question": "How should you tailor the **same finding** (Android checkout UPI errors spiked 4x) for a **VP of Product** vs an **Engineering Lead**?",
+      "options": [
+        "Give both the exact same raw stack trace",
+        "For the VP, lead with **lost orders, revenue impact, and rollback priority**; for Engineering, provide **error codes, app version (`v4.2`), and affected endpoints**",
+        "Only tell Engineering",
+        "Hide numbers from the VP"
+      ],
+      "correct": 1,
+      "explanation": "Framing insights around what each audience controls speeds up alignment and execution.",
+      "concept": "audience tailoring",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-so-what-insights-q6",
+      "question": "If an A/B test finishes with **no statistically significant lift** (`p = 0.42`), what is the best recommendation?",
+      "options": [
+        "Ship it anyway because it took 2 weeks to build",
+        "Recommend **not shipping** as-is, explain whether it was underpowered or neutral, and propose either a bolder hypothesis or cleaning up experiment code",
+        "Change `alpha` to `0.50`",
+        "Hide the result"
+      ],
+      "correct": 1,
+      "explanation": "Neutral results still save the company from shipping unnecessary complexity and inform the next iteration.",
+      "concept": "neutral test recommendation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "story-so-what-insights-q7",
+      "question": "Why is *'We should improve our marketing'* a weak slide recommendation?",
+      "options": [
+        "Marketing is always expensive",
+        "It is **vague and untestable**—a strong recommendation names the specific channel/segment, exact intervention, success metric, and test plan",
+        "It is too short",
+        "It lacks a pie chart"
+      ],
+      "correct": 1,
+      "explanation": "Actionable recommendations assign clear scope, measurable KPIs, and owners.",
+      "concept": "specific testable recs",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-so-what-insights-q8",
+      "question": "Why should you proactively state **key assumptions or data caveats** alongside a recommendation?",
+      "options": [
+        "To undermine your own work",
+        "Being transparent about sample limits or assumptions builds executive trust and prevents surprises during Q&A",
+        "To fill extra slide space",
+        "Only if asked"
+      ],
+      "correct": 1,
+      "explanation": "Stating caveats briefly ('Assumes 10% lift based on iOS benchmark') strengthens credibility.",
+      "concept": "transparent caveats",
+      "difficulty": "medium"
+    },
+    {
+      "id": "story-so-what-insights-q9",
+      "question": "What is **Confirmation Bias** in data storytelling?",
+      "options": [
+        "Confirming SQL syntax before running",
+        "Cherry-picking charts/metrics that support a pre-existing opinion while ignoring contradicting evidence",
+        "Double-checking numbers with a peer",
+        "Using `CONFIRM` in JavaScript"
+      ],
+      "correct": 1,
+      "explanation": "Objective analysts present both supporting evidence and counter-signals/risks fairly.",
+      "concept": "confirmation bias",
+      "difficulty": "easy"
+    },
+    {
+      "id": "story-so-what-insights-q10",
+      "question": "When presenting a complex analysis, what should you say **first** when showing a chart?",
+      "options": [
+        "'On the X-axis we have months and on the Y-axis we have dollars...'",
+        "State the **one-sentence takeaway** directly ('Android checkout conversion dropped 48% after Tuesday's release'), then point to the visual proof",
+        "Read every single data label from left to right",
+        "Explain how you cleaned the CSV"
+      ],
+      "correct": 1,
+      "explanation": "Leading with the takeaway orients listeners immediately so they know what to look for in the chart.",
+      "concept": "lead with takeaway",
+      "difficulty": "easy"
+    }
+  ]
+}

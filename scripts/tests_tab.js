@@ -82,7 +82,11 @@
     'etl-dirty-data-patterns',
     'etl-outliers-missing',
     'etl-pipeline-basics',
-    'etl-data-quality-checks'
+    'etl-data-quality-checks',
+    'story-so-what-insights',
+    'story-executive-summary',
+    'story-avoiding-clutter',
+    'story-case-walkthrough'
   ]);
 
   let state = {
