@@ -642,5 +642,89 @@
     "title": "Intro to Data Analysis & Visualization with Matplotlib and Pandas",
     "channel": "CS Dojo",
     "youtube_id": "a9UrKTVEeZA"
+  },
+  {
+    "id": "stats-descriptive-v1",
+    "topic_id": "stats-descriptive",
+    "title": "Calculating the Mean, Variance and Standard Deviation",
+    "channel": "StatQuest with Josh Starmer",
+    "youtube_id": "SzZ6GpcfoQY"
+  },
+  {
+    "id": "stats-distributions-clt-v1",
+    "topic_id": "stats-distributions-clt",
+    "title": "But what is the Central Limit Theorem?",
+    "channel": "3Blue1Brown",
+    "youtube_id": "zeJD6dqJ5lo"
+  },
+  {
+    "id": "stats-hypothesis-testing-v1",
+    "topic_id": "stats-hypothesis-testing",
+    "title": "p-values: What they are and how to interpret them",
+    "channel": "StatQuest with Josh Starmer",
+    "youtube_id": "vemZtEM63GY"
+  },
+  {
+    "id": "stats-hypothesis-testing-v2",
+    "topic_id": "stats-hypothesis-testing",
+    "title": "p-hacking and power calculations",
+    "channel": "StatQuest with Josh Starmer",
+    "youtube_id": "UFhJefdVCjE"
+  },
+  {
+    "id": "stats-ab-testing-design-v1",
+    "topic_id": "stats-ab-testing-design",
+    "title": "Crash Course in A/B Testing with Case Study",
+    "channel": "freeCodeCamp.org",
+    "youtube_id": "KZe0C0Qq4p0"
+  },
+  {
+    "id": "stats-ab-testing-design-v2",
+    "topic_id": "stats-ab-testing-design",
+    "title": "A/B Testing Mistakes to Avoid in Your Data Science Interview",
+    "channel": "Emma Ding",
+    "youtube_id": "dLwH1kp03kE"
+  },
+  {
+    "id": "kpi-funnel-conversion-v1",
+    "topic_id": "kpi-funnel-conversion",
+    "title": "What is funnel analysis? (And how to fix conversion bottlenecks)",
+    "channel": "Funnel",
+    "youtube_id": "zVIExg50wBk"
+  },
+  {
+    "id": "kpi-retention-churn-v1",
+    "topic_id": "kpi-retention-churn",
+    "title": "How to Calculate Churn & Retention with Cohort Analysis",
+    "channel": "mackan.sql: Senior Data Analytics & Modeling",
+    "youtube_id": "uAdCNVfbuFk"
+  },
+  {
+    "id": "kpi-revenue-cac-ltv-v1",
+    "topic_id": "kpi-revenue-cac-ltv",
+    "title": "SaaS Metrics: LTV, CAC, CAC Payback Periods, and More",
+    "channel": "Mergers & Inquisitions / Breaking Into Wall Street",
+    "youtube_id": "WPk2iExiiyg"
+  },
+  {
+    "id": "kpi-revenue-cac-ltv-v2",
+    "topic_id": "kpi-revenue-cac-ltv",
+    "title": "11 essential SaaS metrics explained in 11 minutes",
+    "channel": "ChartMogul",
+    "youtube_id": "zo3QHrXiprs"
+  },
+  {
+    "id": "kpi-root-cause-analysis-v1",
+    "topic_id": "kpi-root-cause-analysis",
+    "title": "How to Answer Root Cause Analysis Questions (Framework + Example)",
+    "channel": "Racheal Ou",
+    "youtube_id": "VczmHwGGBHA"
+  },
+  {
+    "id": "kpi-root-cause-analysis-v2",
+    "topic_id": "kpi-root-cause-analysis",
+    "title": "Product Interviews: Root Cause (Analytical Questions)",
+    "channel": "Dianna Yau",
+    "youtube_id": "lgtcCBGZgcE"
   }
 ]
