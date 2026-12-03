@@ -1,0 +1,146 @@
+{
+  "topic_id": "etl-dirty-data-patterns",
+  "title": "Standardizing Formats, Dates & Strings",
+  "questions": [
+    {
+      "id": "etl-dirty-data-patterns-q1",
+      "question": "Why should analytical pipelines store all timestamps in **UTC (ISO 8601)** and convert to local timezones only at display?",
+      "options": [
+        "UTC is shorter to type",
+        "UTC has no Daylight Saving Time jumps and gives a single consistent timeline across global servers and payment gateways, preventing join/midnight bugs",
+        "Databases cannot index local times",
+        "UTC removes the need for `DATE` types"
+      ],
+      "correct": 1,
+      "explanation": "Mixing IST and UTC timestamps in one column shifts daily revenue rollups around midnight and breaks event ordering.",
+      "concept": "utc iso 8601",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-dirty-data-patterns-q2",
+      "question": "Why is letting a date parser 'auto-guess' `'03/04/2026'` dangerous?",
+      "options": [
+        "Auto-guessing is slower",
+        "US (`MM/DD/YYYY`) vs IN/UK (`DD/MM/YYYY`) ambiguity can silently swap March 4 and April 3—always enforce explicit format strings like `%d/%m/%Y`",
+        "Dates cannot contain slashes",
+        "Parsers convert slashes to `NULL`"
+      ],
+      "correct": 1,
+      "explanation": "Explicit format parsing fails loudly on unexpected locales rather than silently transposing day and month.",
+      "concept": "explicit date parsing",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-dirty-data-patterns-q3",
+      "question": "Why should financial/currency columns (`amount`, `price`) use **`DECIMAL(12,2)`** or integer minor units (`paise`/`cents`) instead of **`FLOAT`**?",
+      "options": [
+        "FLOATS cannot store negative numbers",
+        "IEEE 754 binary floats cannot represent base-10 fractions like `0.10` exactly, causing penny rounding drift in sums",
+        "DECIMAL uses 1 byte",
+        "FLOAT cannot be summed in SQL"
+      ],
+      "correct": 1,
+      "explanation": "Exact base-10 arithmetic requires `DECIMAL`/`NUMERIC` or integer minor units.",
+      "concept": "decimal vs float money",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-dirty-data-patterns-q4",
+      "question": "How should you standardize messy city names like `'BLR'`, `'Bangalore'`, and `'bengaluru '` in an ETL pipeline?",
+      "options": [
+        "Keep all variants as-is",
+        "Trim whitespace, lowercase, and map variants to a canonical label (`'Bengaluru'`) via a version-controlled lookup/mapping table",
+        "Sort them alphabetically",
+        "Delete rows with `'BLR'`"
+      ],
+      "correct": 1,
+      "explanation": "Canonical mapping + unmapped-value alerting prevents split revenue across duplicate city names.",
+      "concept": "canonical category mapping",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-dirty-data-patterns-q5",
+      "question": "What causes **`mojibake`** (garbled characters like `Ã©` or `â‚¹`) when ingesting CSV exports?",
+      "options": [
+        "Missing SQL indexes",
+        "Reading UTF-8 encoded text using the wrong character encoding (e.g., Latin-1/Windows-1252)—prevent by enforcing `UTF-8` consistently",
+        "Too many columns",
+        "Floating-point overflow"
+      ],
+      "correct": 1,
+      "explanation": "Always specify `encoding='utf-8'` (or `utf-8-sig` for Excel BOM CSVs) during extraction and loading.",
+      "concept": "utf8 encoding mojibake",
+      "difficulty": "medium"
+    },
+    {
+      "id": "etl-dirty-data-patterns-q6",
+      "question": "Why should string join keys like `email` or `sku` be **trimmed and lowercased** before joining tables?",
+      "options": [
+        "SQL `=` and Pandas `merge` perform exact byte/case-sensitive matching, so `'Asha@Shop.in '` won't match `'asha@shop.in'`",
+        "Lowercase strings use 50% less disk",
+        "Uppercase strings cannot be indexed",
+        "Databases reject uppercase keys"
+      ],
+      "correct": 0,
+      "explanation": "Consistent key normalization on both sides prevents silent join drops.",
+      "concept": "key normalization",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-dirty-data-patterns-q7",
+      "question": "When cleaning `'₹1,499.50'` into a numeric column, what two characters must be stripped before casting?",
+      "options": [
+        "Only the decimal point",
+        "Currency symbol (`₹`) and thousand-separator commas (`,`)",
+        "Trailing zeros",
+        "Leading digits"
+      ],
+      "correct": 1,
+      "explanation": "Remove currency symbols, spaces, and `,` thousand separators before casting to `DECIMAL`/`float`.",
+      "concept": "currency string parsing",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-dirty-data-patterns-q8",
+      "question": "Why should format standardization happen in the **upstream Silver ETL layer** rather than inside every BI chart?",
+      "options": [
+        "BI tools cannot run `TRIM`",
+        "Fixing it once upstream guarantees a single source of truth across all dashboards, notebooks, and ML models",
+        "Upstream ETL has no CPU cost",
+        "BI dashboards cannot cache strings"
+      ],
+      "correct": 1,
+      "explanation": "Repeating ad-hoc cleaning in 10 dashboards causes metric drift and duplicated maintenance.",
+      "concept": "clean once upstream",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-dirty-data-patterns-q9",
+      "question": "What does `utf-8-sig` handle when reading CSVs exported from Microsoft Excel?",
+      "options": [
+        "Encrypts the CSV",
+        "Automatically strips the leading UTF-8 **Byte Order Mark (BOM)** (`\\ufeff`) so the first column header isn't corrupted",
+        "Converts formulas to values",
+        "Removes empty rows"
+      ],
+      "correct": 1,
+      "explanation": "Without `utf-8-sig`, Python reads Excel's BOM into the first column name (`'\\ufeffid'` instead of `'id'`).",
+      "concept": "utf8 bom sig",
+      "difficulty": "hard"
+    },
+    {
+      "id": "etl-dirty-data-patterns-q10",
+      "question": "When storing **phone numbers** or **postal/PIN codes** (`'011001'`, `'0042'`), why should you store them as **strings (`VARCHAR`)** rather than **integers**?",
+      "options": [
+        "Strings sort faster",
+        "Integers strip leading zeros (`'0042'` -> `42`) and can overflow on international phone numbers with `+`",
+        "Databases cannot store 10-digit integers",
+        "Integers cannot be indexed"
+      ],
+      "correct": 1,
+      "explanation": "Identifier codes with leading zeros or formatting (`+91-...`) are categorical strings, not arithmetic quantities.",
+      "concept": "leading zero identifiers",
+      "difficulty": "easy"
+    }
+  ]
+}

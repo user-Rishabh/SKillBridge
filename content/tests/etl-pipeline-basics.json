@@ -1,0 +1,146 @@
+{
+  "topic_id": "etl-pipeline-basics",
+  "title": "Extract, Transform, Load (ETL vs ELT)",
+  "questions": [
+    {
+      "id": "etl-pipeline-basics-q1",
+      "question": "What is the core architectural difference between **ETL** and **ELT**?",
+      "options": [
+        "ETL uses SQL; ELT uses Python only",
+        "In **ETL**, data is transformed on an intermediate server *before* loading; in **ELT**, raw data is loaded into a cloud warehouse first and transformed inside it with SQL/dbt",
+        "ELT deletes raw data immediately",
+        "ETL cannot read APIs"
+      ],
+      "correct": 1,
+      "explanation": "Modern cloud warehouses (Snowflake, BigQuery, Redshift) made ELT dominant because storage is cheap and SQL compute scales elastically.",
+      "concept": "etl vs elt",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-pipeline-basics-q2",
+      "question": "What does **Idempotency** mean in a data pipeline?",
+      "options": [
+        "The pipeline runs only once per year",
+        "Re-running the same pipeline job for the same date/batch produces the **exact same output table state** with zero duplicate rows",
+        "The pipeline never fails",
+        "The pipeline skips `UPDATE`s"
+      ],
+      "correct": 1,
+      "explanation": "Idempotency (via `MERGE`/`UPSERT` or partition `DELETE + INSERT`) makes retries and backfills completely safe.",
+      "concept": "idempotent pipelines",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-pipeline-basics-q3",
+      "question": "What is a **Watermark** in an incremental data pipeline?",
+      "options": [
+        "A copyright logo on charts",
+        "A persisted checkpoint (e.g., `max(updated_at)`) tracking the latest processed record so the next run extracts only newer changes",
+        "A memory limit",
+        "A backup file"
+      ],
+      "correct": 1,
+      "explanation": "Watermarks avoid expensive full-table scans on billion-row operational tables.",
+      "concept": "incremental watermark",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-pipeline-basics-q4",
+      "question": "In the **Medallion Architecture** (**Bronze -> Silver -> Gold**), what does each layer store?",
+      "options": [
+        "Bronze: Gold KPIs; Gold: Raw JSON",
+        "**Bronze**: immutable raw data; **Silver**: cleaned, typed, deduplicated tables; **Gold**: business-ready Star Schemas and aggregated KPI tables",
+        "Only Gold is stored in the warehouse",
+        "Silver stores unparsed CSVs"
+      ],
+      "correct": 1,
+      "explanation": "Keeping an immutable Bronze layer lets you fix transformation bugs and backfill Silver/Gold without re-extracting from source APIs.",
+      "concept": "medallion bronze silver gold",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-pipeline-basics-q5",
+      "question": "When would you still choose **ETL** (transform before load) over **ELT**?",
+      "options": [
+        "When compliance requires **redacting or hashing PII** (cards, SSNs) *before* data lands in the analytics warehouse",
+        "When you want to keep raw JSON forever",
+        "When using BigQuery",
+        "Never"
+      ],
+      "correct": 0,
+      "explanation": "Pre-load transformation keeps regulated PII out of analytical storage.",
+      "concept": "when etl beats elt",
+      "difficulty": "medium"
+    },
+    {
+      "id": "etl-pipeline-basics-q6",
+      "question": "Why should an incremental `updated_at` query use **`>=` with a small lookback window** + `UPSERT` instead of strict `>`?",
+      "options": [
+        "SQL doesn't support `>` on timestamps",
+        "Strict `>` can miss late-arriving events or multiple rows sharing the exact same watermark timestamp; `>=` + `UPSERT` catches them idempotently",
+        "`>=` runs faster than `>`",
+        "Strict `>` duplicates rows"
+      ],
+      "correct": 1,
+      "explanation": "A small overlap window paired with `MERGE`/`UPSERT` prevents silent data gaps.",
+      "concept": "watermark overlap upsert",
+      "difficulty": "hard"
+    },
+    {
+      "id": "etl-pipeline-basics-q7",
+      "question": "When is a **Full Load (`TRUNCATE + INSERT`)** actually better than an **Incremental Load**?",
+      "options": [
+        "On a 10-billion-row clickstream table",
+        "On **small dimension tables** (a few thousand rows) where a full reload takes seconds and avoids complex delete/update tracking",
+        "Never",
+        "Only on streaming Kafka topics"
+      ],
+      "correct": 1,
+      "explanation": "Small tables stay 100% in sync (including hard deletes) via fast atomic full reloads.",
+      "concept": "full vs incremental load",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-pipeline-basics-q8",
+      "question": "What is **Backfilling** in data engineering?",
+      "options": [
+        "Deleting old backups",
+        "Re-running pipeline jobs over historical date partitions (e.g., the past 90 days) after fixing a bug or adding a new metric column",
+        "Compressing CSVs",
+        "Archiving logs to S3"
+      ],
+      "correct": 1,
+      "explanation": "Parameterized, idempotent date-partitioned jobs make historical backfills straightforward.",
+      "concept": "pipeline backfill",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-pipeline-basics-q9",
+      "question": "What is **CDC (Change Data Capture)**?",
+      "options": [
+        "Running `SELECT *` every 5 minutes",
+        "Streaming row-level `INSERT`/`UPDATE`/`DELETE` events directly from a database's transaction log (WAL/binlog) without heavy `SELECT` load on production",
+        "Exporting Excel sheets manually",
+        "Compressing JSON"
+      ],
+      "correct": 1,
+      "explanation": "WAL-based CDC (e.g., Debezium) captures real-time changes—including hard deletes—with minimal production DB impact.",
+      "concept": "change data capture",
+      "difficulty": "medium"
+    },
+    {
+      "id": "etl-pipeline-basics-q10",
+      "question": "What is a **DAG** in orchestrators like Apache Airflow or Dagster?",
+      "options": [
+        "A database backup format",
+        "A **Directed Acyclic Graph** defining task dependencies (`extract -> clean -> test -> publish`) with no circular loops",
+        "A SQL join type",
+        "A Python list"
+      ],
+      "correct": 1,
+      "explanation": "DAGs schedule upstream/downstream tasks in topological order and retry failed steps cleanly.",
+      "concept": "airflow dag orchestration",
+      "difficulty": "easy"
+    }
+  ]
+}

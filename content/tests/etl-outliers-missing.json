@@ -1,0 +1,146 @@
+{
+  "topic_id": "etl-outliers-missing",
+  "title": "Outlier Detection & Missing Data Rules",
+  "questions": [
+    {
+      "id": "etl-outliers-missing-q1",
+      "question": "What is the difference between **MCAR** and **MNAR** missing data?",
+      "options": [
+        "They are identical",
+        "**MCAR** means missingness is completely random; **MNAR** means missingness depends on the unobserved value itself (e.g., high earners hiding income), so dropping MNAR rows biases estimates",
+        "MNAR is safe to drop anytime",
+        "MCAR only happens in SQL"
+      ],
+      "correct": 1,
+      "explanation": "Always check *why* values are missing before dropping rows—MNAR requires domain flags or specialized modeling.",
+      "concept": "mcar vs mnar",
+      "difficulty": "medium"
+    },
+    {
+      "id": "etl-outliers-missing-q2",
+      "question": "How should you treat a **domain-invalid** outlier (`age = -5`) vs a **legitimate extreme** (`$50,000` enterprise order)?",
+      "options": [
+        "Delete both",
+        "Quarantine/drop `age = -5` as a data bug; **keep** the `$50,000` order for total revenue while **flagging (`is_outlier`) or winsorizing** it when modeling typical users",
+        "Keep `age = -5` in averages",
+        "Replace both with `0`"
+      ],
+      "correct": 1,
+      "explanation": "Never delete legitimate high-value transactions from financial tables—separate data errors from valid extremes.",
+      "concept": "error vs legitimate outlier",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-outliers-missing-q3",
+      "question": "Why is the **IQR rule** (`< Q1 - 1.5*IQR` or `> Q3 + 1.5*IQR`) preferred over **Z-score (`|z| > 3`)** on skewed data?",
+      "options": [
+        "Z-score uses mean and std dev, which extreme outliers themselves inflate (**masking effect**); IQR uses median-based quartiles and handles skew robustly",
+        "Z-score cannot detect positive outliers",
+        "IQR only works on normal data",
+        "Z-score requires no arithmetic"
+      ],
+      "correct": 0,
+      "explanation": "Extreme values pull up mean and std dev, shrinking their own Z-scores below 3 while IQR stays resistant.",
+      "concept": "iqr vs zscore masking",
+      "difficulty": "medium"
+    },
+    {
+      "id": "etl-outliers-missing-q4",
+      "question": "What is **Winsorization**?",
+      "options": [
+        "Deleting outlier rows",
+        "Capping extreme values at a chosen percentile boundary (e.g., `p1` and `p99`) rather than dropping the rows",
+        "Converting floats to ints",
+        "Replacing nulls with `-1`"
+      ],
+      "correct": 1,
+      "explanation": "Winsorization limits outlier influence on averages and linear/neural models while preserving row counts.",
+      "concept": "winsorization capping",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-outliers-missing-q5",
+      "question": "Why should you **never** compute a global median imputer on the full dataset *before* splitting into Train and Test sets?",
+      "options": [
+        "Test sets cannot have medians",
+        "It causes **Data Leakage**—test-set values influence training imputations, inflating validation scores artificially",
+        "Train sets don't have nulls",
+        "It slows down `train_test_split`"
+      ],
+      "correct": 1,
+      "explanation": "Fit imputers/scalers strictly on `X_train` and apply `.transform()` to `X_test`.",
+      "concept": "imputation data leakage",
+      "difficulty": "medium"
+    },
+    {
+      "id": "etl-outliers-missing-q6",
+      "question": "When is **group-level imputation** (e.g. median `salary` per `job_role`) much better than global median imputation?",
+      "options": [
+        "When the feature varies strongly across known segments",
+        "Only when all roles earn the same",
+        "When `job_role` is also 100% null",
+        "Never"
+      ],
+      "correct": 0,
+      "explanation": "Imputing within meaningful groups preserves realistic segment distributions.",
+      "concept": "group level imputation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-outliers-missing-q7",
+      "question": "Why add a binary **`is_missing`** indicator column alongside imputing a feature?",
+      "options": [
+        "To double disk usage",
+        "When **missingness itself carries predictive signal** (e.g., users who skip an optional field behave differently)",
+        "Because SQL forbids `NULL`s",
+        "To speed up sorting"
+      ],
+      "correct": 1,
+      "explanation": "A missingness flag lets models and analysts distinguish real values from imputed ones.",
+      "concept": "missingness indicator flag",
+      "difficulty": "medium"
+    },
+    {
+      "id": "etl-outliers-missing-q8",
+      "question": "What does **MAD (Median Absolute Deviation)** measure?",
+      "options": [
+        "Average squared error",
+        "A robust spread metric (`median(|x - median(x)|)`) immune to extreme outliers, used for **modified Z-scores**",
+        "Maximum minus minimum",
+        "Total null count"
+      ],
+      "correct": 1,
+      "explanation": "MAD replaces mean/std with median/MAD for outlier detection on heavy-tailed distributions.",
+      "concept": "median absolute deviation",
+      "difficulty": "hard"
+    },
+    {
+      "id": "etl-outliers-missing-q9",
+      "question": "What is a **Sentinel Value** trap in legacy datasets (e.g., storing `-999` or `9999-12-31` instead of `NULL`)?",
+      "options": [
+        "Sentinel values speed up `AVG()`",
+        "Aggregations like `AVG(age)` or `MIN(age)` silently include `-999`, corrupting KPIs unless sentinels are converted to `NULL` first",
+        "SQL converts `-999` to `NULL` automatically",
+        "Sentinels only appear in strings"
+      ],
+      "correct": 1,
+      "explanation": "Always inspect `min`/`max` distributions for placeholder sentinel codes (`-1`, `9999`, `'N/A'`) and normalize them to `NULL`.",
+      "concept": "sentinel values",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-outliers-missing-q10",
+      "question": "When is **dropping rows** with missing values (`dropna(subset=[...])`) the cleanest choice?",
+      "options": [
+        "When 45% of a key feature is missing MNAR",
+        "When a required **primary/foreign key** is missing or when `< 5%` of rows are missing completely at random (MCAR)",
+        "Always—never impute anything",
+        "Only on numeric columns"
+      ],
+      "correct": 1,
+      "explanation": "Orphan rows without an ID cannot be joined reliably, and tiny MCAR drops don't bias results.",
+      "concept": "when to drop missing",
+      "difficulty": "easy"
+    }
+  ]
+}

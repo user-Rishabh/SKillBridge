@@ -1,0 +1,146 @@
+{
+  "topic_id": "etl-data-quality-checks",
+  "title": "Automated Data Quality Checks",
+  "questions": [
+    {
+      "id": "etl-data-quality-checks-q1",
+      "question": "What are the **four foundational generic data tests** popularized by `dbt`?",
+      "options": [
+        "`sort`, `filter`, `join`, `group`",
+        "**`unique`**, **`not_null`**, **`accepted_values`**, and **`relationships`** (referential integrity)",
+        "`mean`, `median`, `mode`, `std`",
+        "`select`, `insert`, `update`, `delete`"
+      ],
+      "correct": 1,
+      "explanation": "These four checks catch duplicate PKs, broken tracking nulls, unexpected status enums, and orphan foreign keys.",
+      "concept": "four generic data tests",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-data-quality-checks-q2",
+      "question": "What is the **Write-Audit-Publish (WAP)** pattern?",
+      "options": [
+        "Publish to production first, then test tomorrow",
+        "Write new data to an isolated **staging** table/branch, run automated data quality checks (**Audit**), and swap/publish to production **only if critical checks pass**",
+        "Write CSVs to email",
+        "Skip staging for speed"
+      ],
+      "correct": 1,
+      "explanation": "WAP acts as a circuit breaker so broken numbers never reach executive dashboards.",
+      "concept": "write audit publish",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-data-quality-checks-q3",
+      "question": "Why is checking only `row_count > 0` insufficient to verify pipeline health?",
+      "options": [
+        "`COUNT(*)` is slow",
+        "A non-empty table can still have duplicated rows from a bad `JOIN`, stale data from yesterday, `NULL` revenue, or negative amounts",
+        "`row_count` never changes",
+        "SQL doesn't support `COUNT(*)`"
+      ],
+      "correct": 1,
+      "explanation": "Combine volume checks with freshness, uniqueness, null-rate, and metric reconciliation checks.",
+      "concept": "row count insufficient",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-data-quality-checks-q4",
+      "question": "How do you detect **silent upstream delays** when a cron job stalls without throwing an error?",
+      "options": [
+        "Check `MIN(id)`",
+        "Add a **Data Freshness test** comparing `MAX(event_timestamp)` against `CURRENT_TIMESTAMP` and alerting if lag exceeds SLA",
+        "Check column names",
+        "Restart the warehouse daily"
+      ],
+      "correct": 1,
+      "explanation": "Freshness SLAs catch stalled ingestion before stakeholders make decisions on stale dashboards.",
+      "concept": "freshness sla check",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-data-quality-checks-q5",
+      "question": "What is **Metric Reconciliation** in ETL testing?",
+      "options": [
+        "Deleting mismatched rows",
+        "Verifying that `SUM(revenue)` and `COUNT(DISTINCT order_id)` in the Gold mart match the Silver/source system within rounding tolerance",
+        "Formatting currency symbols",
+        "Sorting tables by date"
+      ],
+      "correct": 1,
+      "explanation": "Reconciliation immediately catches silent row drops or fan-out join duplications across layers.",
+      "concept": "metric reconciliation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "etl-data-quality-checks-q6",
+      "question": "What is **Schema Drift**, and how should an ingestion pipeline respond to breaking changes (like a renamed primary key)?",
+      "options": [
+        "Silently insert `NULL`s for the missing column",
+        "Enforce a **schema contract** that fails loudly and alerts owners before corrupting downstream models",
+        "Delete the target table",
+        "Rename all columns randomly"
+      ],
+      "correct": 1,
+      "explanation": "Data contracts prevent upstream app changes from silently breaking analytics tables.",
+      "concept": "schema drift contracts",
+      "difficulty": "medium"
+    },
+    {
+      "id": "etl-data-quality-checks-q7",
+      "question": "How do you prevent **Alert Fatigue** in data quality monitoring?",
+      "options": [
+        "Turn off all alerts",
+        "Separate **hard blockers (`error`)** (duplicate PKs, broken reconciliation) from **soft alerts (`warn`)** (minor optional-field null spikes)",
+        "Page engineers for every single row warning",
+        "Only run tests once a month"
+      ],
+      "correct": 1,
+      "explanation": "When every noisy anomaly pages on-call, critical failures get ignored.",
+      "concept": "error vs warn severity",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-data-quality-checks-q8",
+      "question": "What does a **`relationships` test** (`fact_orders.user_id -> dim_users.id`) catch?",
+      "options": [
+        "Slow queries",
+        "**Orphan foreign keys**—orders referencing a `user_id` missing from `dim_users` (which would drop rows on `INNER JOIN` or show `(Blank)` in Power BI)",
+        "Duplicate `order_id`s",
+        "Timezone mismatches"
+      ],
+      "correct": 1,
+      "explanation": "Referential integrity tests ensure dimension lookups remain 100% consistent.",
+      "concept": "referential integrity test",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-data-quality-checks-q9",
+      "question": "What is a **Row-Count Anomaly Check**?",
+      "options": [
+        "Checking `row_count == 100`",
+        "Comparing today's ingested row count against a rolling 7-day/30-day baseline (e.g., alerting if volume drops >30% or spikes >3x)",
+        "Counting columns",
+        "Checking string lengths"
+      ],
+      "correct": 1,
+      "explanation": "Sudden volume cliffs or spikes catch partial API failures and duplicate batch loads.",
+      "concept": "volume anomaly check",
+      "difficulty": "easy"
+    },
+    {
+      "id": "etl-data-quality-checks-q10",
+      "question": "What does **Dead-Letter / Quarantine Table** routing do when 3 out of 100,000 incoming rows fail validation?",
+      "options": [
+        "Discards all 100,000 rows",
+        "Routes the 3 invalid rows to a quarantine table with error reasons for debugging while letting the 99,997 valid rows proceed (or failing if error rate exceeds threshold)",
+        "Overwrites valid rows with the invalid ones",
+        "Disables `not_null` checks"
+      ],
+      "correct": 1,
+      "explanation": "Quarantine tables preserve bad records for inspection without losing valid data or silently corrupting aggregates.",
+      "concept": "quarantine bad rows",
+      "difficulty": "medium"
+    }
+  ]
+}
