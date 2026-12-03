@@ -639,10 +639,10 @@ body {
 }
 
 .sb-level-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
-  background: #EFE4D8;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #EFE2D3;
   color: #5C3820;
   display: inline-flex;
   align-items: center;
@@ -713,18 +713,25 @@ body {
 /* ── Skill Overview Card ────────────────────────────────────── */
 .sb-level-groups {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
 }
 
 .sb-level-box {
-  background: var(--bg-cream);
-  border: 1px solid var(--border-warm);
-  border-radius: 16px;
+  background: linear-gradient(180deg, #FDF9F4 0%, #F9EFE4 100%);
+  border: 1px solid #EAE0D5;
+  border-radius: 18px;
   padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.sb-level-box:hover {
+  transform: translateY(-2px);
+  border-color: #DFCBB7;
+  box-shadow: 0 8px 20px rgba(43, 27, 16, 0.05);
 }
 
 .sb-level-top {
@@ -735,31 +742,50 @@ body {
 }
 
 .sb-level-name {
-  font-size: 13px;
+  font-family: var(--font-heading);
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--text-primary);
+  margin-top: 2px;
 }
 
 .sb-level-count {
   font-family: var(--font-heading);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  color: var(--text-secondary);
-  background: var(--bg-beige);
-  padding: 2px 10px;
+  color: #3D2B1F;
+  background: #EFE3D5;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
   border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .sb-skill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
+}
+
+.sb-level-box .sb-pill {
+  background: #F3E5D6;
+  color: #4A3525;
+  border: 1px solid #E7D6C3;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  white-space: normal;
+  line-height: 1.3;
 }
 
 .sb-none-text {
   font-size: 12px;
   color: var(--text-muted);
   margin: 0;
+  line-height: 1.4;
 }
 
 /* ── Empty & List States ────────────────────────────────────── */
@@ -912,8 +938,19 @@ body {
 }
 
 /* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1120px) {
+  .sb-level-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
-  .sb-grid-2,
+  .sb-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
   .sb-level-groups {
     grid-template-columns: 1fr;
   }

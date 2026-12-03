@@ -341,12 +341,10 @@
       return `
         <div class="sb-level-box">
           <div class="sb-level-top">
-            <div class="sb-level-heading">
-              <span class="sb-level-icon" aria-hidden="true">${LEVEL_ICONS[level] || ''}</span>
-              <span class="sb-level-name">${escapeHtml(level)}</span>
-            </div>
+            <span class="sb-level-icon" aria-hidden="true">${LEVEL_ICONS[level] || ''}</span>
             <span class="sb-level-count">${skills.length}</span>
           </div>
+          <div class="sb-level-name">${escapeHtml(level)}</div>
           <div class="sb-skill-tags">${tagsHtml}</div>
         </div>
       `;
