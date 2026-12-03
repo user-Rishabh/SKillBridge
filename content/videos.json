@@ -117,5 +117,75 @@
     "title": "How to build a REST API with Node.js & Express",
     "channel": "Programming with Mosh",
     "youtube_id": "pKd0RchmzEs"
+  },
+  {
+    "id": "sql-select-filtering-v1",
+    "topic_id": "sql-select-filtering",
+    "title": "SQL Course for Beginners [Full Course]",
+    "channel": "Programming with Mosh",
+    "youtube_id": "7S_tz1z_5bA"
+  },
+  {
+    "id": "sql-sorting-pagination-v1",
+    "topic_id": "sql-sorting-pagination",
+    "title": "SQL ORDER BY, LIMIT and OFFSET Explained",
+    "channel": "rajbeer singh",
+    "youtube_id": "pAb8SwzJNEc"
+  },
+  {
+    "id": "sql-sorting-pagination-v2",
+    "topic_id": "sql-sorting-pagination",
+    "title": "Offset Pagination Explained | LIMIT & OFFSET in SQL",
+    "channel": "Weekends with RK",
+    "youtube_id": "iWJ9gwKXHBk"
+  },
+  {
+    "id": "sql-subqueries-v1",
+    "topic_id": "sql-subqueries",
+    "title": "SQL Subqueries & Window Functions Explained",
+    "channel": "Data Science Explained",
+    "youtube_id": "MhYLSEhynNM"
+  },
+  {
+    "id": "sql-subqueries-v2",
+    "topic_id": "sql-subqueries",
+    "title": "Advanced SQL Full Course | Joins, Window Functions, Subqueries, CTEs",
+    "channel": "DataCamp",
+    "youtube_id": "D2xUEYR-GIY"
+  },
+  {
+    "id": "sql-window-functions-v1",
+    "topic_id": "sql-window-functions",
+    "title": "SQL Window Functions | ROW_NUMBER vs RANK vs DENSE_RANK",
+    "channel": "Maven Analytics",
+    "youtube_id": "W_5wCBzSQDY"
+  },
+  {
+    "id": "sql-ctes-v1",
+    "topic_id": "sql-ctes",
+    "title": "SQL WITH Clause | How to write SQL Queries using WITH Clause | SQL CTE",
+    "channel": "techTFQ",
+    "youtube_id": "QNfnuK-1YYY"
+  },
+  {
+    "id": "sql-constraints-keys-v1",
+    "topic_id": "sql-constraints-keys",
+    "title": "Primary Key and Foreign Key Constraints in SQL",
+    "channel": "Neso Academy",
+    "youtube_id": "MR0PK0qkCD8"
+  },
+  {
+    "id": "sql-constraints-keys-v2",
+    "topic_id": "sql-constraints-keys",
+    "title": "SQL Constraints Explained | Primary Key, Foreign Key, UNIQUE, NOT NULL",
+    "channel": "Epsilon Academy",
+    "youtube_id": "aSfqzis8QFU"
+  },
+  {
+    "id": "sql-query-optimization-v1",
+    "topic_id": "sql-query-optimization",
+    "title": "SQL Query Optimization: EXPLAIN, Indexes and the Query Planner",
+    "channel": "InsydeTech",
+    "youtube_id": "0RZHINS4TTQ"
   }
 ]
