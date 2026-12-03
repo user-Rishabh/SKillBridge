@@ -265,12 +265,18 @@
     const companyType = profile.target_company_type || 'Not specified';
     const timeLeft = profile.placement_timeline || 'Timeline not set';
 
+    const encTitle = document.getElementById('sb-encourage-title');
+    if (encTitle) {
+      encTitle.textContent = `Keep going, ${firstName}!`;
+    }
+
     container.innerHTML = `
       <div class="sb-hero-top">
         <div>
           <h1 class="sb-greeting">Welcome back, ${escapeHtml(firstName)} 👋</h1>
           <p class="sb-greeting-sub">Here is your saved placement setup. You can update your goals anytime.</p>
         </div>
+        <p class="sb-hero-quote">“Dream it. Prepare for it. Achieve it.”</p>
       </div>
       <div class="sb-meta-pills">
         <span class="sb-meta-pill">
@@ -372,8 +378,8 @@
           <span class="sb-pill sb-pill-amber">Last test: ${escapeHtml(item.correctCount)} of ${escapeHtml(item.totalQuestions)} correct</span>
         </div>
         <div class="sb-improve-actions">
-          <a href="/notes/${encodeURIComponent(item.topicId)}" class="sb-mini-link sb-area-notes-link" data-topic-id="${escapeHtml(item.topicId)}">Read notes</a>
-          <a href="/tests/${encodeURIComponent(item.topicId)}" class="sb-mini-link sb-area-test-link" data-topic-id="${escapeHtml(item.topicId)}">Retake test</a>
+          <a href="/notes/${encodeURIComponent(item.topicId)}" class="sb-espresso-mini sb-area-notes-link" data-topic-id="${escapeHtml(item.topicId)}">📖 Read Notes</a>
+          <a href="/tests/${encodeURIComponent(item.topicId)}" class="sb-outline-mini sb-area-test-link" data-topic-id="${escapeHtml(item.topicId)}">↻ Retake Test</a>
         </div>
       </div>
     `;
@@ -481,8 +487,8 @@
     });
   }
 
-  // ── Card 4: Progress Card (Empty State + Future List) ───────
-  function renderProgressCard(progressItems) {
+  // ── Card 4: Progress Card (Circular Ring + Bars) ─────────────
+  function renderProgressCard(progressItems, overallPct = 0) {
     const body = document.getElementById('card-progress-body');
     if (!body) return;
 
@@ -499,22 +505,54 @@
       return;
     }
 
-    const listHtml = progressItems.map(item => `
-      <div class="sb-improve-item">
-        <div>
-          <div class="sb-improve-topic">${escapeHtml(item.label)}</div>
-          <div class="sb-improve-note">${escapeHtml(item.detail || '')}</div>
-        </div>
-        <span class="sb-pill sb-pill-blue">${escapeHtml(item.value)}</span>
-      </div>
-    `).join('');
+    const pct = Math.max(0, Math.min(100, Math.round(overallPct)));
+    const radius = 42;
+    const circ = 2 * Math.PI * radius;
+    const offset = circ - (pct / 100) * circ;
 
-    body.innerHTML = `<div class="sb-improve-list">${listHtml}</div>`;
+    const listHtml = progressItems.map(item => {
+      const barPct = Math.max(4, Math.min(100, Math.round((item.ratio || 0) * 100)));
+      return `
+        <div class="sb-prog-metric">
+          <div class="sb-prog-metric-top">
+            <span class="sb-prog-metric-label">${escapeHtml(item.label)}</span>
+            <span class="sb-prog-metric-val">${escapeHtml(item.value)}</span>
+          </div>
+          <div class="sb-prog-metric-sub">${escapeHtml(item.detail || '')}</div>
+          <div class="sb-prog-track"><div class="sb-prog-fill" style="width: ${barPct}%;"></div></div>
+        </div>
+      `;
+    }).join('');
+
+    body.innerHTML = `
+      <div class="sb-prog-layout">
+        <div class="sb-prog-ring-wrap">
+          <svg class="sb-prog-ring" width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">
+            <circle cx="55" cy="55" r="${radius}" fill="none" stroke="#EFE4D7" stroke-width="10"/>
+            <circle cx="55" cy="55" r="${radius}" fill="none" stroke="#6B4226" stroke-width="10"
+              stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"
+              transform="rotate(-90 55 55)"/>
+          </svg>
+          <div class="sb-prog-ring-text">
+            <span class="sb-prog-ring-pct">${pct}%</span>
+          </div>
+          <div class="sb-prog-ring-caption">Overall Progress</div>
+        </div>
+        <div class="sb-prog-metrics-list">${listHtml}</div>
+      </div>
+    `;
   }
 
   // ── Route Guards & Init ─────────────────────────────────────
   async function initApp() {
     initNavigation();
+
+    document.querySelectorAll('[data-go-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-go-tab');
+        if (tab) setActiveTab(tab, true);
+      });
+    });
 
     const lib = window.supabase || window.supabasejs;
     if (!lib || !lib.createClient) {
@@ -587,21 +625,29 @@
 
     const updateProgressDisplay = () => {
       const items = [];
+      let overallPct = 0;
+      const totalT = latestTopicStats?.totalTopics || latestTestStats.totalTopics || 0;
       if (latestTopicStats && latestTopicStats.hasAnyProgress) {
+        const doneRatio = totalT > 0 ? latestTopicStats.doneTopics / totalT : 0;
+        overallPct = Math.round(doneRatio * 100);
         items.push({
           label: 'Topics mastered',
           detail: latestTopicStats.learningTopics > 0 ? `${latestTopicStats.learningTopics} currently learning` : 'Keep going topic by topic',
-          value: `${latestTopicStats.doneTopics} of ${latestTopicStats.totalTopics} done`
+          value: `${latestTopicStats.doneTopics} of ${latestTopicStats.totalTopics} done`,
+          ratio: doneRatio
         });
       }
       if (latestTestStats.testsTaken > 0) {
+        const testRatio = totalT > 0 ? latestTestStats.topicsTested / totalT : 0;
+        if (overallPct === 0) overallPct = Math.round(testRatio * 100);
         items.push({
           label: 'Tests taken',
-          detail: `${latestTestStats.topicsTested} of ${latestTestStats.totalTopics || latestTopicStats?.totalTopics || 0} topics tested`,
-          value: `${latestTestStats.testsTaken} ${latestTestStats.testsTaken === 1 ? 'attempt' : 'attempts'}`
+          detail: `${latestTestStats.topicsTested} of ${totalT} topics tested`,
+          value: `${latestTestStats.testsTaken} ${latestTestStats.testsTaken === 1 ? 'attempt' : 'attempts'}`,
+          ratio: testRatio
         });
       }
-      renderProgressCard(items);
+      renderProgressCard(items, overallPct);
     };
 
     const loadDashboardTestInsights = async () => {

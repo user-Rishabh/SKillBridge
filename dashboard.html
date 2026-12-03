@@ -138,16 +138,19 @@
 
           <!-- 2. Skill Overview Card -->
           <article class="sb-card" id="card-skills-overview">
-            <div class="sb-card-header-with-icon">
-              <div class="sb-card-icon-badge" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+            <div class="sb-card-header-row">
+              <div class="sb-card-header-with-icon" style="margin-bottom: 0;">
+                <div class="sb-card-icon-badge" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+                </div>
+                <div>
+                  <h2 class="sb-card-title">Skill Overview</h2>
+                  <p class="sb-card-subtitle">Your self-assessed skill levels from onboarding</p>
+                </div>
               </div>
-              <div>
-                <h2 class="sb-card-title">Skill Overview</h2>
-                <p class="sb-card-subtitle">Your self-assessed skill levels from onboarding</p>
-              </div>
+              <button type="button" class="sb-header-pill-btn" data-go-tab="skills">View Details →</button>
             </div>
-            <div id="card-skills-body">
+            <div id="card-skills-body" style="margin-top: 16px;">
               <div class="sb-level-groups">
                 <div class="sb-skeleton sb-skel-box"></div>
                 <div class="sb-skeleton sb-skel-box"></div>
@@ -175,20 +178,35 @@
 
             <!-- 4. Progress Card -->
             <article class="sb-card" id="card-progress">
-              <div class="sb-card-header-with-icon">
-                <div class="sb-card-icon-badge" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <div class="sb-card-header-row">
+                <div class="sb-card-header-with-icon" style="margin-bottom: 0;">
+                  <div class="sb-card-icon-badge" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                  </div>
+                  <div>
+                    <h2 class="sb-card-title">Progress</h2>
+                    <p class="sb-card-subtitle">Milestones across your placement prep</p>
+                  </div>
                 </div>
-                <div>
-                  <h2 class="sb-card-title">Progress</h2>
-                  <p class="sb-card-subtitle">Milestones across your placement prep</p>
-                </div>
+                <button type="button" class="sb-header-pill-btn" data-go-tab="skills">View Progress →</button>
               </div>
-              <div id="card-progress-body">
+              <div id="card-progress-body" style="margin-top: 16px;">
                 <div class="sb-skeleton sb-skel-box"></div>
               </div>
             </article>
           </div>
+
+          <!-- 5. Encouragement Banner -->
+          <article class="sb-encourage-banner" id="card-encourage-banner">
+            <div class="sb-encourage-left">
+              <div class="sb-encourage-trophy" aria-hidden="true">🏆</div>
+              <div>
+                <h3 class="sb-encourage-title" id="sb-encourage-title">Keep going!</h3>
+                <p class="sb-encourage-sub">Small steps every day lead to big achievements.</p>
+              </div>
+            </div>
+            <button type="button" class="sb-espresso-btn" data-go-tab="skills">Explore Skills →</button>
+          </article>
         </section>
 
         <!-- SKILLS TO MASTER VIEW -->
@@ -328,9 +346,14 @@
                   <span class="nt-left-title">Video Topics</span>
                   <button type="button" id="videos-close-drawer-btn" class="sb-close-drawer" aria-label="Close topic list">✕</button>
                 </div>
-                <button type="button" id="videos-back-skills-btn" class="nt-nav-btn" style="width: 100%; text-align: left; margin-bottom: 10px;">
-                  ← All skills
-                </button>
+                <div class="vd-left-actions">
+                  <button type="button" id="videos-back-skills-btn" class="nt-nav-btn">
+                    ← All skills
+                  </button>
+                  <button type="button" id="videos-my-notes-btn" class="vd-left-notes-btn">
+                    📒 My notes
+                  </button>
+                </div>
                 <div class="nt-search-wrap">
                   <input
                     type="search"
@@ -339,9 +362,6 @@
                     placeholder="Search topics..."
                     aria-label="Search video topics"
                   >
-                  <button type="button" id="videos-my-notes-btn" class="nt-left-ask-btn">
-                    📒 My notes
-                  </button>
                 </div>
                 <div id="videos-topic-groups" class="nt-topic-groups"></div>
               </aside>

@@ -649,7 +649,11 @@
     container.innerHTML = '';
     let matchCount = 0;
 
-    state.skills.forEach(skill => {
+    const skillsToShow = state.selectedSkillName
+      ? state.skills.filter(s => s.name === state.selectedSkillName)
+      : state.skills;
+
+    skillsToShow.forEach(skill => {
       const filtered = q
         ? skill.topics.filter(t => t.title.toLowerCase().includes(q))
         : skill.topics;
@@ -970,19 +974,27 @@
       setWorkspaceVisible(true, false);
       destroyYouTubePlayer();
       destroyEditor();
-      const cardsHtml = videos.map(v => `
-        <div class="ts-topic-row">
-          <div class="ts-topic-info">
-            <div class="ts-topic-title-line">
-              <span class="ts-topic-title">${escapeHtml(v.title)}</span>
-              <span class="sb-pill sb-pill-peach">${escapeHtml(v.channel || 'YouTube')}</span>
+      const cardsHtml = videos.map(v => {
+        const thumbUrl = `https://i.ytimg.com/vi/${encodeURIComponent(v.youtube_id)}/hqdefault.jpg`;
+        const href = `/videos/${encodeURIComponent(topic.id)}?v=${encodeURIComponent(v.id)}`;
+        return `
+          <a href="${href}" class="vd-video-card vd-watch-link" data-video-id="${escapeHtml(v.id)}">
+            <div class="vd-thumb-wrap">
+              <img src="${thumbUrl}" alt="${escapeHtml(v.title)}" loading="lazy" class="vd-thumb-img" />
+              <span class="vd-play-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </span>
             </div>
-          </div>
-          <a href="/videos/${encodeURIComponent(topic.id)}?v=${encodeURIComponent(v.id)}" class="sb-btn vd-watch-link" data-video-id="${escapeHtml(v.id)}">
-            Watch video →
+            <div class="vd-video-card-body">
+              <div class="vd-video-card-title">${escapeHtml(v.title)}</div>
+              <div class="vd-video-card-meta">
+                <span class="sb-pill sb-pill-peach">${escapeHtml(v.channel || 'YouTube')}</span>
+                <span class="vd-watch-cta">Watch &amp; take notes →</span>
+              </div>
+            </div>
           </a>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       main.innerHTML = `
         <article class="sb-card sb-header-card">
@@ -990,9 +1002,7 @@
           <h1 class="sb-greeting" style="margin: 8px 0 4px;">${escapeHtml(topic.title)}</h1>
           <p class="sb-greeting-sub" style="margin-bottom: 0;">${videos.length} ${videos.length === 1 ? 'video' : 'videos'} available. Select one to open the player &amp; notepad.</p>
         </article>
-        <article class="sb-card">
-          <div class="ts-topic-list">${cardsHtml}</div>
-        </article>
+        <div class="vd-video-grid">${cardsHtml}</div>
       `;
 
       main.querySelectorAll('.vd-watch-link').forEach(link => {
@@ -1055,15 +1065,22 @@
       state.onNavigateUrl({ topicId: state.activeTopicId, videoId: state.activeVideoId, myNotes: false });
     }
 
-    renderLeftPanel();
     const main = document.getElementById('videos-main-area');
     if (!main) return;
 
     if (!state.activeTopicId) {
       state.selectedSkillName = '';
+      renderLeftPanel();
       showSkillPicker();
       return;
     }
+
+    const activeTopicObj = state.flatTopics.find(t => t.id === state.activeTopicId);
+    if (activeTopicObj && !state.selectedSkillName) {
+      state.selectedSkillName = activeTopicObj.skillName;
+      state.expandedGroups = { [activeTopicObj.skillName]: true };
+    }
+    renderLeftPanel();
 
     setWorkspaceVisible(true, Boolean(state.activeVideoId));
 
