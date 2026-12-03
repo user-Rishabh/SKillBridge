@@ -250,5 +250,61 @@
     "title": "House Robber - Leetcode 198 - Python Dynamic Programming",
     "channel": "NeetCode",
     "youtube_id": "73r3KWiEvyk"
+  },
+  {
+    "id": "oop-classes-encapsulation-v1",
+    "topic_id": "oop-classes-encapsulation",
+    "title": "Object-oriented Programming: Made Super Simple",
+    "channel": "Programming with Mosh",
+    "youtube_id": "PFmuCDHHpwk"
+  },
+  {
+    "id": "oop-classes-encapsulation-v2",
+    "topic_id": "oop-classes-encapsulation",
+    "title": "Object Oriented Programming with Python - Full Course",
+    "channel": "freeCodeCamp.org",
+    "youtube_id": "Ej_02ICOIgs"
+  },
+  {
+    "id": "oop-inheritance-polymorphism-v1",
+    "topic_id": "oop-inheritance-polymorphism",
+    "title": "Python OOP: Encapsulation, Abstraction, Inheritance & Polymorphism",
+    "channel": "Techifo",
+    "youtube_id": "uIcUa-6K2G0"
+  },
+  {
+    "id": "oop-abstraction-interfaces-v1",
+    "topic_id": "oop-abstraction-interfaces",
+    "title": "Master OOP: Encapsulation, Abstraction, Polymorphism & Inheritance",
+    "channel": "Engineering Digest",
+    "youtube_id": "LqPl23MTK5o"
+  },
+  {
+    "id": "oop-solid-principles-v1",
+    "topic_id": "oop-solid-principles",
+    "title": "SOLID Principles Explained in 8 Minutes | Software Design Basics",
+    "channel": "Knowledge Thrusters",
+    "youtube_id": "5WZeXy2StQY"
+  },
+  {
+    "id": "oop-solid-principles-v2",
+    "topic_id": "oop-solid-principles",
+    "title": "SOLID Principles explained | Python example",
+    "channel": "codebuilds",
+    "youtube_id": "SbhTxv6Xhfc"
+  },
+  {
+    "id": "oop-common-patterns-v1",
+    "topic_id": "oop-common-patterns",
+    "title": "Software Design Patterns: Singleton, Factory, Strategy, Decorator",
+    "channel": "LogicUnboxed",
+    "youtube_id": "3-KNkDY3guM"
+  },
+  {
+    "id": "oop-common-patterns-v2",
+    "topic_id": "oop-common-patterns",
+    "title": "Creational Design Patterns: Factory, Builder, Singleton & Prototype",
+    "channel": "Coding with Aman",
+    "youtube_id": "TKtxIHt2GsM"
   }
 ]
