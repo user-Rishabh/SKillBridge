@@ -726,5 +726,75 @@
     "title": "Product Interviews: Root Cause (Analytical Questions)",
     "channel": "Dianna Yau",
     "youtube_id": "lgtcCBGZgcE"
+  },
+  {
+    "id": "etl-dirty-data-patterns-v1",
+    "topic_id": "etl-dirty-data-patterns",
+    "title": "How to Do Data Cleaning (Step-by-Step Real Dataset)",
+    "channel": "Mısra Turp",
+    "youtube_id": "qxpKCBV60U4"
+  },
+  {
+    "id": "etl-outliers-missing-v1",
+    "topic_id": "etl-outliers-missing",
+    "title": "Data Cleaning Fundamentals: Missing Values, Noise & Outliers",
+    "channel": "Mathew K Analytics",
+    "youtube_id": "MWVIfCCzGTk"
+  },
+  {
+    "id": "etl-outliers-missing-v2",
+    "topic_id": "etl-outliers-missing",
+    "title": "Handling Missing Values and Outliers",
+    "channel": "GudSky Research Foundation",
+    "youtube_id": "43Fwn2R5asg"
+  },
+  {
+    "id": "etl-pipeline-basics-v1",
+    "topic_id": "etl-pipeline-basics",
+    "title": "Difference Between ETL vs ELT Explained For Beginners",
+    "channel": "Learn with Whiteboard",
+    "youtube_id": "cgAZTz5ZMmY"
+  },
+  {
+    "id": "etl-data-quality-checks-v1",
+    "topic_id": "etl-data-quality-checks",
+    "title": "Hands-On dbt Tutorial with ELT Project Pipeline & Data Tests",
+    "channel": "Rajeev Kanth | BEPEC",
+    "youtube_id": "l-CpmeTFqoI"
+  },
+  {
+    "id": "story-so-what-insights-v1",
+    "topic_id": "story-so-what-insights",
+    "title": "Storytelling with Data (Crash Course)",
+    "channel": "Kenji Explains",
+    "youtube_id": "ptsmJveoH2g"
+  },
+  {
+    "id": "story-executive-summary-v1",
+    "topic_id": "story-executive-summary",
+    "title": "How to Use The Pyramid Principle (Barbara Minto)",
+    "channel": "StrategyU",
+    "youtube_id": "eVfmR8IwMlo"
+  },
+  {
+    "id": "story-avoiding-clutter-v1",
+    "topic_id": "story-avoiding-clutter",
+    "title": "Go beyond decluttering and focus on the story",
+    "channel": "storytelling with data",
+    "youtube_id": "CJn9NaqNNgo"
+  },
+  {
+    "id": "story-case-walkthrough-v1",
+    "topic_id": "story-case-walkthrough",
+    "title": "How to Explain Data Analytics Projects in Interviews",
+    "channel": "Mukesh Sablani",
+    "youtube_id": "bD1PV1eTPDU"
+  },
+  {
+    "id": "story-case-walkthrough-v2",
+    "topic_id": "story-case-walkthrough",
+    "title": "Complete Data Analytics Portfolio Project (Python + SQL + Power BI)",
+    "channel": "Amlan Mohanty",
+    "youtube_id": "5PrZvPeUw60"
   }
 ]
