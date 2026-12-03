@@ -1,0 +1,146 @@
+{
+  "topic_id": "oop-inheritance-polymorphism",
+  "title": "Inheritance & Polymorphism",
+  "questions": [
+    {
+      "id": "oop-inheritance-polymorphism-q1",
+      "question": "What is **runtime polymorphism** (method overriding)?",
+      "options": [
+        "Having two functions in the same class with different parameter counts",
+        "Calling the same method interface on a base reference and having the subclass's overridden implementation execute at runtime",
+        "Copying code from one file to another",
+        "Inheriting from two unrelated classes"
+      ],
+      "correct": 1,
+      "explanation": "Dynamic dispatch resolves the overridden method based on the actual runtime object type (e.g., `shape.area()` calling `Circle.area()`).",
+      "concept": "runtime polymorphism",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-inheritance-polymorphism-q2",
+      "question": "What is the difference between **method overloading** and **method overriding**?",
+      "options": [
+        "Overloading is resolved at compile-time (same name, different parameters); overriding is resolved at runtime (subclass replaces parent method with same signature)",
+        "Overriding only works in C; overloading only works in Python",
+        "Overloading changes the return type only; overriding changes parameters",
+        "They are synonyms"
+      ],
+      "correct": 0,
+      "explanation": "Overloading provides multiple parameter signatures in one scope (compile-time), while overriding redefines an inherited method in a subclass (runtime).",
+      "concept": "overloading vs overriding",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-inheritance-polymorphism-q3",
+      "question": "Why does OOP guidance often say **'Favor composition over inheritance'**?",
+      "options": [
+        "Inheritance is illegal in Python",
+        "Deep inheritance hierarchies tightly couple subclasses to parent internals, whereas composition (`has-a`) lets you swap behaviors cleanly at runtime",
+        "Composition uses more memory",
+        "Inheritance cannot override methods"
+      ],
+      "correct": 1,
+      "explanation": "Composition delegates behavior to injected collaborator objects, avoiding fragile base-class bugs and rigid multi-level trees.",
+      "concept": "composition over inheritance",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-inheritance-polymorphism-q4",
+      "question": "What is the **Diamond Problem** in multiple inheritance, and how does Python resolve it?",
+      "options": [
+        "A syntax error when creating 4 classes; Python forbids multiple inheritance",
+        "Ambiguity when a class inherits from two parents sharing a common ancestor; Python resolves it via C3 linearization (MRO)",
+        "A memory leak in garbage collection",
+        "An infinite loop in constructors"
+      ],
+      "correct": 1,
+      "explanation": "Python computes a deterministic Method Resolution Order (`ClassName.__mro__`) using C3 linearization so `super()` visits each ancestor once.",
+      "concept": "diamond problem mro",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-inheritance-polymorphism-q5",
+      "question": "Why should a subclass call `super().__init__(...)` instead of `ParentClass.__init__(self, ...)` in Python?",
+      "options": [
+        "`super()` is required by the Python compiler or it won't run",
+        "`super()` follows the full MRO chain cooperatively so shared base classes aren't initialized twice in multiple inheritance",
+        "`ParentClass.__init__` is deprecated",
+        "`super()` automatically makes fields private"
+      ],
+      "correct": 1,
+      "explanation": "Direct parent calls bypass cooperative MRO and can invoke a common grandparent's `__init__` multiple times.",
+      "concept": "cooperative super",
+      "difficulty": "hard"
+    },
+    {
+      "id": "oop-inheritance-polymorphism-q6",
+      "question": "Which relationship is best modeled with **Inheritance (`is-a`)** vs **Composition (`has-a`)**?",
+      "options": [
+        "`Car` is-a `Engine`; `Dog` has-a `Animal`",
+        "`Dog` is-an `Animal` (inheritance); `Car` has-an `Engine` (composition)",
+        "Both should always use inheritance",
+        "Both should always use static methods"
+      ],
+      "correct": 1,
+      "explanation": "A `Dog` is a subtype of `Animal`, whereas a `Car` is not a type of `Engine`—it contains/uses an `Engine`.",
+      "concept": "is-a vs has-a",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-inheritance-polymorphism-q7",
+      "question": "In Java/C++, what does marking a method `final` (or `sealed`/`override final`) prevent?",
+      "options": [
+        "Calling the method more than once",
+        "Subclasses from overriding that method",
+        "Passing arguments to the method",
+        "Garbage collection"
+      ],
+      "correct": 1,
+      "explanation": "`final` on a method locks its implementation so subclasses cannot alter it; `final` on a class prevents subclassing altogether.",
+      "concept": "final methods",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-inheritance-polymorphism-q8",
+      "question": "What is **Duck Typing** in Python?",
+      "options": [
+        "Checking `isinstance(obj, Duck)` before every call",
+        "Polymorphism based on an object's supported methods/behavior rather than its explicit class inheritance",
+        "A way to sort lists faster",
+        "Converting all classes to dictionaries"
+      ],
+      "correct": 1,
+      "explanation": "If two unrelated classes both implement `.read()`, a function can call `source.read()` on either without requiring a shared base class.",
+      "concept": "duck typing",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-inheritance-polymorphism-q9",
+      "question": "In C++, why should a base class with virtual methods have a **virtual destructor**?",
+      "options": [
+        "To make the class abstract",
+        "So deleting a derived object through a base pointer runs the derived class's destructor first, preventing resource leaks",
+        "To disable copying",
+        "To speed up heap allocation"
+      ],
+      "correct": 1,
+      "explanation": "Without a virtual destructor, `delete basePtr` only invokes the base destructor, skipping cleanup in the derived class.",
+      "concept": "virtual destructor",
+      "difficulty": "hard"
+    },
+    {
+      "id": "oop-inheritance-polymorphism-q10",
+      "question": "How does **operator overloading** (like `__add__` in Python) relate to polymorphism?",
+      "options": [
+        "It disables `+` for numbers",
+        "It lets the same operator (`+`) behave appropriately for custom types such as `Vector + Vector`",
+        "It only works on strings",
+        "It converts objects to JSON"
+      ],
+      "correct": 1,
+      "explanation": "Operator overloading is compile-time/ad-hoc polymorphism allowing operators to work uniformly on user-defined types.",
+      "concept": "operator overloading",
+      "difficulty": "medium"
+    }
+  ]
+}

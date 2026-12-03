@@ -1,0 +1,146 @@
+{
+  "topic_id": "oop-abstraction-interfaces",
+  "title": "Abstraction & Interfaces",
+  "questions": [
+    {
+      "id": "oop-abstraction-interfaces-q1",
+      "question": "How does **Abstraction** differ from **Encapsulation**?",
+      "options": [
+        "They are identical terms",
+        "Abstraction hides complexity by exposing only an essential contract ('what' it does); Encapsulation hides internal state and implementation details ('how' it protects data)",
+        "Abstraction only applies to databases; Encapsulation only applies to UI",
+        "Encapsulation requires abstract classes"
+      ],
+      "correct": 1,
+      "explanation": "Abstraction focuses on the external contract/interface, while encapsulation bundles and protects internal state from direct access.",
+      "concept": "abstraction vs encapsulation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-abstraction-interfaces-q2",
+      "question": "What happens if you try to instantiate a Python `ABC` (Abstract Base Class) that still has an unimplemented `@abstractmethod`?",
+      "options": [
+        "It succeeds and skips that method",
+        "Python raises `TypeError: Can't instantiate abstract class ...`",
+        "It returns `None`",
+        "It calls the parent method silently"
+      ],
+      "correct": 1,
+      "explanation": "An abstract class defines an incomplete contract; only concrete subclasses that implement all abstract methods can be instantiated.",
+      "concept": "abstract class instantiation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-abstraction-interfaces-q3",
+      "question": "When should you prefer an **Interface / Protocol** over an **Abstract Base Class (ABC)**?",
+      "options": [
+        "When you want to share concrete helper state and fields across closely related subclasses",
+        "When unrelated classes only need to agree on a capability/behavior contract without sharing a common parent",
+        "When you want to prevent polymorphism",
+        "Never—interfaces cannot have methods"
+      ],
+      "correct": 1,
+      "explanation": "Interfaces/Protocols define pure behavioral contracts (supporting multiple implementation), whereas ABCs are ideal when sharing common code/state among a family of classes.",
+      "concept": "interface vs abstract class",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-abstraction-interfaces-q4",
+      "question": "In Java, how many classes vs interfaces can a single class `extends` and `implements`, respectively?",
+      "options": [
+        "Multiple classes, 1 interface",
+        "1 class, multiple interfaces",
+        "Multiple classes, multiple interfaces",
+        "1 class, 1 interface"
+      ],
+      "correct": 1,
+      "explanation": "Java supports single class inheritance (`extends`) to avoid state-inheritance ambiguity, but allows implementing any number of interfaces (`implements`).",
+      "concept": "java single vs multiple interface",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-abstraction-interfaces-q5",
+      "question": "In Python 3.8+, what is `typing.Protocol` used for?",
+      "options": [
+        "HTTP request parsing",
+        "Structural subtyping (static duck typing)—checking that a class implements required methods without explicit inheritance",
+        "Encrypting class attributes",
+        "Replacing JSON serialization"
+      ],
+      "correct": 1,
+      "explanation": "`Protocol` lets type checkers (`mypy`/`pyright`) verify an object matches an interface structurally even if it doesn't inherit from the `Protocol`.",
+      "concept": "python protocol structural typing",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-abstraction-interfaces-q6",
+      "question": "How do interfaces make **unit testing** much easier?",
+      "options": [
+        "They automatically generate unit tests",
+        "Production code depends on an interface (e.g., `PaymentGateway`), so tests can inject a lightweight fake/mock implementation without hitting real external APIs",
+        "Interfaces run faster than concrete classes",
+        "Interfaces bypass assertions"
+      ],
+      "correct": 1,
+      "explanation": "Programming to an interface decouples callers from concrete infrastructure, enabling fast, deterministic unit tests with fakes/mocks.",
+      "concept": "testability via interfaces",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-abstraction-interfaces-q7",
+      "question": "What is a **Leaky Abstraction**?",
+      "options": [
+        "An abstract class with too many comments",
+        "When underlying implementation details (like SQL dialect quirks or network timeouts) bleed through and force callers to handle them",
+        "A memory leak inside an interface",
+        "A class with 10+ methods"
+      ],
+      "correct": 1,
+      "explanation": "A leaky abstraction fails to fully insulate callers from low-level details of the implementation behind it.",
+      "concept": "leaky abstraction",
+      "difficulty": "hard"
+    },
+    {
+      "id": "oop-abstraction-interfaces-q8",
+      "question": "Can an Abstract Base Class contain **concrete** (implemented) methods alongside `@abstractmethod`s?",
+      "options": [
+        "No, all methods must be abstract",
+        "Yes—shared template logic can live in concrete methods while subclasses fill in the abstract hooks",
+        "Only static methods can be concrete",
+        "Only in Python, never in Java or C#"
+      ],
+      "correct": 1,
+      "explanation": "Abstract classes commonly implement shared workflow/helper methods and leave variant steps abstract (the Template Method pattern).",
+      "concept": "concrete methods in abc",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-abstraction-interfaces-q9",
+      "question": "What does the phrase **'Program to an interface, not an implementation'** mean?",
+      "options": [
+        "Never write concrete classes",
+        "Declare variable/parameter types using the abstract contract (`Notifier`) rather than a concrete class (`EmailNotifier`) so implementations can be swapped easily",
+        "Write only CLI interfaces",
+        "Avoid dependency injection"
+      ],
+      "correct": 1,
+      "explanation": "Depending on the abstract contract keeps business logic decoupled from specific vendors or transports (`Email`, `SMS`, `Slack`).",
+      "concept": "program to interface",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-abstraction-interfaces-q10",
+      "question": "In Java 8+, why were `default` methods added to interfaces?",
+      "options": [
+        "To allow interfaces to store instance fields",
+        "To add new methods to existing interfaces (like `List.sort`) without breaking every existing implementing class",
+        "To replace constructors",
+        "To disable polymorphism"
+      ],
+      "correct": 1,
+      "explanation": "`default` methods provide backward-compatible fallback implementations when an interface evolves.",
+      "concept": "default interface methods",
+      "difficulty": "medium"
+    }
+  ]
+}

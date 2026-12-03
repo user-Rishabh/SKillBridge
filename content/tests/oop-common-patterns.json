@@ -1,0 +1,126 @@
+{
+  "topic_id": "oop-common-patterns",
+  "title": "Common Design Patterns (Singleton, Factory, Strategy)",
+  "questions": [
+    {
+      "id": "oop-common-patterns-q1",
+      "question": "Which design pattern guarantees a class has **only one instance** and provides a global access point to it?",
+      "options": ["Factory", "Singleton", "Strategy", "Observer"],
+      "correct": 1,
+      "explanation": "Singleton restricts instantiation to a single shared instance (commonly used for config registries or connection pools, though DI is often cleaner).",
+      "concept": "singleton pattern",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-common-patterns-q2",
+      "question": "Why is the **Singleton** pattern often considered an anti-pattern in unit-tested codebases?",
+      "options": [
+        "It uses too much CPU",
+        "It introduces hidden global mutable state that leaks across unit tests and makes mocking harder",
+        "It cannot be implemented in Python",
+        "It forces inheritance"
+      ],
+      "correct": 1,
+      "explanation": "Global singleton state persists between tests and hides dependencies; passing a single shared instance via Dependency Injection is usually cleaner.",
+      "concept": "singleton drawbacks",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-common-patterns-q3",
+      "question": "What problem does the **Factory** pattern solve?",
+      "options": [
+        "Swapping algorithms at runtime",
+        "Centralizing object creation logic so callers request an abstraction without coupling to concrete constructors or `if/elif` instantiation chains",
+        "Notifying subscribers on state changes",
+        "Caching database rows"
+      ],
+      "correct": 1,
+      "explanation": "A Factory encapsulates which concrete class (`StripeClient`, `RazorpayClient`) to instantiate based on config or input.",
+      "concept": "factory pattern",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-common-patterns-q4",
+      "question": "Which pattern defines a family of interchangeable algorithms (`PercentageDiscount`, `FlatDiscount`, `BogoDiscount`) and lets you swap them at runtime?",
+      "options": ["Singleton", "Strategy", "Builder", "Adapter"],
+      "correct": 1,
+      "explanation": "The Strategy pattern encapsulates each algorithm behind a shared interface so the context (`Cart`) can switch strategies dynamically.",
+      "concept": "strategy pattern",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-common-patterns-q5",
+      "question": "In multi-threaded Java/C++, why is a naive `if (instance == null) { instance = new Singleton(); }` **not thread-safe**?",
+      "options": [
+        "Garbage collection deletes it immediately",
+        "Two threads can both pass `instance == null` simultaneously and construct two separate instances",
+        "Constructors cannot run on background threads",
+        "The OS kills threads accessing `null`"
+      ],
+      "correct": 1,
+      "explanation": "Without synchronization (e.g., lock / double-checked locking with `volatile` / module-level initialization), a race condition creates multiple instances.",
+      "concept": "thread safe singleton",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-common-patterns-q6",
+      "question": "How is a **Strategy** pattern often simplified in Python when strategies have only one method (like `calculate(amount)`)?",
+      "options": [
+        "Using a 5-level inheritance tree",
+        "Passing first-class functions (callables) directly instead of single-method wrapper classes",
+        "Using global variables",
+        "Using `eval()`"
+      ],
+      "correct": 1,
+      "explanation": "Because Python functions are first-class objects, passing a callable `discount_fn` achieves the Strategy pattern concisely.",
+      "concept": "pythonic strategy",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-common-patterns-q7",
+      "question": "Which pattern lets you construct complex objects step-by-step (e.g., `HttpRequest.builder().url(...).timeout(5).build()`) instead of a constructor with 12 optional parameters?",
+      "options": ["Observer", "Builder", "Singleton", "Decorator"],
+      "correct": 1,
+      "explanation": "The Builder pattern separates step-by-step configuration from final immutable object construction.",
+      "concept": "builder pattern",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-common-patterns-q8",
+      "question": "What is the difference between **Factory** and **Strategy**?",
+      "options": [
+        "Factory is a **creational** pattern (decides *which* object to create); Strategy is a **behavioral** pattern (decides *how* an object performs an action at runtime)",
+        "Strategy only runs once at startup; Factory runs on every method call",
+        "Factory requires inheritance; Strategy forbids it",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Factory encapsulates instantiation; Strategy encapsulates interchangeable runtime behavior.",
+      "concept": "factory vs strategy",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-common-patterns-q9",
+      "question": "Which pattern wraps an existing object to add behavior (like logging, caching, or retries) without modifying its source code?",
+      "options": ["Singleton", "Decorator", "Prototype", "Iterator"],
+      "correct": 1,
+      "explanation": "The Decorator pattern wraps a component implementing the same interface, layering extra responsibilities transparently.",
+      "concept": "decorator pattern",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-common-patterns-q10",
+      "question": "In Python, why is importing a module-level object (`from config import settings`) naturally a Singleton?",
+      "options": [
+        "Python forbids creating two objects in one file",
+        "Python caches imported modules in `sys.modules`, so every subsequent `import` returns the exact same module instance",
+        "Modules are stored in the OS kernel",
+        "Python runs garbage collection on duplicates"
+      ],
+      "correct": 1,
+      "explanation": "Module-level initialization executes once on first import and is reused from `sys.modules` across the process.",
+      "concept": "python module singleton",
+      "difficulty": "hard"
+    }
+  ]
+}

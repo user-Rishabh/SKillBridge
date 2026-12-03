@@ -1,0 +1,136 @@
+{
+  "topic_id": "oop-classes-encapsulation",
+  "title": "Classes, Objects & Encapsulation",
+  "questions": [
+    {
+      "id": "oop-classes-encapsulation-q1",
+      "question": "What is the primary goal of **encapsulation** in Object-Oriented Programming?",
+      "options": [
+        "Allowing every class to inherit from multiple parents",
+        "Bundling data with the methods that operate on it and restricting direct external mutation of internal state",
+        "Converting all methods into static functions",
+        "Eliminating constructors from classes"
+      ],
+      "correct": 1,
+      "explanation": "Encapsulation hides internal representation and enforces invariants (such as `balance >= 0`) through controlled methods or properties.",
+      "concept": "encapsulation purpose",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-classes-encapsulation-q2",
+      "question": "In Python, what happens when you write a mutable default argument or class-level mutable attribute like `items = []` shared by all instances?\n\n```python\nclass Cart:\n    items = []\nc1, c2 = Cart(), Cart()\nc1.items.append('pen')\nprint(c2.items)\n```",
+      "options": ["[]", "['pen']", "AttributeError", "None"],
+      "correct": 1,
+      "explanation": "`items` is a class attribute shared across all `Cart` instances, so mutating `c1.items` in-place mutates `c2.items` too. Per-instance lists belong inside `__init__` (`self.items = []`).",
+      "concept": "class vs instance attributes",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-classes-encapsulation-q3",
+      "question": "In Python, how does a single leading underscore (`self._balance`) differ from a double leading underscore (`self.__balance`)?",
+      "options": [
+        "`_balance` is completely private and enforced by the interpreter; `__balance` is public",
+        "`_balance` is a convention for internal use; `__balance` triggers name mangling to `_ClassName__balance`",
+        "Both cause SyntaxError if accessed outside the class",
+        "There is no difference"
+      ],
+      "correct": 1,
+      "explanation": "Single underscore signals 'internal/protected by convention', whereas double underscore (without trailing `__`) invokes name mangling to avoid accidental subclass collisions.",
+      "concept": "access conventions python",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-classes-encapsulation-q4",
+      "question": "What is the difference between a **constructor** and a **destructor / finalizer**?",
+      "options": [
+        "Constructors allocate/initialize object state; destructors release external resources when an object is destroyed",
+        "Constructors are only static; destructors are only private",
+        "Constructors run at program exit; destructors run on object creation",
+        "There is no difference in Java or C++"
+      ],
+      "correct": 0,
+      "explanation": "A constructor initializes a newly created instance; a destructor/finalizer cleans up resources (though context managers/`try-with-resources` are preferred over GC finalizers).",
+      "concept": "constructors and lifecycle",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-classes-encapsulation-q5",
+      "question": "Why should a `BankAccount` class use a `deposit(amount)` method rather than exposing `account.balance` as a public mutable field?",
+      "options": [
+        "Public fields cannot store floats",
+        "A method can validate invariants (like rejecting `amount <= 0`) and maintain audit logs consistently",
+        "Methods use less memory than fields",
+        "Public fields are slower to read"
+      ],
+      "correct": 1,
+      "explanation": "Controlled methods/setters prevent invalid state transitions (like negative deposits or unlogged balance overwrites).",
+      "concept": "invariant enforcement",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-classes-encapsulation-q6",
+      "question": "In Java/C++, which access modifier allows a member to be accessed by the **class itself and its subclasses**, but NOT by unrelated external classes?",
+      "options": ["public", "private", "protected", "static"],
+      "correct": 2,
+      "explanation": "`protected` restricts external callers while still granting visibility to subclasses (and same-package classes in Java).",
+      "concept": "access modifiers",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-classes-encapsulation-q7",
+      "question": "What does the `@property` decorator in Python allow you to do cleanly?",
+      "options": [
+        "Turn a class into a singleton",
+        "Expose a getter/setter method using attribute syntax (`obj.price`) without breaking callers if validation is added later",
+        "Make all attributes immutable automatically",
+        "Prevent inheritance"
+      ],
+      "correct": 1,
+      "explanation": "`@property` lets callers read/write `obj.price` like a normal attribute while running validation or computed logic behind the scenes.",
+      "concept": "python properties",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-classes-encapsulation-q8",
+      "question": "In Python, what is the difference between `@classmethod` and `@staticmethod`?",
+      "options": [
+        "`@classmethod` receives `cls` (the class) as its first argument; `@staticmethod` receives neither `self` nor `cls`",
+        "`@staticmethod` receives `self`; `@classmethod` receives nothing",
+        "`@classmethod` cannot be called on subclasses",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "`@classmethod` receives `cls` (ideal for alternative constructors like `User.from_json(...)`), whereas `@staticmethod` is a namespaced utility function.",
+      "concept": "classmethod vs staticmethod",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-classes-encapsulation-q9",
+      "question": "What is the **Tell, Don't Ask** principle in OOP?",
+      "options": [
+        "Never write getter methods anywhere",
+        "Tell an object to perform an action using its own state instead of pulling its fields out to compute logic externally",
+        "Always prompt the user for input in constructors",
+        "Use global variables instead of objects"
+      ],
+      "correct": 1,
+      "explanation": "Co-locating behavior with data (e.g., `cart.apply_discount(code)`) keeps business rules inside the owning class instead of scattering them across callers.",
+      "concept": "tell dont ask",
+      "difficulty": "hard"
+    },
+    {
+      "id": "oop-classes-encapsulation-q10",
+      "question": "If you return a reference to a private mutable list (`return self._items`) from a getter, how can an external caller break encapsulation?",
+      "options": [
+        "They can't—private fields are always copied",
+        "The caller can call `.append()` or `.clear()` on the returned list, mutating the object's internal state directly",
+        "Python raises a TypeError on return",
+        "It only happens for integers"
+      ],
+      "correct": 1,
+      "explanation": "Returning a mutable internal collection leaks its reference; return a shallow copy (`list(self._items)`) or an immutable `tuple` instead.",
+      "concept": "defensive copying",
+      "difficulty": "hard"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "topic_id": "oop-solid-principles",
+  "title": "SOLID Design Principles",
+  "questions": [
+    {
+      "id": "oop-solid-principles-q1",
+      "question": "Which SOLID principle states that a class should have **only one reason to change**?",
+      "options": [
+        "Open/Closed Principle (OCP)",
+        "Single Responsibility Principle (SRP)",
+        "Liskov Substitution Principle (LSP)",
+        "Dependency Inversion Principle (DIP)"
+      ],
+      "correct": 1,
+      "explanation": "SRP keeps each class focused on a single cohesive responsibility (e.g., separating `InvoiceCalculator`, `InvoicePrinter`, and `InvoiceRepository`).",
+      "concept": "single responsibility principle",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-solid-principles-q2",
+      "question": "You have an `if/elif` chain checking `payment_type == 'upi'`, `'card'`, `'wallet'` inside `CheckoutService`, and you must edit `CheckoutService` every time a new payment method is added. Which principle does this violate?",
+      "options": [
+        "Liskov Substitution Principle",
+        "Open/Closed Principle (open for extension, closed for modification)",
+        "Interface Segregation Principle",
+        "Single Responsibility Principle only"
+      ],
+      "correct": 1,
+      "explanation": "OCP encourages adding new behavior via new subclasses/strategies (`PaymentStrategy`) without modifying tested core orchestration code.",
+      "concept": "open closed principle",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-solid-principles-q3",
+      "question": "In the classic **Rectangle / Square** example, why does making `Square` inherit from `Rectangle` (where `set_width` also changes `height`) violate the **Liskov Substitution Principle (LSP)**?",
+      "options": [
+        "Squares have 4 sides",
+        "Code expecting a `Rectangle` (`set_width(5); set_height(4); assert area == 20`) breaks when passed a `Square` (`area == 16`)",
+        "It uses too much memory",
+        "Python doesn't allow `Square` subclasses"
+      ],
+      "correct": 1,
+      "explanation": "LSP requires that a subtype can replace its base type without breaking the caller's behavioral expectations/invariants.",
+      "concept": "liskov substitution principle",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-solid-principles-q4",
+      "question": "A `Machine` interface defines `print()`, `scan()`, and `fax()`, forcing a simple `BasicPrinter` class to implement `scan()` and `fax()` by throwing `NotImplementedError`. Which principle is violated?",
+      "options": [
+        "Single Responsibility Principle",
+        "Interface Segregation Principle (ISP)",
+        "Dependency Inversion Principle",
+        "Open/Closed Principle"
+      ],
+      "correct": 1,
+      "explanation": "ISP states clients should not be forced to depend on methods they do not use—split fat interfaces into smaller focused ones (`Printer`, `Scanner`).",
+      "concept": "interface segregation principle",
+      "difficulty": "easy"
+    },
+    {
+      "id": "oop-solid-principles-q5",
+      "question": "What does the **Dependency Inversion Principle (DIP)** recommend?",
+      "options": [
+        "Low-level database classes should instantiate high-level business services",
+        "Both high-level policy modules and low-level details should depend on abstractions (interfaces), not concrete implementations",
+        "Avoid constructors in service classes",
+        "Put all SQL queries inside UI components"
+      ],
+      "correct": 1,
+      "explanation": "Instead of `OrderService` directly instantiating `MySQLOrderRepo`, `OrderService` depends on an `OrderRepository` abstraction injected from outside.",
+      "concept": "dependency inversion principle",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-solid-principles-q6",
+      "question": "How is **Dependency Injection (DI)** related to the Dependency Inversion Principle (DIP)?",
+      "options": [
+        "They are unrelated",
+        "DIP is the design principle (depend on abstractions); DI is the mechanism of passing those dependencies in via constructor/setter",
+        "DI forbids interfaces",
+        "DIP only works with global singletons"
+      ],
+      "correct": 1,
+      "explanation": "DIP tells you *what* to depend on (abstractions), and DI is *how* you supply concrete implementations at runtime or in tests.",
+      "concept": "dip vs dependency injection",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-solid-principles-q7",
+      "question": "Which LSP rule applies to **preconditions** and **postconditions** when a subclass overrides a method?",
+      "options": [
+        "Subclasses may strengthen preconditions and weaken postconditions",
+        "Subclasses cannot require *stricter* preconditions than the parent, and cannot promise *weaker* postconditions",
+        "Subclasses must throw more exception types",
+        "LSP only checks method names"
+      ],
+      "correct": 1,
+      "explanation": "A caller obeying the parent's contract must never be surprised by stricter input rules or weaker return guarantees from a subtype.",
+      "concept": "lsp contracts",
+      "difficulty": "hard"
+    },
+    {
+      "id": "oop-solid-principles-q8",
+      "question": "What happens if you take **Single Responsibility Principle (SRP)** too literally and split every single method into its own class?",
+      "options": [
+        "Runtime speed doubles",
+        "Over-engineering and excessive indirection ('class explosion') without real cohesion gains",
+        "It violates Liskov Substitution",
+        "Python refuses to import more than 10 classes"
+      ],
+      "correct": 1,
+      "explanation": "A 'responsibility' means an actor/reason to change, not a single function; overly fragmented classes hurt readability.",
+      "concept": "solid pragmatism",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-solid-principles-q9",
+      "question": "Which combination of SOLID principles directly enables **plugin architectures** (adding new exporters like PDF/CSV/Parquet without touching core export logic)?",
+      "options": [
+        "SRP + OCP + DIP",
+        "LSP only",
+        "Encapsulation only",
+        "Static typing only"
+      ],
+      "correct": 0,
+      "explanation": "Separating concerns (SRP), depending on an `Exporter` abstraction (DIP), and adding new formats by implementing the interface (OCP) creates clean extensibility.",
+      "concept": "solid synergy",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oop-solid-principles-q10",
+      "question": "In `Bird -> Penguin`, if `Bird` defines `fly()` and `Penguin.fly()` raises `UnsupportedOperationException`, which principle is violated?",
+      "options": [
+        "Open/Closed Principle",
+        "Liskov Substitution Principle",
+        "Dependency Inversion Principle",
+        "Singleton Principle"
+      ],
+      "correct": 1,
+      "explanation": "Substituting a `Penguin` where a `Bird` is expected breaks `bird.fly()`. Model `FlyingBird` separately instead.",
+      "concept": "lsp bird penguin",
+      "difficulty": "easy"
+    }
+  ]
+}

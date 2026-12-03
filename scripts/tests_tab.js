@@ -26,7 +26,12 @@
     'dsa-linked-lists',
     'dsa-binary-search',
     'dsa-trees-graphs',
-    'dsa-dp-basics'
+    'dsa-dp-basics',
+    'oop-classes-encapsulation',
+    'oop-inheritance-polymorphism',
+    'oop-abstraction-interfaces',
+    'oop-solid-principles',
+    'oop-common-patterns'
   ]);
 
   let state = {
