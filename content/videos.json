@@ -411,5 +411,54 @@
     "title": "Kafka vs RabbitMQ | Message Queues in System Design",
     "channel": "Hello Interview",
     "youtube_id": "1HOVtQ-_fcE"
+  },
+  {
+    "id": "net-osi-tcp-ip-v1",
+    "topic_id": "net-osi-tcp-ip",
+    "title": "OSI & TCP/IP Models Explained in 9 minutes",
+    "channel": "Connected Cookie",
+    "youtube_id": "6fYsCkvuPbw"
+  },
+  {
+    "id": "net-osi-tcp-ip-v2",
+    "topic_id": "net-osi-tcp-ip",
+    "title": "TCP/IP Model Explained | 4 Layers, Encapsulation & OSI Comparison",
+    "channel": "StudyPalz",
+    "youtube_id": "kc3kWoMIPPE"
+  },
+  {
+    "id": "net-tcp-vs-udp-v1",
+    "topic_id": "net-tcp-vs-udp",
+    "title": "TCP vs UDP Explained: The Three-Way Handshake",
+    "channel": "Just Known Dev",
+    "youtube_id": "MTWS3oYMNJY"
+  },
+  {
+    "id": "net-tcp-vs-udp-v2",
+    "topic_id": "net-tcp-vs-udp",
+    "title": "Networking for Beginners: TCP vs UDP (The Three-Way Handshake)",
+    "channel": "The Exploit HQ",
+    "youtube_id": "QaZLC8QBem8"
+  },
+  {
+    "id": "net-dns-http-https-v1",
+    "topic_id": "net-dns-http-https",
+    "title": "SSL, TLS, HTTPS Explained",
+    "channel": "ByteByteGo",
+    "youtube_id": "j9QmMEWmcfo"
+  },
+  {
+    "id": "net-dns-http-https-v2",
+    "topic_id": "net-dns-http-https",
+    "title": "How the TLS Handshake Works: Securing TCP & SSL Basics",
+    "channel": "Code Goat",
+    "youtube_id": "dz9GLFh-Txs"
+  },
+  {
+    "id": "net-http-status-methods-v1",
+    "topic_id": "net-http-status-methods",
+    "title": "HTTP Fundamentals: Methods, Status Codes, 401 vs 403 & ETags",
+    "channel": "Tapan kumar Barik",
+    "youtube_id": "oBsxnWyWJXE"
   }
 ]
