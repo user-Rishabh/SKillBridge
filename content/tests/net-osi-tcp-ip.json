@@ -1,0 +1,136 @@
+{
+  "topic_id": "net-osi-tcp-ip",
+  "title": "OSI & TCP/IP Layers",
+  "questions": [
+    {
+      "id": "net-osi-tcp-ip-q1",
+      "question": "Which OSI layer is responsible for **logical addressing (IP)** and **routing packets** across different networks?",
+      "options": [
+        "Layer 2 — Data Link",
+        "Layer 3 — Network",
+        "Layer 4 — Transport",
+        "Layer 7 — Application"
+      ],
+      "correct": 1,
+      "explanation": "The Network layer (Layer 3) handles IP addresses and routing between networks, whereas Data Link (Layer 2) handles local MAC frames.",
+      "concept": "osi network layer",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-osi-tcp-ip-q2",
+      "question": "Which OSI layer do **Switches** operate at vs **Routers**?",
+      "options": [
+        "Switches at Layer 3; Routers at Layer 2",
+        "Switches at Layer 2 (MAC addresses); Routers at Layer 3 (IP addresses)",
+        "Both operate at Layer 4",
+        "Switches at Layer 1; Routers at Layer 7"
+      ],
+      "correct": 1,
+      "explanation": "Standard Ethernet switches forward frames by MAC address (Layer 2), while routers forward packets across subnets by IP address (Layer 3).",
+      "concept": "switch vs router layer",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-osi-tcp-ip-q3",
+      "question": "What is the correct **encapsulation order** as data travels *down* the TCP/IP stack from sender to physical wire?",
+      "options": [
+        "Bits -> Frame -> Packet -> Segment -> Data",
+        "Data -> Segment (Transport) -> Packet (Network) -> Frame (Data Link) -> Bits (Physical)",
+        "Packet -> Segment -> Frame -> Data",
+        "Frame -> Packet -> Data -> Segment"
+      ],
+      "correct": 1,
+      "explanation": "Each layer wraps the upper payload with its header: Application Data -> TCP/UDP Segment -> IP Packet -> Ethernet Frame -> Physical Bits.",
+      "concept": "pdu encapsulation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-osi-tcp-ip-q4",
+      "question": "What does **ARP (Address Resolution Protocol)** resolve?",
+      "options": [
+        "Domain name -> IP address",
+        "IP address -> MAC (hardware) address on the local LAN",
+        "Port number -> Process ID",
+        "Private IP -> Public IP"
+      ],
+      "correct": 1,
+      "explanation": "When sending a packet on the local subnet, ARP broadcasts 'Who has IP X?' to discover its Layer-2 MAC address.",
+      "concept": "arp protocol",
+      "difficulty": "medium"
+    },
+    {
+      "id": "net-osi-tcp-ip-q5",
+      "question": "What does **NAT (Network Address Translation)** allow a home or office router to do?",
+      "options": [
+        "Encrypt all HTTP traffic with TLS",
+        "Map multiple devices with private LAN IPs (`192.168.x.x`) onto a single shared public IPv4 address using port tracking",
+        "Eliminate DNS lookups",
+        "Double Ethernet cable speed"
+      ],
+      "correct": 1,
+      "explanation": "NAT conserves scarce public IPv4 addresses by translating private `(IP, port)` pairs to `(public_IP, mapped_port)`.",
+      "concept": "nat purpose",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-osi-tcp-ip-q6",
+      "question": "In a `/24` IPv4 subnet (`192.168.1.0/24`), how many **usable host IP addresses** are available?",
+      "options": ["256", "254", "255", "128"],
+      "correct": 1,
+      "explanation": "A `/24` has `2^8 = 256` addresses total, minus 2 reserved addresses (`.0` network ID and `.255` broadcast address) = `254` usable hosts.",
+      "concept": "subnetting cidr",
+      "difficulty": "medium"
+    },
+    {
+      "id": "net-osi-tcp-ip-q7",
+      "question": "Which protocol does `ping` use to test basic IP reachability at Layer 3?",
+      "options": ["TCP", "UDP", "ICMP", "ARP"],
+      "correct": 2,
+      "explanation": "`ping` sends ICMP Echo Request and listens for ICMP Echo Reply.",
+      "concept": "icmp ping",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-osi-tcp-ip-q8",
+      "question": "What happens when a packet's **TTL (Time To Live)** field in the IP header reaches `0`?",
+      "options": [
+        "The packet is delivered with highest priority",
+        "The router drops the packet and sends an ICMP Time Exceeded message back, preventing infinite routing loops",
+        "The packet is encrypted",
+        "TCP doubles the window size"
+      ],
+      "correct": 1,
+      "explanation": "Each router hop decrements TTL by 1; dropping at `0` prevents routing loops (and powers `traceroute`).",
+      "concept": "ip ttl",
+      "difficulty": "medium"
+    },
+    {
+      "id": "net-osi-tcp-ip-q9",
+      "question": "How do the 7 OSI layers map to the 4-layer **TCP/IP model**?",
+      "options": [
+        "Application, Presentation, and Session collapse into TCP/IP Application; Physical and Data Link collapse into Network Access (Link)",
+        "Transport and Network collapse into one layer",
+        "TCP/IP has 7 layers too",
+        "Only Layer 7 exists in TCP/IP"
+      ],
+      "correct": 0,
+      "explanation": "TCP/IP combines OSI Layers 5–7 into Application and Layers 1–2 into Link/Network Interface, keeping Internet (L3) and Transport (L4) distinct.",
+      "concept": "osi vs tcpip model",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-osi-tcp-ip-q10",
+      "question": "Why does an application need **both** an IP address and a **Port number**?",
+      "options": [
+        "IP identifies the host machine on the network; Port identifies the specific listening process/service on that machine",
+        "Port numbers identify the ISP",
+        "IP identifies the browser tab",
+        "Ports are only used by UDP"
+      ],
+      "correct": 0,
+      "explanation": "Multiple servers (e.g., PostgreSQL on `5432`, HTTPS on `443`) share one host IP, so Transport-layer ports demultiplex traffic to the right socket.",
+      "concept": "ip vs port",
+      "difficulty": "easy"
+    }
+  ]
+}

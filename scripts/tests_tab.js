@@ -44,7 +44,11 @@
     'sd-client-server-scaling',
     'sd-caching-cdn',
     'sd-sql-vs-nosql',
-    'sd-rate-limiting-queues'
+    'sd-rate-limiting-queues',
+    'net-osi-tcp-ip',
+    'net-tcp-vs-udp',
+    'net-dns-http-https',
+    'net-http-status-methods'
   ]);
 
   let state = {

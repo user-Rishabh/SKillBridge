@@ -1,0 +1,141 @@
+{
+  "topic_id": "net-tcp-vs-udp",
+  "title": "TCP vs UDP & 3-Way Handshake",
+  "questions": [
+    {
+      "id": "net-tcp-vs-udp-q1",
+      "question": "What is the exact packet sequence of the **TCP 3-Way Handshake**?",
+      "options": [
+        "ACK -> SYN -> FIN",
+        "SYN -> SYN-ACK -> ACK",
+        "SYN -> ACK -> FIN",
+        "HELLO -> OK -> DATA"
+      ],
+      "correct": 1,
+      "explanation": "Client sends `SYN(seq=x)`, server replies `SYN-ACK(seq=y, ack=x+1)`, client sends `ACK(ack=y+1)` to establish a full-duplex connection.",
+      "concept": "tcp three way handshake",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-tcp-vs-udp-q2",
+      "question": "Why does real-time video calling, online gaming, or DNS commonly prefer **UDP** over **TCP**?",
+      "options": [
+        "UDP guarantees zero packet loss",
+        "UDP has no connection handshake, no head-of-line blocking, and lower latency—missing a stale frame is better than stalling the live stream",
+        "UDP encrypts packets automatically",
+        "TCP cannot carry binary data"
+      ],
+      "correct": 1,
+      "explanation": "TCP stalls delivery waiting to retransmit a single lost packet (head-of-line blocking), whereas UDP delivers datagrams immediately with minimal overhead.",
+      "concept": "tcp vs udp use cases",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-tcp-vs-udp-q3",
+      "question": "What is the difference between **TCP Flow Control** and **TCP Congestion Control**?",
+      "options": [
+        "Flow Control protects the **receiver** from buffer overflow (`rwnd`); Congestion Control protects the **network** from router overload (`cwnd`)",
+        "Congestion Control protects the receiver; Flow Control protects the network",
+        "They are identical",
+        "UDP uses both natively"
+      ],
+      "correct": 0,
+      "explanation": "TCP sends at `min(cwnd, rwnd)`—respecting both the receiver's advertised buffer (`rwnd`) and inferred network capacity (`cwnd`).",
+      "concept": "flow vs congestion control",
+      "difficulty": "medium"
+    },
+    {
+      "id": "net-tcp-vs-udp-q4",
+      "question": "Why does closing a TCP connection normally take **4 steps (4-way teardown)** (`FIN -> ACK -> FIN -> ACK`)?",
+      "options": [
+        "Because TCP is half-duplex only",
+        "Because TCP is full-duplex: each side independently closes its own sending direction with `FIN` and `ACK`",
+        "Because UDP interferes with `FIN`",
+        "To flush DNS cache"
+      ],
+      "correct": 1,
+      "explanation": "One side may finish sending (`FIN`) while still receiving remaining data from the peer before the peer sends its own `FIN`.",
+      "concept": "tcp 4-way teardown",
+      "difficulty": "medium"
+    },
+    {
+      "id": "net-tcp-vs-udp-q5",
+      "question": "What is the purpose of the **`TIME_WAIT`** state after actively closing a TCP connection?",
+      "options": [
+        "To keep the connection open forever",
+        "To ensure delayed duplicate packets from the old connection expire in the network and that the final `ACK` reached the peer",
+        "To encrypt the next connection",
+        "To reallocate the CPU core"
+      ],
+      "correct": 1,
+      "explanation": "Waiting `2 * MSL` prevents stray packets from an old connection from corrupting a new connection reusing the same `(IP, port)` 4-tuple.",
+      "concept": "tcp time wait",
+      "difficulty": "hard"
+    },
+    {
+      "id": "net-tcp-vs-udp-q6",
+      "question": "How does **TCP** guarantee in-order, lossless byte-stream delivery over an unreliable IP network?",
+      "options": [
+        "IP routers never drop TCP packets",
+        "Using **sequence numbers**, **acknowledgments (ACKs)**, **checksums**, and **retransmission timers**",
+        "By sending every packet 3 times automatically",
+        "By reserving dedicated fiber cables"
+      ],
+      "correct": 1,
+      "explanation": "Sequence numbers order bytes, checksums detect corruption, and missing ACKs trigger retransmission.",
+      "concept": "tcp reliability mechanisms",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-tcp-vs-udp-q7",
+      "question": "What happens during **TCP Slow Start**?",
+      "options": [
+        "The server sleeps for 5 seconds before accepting connections",
+        "The sender starts with a small congestion window (`cwnd`) and doubles it each RTT until hitting `ssthresh` or packet loss",
+        "Packets are sent 1 byte per second",
+        "UDP takes over for the first 10 KB"
+      ],
+      "correct": 1,
+      "explanation": "Slow Start probes network bandwidth exponentially (`1 -> 2 -> 4 -> 8 ...`) so a new connection doesn't immediately flood routers.",
+      "concept": "tcp slow start",
+      "difficulty": "medium"
+    },
+    {
+      "id": "net-tcp-vs-udp-q8",
+      "question": "What is **Head-of-Line (HoL) Blocking** in TCP?",
+      "options": [
+        "A client sending too many DNS queries",
+        "If packet #3 is lost, packets #4 and #5 sit buffered in the OS kernel and cannot be delivered to the app until packet #3 is retransmitted",
+        "A firewall blocking port 80",
+        "A router dropping UDP headers"
+      ],
+      "correct": 1,
+      "explanation": "Because TCP exposes a strictly ordered byte stream, a single lost packet stalls all subsequent packets in that connection.",
+      "concept": "head of line blocking",
+      "difficulty": "medium"
+    },
+    {
+      "id": "net-tcp-vs-udp-q9",
+      "question": "What is a **SYN Flood** DDoS attack?",
+      "options": [
+        "Sending huge video files over UDP",
+        "Sending massive numbers of spoofed `SYN` packets without completing the final `ACK`, exhausting the server's half-open connection backlog",
+        "Flooding DNS with TXT records",
+        "Sending expired TLS certificates"
+      ],
+      "correct": 1,
+      "explanation": "Servers mitigate SYN floods using **SYN Cookies**, avoiding allocating full state until the client completes the handshake.",
+      "concept": "syn flood syn cookies",
+      "difficulty": "hard"
+    },
+    {
+      "id": "net-tcp-vs-udp-q10",
+      "question": "Which protocol does **HTTP/3 (QUIC)** run over to avoid TCP's Head-of-Line blocking across multiplexed streams?",
+      "options": ["ICMP", "UDP", "ARP", "FTP"],
+      "correct": 1,
+      "explanation": "QUIC builds reliable, TLS-encrypted, independently multiplexed streams on top of **UDP**.",
+      "concept": "http3 quic udp",
+      "difficulty": "medium"
+    }
+  ]
+}

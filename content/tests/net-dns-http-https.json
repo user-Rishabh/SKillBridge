@@ -1,0 +1,141 @@
+{
+  "topic_id": "net-dns-http-https",
+  "title": "DNS, HTTP & HTTPS (TLS)",
+  "questions": [
+    {
+      "id": "net-dns-http-https-q1",
+      "question": "What is the correct order of **DNS resolution** when a domain is not yet cached anywhere?",
+      "options": [
+        "Browser -> Authoritative -> TLD -> Root",
+        "Browser/OS cache -> Recursive Resolver -> Root (`.`) -> TLD (`.com`) -> Authoritative Nameserver",
+        "Root -> Browser -> TLD -> CDN",
+        "TLS Handshake -> DNS Lookup -> TCP Handshake"
+      ],
+      "correct": 1,
+      "explanation": "The recursive resolver walks the DNS hierarchy from Root to TLD to the domain's Authoritative server and caches the IP according to its TTL.",
+      "concept": "dns resolution order",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-dns-http-https-q2",
+      "question": "What is the difference between a DNS **`A`** record and a **`CNAME`** record?",
+      "options": [
+        "`A` maps a domain to an **IPv4 address**; `CNAME` maps a domain alias to **another domain name**",
+        "`CNAME` maps to an IPv6 address; `A` maps to email servers",
+        "`A` is only for HTTPS; `CNAME` is only for HTTP",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "`A` points directly to IPv4 (`AAAA` for IPv6), while `CNAME` aliases `www.example.com -> example.vercel.app`.",
+      "concept": "dns record types",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-dns-http-https-q3",
+      "question": "Why does **HTTPS (TLS)** use **asymmetric encryption** during the handshake and **symmetric encryption** for the actual HTTP data?",
+      "options": [
+        "Symmetric encryption cannot encrypt HTML",
+        "Asymmetric (public/private key) safely exchanges/agrees on a session key over an untrusted network, while symmetric (AES/ChaCha20) is orders of magnitude faster for bulk data",
+        "Asymmetric encryption is faster than symmetric",
+        "Browsers don't support symmetric keys"
+      ],
+      "correct": 1,
+      "explanation": "Hybrid encryption combines asymmetric key exchange + certificate verification with fast symmetric bulk encryption.",
+      "concept": "tls hybrid encryption",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-dns-http-https-q4",
+      "question": "How does your browser know the server's TLS certificate actually belongs to `github.com` and not an attacker?",
+      "options": [
+        "It checks the server's IP address in `CNAME`",
+        "It verifies the certificate's digital signature chain up to a trusted **Certificate Authority (CA)** pre-installed in the OS/browser and checks hostname + expiry",
+        "It asks the user via a popup every time",
+        "It trusts any self-signed certificate"
+      ],
+      "correct": 1,
+      "explanation": "A trusted CA signs the domain certificate; browsers verify the signature chain, domain SAN match, and validity dates.",
+      "concept": "certificate authority chain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-dns-http-https-q5",
+      "question": "Which improvement did **HTTP/2** introduce over **HTTP/1.1**?",
+      "options": [
+        "Plain-text headers only",
+        "**Multiplexing** multiple requests/responses concurrently over a single TCP connection + HPACK header compression",
+        "Switching from TCP to ICMP",
+        "Removing status codes"
+      ],
+      "correct": 1,
+      "explanation": "HTTP/1.1 suffered from application-layer HoL blocking (needing 6 parallel TCP connections per domain); HTTP/2 multiplexes binary frames over 1 TCP connection.",
+      "concept": "http1 vs http2",
+      "difficulty": "medium"
+    },
+    {
+      "id": "net-dns-http-https-q6",
+      "question": "How does **TLS 1.3** reduce connection setup latency compared to **TLS 1.2**?",
+      "options": [
+        "It removes encryption",
+        "It cuts the TLS handshake from 2 round-trips (2-RTT) down to **1-RTT** (and supports **0-RTT** resumption)",
+        "It skips DNS lookups",
+        "It disables certificates"
+      ],
+      "correct": 1,
+      "explanation": "TLS 1.3 sends key shares in the initial `ClientHello` and removes legacy weak ciphers, saving a full network round-trip.",
+      "concept": "tls 1.3 latency",
+      "difficulty": "medium"
+    },
+    {
+      "id": "net-dns-http-https-q7",
+      "question": "What does the **`HSTS` (`Strict-Transport-Security`)** HTTP response header enforce?",
+      "options": [
+        "Disables browser caching",
+        "Instructs browsers to automatically upgrade all future requests for that domain to **HTTPS** and refuse insecure HTTP connections",
+        "Sets CORS origins",
+        "Compresses responses with gzip"
+      ],
+      "correct": 1,
+      "explanation": "HSTS prevents SSL-stripping downgrade attacks by forcing HTTPS directly in the browser.",
+      "concept": "hsts security header",
+      "difficulty": "medium"
+    },
+    {
+      "id": "net-dns-http-https-q8",
+      "question": "What does a DNS **TTL** (e.g., `TTL = 300`) control?",
+      "options": [
+        "Maximum number of router hops",
+        "How many seconds resolvers/clients may cache the DNS record before re-querying the authoritative server",
+        "TLS certificate expiration in days",
+        "HTTP request timeout"
+      ],
+      "correct": 1,
+      "explanation": "Lower TTLs allow faster DNS failover/migrations at the cost of slightly more DNS queries.",
+      "concept": "dns ttl",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-dns-http-https-q9",
+      "question": "What is **SNI (Server Name Indication)** in TLS?",
+      "options": [
+        "A DNS record for mail servers",
+        "An extension in `ClientHello` sending the target hostname so one IP/load balancer hosting multiple domains can pick the right TLS certificate",
+        "A TCP congestion algorithm",
+        "An HTTP cookie flag"
+      ],
+      "correct": 1,
+      "explanation": "Because the TLS handshake happens before the HTTP `Host` header is sent, SNI lets shared servers serve the matching domain certificate.",
+      "concept": "tls sni",
+      "difficulty": "hard"
+    },
+    {
+      "id": "net-dns-http-https-q10",
+      "question": "Which default TCP ports do **HTTP** and **HTTPS** use?",
+      "options": ["21 and 22", "80 and 443", "53 and 8080", "3000 and 5432"],
+      "correct": 1,
+      "explanation": "HTTP defaults to port `80` and HTTPS defaults to port `443` (DNS uses port `53`).",
+      "concept": "standard ports",
+      "difficulty": "easy"
+    }
+  ]
+}

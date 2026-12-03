@@ -1,0 +1,141 @@
+{
+  "topic_id": "net-http-status-methods",
+  "title": "HTTP Methods, Headers & Status Codes",
+  "questions": [
+    {
+      "id": "net-http-status-methods-q1",
+      "question": "Which HTTP methods are **idempotent** (repeating the exact same request leaves server state the same as calling it once)?",
+      "options": [
+        "POST and PATCH",
+        "GET, PUT, DELETE, HEAD, OPTIONS",
+        "Only GET",
+        "All HTTP methods are idempotent"
+      ],
+      "correct": 1,
+      "explanation": "`POST` creates a new resource on each call (not idempotent), whereas `GET`, `PUT`, `DELETE`, `HEAD`, and `OPTIONS` are defined as idempotent.",
+      "concept": "http idempotency",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-http-status-methods-q2",
+      "question": "What is the semantic difference between **`401 Unauthorized`** and **`403 Forbidden`**?",
+      "options": [
+        "They mean the exact same thing",
+        "`401` means **unauthenticated** (missing/invalid login token); `403` means **authenticated, but lacking permission** for that resource",
+        "`401` is for GET; `403` is for POST",
+        "`403` means the route does not exist"
+      ],
+      "correct": 1,
+      "explanation": "401 = 'Who are you? Log in first'; 403 = 'I know who you are, and you are not allowed here.'",
+      "concept": "401 vs 403",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-http-status-methods-q3",
+      "question": "When a browser makes a cross-origin `POST` with `Content-Type: application/json` and an `Authorization` header, what happens first?",
+      "options": [
+        "The browser blocks all cookies permanently",
+        "The browser sends a **CORS preflight `OPTIONS` request** asking the server for `Access-Control-Allow-*` permission",
+        "The server automatically switches to HTTP/1.0",
+        "Nothing—JSON POSTs never trigger preflight"
+      ],
+      "correct": 1,
+      "explanation": "Non-simple headers (`Authorization`) or `application/json` trigger an `OPTIONS` preflight check under the Same-Origin Policy.",
+      "concept": "cors preflight",
+      "difficulty": "medium"
+    },
+    {
+      "id": "net-http-status-methods-q4",
+      "question": "What is the difference between **`PUT`** and **`PATCH`**?",
+      "options": [
+        "`PUT` replaces the entire resource representation; `PATCH` applies partial updates to specific fields",
+        "`PATCH` creates new resources; `PUT` deletes them",
+        "`PUT` is not idempotent; `PATCH` is always idempotent",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "`PUT /users/5` expects the full user payload, while `PATCH /users/5` updates only the provided fields like `{ \"bio\": \"...\" }`.",
+      "concept": "put vs patch",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-http-status-methods-q5",
+      "question": "What do HTTP status code ranges **`2xx`**, **`3xx`**, **`4xx`**, and **`5xx`** indicate?",
+      "options": [
+        "2xx Success, 3xx Redirection, 4xx Client Error, 5xx Server Error",
+        "2xx Redirect, 3xx Server Error, 4xx Success, 5xx Client Error",
+        "2xx Auth, 3xx Cache, 4xx Network, 5xx Database",
+        "All 4xx and 5xx mean server crashes"
+      ],
+      "correct": 0,
+      "explanation": "2xx = succeeded, 3xx = redirect/not-modified, 4xx = caller mistake/validation/auth, 5xx = server/upstream failure.",
+      "concept": "status code families",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-http-status-methods-q6",
+      "question": "What does **`304 Not Modified`** (paired with `ETag` or `If-Modified-Since`) save?",
+      "options": [
+        "Database connections",
+        "Bandwidth and parsing—the server confirms the client's cached copy is still fresh and sends an empty body",
+        "TLS handshakes",
+        "DNS lookups"
+      ],
+      "correct": 1,
+      "explanation": "Conditional `GET` with `If-None-Match: <etag>` returns `304` with zero response body if the resource hasn't changed.",
+      "concept": "http caching 304 etag",
+      "difficulty": "medium"
+    },
+    {
+      "id": "net-http-status-methods-q7",
+      "question": "Why should sensitive session cookies set **`HttpOnly`**, **`Secure`**, and **`SameSite=Lax`**?",
+      "options": [
+        "To make cookies readable by `document.cookie`",
+        "`HttpOnly` blocks JS/XSS from reading the cookie, `Secure` restricts it to HTTPS, and `SameSite` mitigates CSRF attacks",
+        "To store 10 MB in each cookie",
+        "To bypass CORS"
+      ],
+      "correct": 1,
+      "explanation": "These three flags harden session cookies against XSS theft, network sniffing, and cross-site request forgery.",
+      "concept": "cookie security flags",
+      "difficulty": "medium"
+    },
+    {
+      "id": "net-http-status-methods-q8",
+      "question": "When an API gateway fails to reach an upstream microservice or times out waiting for it, which status codes are typically returned?",
+      "options": [
+        "`400 Bad Request` or `404 Not Found`",
+        "`502 Bad Gateway` (invalid upstream response) or `504 Gateway Timeout`",
+        "`204 No Content`",
+        "`301 Moved Permanently`"
+      ],
+      "correct": 1,
+      "explanation": "`502` indicates a bad response from an upstream server; `504` indicates the upstream server did not respond in time.",
+      "concept": "502 vs 504",
+      "difficulty": "medium"
+    },
+    {
+      "id": "net-http-status-methods-q9",
+      "question": "Which HTTP status code is best when a `DELETE /items/9` request succeeds and there is no response body to return?",
+      "options": ["201 Created", "204 No Content", "302 Found", "410 Gone"],
+      "correct": 1,
+      "explanation": "`204 No Content` signals success with intentionally empty response body (`201 Created` is for `POST` creation).",
+      "concept": "204 no content",
+      "difficulty": "easy"
+    },
+    {
+      "id": "net-http-status-methods-q10",
+      "question": "What does a **`Safe`** HTTP method mean (e.g., `GET`, `HEAD`)?",
+      "options": [
+        "It uses HTTPS encryption",
+        "It is read-only and does not intentionally modify server state",
+        "It cannot return 404",
+        "It never times out"
+      ],
+      "correct": 1,
+      "explanation": "Safe methods (`GET`, `HEAD`, `OPTIONS`) only retrieve/inspect state without side effects, so crawlers and caches can call them freely.",
+      "concept": "safe http methods",
+      "difficulty": "easy"
+    }
+  ]
+}
