@@ -306,5 +306,61 @@
     "title": "Creational Design Patterns: Factory, Builder, Singleton & Prototype",
     "channel": "Coding with Aman",
     "youtube_id": "TKtxIHt2GsM"
+  },
+  {
+    "id": "os-processes-threads-v1",
+    "topic_id": "os-processes-threads",
+    "title": "Process Vs Threads in Operating System",
+    "channel": "Gate Smashers",
+    "youtube_id": "ITc09gOrqZk"
+  },
+  {
+    "id": "os-processes-threads-v2",
+    "topic_id": "os-processes-threads",
+    "title": "Process Management (Processes and Threads)",
+    "channel": "Neso Academy",
+    "youtube_id": "OrM7nZcxXZU"
+  },
+  {
+    "id": "os-cpu-scheduling-v1",
+    "topic_id": "os-cpu-scheduling",
+    "title": "CPU Scheduling Algorithms Explained | FCFS, SJF, Round Robin & Priority",
+    "channel": "KnowledgeCatch",
+    "youtube_id": "FmebZVU1SNg"
+  },
+  {
+    "id": "os-cpu-scheduling-v2",
+    "topic_id": "os-cpu-scheduling",
+    "title": "CPU Scheduling Algorithms: FCFS, SJF, Round Robin",
+    "channel": "Flas Educates",
+    "youtube_id": "IXtr7zwqpo4"
+  },
+  {
+    "id": "os-deadlocks-synchronization-v1",
+    "topic_id": "os-deadlocks-synchronization",
+    "title": "Classical Synchronization in OS Explained | Mutex, Semaphores & Monitors",
+    "channel": "KnowledgeCatch",
+    "youtube_id": "rCiCkVlJ6GM"
+  },
+  {
+    "id": "os-virtual-memory-paging-v1",
+    "topic_id": "os-virtual-memory-paging",
+    "title": "What is Thrashing | Virtual Memory & Paging",
+    "channel": "Gate Smashers",
+    "youtube_id": "IyWaK8pbN6A"
+  },
+  {
+    "id": "dbms-concurrency-locking-v1",
+    "topic_id": "dbms-concurrency-locking",
+    "title": "Multiversion Concurrency Control (MVCC) Explained for Beginners",
+    "channel": "CodeLucky",
+    "youtube_id": "Y7JcTDHOMCA"
+  },
+  {
+    "id": "dbms-concurrency-locking-v2",
+    "topic_id": "dbms-concurrency-locking",
+    "title": "DBMS Concurrency Shared, Exclusive Locks & 2 Phase Locking",
+    "channel": "Saghir School",
+    "youtube_id": "80UvEMdnlJI"
   }
 ]
