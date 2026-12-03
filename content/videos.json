@@ -516,5 +516,61 @@
     "title": "Unit Testing vs Integration Testing",
     "channel": "CodeWithIndu",
     "youtube_id": "AMgPMxQdavo"
+  },
+  {
+    "id": "api-auth-jwt-sessions-v1",
+    "topic_id": "api-auth-jwt-sessions",
+    "title": "Stop Choosing JWT by Default! Sessions vs JWT vs OAuth Explained",
+    "channel": "Time To Program",
+    "youtube_id": "KKlLRN58Dhw"
+  },
+  {
+    "id": "api-auth-jwt-sessions-v2",
+    "topic_id": "api-auth-jwt-sessions",
+    "title": "Authentication Explained: Sessions, JWT & OAuth",
+    "channel": "Anton Putra",
+    "youtube_id": "V8utm_77TEs"
+  },
+  {
+    "id": "api-pagination-filtering-v1",
+    "topic_id": "api-pagination-filtering",
+    "title": "API Pagination - Offset and Cursor Pagination Explained",
+    "channel": "Caleb Curry",
+    "youtube_id": "mvlzhBgGS4s"
+  },
+  {
+    "id": "excel-lookups-v1",
+    "topic_id": "excel-lookups",
+    "title": "LOOKUP Functions in Excel: VLOOKUP, INDEX MATCH, XLOOKUP",
+    "channel": "Simon Sez IT",
+    "youtube_id": "ndvZAnvja7k"
+  },
+  {
+    "id": "excel-pivot-tables-v1",
+    "topic_id": "excel-pivot-tables",
+    "title": "Excel Tutorial: Pivot Tables, VLOOKUP & Slicers",
+    "channel": "Focus Locus",
+    "youtube_id": "3SPKuILN968"
+  },
+  {
+    "id": "excel-conditional-formulas-v1",
+    "topic_id": "excel-conditional-formulas",
+    "title": "How to Use SUMIFS, COUNTIFS and AVERAGEIFS in Excel",
+    "channel": "Leila Gharani",
+    "youtube_id": "AZuBNWMh7VM"
+  },
+  {
+    "id": "excel-cleaning-shortcuts-v1",
+    "topic_id": "excel-cleaning-shortcuts",
+    "title": "Three EASY Ways to Find and Remove Duplicates in Excel",
+    "channel": "Leila Gharani",
+    "youtube_id": "ADArCWLz55Y"
+  },
+  {
+    "id": "excel-charts-formatting-v1",
+    "topic_id": "excel-charts-formatting",
+    "title": "Excel Conditional Formatting: Beginners to Advanced",
+    "channel": "Simon Sez IT",
+    "youtube_id": "ueoMv24thnw"
   }
 ]
