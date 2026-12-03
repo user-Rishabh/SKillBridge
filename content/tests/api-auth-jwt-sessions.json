@@ -1,0 +1,146 @@
+{
+  "topic_id": "api-auth-jwt-sessions",
+  "title": "Authentication (JWT, Sessions & OAuth)",
+  "questions": [
+    {
+      "id": "api-auth-jwt-sessions-q1",
+      "question": "What are the three Base64URL-encoded parts of a standard **JWT** (`xxxxx.yyyyy.zzzzz`)?",
+      "options": [
+        "Username, Password, Salt",
+        "Header, Payload (Claims), Signature",
+        "Public Key, Private Key, Hash",
+        "Method, Path, Body"
+      ],
+      "correct": 1,
+      "explanation": "A JWT consists of `Header.Payload.Signature`, where the signature verifies that header and payload have not been tampered with.",
+      "concept": "jwt structure",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-auth-jwt-sessions-q2",
+      "question": "Is a standard signed JWT (`JWS`) **encrypted**?",
+      "options": [
+        "Yes, nobody can read the payload without the secret key",
+        "No—Header and Payload are only **Base64URL-encoded** (anyone can decode and read them); the signature only guarantees **integrity**, not confidentiality",
+        "Only when using HS256",
+        "Only over HTTP"
+      ],
+      "correct": 1,
+      "explanation": "Never put passwords, secrets, or sensitive PII inside a standard JWT payload because any client or intermediary can base64-decode it.",
+      "concept": "jwt encoding vs encryption",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-auth-jwt-sessions-q3",
+      "question": "What is the main drawback of **stateless JWTs** compared to **server-side Sessions (Redis)**?",
+      "options": [
+        "JWTs cannot work across multiple servers",
+        "A valid JWT cannot be easily **revoked** before its `exp` timestamp expires without maintaining a server-side denylist or short TTL + refresh tokens",
+        "JWTs require sticky sessions",
+        "Sessions cannot use HTTPS"
+      ],
+      "correct": 1,
+      "explanation": "Because stateless JWTs aren't checked against a DB on every request, immediate logout/ban requires short-lived access tokens + revocable refresh tokens (or a blocklist).",
+      "concept": "jwt revocation tradeoff",
+      "difficulty": "medium"
+    },
+    {
+      "id": "api-auth-jwt-sessions-q4",
+      "question": "Why should production apps pair **short-lived Access Tokens (5–15 min)** with **long-lived Refresh Tokens**?",
+      "options": [
+        "To force users to re-enter their password every 10 minutes",
+        "If an access token is leaked, its damage window is tiny, while the refresh token (stored safely, e.g. `HttpOnly` cookie, and rotatable in DB) keeps the user logged in",
+        "Access tokens cannot store `sub`",
+        "Refresh tokens skip TLS"
+      ],
+      "correct": 1,
+      "explanation": "Short access TTL limits exposure while revocable, rotating refresh tokens maintain seamless UX and instant revocation.",
+      "concept": "access vs refresh tokens",
+      "difficulty": "medium"
+    },
+    {
+      "id": "api-auth-jwt-sessions-q5",
+      "question": "Why should you **never** store passwords with plain `SHA-256`, and instead use **`bcrypt` / `Argon2`**?",
+      "options": [
+        "SHA-256 is too slow",
+        "SHA-256 is fast on GPUs (billions of guesses/sec) and lacks built-in per-user salt; `Argon2`/`bcrypt` are deliberately slow, memory-hard, and salted",
+        "SHA-256 cannot hash strings",
+        "`bcrypt` is reversible encryption"
+      ],
+      "correct": 1,
+      "explanation": "Password hashing must be computationally expensive and salted to defeat rainbow tables and GPU brute-force attacks.",
+      "concept": "password hashing bcrypt argon2",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-auth-jwt-sessions-q6",
+      "question": "What is the difference between **Authentication (`AuthN`)** and **Authorization (`AuthZ`)**?",
+      "options": [
+        "AuthN verifies *who you are* (`401` if invalid); AuthZ checks *what you are allowed to do* (`403` if denied)",
+        "AuthZ verifies passwords; AuthN checks admin roles",
+        "They are synonyms",
+        "OAuth only does AuthN"
+      ],
+      "correct": 0,
+      "explanation": "Authentication establishes identity; Authorization enforces permissions (e.g., RBAC or resource ownership).",
+      "concept": "authn vs authz",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-auth-jwt-sessions-q7",
+      "question": "In **OAuth 2.0 Authorization Code Flow**, why does the backend exchange the short-lived `code` for tokens instead of sending the `access_token` directly in the browser URL?",
+      "options": [
+        "URLs cannot hold strings",
+        "Tokens in URL fragments/query params leak into browser history, server logs, and `Referer` headers; server-to-server exchange with `client_secret`/PKCE keeps tokens safe",
+        "OAuth forbids HTTPS",
+        "Only `code` is encrypted"
+      ],
+      "correct": 1,
+      "explanation": "Authorization Code + PKCE keeps actual access/refresh tokens off the browser URL bar.",
+      "concept": "oauth2 authorization code",
+      "difficulty": "medium"
+    },
+    {
+      "id": "api-auth-jwt-sessions-q8",
+      "question": "When verifying a JWT on the server, why must you explicitly enforce allowed algorithms (e.g., `algorithms=['HS256']` or `['RS256']`)?",
+      "options": [
+        "To make Base64 faster",
+        "To prevent the classic **`alg: \"none\"` attack** or RS256-to-HS256 key-confusion attacks where an attacker alters the JWT header",
+        "JWTs have no header",
+        "To bypass expiration checks"
+      ],
+      "correct": 1,
+      "explanation": "Never trust the `alg` field inside an untrusted JWT header without allowlisting the expected verification algorithm.",
+      "concept": "jwt algorithm confusion",
+      "difficulty": "hard"
+    },
+    {
+      "id": "api-auth-jwt-sessions-q9",
+      "question": "Why is an **`HttpOnly; Secure; SameSite=Lax`** cookie often safer than `localStorage` for storing auth tokens?",
+      "options": [
+        "`localStorage` is cleared every 5 minutes",
+        "Any JavaScript XSS vulnerability can read `localStorage`, whereas `HttpOnly` cookies cannot be accessed by `document.cookie`",
+        "`localStorage` cannot store strings",
+        "Cookies are encrypted by default"
+      ],
+      "correct": 1,
+      "explanation": "`HttpOnly` protects tokens from XSS exfiltration, while `SameSite` + `Secure` protect against CSRF and plaintext sniffing.",
+      "concept": "httponly cookie vs localstorage",
+      "difficulty": "medium"
+    },
+    {
+      "id": "api-auth-jwt-sessions-q10",
+      "question": "What is **IDOR (Insecure Direct Object Reference)**?",
+      "options": [
+        "A slow SQL index",
+        "An authorization bug where an endpoint checks `is_logged_in` but forgets to verify `invoice.user_id == current_user.id`, letting users read others' records by changing `/invoices/101` to `/invoices/102`",
+        "An expired JWT",
+        "A missing CORS header"
+      ],
+      "correct": 1,
+      "explanation": "Always scope queries and mutations by the authenticated `user_id` (`WHERE id = $1 AND user_id = $2`).",
+      "concept": "idor ownership check",
+      "difficulty": "medium"
+    }
+  ]
+}

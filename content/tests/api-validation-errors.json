@@ -1,0 +1,141 @@
+{
+  "topic_id": "api-validation-errors",
+  "title": "Input Validation & Error Handling",
+  "questions": [
+    {
+      "id": "api-validation-errors-q1",
+      "question": "Why must APIs validate input on the **server** even if the React/HTML frontend already has form validation?",
+      "options": [
+        "Frontend validation doesn't work on Chrome",
+        "Attackers and scripts can bypass the UI and send arbitrary payloads directly via `curl` or Postman",
+        "Server validation is only for formatting dates",
+        "Browsers strip JSON validation"
+      ],
+      "correct": 1,
+      "explanation": "Client-side validation is only a UX convenience; the server is the security and data-integrity boundary.",
+      "concept": "server side validation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-validation-errors-q2",
+      "question": "Which HTTP status codes represent **malformed/invalid client input** vs **unexpected server crash**?",
+      "options": [
+        "`500` for invalid input; `400` for server crash",
+        "`400 Bad Request` / `422 Unprocessable Entity` for invalid input; `500 Internal Server Error` for unhandled server errors",
+        "`200` for both with `{ ok: false }`",
+        "`404` for invalid input; `401` for server crash"
+      ],
+      "correct": 1,
+      "explanation": "Returning `4xx` for client validation mistakes and `5xx` for server bugs keeps monitoring/alerting accurate.",
+      "concept": "400 422 vs 500",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-validation-errors-q3",
+      "question": "What is **Mass Assignment (Over-Posting)**, and how do you prevent it?",
+      "options": [
+        "Uploading large images; fixed with compression",
+        "Passing `req.body` directly into a DB `create/update`, letting an attacker inject `{ \"role\": \"admin\" }`; fixed by **explicitly allowlisting** allowed fields via a schema (Zod/Pydantic)",
+        "Sending too many requests per second",
+        "Using `PATCH` instead of `PUT`"
+      ],
+      "correct": 1,
+      "explanation": "Strict schema allowlisting strips unexpected fields like `role` or `is_verified` before touching the database.",
+      "concept": "mass assignment prevention",
+      "difficulty": "medium"
+    },
+    {
+      "id": "api-validation-errors-q4",
+      "question": "Why should a production API NEVER return raw database errors or full stack traces in a `500` JSON response?",
+      "options": [
+        "JSON cannot encode newlines",
+        "Stack traces leak internal file paths, SQL table names, library versions, and secrets useful to attackers",
+        "It makes the response 10x slower",
+        "Browsers crash on stack traces"
+      ],
+      "correct": 1,
+      "explanation": "Log the full stack trace internally with a `request_id`, and return a generic safe message + `request_id` to the client.",
+      "concept": "safe error responses",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-validation-errors-q5",
+      "question": "Which status code is standard when `POST /api/users` fails because an account with that `email` already exists?",
+      "options": ["200 OK", "409 Conflict", "502 Bad Gateway", "401 Unauthorized"],
+      "correct": 1,
+      "explanation": "`409 Conflict` communicates a resource state/uniqueness conflict cleanly.",
+      "concept": "409 conflict",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-validation-errors-q6",
+      "question": "What makes a structured JSON error payload (like RFC 9457 Problem Details) helpful to frontend clients?",
+      "options": [
+        "It returns HTML pages instead of JSON",
+        "A consistent shape (`error.code`, `error.message`, `error.fields`, `request_id`) lets UIs highlight exact invalid form fields reliably",
+        "It hides which field failed",
+        "It always returns HTTP 200"
+      ],
+      "correct": 1,
+      "explanation": "Consistent machine-readable error codes and per-field messages let the frontend handle validation gracefully.",
+      "concept": "consistent error schema",
+      "difficulty": "medium"
+    },
+    {
+      "id": "api-validation-errors-q7",
+      "question": "What is the difference between **Syntactic validation** and **Semantic validation**?",
+      "options": [
+        "Syntactic checks format/types (`email` is a valid string, `qty` is int > 0); Semantic checks business rules (`qty <= available_stock` in DB)",
+        "Semantic checks JSON syntax",
+        "Syntactic requires database queries",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Check cheap syntactic/schema rules first (`400`/`422`) before running expensive DB lookups for semantic rules.",
+      "concept": "syntactic vs semantic validation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "api-validation-errors-q8",
+      "question": "What should an API do if a client sends `Content-Type: text/plain` or invalid malformed JSON to a JSON endpoint?",
+      "options": [
+        "Return `500 Internal Server Error`",
+        "Return `415 Unsupported Media Type` (or `400 Bad Request` for malformed JSON syntax)",
+        "Execute the string as JavaScript",
+        "Return `200 OK`"
+      ],
+      "correct": 1,
+      "explanation": "Rejecting unsupported media types (`415`) and malformed JSON (`400`) prevents unhandled parser crashes.",
+      "concept": "content type validation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "api-validation-errors-q9",
+      "question": "Why should you enforce **request body size limits** (e.g., `1 MB` max JSON) on API endpoints?",
+      "options": [
+        "To speed up DNS",
+        "To prevent Memory Exhaustion / Denial-of-Service attacks from multi-hundred-megabyte payloads",
+        "Because JSON only supports 1 MB",
+        "To enable CORS"
+      ],
+      "correct": 1,
+      "explanation": "Unbounded JSON parsing lets an attacker exhaust server RAM with a single huge request.",
+      "concept": "payload size limits",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-validation-errors-q10",
+      "question": "In Express/FastAPI, why use a **centralized global error-handling middleware** instead of duplicating `try/catch` formatting in every route?",
+      "options": [
+        "Global middleware makes SQL faster",
+        "It guarantees every unhandled or custom `AppError` logs consistently and returns the exact same safe JSON error format",
+        "It removes the need for status codes",
+        "It disables async/await"
+      ],
+      "correct": 1,
+      "explanation": "Centralized error handling eliminates boilerplate and prevents accidental stack-trace leaks on new routes.",
+      "concept": "global error middleware",
+      "difficulty": "easy"
+    }
+  ]
+}

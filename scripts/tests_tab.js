@@ -52,7 +52,11 @@
     'test-unit-assertions',
     'test-mocking-isolation',
     'test-debugging-breakpoints',
-    'test-integration-basics'
+    'test-integration-basics',
+    'api-rest-resources',
+    'api-validation-errors',
+    'api-auth-jwt-sessions',
+    'api-pagination-filtering'
   ]);
 
   let state = {

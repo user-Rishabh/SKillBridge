@@ -1,0 +1,136 @@
+{
+  "topic_id": "api-rest-resources",
+  "title": "Resource Naming & CRUD Endpoints",
+  "questions": [
+    {
+      "id": "api-rest-resources-q1",
+      "question": "Which endpoint follows RESTful resource-naming conventions for deleting order `42`?",
+      "options": [
+        "GET /api/deleteOrder?id=42",
+        "DELETE /api/orders/42",
+        "POST /api/order/delete/42",
+        "PUT /api/remove_order/42"
+      ],
+      "correct": 1,
+      "explanation": "REST uses plural nouns (`/orders/42`) for resource paths and HTTP methods (`DELETE`) to express the action.",
+      "concept": "plural noun urls",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-rest-resources-q2",
+      "question": "Which HTTP status code should a successful `POST /api/users` creation endpoint return?",
+      "options": ["200 OK", "201 Created", "204 No Content", "301 Moved Permanently"],
+      "correct": 1,
+      "explanation": "`201 Created` (ideally with a `Location` header pointing to `/api/users/<id>`) explicitly signals a new resource was created.",
+      "concept": "201 created",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-rest-resources-q3",
+      "question": "What does **Statelessness** mean in REST architecture?",
+      "options": [
+        "The server cannot use a database",
+        "Each request must contain all information (such as auth token) needed to process it; the server stores no hidden client session context between requests",
+        "Only `GET` requests are allowed",
+        "Responses cannot return JSON"
+      ],
+      "correct": 1,
+      "explanation": "Stateless servers allow any backend instance behind a load balancer to handle any request independently.",
+      "concept": "rest statelessness",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-rest-resources-q4",
+      "question": "How should you represent a nested relationship such as fetching all comments belonging to post `15`?",
+      "options": [
+        "GET /api/getPostComments?postId=15",
+        "GET /api/posts/15/comments",
+        "POST /api/comments/post/15",
+        "GET /api/post/15/comment_list"
+      ],
+      "correct": 1,
+      "explanation": "Nested plural resources (`/posts/15/comments`) express ownership hierarchy cleanly.",
+      "concept": "nested resources",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-rest-resources-q5",
+      "question": "What is the difference between `PUT /api/users/7` and `PATCH /api/users/7`?",
+      "options": [
+        "`PUT` replaces the entire user resource; `PATCH` updates only the specific fields included in the request body",
+        "`PATCH` creates a new user; `PUT` deletes it",
+        "`PUT` is unsafe; `PATCH` is safe",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "`PUT` expects a full replacement representation, whereas `PATCH` applies partial field updates.",
+      "concept": "put vs patch crud",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-rest-resources-q6",
+      "question": "Why should you version public REST APIs (e.g., `/api/v1/orders`)?",
+      "options": [
+        "To bypass HTTPS",
+        "So breaking schema or response changes can ship in `/api/v2/` without breaking older mobile or third-party clients still on `/api/v1/`",
+        "Because browsers reject unversioned JSON",
+        "To double database speed"
+      ],
+      "correct": 1,
+      "explanation": "Versioning gives existing clients a safe migration window when payload contracts evolve.",
+      "concept": "api versioning",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-rest-resources-q7",
+      "question": "Why is `GET /api/orders/42/cancel` an anti-pattern?",
+      "options": [
+        "`GET` URLs cannot contain numbers",
+        "`GET` must be **safe** (read-only) with no side effects—browsers, link prefetchers, or crawlers could accidentally cancel the order",
+        "`GET` cannot return 200 OK",
+        "`cancel` is a reserved keyword in HTTP"
+      ],
+      "correct": 1,
+      "explanation": "State-mutating actions should use `POST`, `PATCH`, or `DELETE`, never `GET`.",
+      "concept": "safe get rule",
+      "difficulty": "medium"
+    },
+    {
+      "id": "api-rest-resources-q8",
+      "question": "For a non-CRUD action like triggering a password reset email, what is the cleanest RESTful design?",
+      "options": [
+        "GET /api/resetPassword?email=...",
+        "POST /api/password-resets (treating the reset request/token as a created resource)",
+        "DELETE /api/users/password",
+        "PUT /api/email"
+      ],
+      "correct": 1,
+      "explanation": "Modeling an action as creating a process/event resource (`POST /api/password-resets` or `POST /api/orders/42/cancel`) keeps HTTP semantics clean.",
+      "concept": "action endpoints",
+      "difficulty": "medium"
+    },
+    {
+      "id": "api-rest-resources-q9",
+      "question": "How can a payment `POST /api/payments` endpoint be made **idempotent** so network retries don't double-charge a customer?",
+      "options": [
+        "Switch the endpoint to `GET`",
+        "Require an `Idempotency-Key` header from the client and cache/deduplicate the result on the server",
+        "Disable timeouts",
+        "Return `204 No Content`"
+      ],
+      "correct": 1,
+      "explanation": "Storing the first response keyed by `Idempotency-Key` lets retries safely return the original outcome without charging twice.",
+      "concept": "idempotency key post",
+      "difficulty": "medium"
+    },
+    {
+      "id": "api-rest-resources-q10",
+      "question": "Which status code is appropriate when `GET /api/orders/9999` finds no matching order?",
+      "options": ["200 OK with empty string", "404 Not Found", "500 Internal Server Error", "401 Unauthorized"],
+      "correct": 1,
+      "explanation": "`404 Not Found` clearly indicates the requested resource ID does not exist (while `GET /api/orders` with zero items returns `200 OK` with `[]`).",
+      "concept": "404 vs empty list",
+      "difficulty": "easy"
+    }
+  ]
+}

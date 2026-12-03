@@ -1,0 +1,146 @@
+{
+  "topic_id": "api-pagination-filtering",
+  "title": "Pagination, Filtering & Rate Limiting",
+  "questions": [
+    {
+      "id": "api-pagination-filtering-q1",
+      "question": "Why does **Offset/Limit pagination** (`OFFSET 100000 LIMIT 20`) become slow on large SQL tables?",
+      "options": [
+        "`OFFSET` disables `WHERE`",
+        "The database still has to scan and discard the first `100,000` rows before returning the next 20",
+        "SQL cannot sort more than 1,000 rows",
+        "JSON serialization fails above 100,000"
+      ],
+      "correct": 1,
+      "explanation": "Deep offset pagination scales `O(offset + limit)`, whereas **Cursor (Keyset) pagination** jumps straight to `WHERE id > cursor` via an index in `O(log n)`.",
+      "concept": "offset vs cursor performance",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-pagination-filtering-q2",
+      "question": "What consistency bug happens in **Offset pagination** when new rows are inserted while a user scrolls from Page 1 to Page 2?",
+      "options": [
+        "Page 2 returns 500 Internal Server Error",
+        "Items shift down, causing **duplicate items** from Page 1 to reappear at the top of Page 2 (or skipped items on deletes)",
+        "The database locks permanently",
+        "Total count becomes negative"
+      ],
+      "correct": 1,
+      "explanation": "Cursor (keyset) pagination anchors to the last seen `(created_at, id)` rather than a shifting row offset, preventing duplicates on live feeds.",
+      "concept": "offset duplicate drift",
+      "difficulty": "medium"
+    },
+    {
+      "id": "api-pagination-filtering-q3",
+      "question": "Why must **Cursor pagination** include a unique tie-breaker (like `(created_at, id)`) in `ORDER BY` when sorting by a non-unique timestamp?",
+      "options": [
+        "Timestamps cannot be indexed",
+        "If two rows share the exact same `created_at`, `WHERE created_at < cursor` can skip one of them; `(created_at, id)` gives a strict total order",
+        "SQL requires 2 columns in `ORDER BY`",
+        "To make cursors human-readable"
+      ],
+      "correct": 1,
+      "explanation": "Row-value comparison `(created_at, id) < (last_ts, last_id)` guarantees no ties are skipped or repeated.",
+      "concept": "cursor tie breaker",
+      "difficulty": "hard"
+    },
+    {
+      "id": "api-pagination-filtering-q4",
+      "question": "When IS **Offset pagination** still preferred over Cursor pagination?",
+      "options": [
+        "On infinite-scroll social feeds",
+        "In admin tables where users need to jump directly to 'Page 7', sort by arbitrary columns, and total rows are moderate",
+        "On billion-row append-only logs",
+        "Never"
+      ],
+      "correct": 1,
+      "explanation": "Cursor pagination only supports Next/Prev navigation, whereas Offset pagination supports arbitrary page jumping (`?page=7`).",
+      "concept": "when to use offset",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-pagination-filtering-q5",
+      "question": "Why should every paginated list endpoint enforce a **maximum `limit`** (e.g., `min(requested_limit, 100)`)?",
+      "options": [
+        "JSON arrays max out at 100 items",
+        "So a caller passing `?limit=1000000` cannot trigger an OOM crash or full-table dump",
+        "To hide total count",
+        "To enable caching"
+      ],
+      "correct": 1,
+      "explanation": "Clamping `limit` protects DB memory, network bandwidth, and serialization time.",
+      "concept": "max limit clamping",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-pagination-filtering-q6",
+      "question": "When implementing `?sort=-created_at` (dynamic sorting) in a SQL-backed API, why MUST you **allowlist** sortable column names?",
+      "options": [
+        "SQL cannot sort descending",
+        "Interpolating raw `?sort=` directly into `ORDER BY` opens a **SQL Injection** vulnerability because column names cannot use `?` bind parameters",
+        "Allowlisting disables indexes",
+        "Only primary keys can be sorted"
+      ],
+      "correct": 1,
+      "explanation": "Map allowed API sort keys (`\"created_at\"`, `\"price\"`) via a strict dictionary before building `ORDER BY`.",
+      "concept": "sort allowlist sqli",
+      "difficulty": "medium"
+    },
+    {
+      "id": "api-pagination-filtering-q7",
+      "question": "How can a Cursor-paginated endpoint know `has_more: true/false` **without** running a slow `SELECT COUNT(*)`?",
+      "options": [
+        "Guess based on page number",
+        "Query `LIMIT (page_size + 1)` rows—if `page_size + 1` rows come back, `has_more = true` and return only the first `page_size` items",
+        "Always return `has_more: true`",
+        "Count rows in JavaScript after fetching all rows"
+      ],
+      "correct": 1,
+      "explanation": "The `N + 1` fetch trick avoids an expensive full-table `COUNT(*)` query while giving exact `has_more` accuracy.",
+      "concept": "limit plus one has_more",
+      "difficulty": "medium"
+    },
+    {
+      "id": "api-pagination-filtering-q8",
+      "question": "Why are **opaque Base64-encoded cursors** (e.g. `cursor=eyJpZCI6NDJ9`) often returned instead of raw SQL IDs?",
+      "options": [
+        "Base64 encrypts data with AES-256",
+        "It hides internal DB schema/key structure so clients treat the cursor as an opaque token, letting the backend evolve cursor fields safely",
+        "Raw integers cannot go in URL query strings",
+        "Base64 shrinks integer size"
+      ],
+      "correct": 1,
+      "explanation": "Opaque cursors prevent clients from parsing or forging assumptions about internal column names.",
+      "concept": "opaque cursors",
+      "difficulty": "medium"
+    },
+    {
+      "id": "api-pagination-filtering-q9",
+      "question": "Which standard HTTP headers communicate remaining rate-limit quota to API clients?",
+      "options": [
+        "`Content-Type` and `Accept`",
+        "`X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset` (and `Retry-After` on `429`)",
+        "`ETag` and `Last-Modified`",
+        "`Set-Cookie` and `Origin`"
+      ],
+      "correct": 1,
+      "explanation": "Rate-limit headers let well-behaved SDKs throttle or back off gracefully before hitting `429 Too Many Requests`.",
+      "concept": "rate limit headers",
+      "difficulty": "easy"
+    },
+    {
+      "id": "api-pagination-filtering-q10",
+      "question": "For filtering an endpoint like `GET /api/products?category=books&min_price=100&max_price=500`, why should the backend build parameterized `WHERE` clauses conditionally?",
+      "options": [
+        "To avoid SQL injection while only applying filters that the caller actually provided",
+        "Because `GET` cannot have query parameters",
+        "To disable indexes",
+        "To return XML instead of JSON"
+      ],
+      "correct": 0,
+      "explanation": "Parameterized query building (`params.push(...)`) prevents SQL injection while keeping optional filters clean and index-friendly.",
+      "concept": "safe dynamic filtering",
+      "difficulty": "easy"
+    }
+  ]
+}
