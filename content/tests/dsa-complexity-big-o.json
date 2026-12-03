@@ -1,0 +1,101 @@
+{
+  "topic_id": "dsa-complexity-big-o",
+  "title": "Time & Space Complexity (Big-O)",
+  "questions": [
+    {
+      "id": "dsa-complexity-big-o-q1",
+      "question": "What is the worst-case time complexity of this function?\n\n```python\ndef fn(n):\n    i = 1\n    while i < n:\n        i *= 2\n```",
+      "options": ["O(n)", "O(log n)", "O(n log n)", "O(sqrt(n))"],
+      "correct": 1,
+      "explanation": "Because `i` doubles on every iteration (`1, 2, 4, ..., 2^k`), the loop terminates when `2^k >= n`, which takes `O(log n)` steps.",
+      "concept": "logarithmic loop",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-complexity-big-o-q2",
+      "question": "What is the time complexity of the following nested loop?\n\n```python\nfor i in range(n):\n    j = 1\n    while j < n:\n        j *= 2\n```",
+      "options": ["O(n)", "O(n^2)", "O(n log n)", "O(log^2 n)"],
+      "correct": 2,
+      "explanation": "The outer loop runs `n` times and the inner loop doubles `j` (`O(log n)` times per outer iteration), giving `O(n log n)` total.",
+      "concept": "nested loop complexity",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-complexity-big-o-q3",
+      "question": "What is the tight Big-O time complexity of building a string by repeated concatenation (`s += ch`) inside a loop of length `n` in languages with immutable strings like Python or Java?",
+      "options": ["O(1)", "O(n)", "O(n log n)", "O(n^2)"],
+      "correct": 3,
+      "explanation": "Because immutable strings must copy all existing characters on each `+=`, total work is `1 + 2 + ... + n = O(n^2)` unless using a list/StringBuilder.",
+      "concept": "string concatenation cost",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-complexity-big-o-q4",
+      "question": "What is the auxiliary space complexity of recursive DFS on a balanced binary tree with `n` nodes (excluding the input tree)?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+      "correct": 1,
+      "explanation": "Recursive calls sit on the call stack up to the tree height. A balanced binary tree has height `O(log n)`.",
+      "concept": "recursion stack space",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-complexity-big-o-q5",
+      "question": "Which recurrence relation corresponds to Merge Sort?",
+      "options": [
+        "T(n) = T(n - 1) + O(1)",
+        "T(n) = 2T(n / 2) + O(n)",
+        "T(n) = T(n / 2) + O(1)",
+        "T(n) = 2T(n - 1) + O(1)"
+      ],
+      "correct": 1,
+      "explanation": "Merge Sort splits the array into 2 halves (`2T(n/2)`) and merges them in linear time (`O(n)`), solving to `O(n log n)`.",
+      "concept": "recurrence relations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-complexity-big-o-q6",
+      "question": "What is the amortized time complexity of `list.append(x)` in Python (or `ArrayList.add(x)` in Java) over `n` insertions?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n^2)"],
+      "correct": 0,
+      "explanation": "Dynamic arrays double their capacity when full. Although an occasional resize costs `O(n)`, total copy work across `n` appends is `O(n)`, so each append is `O(1)` amortized.",
+      "concept": "amortized analysis",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-complexity-big-o-q7",
+      "question": "Suppose an algorithm takes `O(n^2)` time and runs in 20 ms for `n = 1,000`. Roughly how long will it take for `n = 10,000`?",
+      "options": ["200 ms", "400 ms", "2,000 ms (2 s)", "20,000 ms (20 s)"],
+      "correct": 2,
+      "explanation": "Increasing `n` by 10x increases `n^2` work by `10^2 = 100x`: `20 ms × 100 = 2,000 ms`.",
+      "concept": "growth scaling",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-complexity-big-o-q8",
+      "question": "What is the time complexity of the following loop?\n\n```python\nfor i in range(n):\n    for j in range(i, n):\n        pass\n```",
+      "options": ["O(n)", "O(n log n)", "O(n^2)", "O(2^n)"],
+      "correct": 2,
+      "explanation": "The inner loop runs `n + (n-1) + ... + 1 = n(n+1)/2` times, which simplifies to `O(n^2)`.",
+      "concept": "triangular loop",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-complexity-big-o-q9",
+      "question": "If `n <= 10^5` in a coding test with a 1-second limit (~10^8 operations), which worst-case complexity will reliably TLE (Time Limit Exceeded)?",
+      "options": ["O(n)", "O(n log n)", "O(n sqrt(n))", "O(n^2)"],
+      "correct": 3,
+      "explanation": "For `n = 10^5`, `n^2 = 10^10` operations, which far exceeds ~10^8 operations per second and will time out.",
+      "concept": "constraints to complexity",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-complexity-big-o-q10",
+      "question": "What is the time complexity of checking all subsets of a set of size `n` using recursion?",
+      "options": ["O(n^2)", "O(n log n)", "O(2^n)", "O(n!)"],
+      "correct": 2,
+      "explanation": "Each of the `n` elements has 2 choices (include or exclude), producing `2^n` subsets.",
+      "concept": "exponential complexity",
+      "difficulty": "easy"
+    }
+  ]
+}

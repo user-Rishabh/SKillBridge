@@ -1,0 +1,131 @@
+{
+  "topic_id": "dsa-stacks-queues",
+  "title": "Stacks & Queues",
+  "questions": [
+    {
+      "id": "dsa-stacks-queues-q1",
+      "question": "Which ordering discipline do a Stack and a Queue follow, respectively?",
+      "options": [
+        "FIFO and LIFO",
+        "LIFO and FIFO",
+        "Sorted and Unsorted",
+        "LIFO and Random"
+      ],
+      "correct": 1,
+      "explanation": "A Stack is Last-In, First-Out (LIFO), while a Queue is First-In, First-Out (FIFO).",
+      "concept": "lifo vs fifo",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-stacks-queues-q2",
+      "question": "In Python, why should you use `collections.deque` instead of a regular `list` for a Queue?",
+      "options": [
+        "`list` cannot store strings",
+        "`list.pop(0)` takes O(n) time, whereas `deque.popleft()` takes O(1) time",
+        "`deque` automatically sorts elements",
+        "`list` does not support `append()`"
+      ],
+      "correct": 1,
+      "explanation": "`list.pop(0)` shifts all remaining elements left (`O(n)`), while `deque.popleft()` is `O(1)`.",
+      "concept": "deque performance",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-stacks-queues-q3",
+      "question": "When validating balanced brackets `\"([{}])\"` with a stack, what must be checked at the very end after scanning all characters?",
+      "options": [
+        "That the stack length is even",
+        "That the stack is empty",
+        "That the top element is `'('`",
+        "Nothing—if no mismatch occurred inside the loop, it is always valid"
+      ],
+      "correct": 1,
+      "explanation": "An input like `\"((\"` causes no mismatch inside the loop but leaves unclosed brackets on the stack; the stack must be empty at the end.",
+      "concept": "valid parentheses",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-stacks-queues-q4",
+      "question": "In the `Next Greater Element` problem, what is the time complexity of the **monotonic decreasing stack** approach on an array of size `n`?",
+      "options": ["O(n^2)", "O(n log n)", "O(n)", "O(log n)"],
+      "correct": 2,
+      "explanation": "Each element is pushed onto the stack once and popped at most once, so total work across the entire array is `O(n)`.",
+      "concept": "monotonic stack",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-stacks-queues-q5",
+      "question": "How do you implement a `MinStack` supporting `push`, `pop`, `top`, and `getMin` all in `O(1)` time?",
+      "options": [
+        "Sort the stack after every push",
+        "Maintain a parallel min-stack (or store `(val, current_min)` pairs)",
+        "Scan the stack during `getMin`",
+        "Use a binary search tree only"
+      ],
+      "correct": 1,
+      "explanation": "Storing the running minimum alongside each pushed element ensures `pop()` restores the previous minimum in `O(1)` time.",
+      "concept": "min stack",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-stacks-queues-q6",
+      "question": "When implementing a Queue using two Stacks (`in_stack` and `out_stack`), what is the amortized time complexity of `dequeue`?",
+      "options": ["O(n)", "O(log n)", "O(1)", "O(n^2)"],
+      "correct": 2,
+      "explanation": "Each element moves from `in_stack` to `out_stack` at most once, so `n` operations cost `O(n)` total (`O(1)` amortized per operation).",
+      "concept": "queue using two stacks",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-stacks-queues-q7",
+      "question": "Which data structure solves `Sliding Window Maximum` in `O(n)` time?",
+      "options": [
+        "Two Pointers without extra memory",
+        "Monotonic decreasing deque storing indices",
+        "HashMap of frequencies",
+        "Adjacency list"
+      ],
+      "correct": 1,
+      "explanation": "A monotonic decreasing deque keeps useful candidate indices in descending value order and drops out-of-window indices from the front in `O(1)` amortized.",
+      "concept": "monotonic deque",
+      "difficulty": "hard"
+    },
+    {
+      "id": "dsa-stacks-queues-q8",
+      "question": "What happens when an expression in Reverse Polish Notation (postfix) `[\"2\", \"1\", \"+\", \"3\", \"*\"]` is evaluated using a stack?",
+      "options": ["7", "9", "5", "6"],
+      "correct": 1,
+      "explanation": "`2 + 1 = 3`, then `3 * 3 = 9`.",
+      "concept": "postfix evaluation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-stacks-queues-q9",
+      "question": "In a circular queue backed by an array of capacity `k`, how do you advance the `rear` index cleanly?",
+      "options": [
+        "rear = rear + 1",
+        "rear = (rear + 1) % k",
+        "rear = rear * 2",
+        "rear = k - rear"
+      ],
+      "correct": 1,
+      "explanation": "Modulo arithmetic `(rear + 1) % k` wraps `rear` back to `0` when it reaches the end of the fixed-size buffer.",
+      "concept": "circular queue",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-stacks-queues-q10",
+      "question": "Which traversal algorithm uses a **Queue** natively to explore nodes level by level?",
+      "options": [
+        "Depth-First Search (DFS)",
+        "Breadth-First Search (BFS)",
+        "Post-order Traversal",
+        "Binary Search"
+      ],
+      "correct": 1,
+      "explanation": "BFS processes nodes in FIFO order of discovery using a Queue, visiting all nodes at distance `d` before distance `d + 1`.",
+      "concept": "bfs queue",
+      "difficulty": "easy"
+    }
+  ]
+}

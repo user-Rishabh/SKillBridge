@@ -1,0 +1,131 @@
+{
+  "topic_id": "dsa-trees-graphs",
+  "title": "Trees & Graphs (BFS/DFS)",
+  "questions": [
+    {
+      "id": "dsa-trees-graphs-q1",
+      "question": "Which binary tree traversal visits nodes in **sorted ascending order** for a valid Binary Search Tree (BST)?",
+      "options": ["Pre-order", "In-order (Left, Root, Right)", "Post-order", "Level-order"],
+      "correct": 1,
+      "explanation": "In a BST, all left-subtree values are smaller than root and all right-subtree values are larger, so In-order visits them in sorted order.",
+      "concept": "bst inorder traversal",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-trees-graphs-q2",
+      "question": "Which algorithm guarantees finding the **shortest path** (fewest edges) in an **unweighted** graph?",
+      "options": ["DFS", "BFS", "Topological Sort", "Kruskal's Algorithm"],
+      "correct": 1,
+      "explanation": "BFS explores vertices in order of increasing distance (hop count) from the source, guaranteeing the shortest unweighted path.",
+      "concept": "bfs shortest path",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-trees-graphs-q3",
+      "question": "When running BFS on a graph, when should you add a neighbor to the `visited` set?",
+      "options": [
+        "When popping it from the queue",
+        "Immediately when pushing/enqueuing it into the queue",
+        "Only after visiting all its children",
+        "Graphs don't need a `visited` set"
+      ],
+      "correct": 1,
+      "explanation": "Marking `visited` upon **enqueuing** prevents multiple parents from pushing the same node into the queue repeatedly.",
+      "concept": "bfs visited timing",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-trees-graphs-q4",
+      "question": "What is the time complexity of BFS or DFS on a graph with `V` vertices and `E` edges stored as an adjacency list?",
+      "options": ["O(V * E)", "O(V + E)", "O(V^2)", "O(E log V)"],
+      "correct": 1,
+      "explanation": "Each vertex is visited once (`O(V)`) and each edge is inspected at most twice (`O(E)`), giving `O(V + E)`.",
+      "concept": "graph traversal complexity",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-trees-graphs-q5",
+      "question": "Which condition makes a directed graph eligible for **Topological Sort**?",
+      "options": [
+        "It must be a complete graph",
+        "It must be a Directed Acyclic Graph (DAG — no cycles)",
+        "All edge weights must be positive",
+        "It must be a binary tree"
+      ],
+      "correct": 1,
+      "explanation": "A cycle (`A -> B -> A`) creates a circular dependency with no valid linear ordering; only DAGs have topological orderings.",
+      "concept": "topological sort dag",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-trees-graphs-q6",
+      "question": "In Kahn's BFS algorithm for Topological Sort, how do you detect a **cycle** in the graph?",
+      "options": [
+        "Any node has out-degree 0",
+        "The number of nodes processed in topological order is less than `V`",
+        "A node has in-degree > 1",
+        "The queue becomes empty after 1 step"
+      ],
+      "correct": 1,
+      "explanation": "Nodes inside or blocked by a cycle never reach `in_degree == 0`, so fewer than `V` vertices are popped.",
+      "concept": "cycle detection kahn",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-trees-graphs-q7",
+      "question": "Why is checking `node.left.val < node.val < node.right.val` locally at each node NOT enough to validate a Binary Search Tree?",
+      "options": [
+        "BSTs can have duplicate keys only",
+        "A node deep in the left subtree could still exceed an ancestor's value unless `(low, high)` bounds are passed down",
+        "Right children can be smaller than root",
+        "In-order traversal only works on balanced trees"
+      ],
+      "correct": 1,
+      "explanation": "Every node in the entire left subtree must be `< root.val`, not just its immediate parent—pass `(min_bound, max_bound)` recursively.",
+      "concept": "validate bst trap",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-trees-graphs-q8",
+      "question": "In `Number of Islands` on a `m × n` grid, how does DFS/BFS avoid revisiting land cells without a separate `visited` matrix?",
+      "options": [
+        "Sort the grid rows",
+        "Mutate visited `'1'` cells to `'0'` (or `'#'`) in-place",
+        "Only move right and down",
+        "Use a binary search tree"
+      ],
+      "correct": 1,
+      "explanation": "Marking visited `'1'` cells as `'0'` sinks the island in-place so each cell is processed at most once.",
+      "concept": "grid dfs flood fill",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-trees-graphs-q9",
+      "question": "In a **Lowest Common Ancestor (LCA)** recursion on a general binary tree, if both `left` and `right` recursive calls return non-null nodes for `p` and `q`, what does the current `root` represent?",
+      "options": [
+        "A leaf node",
+        "The Lowest Common Ancestor of `p` and `q`",
+        "An invalid branch",
+        "The deepest node"
+      ],
+      "correct": 1,
+      "explanation": "If `p` is found in one subtree and `q` in the other, `root` is the exact split point—their Lowest Common Ancestor.",
+      "concept": "lca binary tree",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-trees-graphs-q10",
+      "question": "For a **sparse** graph (`E << V^2`), why is an **Adjacency List** preferred over an **Adjacency Matrix**?",
+      "options": [
+        "Adjacency Matrix cannot represent directed graphs",
+        "Adjacency List uses `O(V + E)` space instead of `O(V^2)` and iterates only existing neighbors",
+        "Adjacency List checks if `(u, v)` is an edge in O(1) always",
+        "Adjacency Matrix cannot store weights"
+      ],
+      "correct": 1,
+      "explanation": "When `V = 10^5` and `E = 2*10^5`, an adjacency matrix needs `10^10` entries (OOM), whereas an adjacency list needs only `O(V + E)`.",
+      "concept": "graph representation",
+      "difficulty": "easy"
+    }
+  ]
+}

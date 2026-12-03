@@ -1,0 +1,141 @@
+{
+  "topic_id": "dsa-binary-search",
+  "title": "Binary Search",
+  "questions": [
+    {
+      "id": "dsa-binary-search-q1",
+      "question": "Why do C++/Java engineers write `mid = left + (right - left) // 2` instead of `(left + right) // 2`?",
+      "options": [
+        "It is faster to compute",
+        "It prevents signed 32-bit integer overflow when `left + right` exceeds `INT_MAX`",
+        "It rounds up instead of down",
+        "It works on unsorted arrays"
+      ],
+      "correct": 1,
+      "explanation": "In fixed-width integer languages, `left + right` can overflow before division, whereas `left + (right - left) // 2` stays within bounds.",
+      "concept": "mid overflow prevention",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-binary-search-q2",
+      "question": "In a standard closed-interval binary search (`left = 0, right = n - 1`), what should the `while` condition be?",
+      "options": [
+        "while left < right",
+        "while left <= right",
+        "while left != right",
+        "while left < right - 1"
+      ],
+      "correct": 1,
+      "explanation": "When `left == right`, there is still one uninspected element at `left`, so `while left <= right` ensures it is checked.",
+      "concept": "binary search bounds",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-binary-search-q3",
+      "question": "When searching for the **first occurrence** (lower bound) of `target` in a sorted array with duplicates, what should you do when `nums[mid] == target`?",
+      "options": [
+        "Return `mid` immediately",
+        "Record `ans = mid` and continue searching left (`right = mid - 1`)",
+        "Record `ans = mid` and continue searching right (`left = mid + 1`)",
+        "Linearly scan backward from `mid`"
+      ],
+      "correct": 1,
+      "explanation": "There may be an earlier occurrence to the left of `mid`, so you save `mid` and shrink `right = mid - 1` to keep `O(log n)` time.",
+      "concept": "first occurrence lower bound",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-binary-search-q4",
+      "question": "What is the key insight behind **Binary Search on Answer** (e.g., `Koko Eating Bananas` or `Capacity to Ship Packages`)?",
+      "options": [
+        "The input array of weights must be sorted",
+        "A feasibility predicate `can_finish(mid)` is monotonic (False...False, True...True) over the answer range",
+        "The answer is always the median of the array",
+        "It requires dynamic programming"
+      ],
+      "correct": 1,
+      "explanation": "Whenever `feasible(x)` flips from `False` to `True` monotonically as `x` grows, you can binary search the minimum valid `x`.",
+      "concept": "binary search on answer",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-binary-search-q5",
+      "question": "In a **rotated sorted array** with distinct elements (`[4, 5, 6, 7, 0, 1, 2]`), how do you decide which half to discard at `mid`?",
+      "options": [
+        "Always discard the right half",
+        "One half (`[left..mid]` or `[mid..right]`) is guaranteed sorted; check if `target` lies inside that sorted half",
+        "Compare `nums[0]` and `nums[-1]` only",
+        "Rotated arrays cannot use binary search"
+      ],
+      "correct": 1,
+      "explanation": "At least one side of `mid` is strictly sorted. Checking whether `target` falls in that sorted range tells you in `O(1)` which half to keep.",
+      "concept": "rotated sorted array",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-binary-search-q6",
+      "question": "Roughly how many comparisons does Binary Search need in the worst case on a sorted array of **1 billion** (`10^9`) elements?",
+      "options": ["~30", "~1,000", "~31,622", "~500,000,000"],
+      "correct": 0,
+      "explanation": "`log2(10^9) ≈ 29.9`, so at most ~30 steps are needed.",
+      "concept": "logarithmic scaling",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-binary-search-q7",
+      "question": "In Python's `bisect` module, what is the difference between `bisect_left(a, x)` and `bisect_right(a, x)` when `x` already exists in `a`?",
+      "options": [
+        "`bisect_left` returns the index *after* existing `x`s; `bisect_right` returns the index *before*",
+        "`bisect_left` returns the first index where `a[i] >= x`; `bisect_right` returns the first index where `a[i] > x`",
+        "`bisect_left` works on unsorted lists",
+        "They return identical indices"
+      ],
+      "correct": 1,
+      "explanation": "`bisect_left` gives the leftmost insertion point (first `>= x`), while `bisect_right` gives the rightmost insertion point (first `> x`).",
+      "concept": "bisect module",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-binary-search-q8",
+      "question": "What causes an **infinite loop** when using `while left < right:` with `mid = (left + right) // 2`?",
+      "options": [
+        "Setting `left = mid + 1`",
+        "Setting `left = mid` without biasing `mid` upward (when `right - left == 1`, `mid == left`)",
+        "Using `right = mid`",
+        "Having an even-length array"
+      ],
+      "correct": 1,
+      "explanation": "When `left = 2, right = 3`, `(2 + 3) // 2 = 2 == left`. If a branch sets `left = mid`, the window never shrinks and loops forever.",
+      "concept": "infinite loop bug",
+      "difficulty": "hard"
+    },
+    {
+      "id": "dsa-binary-search-q9",
+      "question": "Why does Binary Search NOT give `O(log n)` time on a **singly linked list**?",
+      "options": [
+        "Linked lists cannot be sorted",
+        "Finding the middle node takes O(n) traversal because there is no O(1) random access",
+        "Linked lists only store strings",
+        "Pointers cannot be compared"
+      ],
+      "correct": 1,
+      "explanation": "Without `O(1)` indexing, reaching `mid` takes `O(n)` steps, making total time `O(n)`.",
+      "concept": "random access requirement",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-binary-search-q10",
+      "question": "How do you search a `m × n` matrix where rows are sorted and the first element of each row is greater than the last element of the previous row?",
+      "options": [
+        "Scan every cell in O(m * n)",
+        "Treat it as a flattened sorted array of length `m * n` and binary search with `row = mid // n, col = mid % n`",
+        "Sort the matrix again",
+        "Use BFS from `(0, 0)`"
+      ],
+      "correct": 1,
+      "explanation": "Mapping 1D index `mid` via `mid // n` and `mid % n` performs a single `O(log(m * n))` binary search.",
+      "concept": "2d matrix binary search",
+      "difficulty": "medium"
+    }
+  ]
+}

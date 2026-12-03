@@ -1,0 +1,141 @@
+{
+  "topic_id": "dsa-dp-basics",
+  "title": "Dynamic Programming Basics",
+  "questions": [
+    {
+      "id": "dsa-dp-basics-q1",
+      "question": "Which two properties must a problem satisfy for Dynamic Programming (DP) to apply?",
+      "options": [
+        "Sorted input and O(1) space",
+        "Overlapping subproblems and optimal substructure",
+        "Greedy choice property and unique elements",
+        "Acyclic graph and negative weights"
+      ],
+      "correct": 1,
+      "explanation": "DP caches solutions to **overlapping subproblems** that combine to build the global optimum (**optimal substructure**).",
+      "concept": "dp prerequisites",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-dp-basics-q2",
+      "question": "What is the difference between **Top-Down DP (Memoization)** and **Bottom-Up DP (Tabulation)**?",
+      "options": [
+        "Memoization uses loops; tabulation uses recursion",
+        "Memoization uses recursion + cache; tabulation fills a DP table iteratively from base cases",
+        "Tabulation is always slower",
+        "Memoization cannot handle 2D states"
+      ],
+      "correct": 1,
+      "explanation": "Top-down starts at the target state recursively with a cache, while bottom-up builds iteratively from base cases without recursion stack overhead.",
+      "concept": "memoization vs tabulation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-dp-basics-q3",
+      "question": "In `Climbing Stairs` (`1` or `2` steps at a time), what is the recurrence relation for `dp[i]`?",
+      "options": [
+        "dp[i] = dp[i - 1] * dp[i - 2]",
+        "dp[i] = dp[i - 1] + dp[i - 2]",
+        "dp[i] = min(dp[i - 1], dp[i - 2]) + 1",
+        "dp[i] = 2 * dp[i - 1]"
+      ],
+      "correct": 1,
+      "explanation": "You can reach step `i` either from step `i - 1` (1 step) or step `i - 2` (2 steps), so the ways add up (Fibonacci).",
+      "concept": "1d dp recurrence",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-dp-basics-q4",
+      "question": "In `House Robber` (cannot rob adjacent houses), what is `dp[i]`?",
+      "options": [
+        "dp[i - 1] + nums[i]",
+        "max(dp[i - 1], dp[i - 2] + nums[i])",
+        "min(dp[i - 1], dp[i - 2]) + nums[i]",
+        "dp[i - 2] + nums[i]"
+      ],
+      "correct": 1,
+      "explanation": "At house `i`, either skip it (`dp[i - 1]`) or rob it and add the best up to `i - 2` (`dp[i - 2] + nums[i]`).",
+      "concept": "house robber recurrence",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-dp-basics-q5",
+      "question": "In `Coin Change` (minimum coins to make `amount`), why is a **greedy** choice (always picking the largest coin) wrong for arbitrary coin sets like `[1, 3, 4]` with `amount = 6`?",
+      "options": [
+        "Greedy takes O(2^n) time",
+        "Greedy picks `4 + 1 + 1` (3 coins), whereas optimal DP picks `3 + 3` (2 coins)",
+        "Greedy only works for even amounts",
+        "Greedy fails when coin `1` is present"
+      ],
+      "correct": 1,
+      "explanation": "For `[1, 3, 4]` and `6`, greedy chooses `4` leaving `2 = 1 + 1` (3 coins), missing the optimal `3 + 3` (2 coins).",
+      "concept": "greedy vs dp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-dp-basics-q6",
+      "question": "When optimizing **0/1 Knapsack** from a 2D `dp[i][w]` table to a 1D `dp[w]` array, in which direction must you iterate `w`?",
+      "options": [
+        "Forward from `0` to `W`",
+        "Backward from `W` down to `weight[i]`",
+        "Either direction gives the same result",
+        "Only over odd capacities"
+      ],
+      "correct": 1,
+      "explanation": "Iterating backward ensures `dp[w - weight[i]]` still holds the previous row's value so each item is used at most once (0/1, not unbounded).",
+      "concept": "0/1 knapsack space optimization",
+      "difficulty": "hard"
+    },
+    {
+      "id": "dsa-dp-basics-q7",
+      "question": "For `Longest Common Subsequence (LCS)` of strings of lengths `m` and `n`, what is `dp[i][j]` when `s1[i - 1] == s2[j - 1]`?",
+      "options": [
+        "max(dp[i - 1][j], dp[i][j - 1])",
+        "1 + dp[i - 1][j - 1]",
+        "dp[i - 1][j - 1]",
+        "1 + dp[i - 1][j]"
+      ],
+      "correct": 1,
+      "explanation": "When characters match, you extend the LCS of the prefixes `s1[:i-1]` and `s2[:j-1]` by `1`.",
+      "concept": "2d dp lcs",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-dp-basics-q8",
+      "question": "How can `Climbing Stairs` or `House Robber` space complexity be reduced from `O(n)` to `O(1)`?",
+      "options": [
+        "Use a HashMap",
+        "Only keep the last two state variables (`prev2, prev1`) instead of the full array",
+        "Use recursion without memoization",
+        "Sort the input first"
+      ],
+      "correct": 1,
+      "explanation": "Because `dp[i]` depends only on `dp[i - 1]` and `dp[i - 2]`, two rolling variables suffice in `O(1)` space.",
+      "concept": "rolling state space optimization",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-dp-basics-q9",
+      "question": "In `Coin Change` (min coins), what should `dp[1..amount]` be initialized to before running the transitions?",
+      "options": ["0", "-1", "amount + 1 (or infinity)", "1"],
+      "correct": 2,
+      "explanation": "Since we take `min(...)`, initializing unreachable amounts to `amount + 1` (infinity) ensures valid coin paths always win; `dp[0] = 0`.",
+      "concept": "dp initialization",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-dp-basics-q10",
+      "question": "What is the time complexity of finding the `Longest Increasing Subsequence (LIS)` using standard `O(n^2)` DP vs Patience Sorting + Binary Search?",
+      "options": [
+        "O(n) vs O(1)",
+        "O(n^2) vs O(n log n)",
+        "O(2^n) vs O(n^2)",
+        "O(n log n) vs O(n)"
+      ],
+      "correct": 1,
+      "explanation": "Standard DP checks all `j < i` for each `i` (`O(n^2)`), while maintaining a `tails` array with binary search improves it to `O(n log n)`.",
+      "concept": "lis complexity",
+      "difficulty": "medium"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "topic_id": "dsa-linked-lists",
+  "title": "Linked Lists",
+  "questions": [
+    {
+      "id": "dsa-linked-lists-q1",
+      "question": "What is the time complexity of accessing the `k`-th element by index in a singly linked list vs a dynamic array?",
+      "options": [
+        "O(1) for both",
+        "O(k) for linked list, O(1) for dynamic array",
+        "O(1) for linked list, O(k) for dynamic array",
+        "O(log k) for both"
+      ],
+      "correct": 1,
+      "explanation": "Linked lists do not have contiguous memory, so reaching node `k` requires walking `k` `next` pointers (`O(k)`).",
+      "concept": "linked list vs array",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-linked-lists-q2",
+      "question": "When reversing a singly linked list iteratively (`prev = None, curr = head`), what must you save before setting `curr.next = prev`?",
+      "options": [
+        "prev.next",
+        "curr.next",
+        "head.val",
+        "Nothing needs to be saved"
+      ],
+      "correct": 1,
+      "explanation": "Overwriting `curr.next = prev` breaks the link to the rest of the list unless you first store `nxt = curr.next`.",
+      "concept": "reverse linked list",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-linked-lists-q3",
+      "question": "In Floyd's cycle detection algorithm (`slow` moves 1 step, `fast` moves 2 steps), what is the space complexity?",
+      "options": ["O(n)", "O(log n)", "O(1)", "O(n^2)"],
+      "correct": 2,
+      "explanation": "Floyd's tortoise-and-hare algorithm uses only two pointers (`O(1)` auxiliary space), unlike a HashSet (`O(n)` space).",
+      "concept": "cycle detection",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-linked-lists-q4",
+      "question": "After `slow` and `fast` meet inside a linked list cycle, how do you find the **entry node** where the cycle begins?",
+      "options": [
+        "Return `slow.next` immediately",
+        "Reset `slow` (or a new pointer) to `head`, then move both 1 step at a time until they meet",
+        "Move `fast` 3 steps at a time",
+        "Reverse the list"
+      ],
+      "correct": 1,
+      "explanation": "By Floyd's distance property, the distance from `head` to the cycle start equals the distance from the meeting point to the cycle start (modulo cycle length).",
+      "concept": "cycle entry node",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-linked-lists-q5",
+      "question": "Why is a **dummy (sentinel) node** (`dummy = ListNode(0, head)`) commonly used in linked list problems?",
+      "options": [
+        "It reduces time complexity from O(n) to O(log n)",
+        "It eliminates special-case edge checks when the `head` node itself is inserted before or deleted",
+        "It converts a singly linked list into a doubly linked list",
+        "It prevents memory leaks in C++"
+      ],
+      "correct": 1,
+      "explanation": "With a dummy node before `head`, deleting or prepending at the front uses the exact same pointer logic as any middle node.",
+      "concept": "dummy node pattern",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-linked-lists-q6",
+      "question": "How do you remove the `n`-th node from the end of a linked list in a **single pass**?",
+      "options": [
+        "Count the length first, then walk `len - n` steps",
+        "Advance `fast` by `n` steps, then move `slow` and `fast` together until `fast` reaches the tail",
+        "Reverse the list twice",
+        "Store all nodes in an array"
+      ],
+      "correct": 1,
+      "explanation": "Maintaining a fixed gap of `n` nodes between `fast` and `slow` puts `slow` right before the target node when `fast` hits the end.",
+      "concept": "nth from end",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-linked-lists-q7",
+      "question": "What is the time and space complexity of merging two sorted linked lists of lengths `m` and `n` iteratively?",
+      "options": [
+        "O(m + n) time, O(1) extra space",
+        "O(m * n) time, O(1) extra space",
+        "O((m + n) log(m + n)) time, O(m + n) space",
+        "O(m + n) time, O(m + n) space"
+      ],
+      "correct": 0,
+      "explanation": "Relinking existing nodes with a dummy tail pointer visits each node once in `O(m + n)` time and `O(1)` auxiliary space.",
+      "concept": "merge sorted lists",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-linked-lists-q8",
+      "question": "Why is deleting a given node in `O(1)` time possible in a **doubly linked list** (given a pointer to that node) but generally `O(n)` in a singly linked list?",
+      "options": [
+        "Doubly linked lists are stored in arrays",
+        "Doubly linked lists have a `prev` pointer, so you can update `node.prev.next` without traversing from `head`",
+        "Singly linked lists cannot delete tail nodes",
+        "Doubly linked lists use less memory"
+      ],
+      "correct": 1,
+      "explanation": "In a singly linked list you must find the predecessor node by walking from `head` (unless copying the next node's value, which fails for the tail).",
+      "concept": "doubly linked list deletion",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-linked-lists-q9",
+      "question": "For a linked list `[1, 2, 3, 4]`, if `slow = head` and `fast = head`, what node does `slow` point to when `while fast and fast.next:` finishes?",
+      "options": ["1", "2", "3 (second middle)", "4"],
+      "correct": 2,
+      "explanation": "Step 1: `slow=2, fast=3`; Step 2: `slow=3, fast=None` -> loop ends at node `3`.",
+      "concept": "middle of linked list",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-linked-lists-q10",
+      "question": "How do you check if a singly linked list is a palindrome in `O(n)` time and `O(1)` auxiliary space?",
+      "options": [
+        "Copy values into a list and compare with reversed list",
+        "Find the middle with slow/fast pointers, reverse the second half in-place, and compare both halves",
+        "Sort the linked list",
+        "Use a stack of size n"
+      ],
+      "correct": 1,
+      "explanation": "Reversing only the second half in-place lets you compare node-by-node in `O(1)` extra space.",
+      "concept": "palindrome linked list",
+      "difficulty": "medium"
+    }
+  ]
+}

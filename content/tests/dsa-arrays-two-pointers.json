@@ -1,0 +1,131 @@
+{
+  "topic_id": "dsa-arrays-two-pointers",
+  "title": "Arrays & Two Pointers",
+  "questions": [
+    {
+      "id": "dsa-arrays-two-pointers-q1",
+      "question": "Which precondition must hold for the opposite-ends two-pointer technique (`left = 0, right = n - 1`) to find a pair summing to `target`?",
+      "options": [
+        "All elements must be positive",
+        "The array must be sorted",
+        "The array length must be even",
+        "Elements must be unique"
+      ],
+      "correct": 1,
+      "explanation": "Two pointers rely on sorted order so that moving `left` right increases the sum and moving `right` left decreases the sum.",
+      "concept": "two sum sorted",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-arrays-two-pointers-q2",
+      "question": "What is the optimal time and auxiliary space complexity to remove duplicates in-place from a sorted array of length `n`?",
+      "options": [
+        "O(n) time, O(n) space",
+        "O(n log n) time, O(1) space",
+        "O(n) time, O(1) space",
+        "O(n^2) time, O(1) space"
+      ],
+      "correct": 2,
+      "explanation": "A slow write pointer and fast read pointer scan the sorted array in one pass (`O(n)` time) without extra memory (`O(1)` space).",
+      "concept": "fast slow pointers",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-arrays-two-pointers-q3",
+      "question": "Given `nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]`, what does Kadane's algorithm return as the maximum subarray sum?",
+      "options": ["5", "6", "7", "8"],
+      "correct": 1,
+      "explanation": "The contiguous subarray `[4, -1, 2, 1]` has sum `6`, which is the maximum.",
+      "concept": "kadane algorithm",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-arrays-two-pointers-q4",
+      "question": "When using a variable-size sliding window to find the shortest subarray with sum `>= target` (all positive numbers), when should you shrink `left`?",
+      "options": [
+        "Whenever `window_sum < target`",
+        "While `window_sum >= target`",
+        "Only when `right == n - 1`",
+        "Whenever the window size is odd"
+      ],
+      "correct": 1,
+      "explanation": "Once `window_sum >= target`, record the window length and keep advancing `left` while the condition still holds to find the minimal length.",
+      "concept": "sliding window",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-arrays-two-pointers-q5",
+      "question": "If an array contains **negative numbers**, why does the standard shrinking sliding window fail for finding the longest subarray with sum `== k`?",
+      "options": [
+        "Negative numbers cause integer overflow",
+        "Shrinking `left` is no longer guaranteed to decrease the window sum",
+        "Prefix sums cannot store negative integers",
+        "Sliding windows only work on strings"
+      ],
+      "correct": 1,
+      "explanation": "With negatives, removing a negative element increases the sum and adding a negative decreases it, breaking monotonicity. Use Prefix Sum + HashMap instead.",
+      "concept": "sliding window limitation",
+      "difficulty": "hard"
+    },
+    {
+      "id": "dsa-arrays-two-pointers-q6",
+      "question": "Given a prefix sum array `pref` where `pref[i]` is the sum of `nums[0..i-1]` (`pref[0] = 0`), how do you compute the sum of `nums[l..r]` inclusive in `O(1)`?",
+      "options": [
+        "pref[r] - pref[l]",
+        "pref[r + 1] - pref[l]",
+        "pref[r] - pref[l - 1]",
+        "pref[r + 1] - pref[l + 1]"
+      ],
+      "correct": 1,
+      "explanation": "`pref[r + 1]` sums `0..r` and `pref[l]` sums `0..l-1`, so `pref[r + 1] - pref[l]` gives `nums[l..r]` cleanly without special-casing `l == 0`.",
+      "concept": "prefix sums",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-arrays-two-pointers-q7",
+      "question": "In the Dutch National Flag (3-way partitioning for `0, 1, 2`) using `low, mid, high`, what happens when `nums[mid] == 2`?",
+      "options": [
+        "Swap `mid` and `high`, decrement `high`, and increment `mid`",
+        "Swap `mid` and `high`, decrement `high`, and do NOT increment `mid`",
+        "Swap `low` and `mid`, increment both `low` and `mid`",
+        "Only increment `mid`"
+      ],
+      "correct": 1,
+      "explanation": "The element swapped in from `high` has not been inspected yet, so `mid` must stay in place to examine it on the next step.",
+      "concept": "three way partitioning",
+      "difficulty": "hard"
+    },
+    {
+      "id": "dsa-arrays-two-pointers-q8",
+      "question": "What is the time complexity of finding the maximum container area in `Container With Most Water` using two pointers?",
+      "options": ["O(n^2)", "O(n log n)", "O(n)", "O(log n)"],
+      "correct": 2,
+      "explanation": "Starting at both ends and always moving the shorter height inward visits each index at most once, taking `O(n)` time.",
+      "concept": "two pointers greedy",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-arrays-two-pointers-q9",
+      "question": "What does reversing `[0..n-1]`, then `[0..k-1]`, then `[k..n-1]` accomplish on an array (with `k = k % n`)?",
+      "options": [
+        "Sorts the array in descending order",
+        "Rotates the array right by `k` steps in O(1) extra space",
+        "Rotates the array left by `k` steps",
+        "Shuffles the array randomly"
+      ],
+      "correct": 1,
+      "explanation": "The triple-reverse trick rotates an array to the right by `k` positions in `O(n)` time and `O(1)` auxiliary space.",
+      "concept": "array rotation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-arrays-two-pointers-q10",
+      "question": "What is the time complexity of `arr.insert(0, x)` on a standard contiguous array/list of size `n`?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n^2)"],
+      "correct": 2,
+      "explanation": "Inserting at index `0` requires shifting all `n` existing elements one position to the right, taking `O(n)` time.",
+      "concept": "array shift cost",
+      "difficulty": "easy"
+    }
+  ]
+}

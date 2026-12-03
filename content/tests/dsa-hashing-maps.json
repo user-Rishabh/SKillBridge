@@ -1,0 +1,136 @@
+{
+  "topic_id": "dsa-hashing-maps",
+  "title": "HashMaps & Sets",
+  "questions": [
+    {
+      "id": "dsa-hashing-maps-q1",
+      "question": "What are the average-case and worst-case time complexities for lookup in a HashMap?",
+      "options": [
+        "Average O(1), Worst O(log n)",
+        "Average O(1), Worst O(n)",
+        "Average O(log n), Worst O(n)",
+        "Average O(1), Worst O(1)"
+      ],
+      "correct": 1,
+      "explanation": "With a good hash function and low load factor, lookup is `O(1)` average; if all keys collide into the same bucket, it degrades to `O(n)`.",
+      "concept": "hash table complexity",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-hashing-maps-q2",
+      "question": "In the classic `Two Sum` problem on an unsorted array, what does storing `value -> index` in a HashMap achieve?",
+      "options": [
+        "O(n log n) time, O(1) space",
+        "O(n) time, O(n) space",
+        "O(n^2) time, O(1) space",
+        "O(n) time, O(1) space"
+      ],
+      "correct": 1,
+      "explanation": "For each element `x`, checking if `target - x` is already in the map takes `O(1)` average time, giving `O(n)` time and `O(n)` space.",
+      "concept": "two sum hashmap",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-hashing-maps-q3",
+      "question": "In `Subarray Sum Equals K`, why do we initialize the prefix-sum frequency map with `{0: 1}`?",
+      "options": [
+        "To avoid KeyError on empty arrays",
+        "To count subarrays starting at index 0 whose sum equals `k`",
+        "Because 0 is always the first element",
+        "To sort the prefix sums"
+      ],
+      "correct": 1,
+      "explanation": "If `prefix_sum == k` at index `i`, then `prefix_sum - k == 0`. Initializing `{0: 1}` ensures that prefix starting from index `0` is counted once.",
+      "concept": "prefix sum hashmap",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-hashing-maps-q4",
+      "question": "Why can't a Python `list` or `dict` be used directly as a key in a Python `dict` or `set`?",
+      "options": [
+        "They are too large in memory",
+        "They are mutable and unhashable",
+        "Python only allows integer keys",
+        "Lists cannot store strings"
+      ],
+      "correct": 1,
+      "explanation": "Hash table keys must be immutable/hashable so their hash doesn't change after insertion; use a `tuple` instead of a `list`.",
+      "concept": "hashability",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-hashing-maps-q5",
+      "question": "What happens when a HashMap's load factor (`size / buckets`) exceeds its threshold (e.g., 0.75)?",
+      "options": [
+        "New insertions are rejected",
+        "It allocates a larger bucket array and rehashes existing entries",
+        "It converts itself into a linked list",
+        "It deletes the oldest keys"
+      ],
+      "correct": 1,
+      "explanation": "Rehashing resizes the underlying table (typically 2x) and redistributes entries to keep average chain length and lookup time `O(1)`.",
+      "concept": "load factor rehashing",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-hashing-maps-q6",
+      "question": "Which approach groups anagrams (`['eat', 'tea', 'tan', 'ate', 'nat', 'bat']`) in `O(n * k)` time (where `k` is max word length) without sorting each word?",
+      "options": [
+        "Compare every pair of words",
+        "Use a 26-element character count tuple as the HashMap key",
+        "Use a binary search tree",
+        "Store only the first letter of each word"
+      ],
+      "correct": 1,
+      "explanation": "Counting the 26 lowercase letters takes `O(k)` per word, avoiding the `O(k log k)` sort per word.",
+      "concept": "anagram grouping",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-hashing-maps-q7",
+      "question": "How does the `Longest Consecutive Sequence` algorithm achieve `O(n)` time using a `set`?",
+      "options": [
+        "Sort the set first",
+        "Only start counting upward from numbers `x` where `x - 1` is NOT in the set",
+        "Count upward from every element in the array",
+        "Use a min-heap"
+      ],
+      "correct": 1,
+      "explanation": "Checking `x - 1 not in num_set` ensures you only walk each consecutive streak once from its start, making total work `O(n)`.",
+      "concept": "set sequence start",
+      "difficulty": "hard"
+    },
+    {
+      "id": "dsa-hashing-maps-q8",
+      "question": "If two distinct keys `k1` and `k2` produce the exact same hash bucket index, what is this called?",
+      "options": ["Underflow", "Hash collision", "Cache miss", "Deadlock"],
+      "correct": 1,
+      "explanation": "A hash collision occurs when two keys map to the same slot and is resolved via separate chaining or open addressing.",
+      "concept": "hash collisions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dsa-hashing-maps-q9",
+      "question": "Which data structure combination powers an `O(1)` `get` and `O(1)` `put` **LRU Cache**?",
+      "options": [
+        "Min-Heap + Array",
+        "HashMap + Doubly Linked List",
+        "Stack + Queue",
+        "Trie + Binary Search Tree"
+      ],
+      "correct": 1,
+      "explanation": "The HashMap gives `O(1)` key-to-node lookup, while the Doubly Linked List enables `O(1)` removal and move-to-front eviction.",
+      "concept": "lru cache design",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsa-hashing-maps-q10",
+      "question": "When checking if `s` and `t` are anagrams of length `n`, what is the space complexity of a frequency map over lowercase English letters (`a`–`z`)?",
+      "options": ["O(n)", "O(log n)", "O(1) (at most 26 keys)", "O(n^2)"],
+      "correct": 2,
+      "explanation": "Because the alphabet size is fixed at 26 characters, the frequency array/map uses constant `O(1)` auxiliary space.",
+      "concept": "fixed alphabet space",
+      "difficulty": "easy"
+    }
+  ]
+}

@@ -18,7 +18,15 @@
     'sql-normalization',
     'sql-indexes',
     'sql-transactions',
-    'sql-query-optimization'
+    'sql-query-optimization',
+    'dsa-complexity-big-o',
+    'dsa-arrays-two-pointers',
+    'dsa-hashing-maps',
+    'dsa-stacks-queues',
+    'dsa-linked-lists',
+    'dsa-binary-search',
+    'dsa-trees-graphs',
+    'dsa-dp-basics'
   ]);
 
   let state = {
