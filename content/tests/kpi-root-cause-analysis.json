@@ -1,0 +1,146 @@
+{
+  "topic_id": "kpi-root-cause-analysis",
+  "title": "Root Cause Analysis (Metric Drops)",
+  "questions": [
+    {
+      "id": "kpi-root-cause-analysis-q1",
+      "question": "When an interviewer asks *'Daily orders dropped 15% yesterday—how do you investigate?'*, what is the **very first thing** to check?",
+      "options": [
+        "Launch a discount coupon",
+        "**Data integrity & pipeline health** (did ETL fail, did a tracking SDK break, or did the metric definition change?)",
+        "Blame competitors immediately",
+        "Redesign the homepage"
+      ],
+      "correct": 1,
+      "explanation": "Always rule out logging outages, missing partitions, or broken ETL jobs before spending hours analyzing user behavior.",
+      "concept": "rca data sanity first",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-root-cause-analysis-q2",
+      "question": "Why should you compare yesterday's metric against the **same day last week (WoW)** rather than just the day before (DoD)?",
+      "options": [
+        "SQL cannot compare consecutive days",
+        "Most products have strong **day-of-week seasonality** (e.g. weekday B2B vs weekend consumer spikes), which WoW controls for cleanly",
+        "WoW removes all outliers",
+        "DoD is always positive"
+      ],
+      "correct": 1,
+      "explanation": "Comparing Sunday to Monday or Friday to Saturday often shows normal 20% seasonal swings rather than real anomalies.",
+      "concept": "wow seasonality control",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-root-cause-analysis-q3",
+      "question": "How does a **Metric Tree** help decompose a drop in **Daily Revenue**?",
+      "options": [
+        "It deletes low-revenue products",
+        "Splitting `Revenue = Traffic (DAU) × Conversion Rate × Average Order Value (AOV)` immediately shows *which* driver moved",
+        "It sorts tables alphabetically",
+        "It only works for SaaS"
+      ],
+      "correct": 1,
+      "explanation": "Decomposing a composite KPI into multiplicative/additive components narrows the search space in seconds.",
+      "concept": "metric tree decomposition",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-root-cause-analysis-q4",
+      "question": "What does **MECE** mean when segmenting a metric drop?",
+      "options": [
+        "Most Expensive Customer Ever",
+        "**Mutually Exclusive, Collectively Exhaustive**—non-overlapping slices (like `iOS + Android + Web`) that sum to 100% of total volume",
+        "Minimum Expected Conversion Estimate",
+        "Monthly Executive Cost Evaluation"
+      ],
+      "correct": 1,
+      "explanation": "MECE segmentation guarantees no slice is double-counted and no root cause slips through the cracks.",
+      "concept": "mece framework",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-root-cause-analysis-q5",
+      "question": "Overall orders fell `15%`: `iOS (-1%)`, `Web (-0.3%)`, `Android (-48.3%)`. What is your immediate next hypothesis?",
+      "options": [
+        "Global macroeconomic recession",
+        "An **Android-specific issue** (recent Android app release, Android payment SDK bug, or Play Store outage)",
+        "Desktop browser CSS bug",
+        "Seasonal holiday"
+      ],
+      "correct": 1,
+      "explanation": "When a drop is sharply localized to one platform, check recent releases, crash logs, and API errors for that exact platform.",
+      "concept": "localized platform isolation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-root-cause-analysis-q6",
+      "question": "If **Traffic** and **Add-to-Cart** are flat, but **Purchases** dropped 25%, where in the system should you look?",
+      "options": [
+        "Top-of-funnel SEO rankings",
+        "**Checkout & Payment funnel** (payment gateway 5xx errors, OTP timeouts, shipping fee changes, or checkout UI regressions)",
+        "Email newsletter open rates",
+        "Homepage hero banner"
+      ],
+      "correct": 1,
+      "explanation": "Pinpointing the exact funnel step where conversion broke focuses debugging immediately on checkout/payments.",
+      "concept": "funnel step isolation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-root-cause-analysis-q7",
+      "question": "How do you distinguish a **sudden cliff drop** (e.g., at 14:00 UTC) from a **gradual multi-week decline**?",
+      "options": [
+        "Both have the same cause",
+        "A sudden cliff usually points to a **deploy, outage, tracking bug, or ended promo**; a gradual decline points to **competitors, seasonality, or cohort decay**",
+        "Sudden cliffs are always external",
+        "Gradual declines are always ETL bugs"
+      ],
+      "correct": 1,
+      "explanation": "Inspecting hourly/daily time granularity reveals whether the change aligns with a discrete event timestamp.",
+      "concept": "cliff vs gradual pattern",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kpi-root-cause-analysis-q8",
+      "question": "Which of the following is an **External Factor** vs an **Internal Factor** in RCA?",
+      "options": [
+        "External: server deploy; Internal: public holiday",
+        "External: major public holiday, competitor flash sale, regional ISP/UPI network outage; Internal: code release, broken tracking, paused ad campaign",
+        "Both are controlled by engineering",
+        "External factors never affect metrics"
+      ],
+      "correct": 1,
+      "explanation": "Checking both internal changes (deploys, promos, pricing) and external shocks (holidays, competitors, outages) completes a thorough RCA.",
+      "concept": "internal vs external factors",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-root-cause-analysis-q9",
+      "question": "What is **Cannibalization** in product metric analysis?",
+      "options": [
+        "Deleting old database tables",
+        "When a newly launched feature or product tier shifts existing users away from your primary product, lowering the original product's metric while total company usage may be flat or up",
+        "A SQL join bug",
+        "Spam bot traffic"
+      ],
+      "correct": 1,
+      "explanation": "Always check related product lines/tiers before panicking over a single surface's drop.",
+      "concept": "cannibalization",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kpi-root-cause-analysis-q10",
+      "question": "After identifying the root cause (e.g., broken UPI SDK in Android v4.2), what should your final RCA communication include?",
+      "options": [
+        "Only the SQL query you ran",
+        "Quantified impact (`%` of drop), immediate mitigation/owner (hotfix/rollback), and a **preventive guardrail** (alert/automated test) so it doesn't recur",
+        "Blame for the developer",
+        "A 20-page raw log dump"
+      ],
+      "correct": 1,
+      "explanation": "Great analysts close the loop with fix, impact sizing, and monitoring/alerting prevention.",
+      "concept": "closing the rca loop",
+      "difficulty": "easy"
+    }
+  ]
+}

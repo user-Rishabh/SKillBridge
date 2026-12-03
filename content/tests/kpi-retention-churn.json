@@ -1,0 +1,141 @@
+{
+  "topic_id": "kpi-retention-churn",
+  "title": "Retention, Cohorts & Churn Rate",
+  "questions": [
+    {
+      "id": "kpi-retention-churn-q1",
+      "question": "Why is **Cohort Analysis** essential compared to tracking only aggregate **MAU (Monthly Active Users)**?",
+      "options": [
+        "MAU cannot be plotted over time",
+        "Growing marketing spend can keep aggregate MAU rising even while newer user cohorts are churning much faster—hiding product decay",
+        "Cohorts ignore churn",
+        "MAU only counts paid users"
+      ],
+      "correct": 1,
+      "explanation": "Cohort retention tables group users by signup period so you can see whether product stickiness is genuinely improving across newer cohorts.",
+      "concept": "cohort vs aggregate mau",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-retention-churn-q2",
+      "question": "What does it indicate when a product's **retention curve flattens out** (e.g., stabilizes around 25% from Month 3 to Month 12) instead of sloping toward 0%?",
+      "options": [
+        "The product has no users left",
+        "Strong **Product-Market Fit** for a core retained segment that keeps returning long-term",
+        "A logging bug",
+        "Marketing stopped"
+      ],
+      "correct": 1,
+      "explanation": "A flattening curve proves a durable base of users gets ongoing value; a curve heading to 0% signals a leaky bucket.",
+      "concept": "flattening retention curve",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-retention-churn-q3",
+      "question": "How can **Net Revenue Retention (NRR)** exceed **100%** even when some customers cancel?",
+      "options": [
+        "It cannot—100% is the mathematical maximum",
+        "When **expansion revenue** (upsells, extra seats, usage upgrades) from retained customers exceeds revenue lost to downgrades and churn",
+        "When new customer signups are included in NRR",
+        "When prices drop"
+      ],
+      "correct": 1,
+      "explanation": "`NRR = (Starting MRR + Expansion - Contraction - Churn) / Starting MRR`. Strong B2B SaaS often achieves 110–130% NRR.",
+      "concept": "net revenue retention",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-retention-churn-q4",
+      "question": "What is the difference between **N-Day Retention** (e.g., D7) and **Rolling (Unbounded) Retention**?",
+      "options": [
+        "N-Day checks whether a user was active specifically **on Day N**; Rolling Retention counts users active on Day N **or any day after**",
+        "Rolling Retention is always lower than N-Day",
+        "N-Day includes future months",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "N-Day is stricter and suited to daily/weekly habit apps; Rolling Retention suits infrequent products like travel or tax software.",
+      "concept": "n day vs rolling retention",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kpi-retention-churn-q5",
+      "question": "What does a **DAU / MAU (Stickiness)** ratio of **0.50** tell you?",
+      "options": [
+        "50% of users churned",
+        "The average monthly active user engages on ~**15 days per month** (`0.50 × 30`)",
+        "50% of users are paying customers",
+        "Revenue grew 50%"
+      ],
+      "correct": 1,
+      "explanation": "`DAU / MAU` estimates engagement frequency within a month (e.g., `0.20` ≈ 6 days/mo; `0.60` ≈ 18 days/mo).",
+      "concept": "dau mau stickiness",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-retention-churn-q6",
+      "question": "Why should retention be anchored on a **core value action** (e.g. *placed order*, *completed lesson*) rather than any app open?",
+      "options": [
+        "App opens cannot be tracked",
+        "Push-notification opens or accidental launches inflate retention without proving users actually got value from the product",
+        "Core actions are always higher",
+        "SQL doesn't support `app_open`"
+      ],
+      "correct": 1,
+      "explanation": "Measuring meaningful usage prevents vanity retention inflation.",
+      "concept": "core value retention event",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-retention-churn-q7",
+      "question": "Why must **Logo (Customer) Churn** and **Revenue (MRR) Churn** be tracked separately?",
+      "options": [
+        "They are always equal",
+        "Losing 5 tiny $10 accounts impacts Logo Churn heavily but Revenue Churn minimally, whereas losing 1 enterprise $50,000 account does the opposite",
+        "Logo Churn ignores cancellations",
+        "Revenue Churn only applies to e-commerce"
+      ],
+      "correct": 1,
+      "explanation": "Tracking both reveals whether churn is concentrated among small SMBs or high-value enterprise accounts.",
+      "concept": "logo vs revenue churn",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-retention-churn-q8",
+      "question": "How do you define **Churn** for a non-subscription e-commerce marketplace where users don't click 'Cancel'?",
+      "options": [
+        "Anyone who doesn't buy every day",
+        "Define an **inactivity window** based on natural repeat-purchase intervals (e.g., if 90% of repeat buyers reorder within 60 days, 90+ days inactive = churned)",
+        "Only users who delete their account",
+        "It cannot be measured"
+      ],
+      "correct": 1,
+      "explanation": "Non-contractual businesses use empirical inter-purchase time distributions to set a sensible churn threshold.",
+      "concept": "non subscription churn",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kpi-retention-churn-q9",
+      "question": "What is **Involuntary Churn** in subscription businesses?",
+      "options": [
+        "Users cancelling due to bad UX",
+        "Customers losing access unintentionally due to **expired credit cards, insufficient funds, or payment gateway failures** (fixed via dunning/smart retries)",
+        "Competitor poaching",
+        "Seasonal pauses"
+      ],
+      "correct": 1,
+      "explanation": "Automated card-updater and retry emails recover substantial involuntary churn without product changes.",
+      "concept": "involuntary churn",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kpi-retention-churn-q10",
+      "question": "If you start the month with `1,000` customers, lose `50` existing customers, and acquire `200` new customers, what is your **Monthly Logo Churn Rate**?",
+      "options": ["4.2%", "5.0%", "15.0%", "20.0%"],
+      "correct": 1,
+      "explanation": "`50 / 1,000 = 5.0%` (churn is lost existing customers divided by starting customers—do not dilute the denominator with newly acquired users).",
+      "concept": "churn formula denominator",
+      "difficulty": "medium"
+    }
+  ]
+}

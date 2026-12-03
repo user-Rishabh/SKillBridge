@@ -74,7 +74,11 @@
     'stats-descriptive',
     'stats-distributions-clt',
     'stats-hypothesis-testing',
-    'stats-ab-testing-design'
+    'stats-ab-testing-design',
+    'kpi-funnel-conversion',
+    'kpi-retention-churn',
+    'kpi-revenue-cac-ltv',
+    'kpi-root-cause-analysis'
   ]);
 
   let state = {

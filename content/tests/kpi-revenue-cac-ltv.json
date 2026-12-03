@@ -1,0 +1,131 @@
+{
+  "topic_id": "kpi-revenue-cac-ltv",
+  "title": "ARPU, CAC & Customer Lifetime Value",
+  "questions": [
+    {
+      "id": "kpi-revenue-cac-ltv-q1",
+      "question": "Why MUST **Gross Margin %** be included in the Customer Lifetime Value (`LTV`) formula?",
+      "options": [
+        "To make LTV look bigger",
+        "Top-line revenue must first cover direct costs (COGS, hosting, shipping, payment fees); only **gross profit** is available to pay back CAC",
+        "Gross margin is always 100%",
+        "CAC already subtracts COGS"
+      ],
+      "correct": 1,
+      "explanation": "Omitting Gross Margin on a low-margin marketplace (e.g., 20% margin) overstates true LTV by 5x!",
+      "concept": "gross margin in ltv",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-revenue-cac-ltv-q2",
+      "question": "What is the standard healthy benchmark for the **`LTV : CAC`** ratio?",
+      "options": ["`1 : 1`", "`>= 3 : 1`", "`0.5 : 1`", "`100 : 1`"],
+      "correct": 1,
+      "explanation": "`>= 3:1` leaves enough gross margin to cover R&D/overhead and profit; `< 1:1` loses money on every customer, while `> 6:1` may signal under-investing in growth.",
+      "concept": "ltv cac benchmark",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-revenue-cac-ltv-q3",
+      "question": "Why do CFOs track **CAC Payback Period** alongside `LTV : CAC`?",
+      "options": [
+        "Payback Period ignores revenue",
+        "Even with a `4:1` LTV:CAC, a 36-month payback ties up huge working capital and cash-flow risk, whereas `< 12 months` lets cash be reinvested rapidly",
+        "Payback Period is only for hardware",
+        "They measure the exact same thing"
+      ],
+      "correct": 1,
+      "explanation": "`Payback = CAC / (Monthly ARPU × Gross Margin %)` measures capital efficiency and cash recovery speed.",
+      "concept": "cac payback period",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kpi-revenue-cac-ltv-q4",
+      "question": "Why is **Paid CAC** more useful than **Blended CAC** when deciding whether to scale Google/Meta ad spend?",
+      "options": [
+        "Paid CAC is always lower",
+        "Blended CAC mixes in free organic/word-of-mouth signups, masking whether marginal paid ads are actually profitable on their own",
+        "Blended CAC excludes sales salaries",
+        "Organic users have higher CAC"
+      ],
+      "correct": 1,
+      "explanation": "Evaluate marginal ad channels using **Paid CAC** (`Paid Ad Spend / Paid-Attributed Customers`).",
+      "concept": "blended vs paid cac",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kpi-revenue-cac-ltv-q5",
+      "question": "A SaaS product has `Monthly ARPU = $40`, `Gross Margin = 75%`, and `Monthly Churn = 5%`. What is its simple **LTV**?",
+      "options": ["$400", "$600", "$800", "$1,200"],
+      "correct": 1,
+      "explanation": "`LTV = ($40 × 0.75) / 0.05 = $30 / 0.05 = $600`.",
+      "concept": "ltv calculation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-revenue-cac-ltv-q6",
+      "question": "If `CAC = $180` and `Monthly Gross Profit per User = $30`, what is the **CAC Payback Period**?",
+      "options": ["3 months", "6 months", "9 months", "12 months"],
+      "correct": 1,
+      "explanation": "`$180 / $30 = 6` months to recover the customer acquisition cost.",
+      "concept": "payback calculation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-revenue-cac-ltv-q7",
+      "question": "What is the difference between **ARPU** and **ARPPU**?",
+      "options": [
+        "`ARPU` divides revenue by **all active users** (including free users); `ARPPU` divides revenue by **paying users only**",
+        "`ARPPU` includes free users",
+        "`ARPU` is annual; `ARPPU` is monthly",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "In freemium products, `ARPU = ARPPU × Free-to-Paid Conversion Rate`.",
+      "concept": "arpu vs arppu",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-revenue-cac-ltv-q8",
+      "question": "What common mistake happens when computing `LTV = (Monthly ARPU × GM%) / Churn` using **annual churn** by accident?",
+      "options": [
+        "LTV becomes negative",
+        "Mismatched time units overstate LTV by ~12x—monthly ARPU must be divided by **monthly churn**",
+        "Nothing—units cancel out",
+        "LTV becomes 0"
+      ],
+      "correct": 1,
+      "explanation": "Always verify numerator (monthly vs annual profit) and denominator (monthly vs annual churn) share the exact same time unit.",
+      "concept": "ltv time unit mismatch",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-revenue-cac-ltv-q9",
+      "question": "In B2B enterprise sales with a **90-day sales cycle**, why is dividing January Marketing Spend by January Closed-Won Customers misleading?",
+      "options": [
+        "Enterprise customers don't pay CAC",
+        "**Attribution lag**: January ad spend generates deals that close in March/April, so lag-aligned cohort CAC is much more accurate",
+        "January has 31 days",
+        "Marketing spend is always constant"
+      ],
+      "correct": 1,
+      "explanation": "Align acquisition spend to the cohort of leads/deals it originated rather than same-month closures.",
+      "concept": "cac attribution lag",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kpi-revenue-cac-ltv-q10",
+      "question": "Which levers improve `LTV : CAC` **without** cutting marketing budget?",
+      "options": [
+        "Lowering landing-page conversion rate",
+        "Reducing churn, increasing ARPU via pricing/upsells, improving gross margin, or increasing signup/ad conversion rate to lower CAC",
+        "Hiding churned users",
+        "Increasing server costs"
+      ],
+      "correct": 1,
+      "explanation": "Both retention/monetization improvements (raising LTV) and funnel optimization (lowering CAC) strengthen unit economics.",
+      "concept": "improving unit economics",
+      "difficulty": "easy"
+    }
+  ]
+}

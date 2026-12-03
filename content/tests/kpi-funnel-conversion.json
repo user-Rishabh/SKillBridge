@@ -1,0 +1,141 @@
+{
+  "topic_id": "kpi-funnel-conversion",
+  "title": "Funnel & Conversion Metrics",
+  "questions": [
+    {
+      "id": "kpi-funnel-conversion-q1",
+      "question": "Why should e-commerce funnel conversion rates be computed on **unique users** rather than **total event counts**?",
+      "options": [
+        "Unique users are always smaller than 100",
+        "One user can trigger an intermediate event (like `Add to Cart`) multiple times, which can push raw event ratios above 100%",
+        "Event counts cannot be summed in SQL",
+        "Unique users ignore drop-offs"
+      ],
+      "correct": 1,
+      "explanation": "Counting distinct users per step within a defined conversion window keeps every funnel step bounded cleanly between 0% and 100%.",
+      "concept": "unique user funnel",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-funnel-conversion-q2",
+      "question": "In a funnel `Visit (10,000) -> Product View (6,000) -> Add to Cart (2,400) -> Checkout (1,200) -> Purchase (480)`, what is the **Step-to-Step conversion rate** for `Checkout -> Purchase`?",
+      "options": ["4.8%", "20%", "40%", "50%"],
+      "correct": 2,
+      "explanation": "`480 / 1,200 = 40%` step conversion (while `480 / 10,000 = 4.8%` is overall funnel conversion).",
+      "concept": "step vs overall cvr",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-funnel-conversion-q3",
+      "question": "What is the difference between a **Closed (Strict) Funnel** and an **Open Funnel**?",
+      "options": [
+        "Closed funnels require users to enter at Step 1 and complete every step in order; Open funnels allow users to enter directly at intermediate steps (e.g., landing straight on a product page from Google)",
+        "Open funnels have no conversion window",
+        "Closed funnels never track purchases",
+        "They are identical"
+      ],
+      "correct": 0,
+      "explanation": "Use Closed funnels for strict onboarding flows (`Signup -> Verify -> First Action`) and Open funnels for SEO/deep-link e-commerce journeys.",
+      "concept": "open vs closed funnel",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kpi-funnel-conversion-q4",
+      "question": "If both `Product View -> Add to Cart` and `Checkout -> Purchase` have 60% drop-off, why should you usually fix **`Checkout -> Purchase`** first?",
+      "options": [
+        "Product pages don't affect revenue",
+        "Users at Checkout already have high purchase intent—fixing payment failures, unexpected fees, or slow OTP screens converts ready buyers immediately",
+        "Checkout fixes require zero engineering",
+        "Top-of-funnel never matters"
+      ],
+      "correct": 1,
+      "explanation": "Bottom-of-funnel friction loses users who already decided to buy, giving the fastest ROI per engineering hour.",
+      "concept": "bottom of funnel priority",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-funnel-conversion-q5",
+      "question": "Why is defining a **conversion time window** (e.g., 7 days) critical when comparing January vs February signup funnels?",
+      "options": [
+        "SQL requires 7-day intervals",
+        "January signups have had 30+ days to convert while February signups have had fewer days—a fixed 7-day window makes cohorts fairly comparable",
+        "It increases conversion rate",
+        "It removes mobile users"
+      ],
+      "correct": 1,
+      "explanation": "Without a fixed conversion window, older cohorts look artificially better simply because they had more elapsed time.",
+      "concept": "conversion window fairness",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kpi-funnel-conversion-q6",
+      "question": "What does **Time-to-Convert** measure alongside conversion rate?",
+      "options": [
+        "Server uptime",
+        "The median elapsed time users take from entering Step 1 to completing the final conversion goal",
+        "Total ad spend",
+        "Number of pageviews"
+      ],
+      "correct": 1,
+      "explanation": "A UX improvement can cut median Time-to-Convert in half even when final conversion rate moves modestly.",
+      "concept": "time to convert",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-funnel-conversion-q7",
+      "question": "Why must you always segment funnel conversion by **Device (`iOS / Android / Web`)** and **Traffic Channel**?",
+      "options": [
+        "To make charts colorful",
+        "An aggregate 4.8% CVR can hide a broken Android checkout release (1.2%) masked by healthy Desktop traffic (7.5%)",
+        "Funnel tools require 3 segments",
+        "Paid traffic never converts"
+      ],
+      "correct": 1,
+      "explanation": "Blended averages mask localized bugs and channel quality differences.",
+      "concept": "funnel segmentation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kpi-funnel-conversion-q8",
+      "question": "If marketing doubles **top-of-funnel paid ad clicks** from low-intent audiences, what often happens to overall funnel conversion rate even if total purchases rise?",
+      "options": [
+        "Overall CVR always doubles",
+        "Overall CVR **drops** (dilution effect) because more low-intent visitors enter Step 1 without purchasing",
+        "Checkout CVR becomes 100%",
+        "Nothing changes"
+      ],
+      "correct": 1,
+      "explanation": "Always evaluate top-of-funnel volume *and* channel-segmented CVR together so channel mix shifts aren't mistaken for product regressions.",
+      "concept": "traffic mix dilution",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kpi-funnel-conversion-q9",
+      "question": "In an app onboarding funnel, how do you identify the **Aha! Moment**?",
+      "options": [
+        "The color of the signup button",
+        "The early core action (e.g., inviting 1 teammate or completing 3 tasks in Week 1) most strongly correlated with long-term D30 retention",
+        "The final logout event",
+        "App download count"
+      ],
+      "correct": 1,
+      "explanation": "Activation funnels optimize toward the specific early action that predicts retained users.",
+      "concept": "activation aha moment",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kpi-funnel-conversion-q10",
+      "question": "What is **Micro-conversion vs Macro-conversion**?",
+      "options": [
+        "Macro is the primary business goal (e.g., Paid Subscription); Micro are intermediate intent steps leading to it (e.g., Pricing Page View, Trial Start)",
+        "Micro is revenue; Macro is clicks",
+        "They are identical",
+        "Macro only applies to B2B"
+      ],
+      "correct": 0,
+      "explanation": "Tracking micro-conversions helps diagnose where users stall before reaching the macro goal.",
+      "concept": "micro vs macro conversion",
+      "difficulty": "easy"
+    }
+  ]
+}
