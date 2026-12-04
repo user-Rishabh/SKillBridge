@@ -1243,10 +1243,21 @@ body {
 }
 
 .dt-swatch-espresso { background: linear-gradient(135deg, #FDF8F1 0%, #6B4226 100%); }
-.dt-swatch-midnight { background: linear-gradient(135deg, #0F172A 0%, #38BDF8 100%); }
-.dt-swatch-forest { background: linear-gradient(135deg, #132A23 0%, #6EE7B7 100%); }
-.dt-swatch-sunset { background: linear-gradient(135deg, #3B1E14 0%, #F59E0B 100%); }
+.dt-swatch-aurora { background: linear-gradient(135deg, #091526 0%, #34D399 55%, #818CF8 100%); }
+.dt-swatch-rainy { background: linear-gradient(135deg, #1E1B18 0%, #5C4738 60%, #94A3B8 100%); }
+.dt-swatch-golden { background: linear-gradient(135deg, #431C14 0%, #EA580C 55%, #FDE047 100%); }
+.dt-swatch-lofi { background: linear-gradient(135deg, #1E1B4B 0%, #7C3AED 55%, #F472B6 100%); }
 .dt-swatch-minimal { background: linear-gradient(135deg, #FFFFFF 0%, #1F2937 100%); }
+
+.dt-live-tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #E8946A;
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
 
 .dt-sound-row {
   display: flex;
@@ -1284,34 +1295,50 @@ body {
   --dt-pill-border: #DECBB8;
 }
 
-.dt-theme-midnight {
-  --dt-bg: linear-gradient(155deg, #0F172A 0%, #1E293B 100%);
+@keyframes dtGradientDrift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.dt-theme-aurora {
+  --dt-bg: linear-gradient(135deg, #071324 0%, #0F293A 45%, #1A1F47 100%);
   --dt-fg: #F8FAFC;
-  --dt-muted: #94A3B8;
-  --dt-accent: #38BDF8;
-  --dt-ring-track: rgba(148, 163, 184, 0.25);
-  --dt-pill-bg: rgba(30, 41, 59, 0.85);
-  --dt-pill-border: rgba(148, 163, 184, 0.3);
-}
-
-.dt-theme-forest {
-  --dt-bg: linear-gradient(155deg, #10241D 0%, #1C3D32 100%);
-  --dt-fg: #ECFDF5;
-  --dt-muted: #A7F3D0;
+  --dt-muted: #A5F3FC;
   --dt-accent: #34D399;
-  --dt-ring-track: rgba(167, 243, 208, 0.2);
-  --dt-pill-bg: rgba(16, 36, 29, 0.75);
-  --dt-pill-border: rgba(110, 231, 183, 0.3);
+  --dt-ring-track: rgba(165, 243, 252, 0.22);
+  --dt-pill-bg: rgba(15, 23, 42, 0.72);
+  --dt-pill-border: rgba(52, 211, 153, 0.35);
 }
 
-.dt-theme-sunset {
-  --dt-bg: linear-gradient(155deg, #3A1C12 0%, #6B321E 100%);
-  --dt-fg: #FFF7ED;
-  --dt-muted: #FED7AA;
+.dt-theme-rainy {
+  --dt-bg: linear-gradient(145deg, #1C1714 0%, #2C231D 50%, #1E293B 100%);
+  --dt-fg: #FAF5F0;
+  --dt-muted: #D6C5B3;
+  --dt-accent: #E8946A;
+  --dt-ring-track: rgba(214, 197, 179, 0.22);
+  --dt-pill-bg: rgba(28, 23, 20, 0.76);
+  --dt-pill-border: rgba(232, 148, 106, 0.35);
+}
+
+.dt-theme-golden {
+  --dt-bg: linear-gradient(135deg, #3D1A12 0%, #7C2D12 50%, #9A3412 100%);
+  --dt-fg: #FFFBEB;
+  --dt-muted: #FDE68A;
   --dt-accent: #FBBF24;
-  --dt-ring-track: rgba(254, 215, 170, 0.22);
-  --dt-pill-bg: rgba(58, 28, 18, 0.7);
-  --dt-pill-border: rgba(251, 191, 36, 0.35);
+  --dt-ring-track: rgba(253, 230, 138, 0.24);
+  --dt-pill-bg: rgba(61, 26, 18, 0.72);
+  --dt-pill-border: rgba(251, 191, 36, 0.38);
+}
+
+.dt-theme-lofi {
+  --dt-bg: linear-gradient(135deg, #191438 0%, #3B1D60 50%, #581C4F 100%);
+  --dt-fg: #FDF4FF;
+  --dt-muted: #F5D0FE;
+  --dt-accent: #F472B6;
+  --dt-ring-track: rgba(245, 208, 254, 0.22);
+  --dt-pill-bg: rgba(25, 20, 56, 0.72);
+  --dt-pill-border: rgba(244, 114, 182, 0.38);
 }
 
 .dt-theme-minimal {
@@ -1326,6 +1353,8 @@ body {
 
 .dt-pomo-col[class*="dt-theme-"] {
   background: var(--dt-bg);
+  background-size: 200% 200%;
+  animation: dtGradientDrift 14s ease infinite;
   color: var(--dt-fg);
   border-color: var(--dt-pill-border);
 }
@@ -1355,6 +1384,8 @@ body {
   inset: 0;
   z-index: 9999;
   background: var(--dt-bg);
+  background-size: 200% 200%;
+  animation: dtGradientDrift 16s ease infinite;
   color: var(--dt-fg);
   display: flex;
   flex-direction: column;
@@ -1363,7 +1394,18 @@ body {
   overflow-y: auto;
 }
 
+.dt-fs-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .dt-fs-topbar {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1422,6 +1464,8 @@ body {
 }
 
 .dt-fs-center {
+  position: relative;
+  z-index: 2;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -1509,9 +1553,10 @@ body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
-.dt-theme-midnight .dt-fs-primary-btn,
-.dt-theme-forest .dt-fs-primary-btn,
-.dt-theme-sunset .dt-fs-primary-btn {
+.dt-theme-aurora .dt-fs-primary-btn,
+.dt-theme-rainy .dt-fs-primary-btn,
+.dt-theme-golden .dt-fs-primary-btn,
+.dt-theme-lofi .dt-fs-primary-btn {
   color: #111827;
 }
 

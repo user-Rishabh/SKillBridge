@@ -14,11 +14,12 @@
   const STORAGE_PREFIX = 'sb_daily_targets_v2_';
 
   const TIMER_THEMES = [
-    { id: 'espresso', name: 'Warm Espresso' },
-    { id: 'midnight', name: 'Midnight Focus' },
-    { id: 'forest', name: 'Forest Zen' },
-    { id: 'sunset', name: 'Sunset Amber' },
-    { id: 'minimal', name: 'Minimal Light' }
+    { id: 'espresso', name: 'Warm Espresso', live: false },
+    { id: 'aurora', name: 'Aurora Night', live: true },
+    { id: 'rainy', name: 'Rainy Café', live: true },
+    { id: 'golden', name: 'Golden Hour', live: true },
+    { id: 'lofi', name: 'Lo-Fi Dusk', live: true },
+    { id: 'minimal', name: 'Minimal Light', live: false }
   ];
 
   const TIMER_SOUNDS = [
@@ -47,6 +48,7 @@
   let timerId = null;
   let isOverlayOpen = false;
   let statusBanner = '';
+  let liveAnimFrame = null;
 
   function getTodayKey() {
     const now = new Date();
@@ -249,8 +251,143 @@
 
   function closeOverlay() {
     isOverlayOpen = false;
+    stopLiveScene();
     exitDesktopFullscreen();
     renderOverlay();
+  }
+
+  function stopLiveScene() {
+    if (liveAnimFrame !== null) {
+      cancelAnimationFrame(liveAnimFrame);
+      liveAnimFrame = null;
+    }
+  }
+
+  function startLiveScene(themeId) {
+    stopLiveScene();
+    const canvas = document.getElementById('dt-fs-live-canvas');
+    if (!canvas) return;
+    const isLive = TIMER_THEMES.some(t => t.id === themeId && t.live);
+    if (!isLive) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+
+    const particles = [];
+    if (themeId === 'rainy') {
+      for (let i = 0; i < 110; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          len: 12 + Math.random() * 18,
+          speed: 7 + Math.random() * 7,
+          alpha: 0.14 + Math.random() * 0.25
+        });
+      }
+    } else if (themeId === 'aurora') {
+      for (let i = 0; i < 85; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height * 0.75,
+          r: 0.8 + Math.random() * 1.8,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.015 + Math.random() * 0.025
+        });
+      }
+    } else {
+      // golden or lofi floating motes / fireflies
+      for (let i = 0; i < 45; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 2 + Math.random() * 4.5,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: -0.2 - Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    let t = 0;
+    const tick = () => {
+      if (!isOverlayOpen || !document.getElementById('dt-fs-live-canvas')) {
+        stopLiveScene();
+        return;
+      }
+      if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
+        resize();
+      }
+      t += 0.016;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (themeId === 'rainy') {
+        ctx.lineWidth = 1.2;
+        for (const p of particles) {
+          ctx.strokeStyle = `rgba(226, 232, 240, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - 2.5, p.y + p.len);
+          ctx.stroke();
+          p.y += p.speed;
+          p.x -= 0.7;
+          if (p.y > canvas.height) {
+            p.y = -p.len;
+            p.x = Math.random() * (canvas.width + 60);
+          }
+        }
+      } else if (themeId === 'aurora') {
+        // Soft aurora ribbon glow + twinkling stars
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height * 0.6);
+        grad.addColorStop(0, `rgba(52, 211, 153, ${0.12 + 0.05 * Math.sin(t)})`);
+        grad.addColorStop(0.5, `rgba(56, 189, 248, ${0.14 + 0.05 * Math.cos(t * 0.8)})`);
+        grad.addColorStop(1, `rgba(167, 139, 250, ${0.12 + 0.05 * Math.sin(t * 1.2)})`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, canvas.height * 0.45);
+        for (let x = 0; x <= canvas.width; x += 60) {
+          const y = canvas.height * 0.28 + Math.sin(x * 0.004 + t) * 45 + Math.cos(x * 0.002 - t * 0.7) * 28;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(canvas.width, 0);
+        ctx.lineTo(0, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        for (const p of particles) {
+          p.phase += p.speed;
+          const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(p.phase));
+          ctx.fillStyle = `rgba(248, 250, 252, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        const rgb = themeId === 'golden' ? '253, 224, 71' : '244, 180, 212';
+        for (const p of particles) {
+          p.x += p.vx + Math.sin(t + p.phase) * 0.2;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = canvas.height + 10;
+            p.x = Math.random() * canvas.width;
+          }
+          const alpha = 0.18 + 0.22 * (0.5 + 0.5 * Math.sin(t * 1.5 + p.phase));
+          ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      liveAnimFrame = requestAnimationFrame(tick);
+    };
+
+    liveAnimFrame = requestAnimationFrame(tick);
   }
 
   function setMode(nextMode, autoStart = false) {
@@ -464,7 +601,7 @@
     const themeOptionsHtml = TIMER_THEMES.map(th => `
       <button type="button" class="dt-theme-pill ${s.theme === th.id ? 'active' : ''}" data-dt-theme="${th.id}">
         <span class="dt-theme-swatch dt-swatch-${th.id}"></span>
-        ${escapeHtml(th.name)}
+        ${escapeHtml(th.name)}${th.live ? '<span class="dt-live-tag">LIVE</span>' : ''}
       </button>
     `).join('');
 
@@ -647,6 +784,7 @@
     overlay.className = `dt-focus-overlay dt-theme-${escapeHtml(s.theme)}`;
     overlay.style.display = 'flex';
     overlay.innerHTML = `
+      <canvas id="dt-fs-live-canvas" class="dt-fs-canvas" aria-hidden="true"></canvas>
       <div class="dt-fs-topbar">
         <div class="dt-fs-brand">SkillBridge Focus Mode</div>
         <div class="dt-fs-tools">
@@ -711,6 +849,7 @@
     `;
 
     bindOverlayEvents();
+    startLiveScene(s.theme);
   }
 
   function renderAll() {
