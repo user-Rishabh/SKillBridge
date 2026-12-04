@@ -17,6 +17,10 @@
       title: 'Skills to Master',
       description: 'Coming soon — your role-specific skill checklist and learning sequence will live here.'
     },
+    target: {
+      title: 'Daily Target',
+      description: 'Set your daily study goals and run Pomodoro focus sessions.'
+    },
     notes: {
       title: 'Notes',
       description: 'Coming soon — concise study notes for every placement topic will live here.'
@@ -106,6 +110,7 @@
 
     const dashView = document.getElementById('view-dashboard');
     const skillsView = document.getElementById('view-skills');
+    const targetView = document.getElementById('view-target');
     const notesView = document.getElementById('view-notes');
     const testsView = document.getElementById('view-tests');
     const videosView = document.getElementById('view-videos');
@@ -114,12 +119,13 @@
 
     if (dashView) dashView.style.display = key === 'dashboard' ? 'block' : 'none';
     if (skillsView) skillsView.style.display = key === 'skills' ? 'block' : 'none';
+    if (targetView) targetView.style.display = key === 'target' ? 'block' : 'none';
     if (notesView) notesView.style.display = key === 'notes' ? 'block' : 'none';
     if (testsView) testsView.style.display = key === 'tests' ? 'block' : 'none';
     if (videosView) videosView.style.display = key === 'videos' ? 'block' : 'none';
     if (placementView) placementView.style.display = key === 'placement' ? 'block' : 'none';
 
-    if (key !== 'dashboard' && key !== 'skills' && key !== 'notes' && key !== 'tests' && key !== 'videos' && key !== 'placement') {
+    if (key !== 'dashboard' && key !== 'skills' && key !== 'target' && key !== 'notes' && key !== 'tests' && key !== 'videos' && key !== 'placement') {
       if (placeholderView) placeholderView.style.display = 'block';
       const titleEl = document.getElementById('placeholder-title');
       const textEl = document.getElementById('placeholder-text');
