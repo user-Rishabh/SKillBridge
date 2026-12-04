@@ -354,7 +354,7 @@
             <div class="ts-topic-title-line">
               <span class="ts-topic-title">${escapeHtml(topic.title)}</span>
               <span class="sb-pill ${available ? 'sb-pill-blue' : 'sb-pill-amber'}">
-                ${available ? '10 questions' : 'Test coming soon'}
+                ${available ? `${QUESTIONS_PER_RUN} questions` : 'Test coming soon'}
               </span>
             </div>
             <div class="ts-topic-meta">
