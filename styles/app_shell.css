@@ -578,6 +578,338 @@ body {
   color: var(--text-muted);
 }
 
+/* ── Daily Target & Pomodoro Technique Card ─────────────────── */
+.dt-settings-panel {
+  background: #FAF3EA;
+  border: 1px solid #E7D6C4;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dt-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4A3525;
+}
+
+.dt-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #DECBB8;
+  background: #FFFDF9;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.dt-field input:focus {
+  outline: none;
+  border-color: #6B4226;
+}
+
+.dt-field-full {
+  width: 100%;
+}
+
+.dt-settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.dt-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.dt-targets-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.dt-summary-strip {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #FAF3EA;
+  border: 1px solid #EAE0D5;
+}
+
+.dt-summary-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #7D5A3F;
+  margin-bottom: 3px;
+}
+
+.dt-goal-note {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.dt-overall-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #EFE0CE;
+  color: #4A2D18;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dt-targets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dt-target-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dt-target-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dt-target-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dt-done-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #E8F3E8;
+  color: #266033;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dt-target-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dt-target-count {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #6B4226;
+  min-width: 38px;
+  text-align: right;
+}
+
+.dt-step-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid #DFCBB7;
+  background: #FFFDF9;
+  color: #4A2D18;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.dt-step-btn:hover {
+  background: #F4E6D8;
+  border-color: #C7AD94;
+}
+
+.dt-pomo-col {
+  background: linear-gradient(180deg, #FDF8F1 0%, #F7EBDD 100%);
+  border: 1px solid #E8D9C8;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.dt-pomo-modes {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.dt-mode-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #E3D2BF;
+  background: #FFFDF9;
+  color: #5C3D28;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dt-mode-btn.active {
+  background: #4A2D18;
+  border-color: #4A2D18;
+  color: #FFFDF9;
+}
+
+.dt-pomo-ring-wrap {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dt-pomo-svg {
+  width: 118px;
+  height: 118px;
+}
+
+.dt-pomo-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dt-pomo-clock {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.dt-pomo-phase {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.dt-pomo-cycles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.dt-cycles-label {
+  font-weight: 700;
+  color: #5C3D28;
+}
+
+.dt-cycle-dots {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dt-cycle-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #E2D1BE;
+}
+
+.dt-cycle-dot.filled {
+  background: #6B4226;
+}
+
+.dt-pomo-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4A2D18;
+  background: #EFE0CE;
+  border-radius: 10px;
+  padding: 6px 10px;
+  text-align: center;
+}
+
+.dt-pomo-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.dt-skip-btn {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px dashed #CBB39B;
+  background: transparent;
+  color: #5C3D28;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dt-skip-btn:hover {
+  background: #EFE2D3;
+}
+
+@media (max-width: 900px) {
+  .dt-layout {
+    grid-template-columns: 1fr;
+  }
+  .dt-settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .dt-settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .sb-meta-pill {
   display: inline-flex;
   align-items: center;

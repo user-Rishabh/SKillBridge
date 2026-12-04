@@ -617,6 +617,10 @@
 
     renderSkillOverviewCard(assessments || []);
 
+    if (window.DailyTarget && typeof window.DailyTarget.init === 'function') {
+      window.DailyTarget.init({ user });
+    }
+
     // Track combined Progress card state (topic progress + tests taken/topics tested)
     let latestTopicStats = null;
     let latestTestStats = { testsTaken: 0, topicsTested: 0, totalTopics: 0 };

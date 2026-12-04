@@ -31,6 +31,7 @@
   <script src="/scripts/interview_stage.js" defer></script>
   <script src="/scripts/placement_tab.js" defer></script>
   <script src="/scripts/skills_to_master.js" defer></script>
+  <script src="/scripts/daily_target.js" defer></script>
   <script src="/scripts/dashboard.js" defer></script>
 </head>
 <body>
@@ -74,6 +75,12 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
             </span>
             <span>Skills to Master</span>
+          </button>
+          <button type="button" class="sb-nav-item" data-tab="target">
+            <span class="sb-nav-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <span>Daily Target</span>
           </button>
           <button type="button" class="sb-nav-item" data-tab="notes">
             <span class="sb-nav-icon" aria-hidden="true">
@@ -196,7 +203,24 @@
             </article>
           </div>
 
-          <!-- 5. Encouragement Banner -->
+          <!-- 5. Daily Target Summary Card -->
+          <article class="sb-card" id="card-daily-target">
+            <div class="sb-card-header-row">
+              <div class="sb-card-header-with-icon" style="margin-bottom: 0;">
+                <div class="sb-card-icon-badge" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <h2 class="sb-card-title">Daily Target</h2>
+                  <p class="sb-card-subtitle">Today's study goals &amp; Pomodoro progress</p>
+                </div>
+              </div>
+              <button type="button" class="sb-header-pill-btn" data-go-tab="target">Set Target &amp; Timer →</button>
+            </div>
+            <div id="card-daily-target-summary" style="margin-top: 16px;"></div>
+          </article>
+
+          <!-- 6. Encouragement Banner -->
           <article class="sb-encourage-banner" id="card-encourage-banner">
             <div class="sb-encourage-left">
               <div class="sb-encourage-trophy" aria-hidden="true">🏆</div>
@@ -207,6 +231,22 @@
             </div>
             <button type="button" class="sb-espresso-btn" data-go-tab="skills">Explore Skills →</button>
           </article>
+        </section>
+
+        <!-- DAILY TARGET VIEW -->
+        <section id="view-target" class="sb-view" style="display: none;">
+          <article class="sb-card sb-header-card">
+            <div class="sb-card-header" style="margin-bottom: 0;">
+              <div>
+                <h1 class="sb-greeting" style="margin-bottom: 4px;">Daily Target &amp; Pomodoro</h1>
+                <p class="sb-greeting-sub" style="margin-bottom: 0;">
+                  Set your daily study goals and stay focused using the Pomodoro Technique.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <div id="target-tab-root" style="margin-top: 20px;"></div>
         </section>
 
         <!-- SKILLS TO MASTER VIEW -->
