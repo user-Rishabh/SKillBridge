@@ -1243,11 +1243,23 @@ body {
 }
 
 .dt-swatch-espresso { background: linear-gradient(135deg, #FDF8F1 0%, #6B4226 100%); }
+.dt-swatch-v-lofi-desk { background: linear-gradient(135deg, #1E1B4B 0%, #F59E0B 100%); }
+.dt-swatch-v-rain-window { background: linear-gradient(135deg, #0F172A 0%, #64748B 100%); }
+.dt-swatch-v-fireplace { background: linear-gradient(135deg, #451A03 0%, #F97316 100%); }
+.dt-swatch-v-synthwave { background: linear-gradient(135deg, #2E1065 0%, #EC4899 100%); }
+.dt-swatch-v-lofi-girl { background: linear-gradient(135deg, #312E81 0%, #FB7185 100%); }
 .dt-swatch-aurora { background: linear-gradient(135deg, #091526 0%, #34D399 55%, #818CF8 100%); }
-.dt-swatch-rainy { background: linear-gradient(135deg, #1E1B18 0%, #5C4738 60%, #94A3B8 100%); }
-.dt-swatch-golden { background: linear-gradient(135deg, #431C14 0%, #EA580C 55%, #FDE047 100%); }
-.dt-swatch-lofi { background: linear-gradient(135deg, #1E1B4B 0%, #7C3AED 55%, #F472B6 100%); }
 .dt-swatch-minimal { background: linear-gradient(135deg, #FFFFFF 0%, #1F2937 100%); }
+
+.dt-video-tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #4A2D18;
+  color: #FFFDF9;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
 
 .dt-live-tag {
   padding: 1px 6px;
@@ -1392,6 +1404,44 @@ body {
   justify-content: space-between;
   padding: 24px 32px 36px;
   overflow-y: auto;
+}
+
+.dt-theme-video {
+  --dt-bg: #14110F;
+  --dt-fg: #FFFDF9;
+  --dt-muted: #E5D9CC;
+  --dt-accent: #F59E0B;
+  --dt-ring-track: rgba(255, 253, 249, 0.24);
+  --dt-pill-bg: rgba(20, 17, 15, 0.68);
+  --dt-pill-border: rgba(255, 253, 249, 0.25);
+}
+
+.dt-fs-video-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0D0B0A;
+}
+
+.dt-fs-video-iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw;
+  min-height: 100vh;
+  min-width: 177.78vh;
+  transform: translate(-50%, -50%) scale(1.06);
+  border: 0;
+  pointer-events: none;
+}
+
+.dt-fs-video-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(12, 10, 9, 0.42) 0%, rgba(12, 10, 9, 0.72) 100%);
 }
 
 .dt-fs-canvas {
@@ -1554,9 +1604,7 @@ body {
 }
 
 .dt-theme-aurora .dt-fs-primary-btn,
-.dt-theme-rainy .dt-fs-primary-btn,
-.dt-theme-golden .dt-fs-primary-btn,
-.dt-theme-lofi .dt-fs-primary-btn {
+.dt-theme-video .dt-fs-primary-btn {
   color: #111827;
 }
 

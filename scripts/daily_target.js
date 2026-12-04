@@ -14,12 +14,14 @@
   const STORAGE_PREFIX = 'sb_daily_targets_v2_';
 
   const TIMER_THEMES = [
-    { id: 'espresso', name: 'Warm Espresso', live: false },
-    { id: 'aurora', name: 'Aurora Night', live: true },
-    { id: 'rainy', name: 'Rainy Café', live: true },
-    { id: 'golden', name: 'Golden Hour', live: true },
-    { id: 'lofi', name: 'Lo-Fi Dusk', live: true },
-    { id: 'minimal', name: 'Minimal Light', live: false }
+    { id: 'v-lofi-desk', name: '1 A.M Study Session', videoId: 'lTRiuFIWV54', live: true, video: true },
+    { id: 'v-rain-window', name: 'Rainy Window', videoId: 'mPZkdNFkNps', live: true, video: true },
+    { id: 'v-fireplace', name: 'Cozy Fireplace', videoId: 'L_LUpnjgPso', live: true, video: true },
+    { id: 'v-synthwave', name: 'Synthwave Night', videoId: '4xDzrJKXOOY', live: true, video: true },
+    { id: 'v-lofi-girl', name: 'Lofi Girl Radio', videoId: 'jfKfPfyJRdk', live: true, video: true },
+    { id: 'aurora', name: 'Aurora Night', live: true, video: false },
+    { id: 'espresso', name: 'Warm Espresso', live: false, video: false },
+    { id: 'minimal', name: 'Minimal Light', live: false, video: false }
   ];
 
   const TIMER_SOUNDS = [
@@ -33,7 +35,8 @@
     shortBreakMinutes: 5,
     longBreakMinutes: 15,
     sound: 'chime',
-    theme: 'espresso'
+    theme: 'v-lofi-desk',
+    videoMuted: true
   };
 
   let storageKey = `${STORAGE_PREFIX}guest`;
@@ -91,7 +94,8 @@
       shortBreakMinutes: clampInt(saved?.settings?.shortBreakMinutes, 1, 30, DEFAULT_SETTINGS.shortBreakMinutes),
       longBreakMinutes: clampInt(saved?.settings?.longBreakMinutes, 5, 60, DEFAULT_SETTINGS.longBreakMinutes),
       sound: validSound,
-      theme: validTheme
+      theme: validTheme,
+      videoMuted: saved?.settings?.videoMuted !== undefined ? Boolean(saved.settings.videoMuted) : true
     };
 
     const sameDay = saved?.date === today;
@@ -601,13 +605,18 @@
     const themeOptionsHtml = TIMER_THEMES.map(th => `
       <button type="button" class="dt-theme-pill ${s.theme === th.id ? 'active' : ''}" data-dt-theme="${th.id}">
         <span class="dt-theme-swatch dt-swatch-${th.id}"></span>
-        ${escapeHtml(th.name)}${th.live ? '<span class="dt-live-tag">LIVE</span>' : ''}
+        ${escapeHtml(th.name)}${th.video ? '<span class="dt-video-tag">VIDEO</span>' : (th.live ? '<span class="dt-live-tag">LIVE</span>' : '')}
       </button>
     `).join('');
 
     const soundOptionsHtml = TIMER_SOUNDS.map(snd => `
       <option value="${snd.id}" ${s.sound === snd.id ? 'selected' : ''}>${escapeHtml(snd.name)}</option>
     `).join('');
+
+    const activeThemeObj = TIMER_THEMES.find(t => t.id === s.theme) || TIMER_THEMES[0];
+    const previewBgStyle = activeThemeObj.video
+      ? `style="background-image: linear-gradient(rgba(15, 12, 10, 0.58), rgba(15, 12, 10, 0.72)), url('https://i.ytimg.com/vi/${activeThemeObj.videoId}/hqdefault.jpg'); background-size: cover; background-position: center;"`
+      : '';
 
     root.innerHTML = `
       <div class="dt-tab-stack">
@@ -639,7 +648,7 @@
             </div>
 
             <!-- Right: Pomodoro Timer Preview -->
-            <div class="dt-pomo-col dt-theme-${escapeHtml(s.theme)}">
+            <div class="dt-pomo-col ${activeThemeObj.video ? 'dt-theme-video' : `dt-theme-${escapeHtml(s.theme)}`}" ${previewBgStyle}>
               <div class="dt-pomo-modes" role="tablist" aria-label="Pomodoro mode">
                 <button type="button" class="dt-mode-btn ${mode === 'focus' ? 'active' : ''}" data-dt-mode="focus">Focus (${active ? active.minutes : 25}m)</button>
                 <button type="button" class="dt-mode-btn ${mode === 'short' ? 'active' : ''}" data-dt-mode="short">Short (${s.shortBreakMinutes}m)</button>
@@ -781,14 +790,33 @@
       <option value="${snd.id}" ${s.sound === snd.id ? 'selected' : ''}>${escapeHtml(snd.name)}</option>
     `).join('');
 
-    overlay.className = `dt-focus-overlay dt-theme-${escapeHtml(s.theme)}`;
+    const activeThemeObj = TIMER_THEMES.find(t => t.id === s.theme) || TIMER_THEMES[0];
+    const isVideoTheme = Boolean(activeThemeObj.video && activeThemeObj.videoId);
+    const muteParam = s.videoMuted ? 1 : 0;
+    const videoBgHtml = isVideoTheme
+      ? `
+        <div class="dt-fs-video-bg" aria-hidden="true">
+          <iframe
+            class="dt-fs-video-iframe"
+            src="https://www.youtube.com/embed/${encodeURIComponent(activeThemeObj.videoId)}?autoplay=1&mute=${muteParam}&loop=1&playlist=${encodeURIComponent(activeThemeObj.videoId)}&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3"
+            title="${escapeHtml(activeThemeObj.name)}"
+            allow="autoplay; encrypted-media"
+            tabindex="-1"
+          ></iframe>
+          <div class="dt-fs-video-scrim"></div>
+        </div>
+      `
+      : '<canvas id="dt-fs-live-canvas" class="dt-fs-canvas" aria-hidden="true"></canvas>';
+
+    overlay.className = `dt-focus-overlay ${isVideoTheme ? 'dt-theme-video' : `dt-theme-${escapeHtml(s.theme)}`}`;
     overlay.style.display = 'flex';
     overlay.innerHTML = `
-      <canvas id="dt-fs-live-canvas" class="dt-fs-canvas" aria-hidden="true"></canvas>
+      ${videoBgHtml}
       <div class="dt-fs-topbar">
-        <div class="dt-fs-brand">SkillBridge Focus Mode</div>
+        <div class="dt-fs-brand">SkillBridge Focus Mode · ${escapeHtml(activeThemeObj.name)}</div>
         <div class="dt-fs-tools">
           <div class="dt-fs-themes" aria-label="Timer theme">${themeButtons}</div>
+          ${isVideoTheme ? `<button type="button" class="dt-fs-exit-btn" id="dt-fs-mute-btn">${s.videoMuted ? '🔇 Unmute Loop' : '🔊 Mute Loop'}</button>` : ''}
           <select id="dt-fs-sound-select" class="dt-fs-select" aria-label="Timer sound">${soundOptions}</select>
           <button type="button" class="dt-fs-exit-btn" id="dt-fs-exit-btn">✕ Exit Fullscreen</button>
         </div>
@@ -993,6 +1021,11 @@
 
   function bindOverlayEvents() {
     document.getElementById('dt-fs-exit-btn')?.addEventListener('click', closeOverlay);
+    document.getElementById('dt-fs-mute-btn')?.addEventListener('click', () => {
+      state.settings.videoMuted = !state.settings.videoMuted;
+      saveState();
+      renderOverlay();
+    });
     document.getElementById('dt-fs-start-btn')?.addEventListener('click', () => startTimer(false));
     document.getElementById('dt-fs-pause-btn')?.addEventListener('click', pauseTimer);
     document.getElementById('dt-fs-reset-btn')?.addEventListener('click', resetTimer);
